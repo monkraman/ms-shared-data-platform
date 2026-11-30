@@ -1555,6 +1555,33 @@
         "title": "DocComponent",
         "type": "object"
       },
+      "DocSignBody": {
+        "properties": {
+          "lang": {
+            "default": "en",
+            "enum": [
+              "en",
+              "da"
+            ],
+            "title": "Lang",
+            "type": "string"
+          },
+          "signatory": {
+            "anyOf": [
+              {
+                "maxLength": 255,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signatory"
+          }
+        },
+        "title": "DocSignBody",
+        "type": "object"
+      },
       "EprResult": {
         "properties": {
           "by_material": {
@@ -7846,6 +7873,205 @@
           }
         },
         "summary": "Unlock the active dataset version",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/docs": {
+      "get": {
+        "operationId": "list_client_docs_api_v1_client_docs_get",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "title": "Response List Client Docs Api V1 Client Docs Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Declarations of Conformity status per SKU",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/docs/{doc_id}/file": {
+      "get": {
+        "operationId": "get_client_doc_file_api_v1_client_docs__doc_id__file_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "doc_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Doc Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Client Doc File Api V1 Client Docs  Doc Id  File Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get the frozen issued DoC file and signed URL",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/docs/{sku}/sign": {
+      "post": {
+        "description": "Checks readiness, freezes the DoC into `files` and marks it `issued` in `docs` (`docs.sign`), audited.",
+        "operationId": "sign_client_doc_api_v1_client_docs__sku__sign_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sku",
+            "required": true,
+            "schema": {
+              "title": "Sku",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/DocSignBody"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Sign Client Doc Api V1 Client Docs  Sku  Sign Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Sign and issue a Declaration of Conformity for a SKU",
         "tags": [
           "Traces client"
         ]

@@ -40,6 +40,7 @@ from app.core.errors import ProblemError, invalid_field
 from app.core.permissions import Perm
 from app.core.storage import StoredFile, list_evidence, save_file, serialize_file, validate_upload
 from app.modules import datasets as ds_mod
+from app.modules import docs as docs_mod
 from app.modules import fees, registry
 from app.modules import filings as filings_mod
 from app.modules import obligations as ob_mod
@@ -1167,6 +1168,78 @@ async def submit_client_filing(
         after=after,
     )
     return after
+
+
+# ── Declarations of Conformity (B7 T26) ─────────────────────────────────────
+DocSigner = Annotated[Principal, Depends(require_permission(Perm.DOCS_SIGN))]
+DocDownloader = Annotated[Principal, Depends(require_permission(Perm.DOCS_DOWNLOAD))]
+
+
+class DocSignBody(BaseModel):
+    signatory: str | None = Field(default=None, max_length=255)
+    lang: Literal["en", "da"] = "en"
+
+
+@router.get("/docs", summary="List Declarations of Conformity status per SKU")
+async def list_client_docs(principal: ComplianceReader, db: TenantDB) -> list[dict[str, Any]]:
+    return await docs_mod.list_docs(db, await catalog.all_products(db))
+
+
+@router.post(
+    "/docs/{sku}/sign",
+    summary="Sign and issue a Declaration of Conformity for a SKU",
+    description="Checks readiness, freezes the DoC into `files` and marks it `issued` in `docs` "
+    "(`docs.sign`), audited.",
+)
+async def sign_client_doc(
+    sku: str,
+    principal: DocSigner,
+    db: TenantDB,
+    body: DocSignBody | None = Body(default=None),
+) -> dict[str, Any]:
+    product = await catalog.get_by_sku(db, sku)
+    if product is None:
+        raise ProblemError(404, "Product not found")
+    tenant = await current_tenant(db)
+    fallback = tenant.name if tenant else ""
+    if tenant:
+        dk = next((e for e in tenant.legal_entities if e.country == "DK"), None)
+        if dk:
+            fallback = dk.name
+    signatory = (
+        (body.signatory if body and body.signatory else "")
+        or (tenant.doc_signatory if tenant else "")
+        or principal.email
+    )
+    rec = await docs_mod.sign_doc(
+        db,
+        principal.tenant_id,
+        principal.user_id,
+        product,
+        signatory=signatory,
+        manufacturer_fallback=fallback,
+        lang=body.lang if body else "en",
+    )
+    await record_audit(
+        db,
+        principal,
+        action="doc.signed",
+        entity_type="doc",
+        entity_id=rec.id,
+        after={"sku": sku, "version": rec.version, "signatory": signatory, "file_id": str(rec.file_id)},
+    )
+    return docs_mod.serialize_doc(product, rec)
+
+
+@router.get("/docs/{doc_id}/file", summary="Get the frozen issued DoC file and signed URL")
+async def get_client_doc_file(doc_id: uuid.UUID, principal: DocDownloader, db: TenantDB) -> dict[str, Any]:
+    rec = await db.scalar(select(docs_mod.DocRecord).where(docs_mod.DocRecord.id == doc_id))
+    if rec is None or rec.file_id is None:
+        raise ProblemError(404, "Issued DoC file not found")
+    f = await db.scalar(select(StoredFile).where(StoredFile.id == rec.file_id))
+    if f is None:
+        raise ProblemError(404, "Stored file not found")
+    return serialize_file(f, include_url=True)
 
 
 # ── One call per screen ─────────────────────────────────────────────────────

@@ -29,7 +29,7 @@ cd ../frontend && npm run api:generate         # after any route change; commit 
 Never run tests against the Neon database in `backend/.env`. The Traces frontend checkout must be at
 `EPR-PPWR-KHC-frontend-main/` (git-ignored) with `npm ci` run in it for the `scripts/make_*.mjs` generators.
 
-Next migration number: **0023**, `down_revision = "0022_filings"`.
+Next migration number: **0024**, `down_revision = "0023_docs"`.
 
 Mark a task done here (✅ and the PR) in the same pull request.
 
@@ -202,7 +202,7 @@ Read: `screens/DocTools.jsx`, `data/docData.js`, `data/docI18n.jsx`, `utils/docP
   size, hash, uploaded by, linked record). `POST /client/files`, `GET /client/files/{id}` (signed URL). Size
   and type limits. Evidence library: `GET /client/evidence`.
 
-### T26. DoC build, sign and issue
+### T26. DoC build, sign and issue ✅ (`traces/t26-doc-sign`)
 - Port `buildDoc` (`docData.js`) next to `app/modules/ppwr_doc.py` and keep one of the two; `GET /client/docs`
   (status per SKU: draft, ready, issued, and what holds each up), `POST /client/docs/{sku}/sign` (`docs.sign`,
   the named signer); the issued PDF is stored (T25) and frozen; `GET /client/docs/{id}/file` (`docs.download`).

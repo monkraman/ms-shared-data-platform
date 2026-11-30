@@ -12,6 +12,7 @@ from app.core.jobs import Job
 from app.core.storage import StoredFile
 from app.ingestion.models import DataSource, ImportBatch
 from app.modules.datasets import DatasetVersion
+from app.modules.docs import DocRecord
 from app.modules.filings import Filing
 from app.modules.models import ActionItem
 from app.modules.obligations import CalendarReminder, Obligation, WorkspaceObligation
@@ -27,6 +28,7 @@ __all__ = [
     "DataRequest",
     "DataRequestAnswer",
     "DatasetVersion",
+    "DocRecord",
     "Filing",
     "Notification",
     "Obligation",

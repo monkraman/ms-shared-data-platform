@@ -70,6 +70,7 @@ def serialize_setup(tenant: Tenant, members: list[tuple[Membership, User]]) -> d
         "markets": list(tenant.countries),
         "modules": list(tenant.modules),
         "horizon_lead_months": tenant.horizon_lead_months,
+        "doc_signatory": tenant.doc_signatory,
         "entities": entities,
         "team": team,
     }
@@ -116,6 +117,8 @@ async def update_setup(
         tenant.modules = [str(m).upper() for m in body["modules"]]
     if "horizon_lead_months" in body and body["horizon_lead_months"] is not None:
         tenant.horizon_lead_months = int(body["horizon_lead_months"])
+    if "doc_signatory" in body and body["doc_signatory"] is not None:
+        tenant.doc_signatory = str(body["doc_signatory"]).strip()
 
     if "entities" in body and isinstance(body["entities"], dict):
         by_country = {e.country: e for e in tenant.legal_entities}
