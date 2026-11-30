@@ -41,6 +41,11 @@ an issued DoC, a correction written back, saved scenarios, admins on the team, .
 the missing `permissions`. Read `GET /client/access` instead of working the user type out from the role, and
 save a store only when the user changed something.
 
+**Shared and per client:** reference sections are the same for every workspace and name no client; where
+their text names the client it carries `{company}`, filled in with the workspace's name. A client's examples,
+tracked requirements and departments are its records (`data_collection`, `compliance`, `setup`). Markets are the
+workspace's countries; a workspace with none set gets no market.
+
 Each section and area keeps the export names of the frontend file it comes from: `reference.fees.YEAR2` is
 `fees.js` `YEAR2`, `records.issues.gaps` is `seed.js` `gaps`. Swagger lists the source files for each one.
 

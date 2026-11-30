@@ -114,7 +114,7 @@ def _check_size(data: Any) -> None:
 
 async def _catalogue(db: AsyncSession) -> dict[str, Any]:
     tenant = await current_tenant(db)
-    markets = list(tenant.countries) if tenant and tenant.countries else ["UK", "DK"]
+    markets = _markets(tenant)
     products = await catalog.all_products(db)
     partners = list((await db.scalars(select(Partner).order_by(Partner.kind, Partner.code))).all())
     return {
@@ -149,6 +149,33 @@ async def _save(
     return _out(row)
 
 
+def _markets(tenant: Any) -> list[str]:
+    """The workspace's own countries; none set means no market (never another client's default)."""
+    return [c.upper() for c in (tenant.countries or [])] if tenant else []
+
+
+async def _company(db: AsyncSession) -> str:
+    """The client's name as its own setup gives it, else the workspace's name."""
+    setup = (await service.load(db, ["setup"])).get("setup")
+    named = (setup.data.get("setupDefaults") or {}).get("company") if setup and isinstance(setup.data, dict) else None
+    tenant = await current_tenant(db)
+    return named or (tenant.name if tenant else "") or "the company"
+
+
+def fill_company(data: Any, name: str) -> Any:
+    """Shared reference text names no client: ``{company}`` becomes the given name."""
+    text = json.dumps(data, ensure_ascii=False)
+    if "{company}" not in text:
+        return data
+    return json.loads(text.replace("{company}", json.dumps(name, ensure_ascii=False)[1:-1]))
+
+
+async def _for_workspace(db: AsyncSession, data: Any) -> Any:
+    if "{company}" not in json.dumps(data, ensure_ascii=False):
+        return data
+    return fill_company(data, await _company(db))
+
+
 # ── Catalogue ───────────────────────────────────────────────────────────────
 @router.get("/catalogue", response_model=ClientCatalogue, summary="SKUs, components, vendors and factories")
 async def get_catalogue(principal: CatalogueReader, db: TenantDB) -> dict[str, Any]:
@@ -162,13 +189,17 @@ async def get_catalogue(principal: CatalogueReader, db: TenantDB) -> dict[str, A
     description="Platform-wide reference, the same for every workspace:\n\n"
     + "\n".join(f"- **{k}**: {v}" for k, v in REFERENCE.items()),
 )
-async def get_reference(principal: Reader) -> dict[str, Any]:
-    return reference()
+async def get_reference(principal: Reader, db: TenantDB) -> dict[str, Any]:
+    return await _for_workspace(db, reference())
 
 
 @router.get("/reference/{section}", summary="One reference section")
-async def get_reference_section(section: ReferenceSection, principal: Reader) -> dict[str, Any]:  # type: ignore[valid-type]
-    return reference()[section.value]
+async def get_reference_section(
+    section: ReferenceSection,  # type: ignore[valid-type]
+    principal: Reader,
+    db: TenantDB,
+) -> dict[str, Any]:
+    return await _for_workspace(db, reference()[section.value])
 
 
 # ── Workspace records ───────────────────────────────────────────────────────
@@ -368,7 +399,7 @@ IssueReader = Annotated[Principal, Depends(require_permission(Perm.GAPS_READ))]
 )
 async def get_issues(principal: IssueReader, db: TenantDB) -> dict[str, Any]:
     tenant = await current_tenant(db)
-    markets = list(tenant.countries) if tenant and tenant.countries else ["UK", "DK"]
+    markets = _markets(tenant)
     return standard.issues(await catalog.all_products(db), markets)
 
 
@@ -386,7 +417,7 @@ async def screen_data(screen_id: str, principal: Principal, db: AsyncSession) ->
     need = screens()[screen_id]
     keys = list(need["records"]) + [service.state_key(s) for s in need["state"]]
     rows = await service.load(db, keys)
-    ref = reference()
+    ref = await _for_workspace(db, reference())
     return {
         "screen": screen_id,
         "title": SCREEN_TITLES[screen_id],

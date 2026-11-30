@@ -57,7 +57,11 @@ reference-docs-teams/        reference material and data sets (input, not app co
 3. **API contract first.** A screen's endpoints are agreed before code. Planned ones live in `frontend/src/app/core/api/contracts.ts`; built ones are in the OpenAPI schema (`npm run api:generate`, checked in CI).
 4. **No data in components.** Screens call `PlatformApi` or `ApiClient`. Demo data lives in `backend/seeds` and `backend/app/catalog/reference` (used by the simulated ERP/PLM sync).
 5. **UI: simple like Linear or Apple Notes.** Labels and data only. No taglines, helper text or secondary labels; if a screen needs them, fix the layout. Use the platform tokens in `styles.css` (`.platform`) and the shared UI pieces.
-6. **Docs move with the code.** Update this file, `docs/README.md`, the foundation guide, the build plan status and [docs/SYSTEM_DESIGN.md](docs/SYSTEM_DESIGN.md) (the HLD: storage, import and re-sync rules, validation, gaps, compliance) in the same change.
+6. **SaaS first, even for the first client.** Nothing shared (platform reference, regimes, rules) names a client;
+   a client's data, people and narrative live in its workspace. Markets come from the workspace, never a default.
+   `tests/test_saas.py` runs the same code for a second client and fails on client names in shared data; extend it
+   when you add a shared section or an engine.
+7. **Docs move with the code.** Update this file, `docs/README.md`, the foundation guide, the build plan status and [docs/SYSTEM_DESIGN.md](docs/SYSTEM_DESIGN.md) (the HLD: storage, import and re-sync rules, validation, gaps, compliance) in the same change.
 
 ## Sign-in and session (screen 1)
 

@@ -63,7 +63,6 @@
    "access",
    "data_points",
    "fees",
-   "flows",
    "horizon",
    "organisation",
    "rules",
@@ -143,7 +142,6 @@
   "reference": [
    "data_points",
    "fees",
-   "flows",
    "organisation",
    "rules",
    "vendor_forms"

@@ -75,6 +75,15 @@ dataset gets the 403 message.
 Replace `accessForRole(role)` (`data/access.js`) with `access_level` from `GET /client/access`, and `can()`
 with its `powers`. Keep "View as" as a preview only (it changes what is shown, not what the backend allows).
 
+### A3b. Demo data only in the demo workspace
+
+When a record or store comes back `stored: false`, the frontend keeps its built-in data. That data is Kraft
+Heinz's. Keep it only when the workspace is the demo one (`active_tenant.slug` is `khc-europe`, or a flag the
+backend adds later); every other workspace starts empty (empty lists, empty catalogue). Otherwise a new client
+sees Kraft Heinz's SKUs, vendors and people.
+
+Shared reference text carries `{company}` where it names the client; the API fills it in, so show it as given.
+
 ### A4. Public links (vendor form, client sources form, onboarding)
 
 Leave them on built-in data until B5 serves token links.

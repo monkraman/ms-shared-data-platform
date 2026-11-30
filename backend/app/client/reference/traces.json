@@ -4951,46 +4951,6 @@
     "tone": "muted"
    }
   ],
-  "dpExamples": [
-   {
-    "id": "DP09",
-    "title": "Component weight (empty)",
-    "tag": "Sets the fee",
-    "from": "Devex spec · net weight",
-    "how": "Real-time API",
-    "goes": [
-     "UK RPD file",
-     "Denmark report",
-     "EPR fees",
-     "Technical file"
-    ],
-    "example": "The Salad Cream bottle is 24 g in Devex and 25.8 g on the vendor sheet. The 1.8 g gap moves the UK fee by about £7k a year."
-   },
-   {
-    "id": "DP13",
-    "title": "Recycled content %",
-    "tag": "PPWR 2030",
-    "from": "Vendors · declaration",
-    "how": "Manual · vendor portal",
-    "goes": [
-     "Denmark fee",
-     "DoC and technical file"
-    ],
-    "example": "The bottle vendor declares 0% recycled PET in the Ketchup 460 g bottle today. PPWR needs 30% by 2030, so it is tracked from now."
-   },
-   {
-    "id": "DP29",
-    "title": "EPR registration number",
-    "tag": "Set once",
-    "from": "Brand owner · registration",
-    "how": "Manual · entered once",
-    "goes": [
-     "UK RPD file",
-     "Labelling"
-    ],
-    "example": "Kraft Heinz Foods UK Ltd is registered once. The number goes on every RPD row and is checked once a year."
-   }
-  ],
   "MANDATORY_OUTPUTS": [
    "reports",
    "fees",
@@ -5017,316 +4977,6 @@
   }
  },
  "horizon": {
-  "horizon": [
-   {
-    "id": "H1",
-    "regime": "UK",
-    "title": "RAM 2027 methodology",
-    "stage": "Published",
-    "date": "1 Jan 2027",
-    "needs": [
-     "vendor",
-     "checks",
-     "dry"
-    ],
-    "outlook": {
-     "ukRatings": "ram2027"
-    },
-    "fee": "Three Heinz packs rate worse from 2027 data",
-    "dps": [
-     "Barrier and EVOH share",
-     "Valve and seal material",
-     "Sleeve and label coverage"
-    ],
-    "affects": [
-     "A",
-     "B",
-     "E"
-    ],
-    "summary": "RAM 2027 replaces RAM v1.1 for 2027 data. It brings back a sleeve-coverage test for rigid plastics and turns several RAM v1.1 Amber criteria Red. Ratings feed the modulated fee.",
-    "source": "Defra / PackUK",
-    "ready": 78,
-    "means": [
-     "Tomato Ketchup 460 g moves Green → Amber: its PP sleeve covers 85% of the PET bottle, above the new 60% limit.",
-     "Salad Cream moves Amber → Red: EVOH above 5% in a PP bottle is Red under RAM 2027, not Amber.",
-     "Tomato Ketchup Top Down 700 g moves Green → Red: a silicone valve in a PP cap is Red under RAM 2027.",
-     "Two vendor answers are needed before the rule bites: colour and opacity, and inks and adhesives. Collection opened on 1 Oct, six months ahead."
-    ],
-    "worked": {
-     "kind": "fee",
-     "ram2027": true,
-     "comp": "A1",
-     "title": "Three packs rate worse under RAM 2027",
-     "before": "Salad Cream Amber · Ketchup 460 g Green · Top Down Green",
-     "after": "Salad Cream Red · Ketchup 460 g Amber · Top Down Red",
-     "fix": "A mono-PP Salad Cream bottle (R1), a PP-based valve in the Top Down cap, and a sleeve under 60% on the 460 g bottle."
-    }
-   },
-   {
-    "id": "H2",
-    "regime": "UK",
-    "title": "pEPR base fees 2027-28",
-    "stage": "Consultation",
-    "date": "1 Apr 2027",
-    "needs": [
-     "dry"
-    ],
-    "outlook": {
-     "ukUplift": 6
-    },
-    "fee": "Estimated +6% on all materials",
-    "dps": [],
-    "affects": [
-     "A",
-     "B",
-     "C",
-     "D",
-     "E",
-     "F",
-     "G",
-     "H"
-    ],
-    "summary": "Illustrative base fees for the 2027-28 assessment year. Available in scenarios only until the rates are published.",
-    "source": "PackUK",
-    "ready": 100,
-    "means": [
-     "An illustrative +6% on every material from 1 Apr 2027.",
-     "No new data points — the same inputs, a different rate table.",
-     "Consultation stage, so it is available in scenarios and the forecast, never in the live fee."
-    ]
-   },
-   {
-    "id": "H3",
-    "regime": "PPWR",
-    "title": "PPWR general application",
-    "stage": "In force",
-    "date": "12 Aug 2026",
-    "fee": "No fee · DoC and technical file required",
-    "dps": [
-     "PFAS declaration",
-     "Heavy metals"
-    ],
-    "affects": [
-     "A",
-     "B",
-     "C",
-     "D",
-     "E",
-     "F",
-     "G",
-     "H"
-    ],
-    "summary": "Substance limits and conformity documentation apply to packaging placed on the EU market.",
-    "source": "Regulation (EU) 2025/40",
-    "ready": 71,
-    "means": [
-     "Every packaging type placed on the Danish market needs a Declaration of Conformity and a technical file behind it.",
-     "PFAS and heavy-metal declarations are mandatory evidence, not optional.",
-     "This is live today: the Salad Cream DoC is blocked because the bottle vendor has not returned the PFAS declaration."
-    ]
-   },
-   {
-    "id": "H4",
-    "regime": "PPWR",
-    "title": "Harmonised labelling",
-    "stage": "Adopted",
-    "date": "12 Aug 2028",
-    "needs": [
-     "vendor",
-     "system",
-     "checks"
-    ],
-    "fee": "No fee · artwork change",
-    "dps": [
-     "Harmonised material label",
-     "QR code / data carrier"
-    ],
-    "affects": [
-     "A",
-     "B",
-     "C",
-     "D",
-     "E",
-     "F",
-     "G",
-     "H"
-    ],
-    "summary": "Material composition labels on all packaging, with a data carrier for sorting information.",
-    "source": "Regulation (EU) 2025/40, Art. 12",
-    "ready": 33,
-    "means": [
-     "A harmonised material label and sorting information on every pack.",
-     "A data carrier (QR) on pack, which the Digital Product Passport can share.",
-     "Artwork, not material: plan it into the next artwork cycle rather than running a separate project."
-    ]
-   },
-   {
-    "id": "H5",
-    "regime": "PPWR",
-    "title": "Recyclability grades and recycled content",
-    "stage": "Adopted",
-    "date": "1 Jan 2030",
-    "needs": [
-     "tests",
-     "vendor",
-     "system",
-     "checks",
-     "dry"
-    ],
-    "fee": "Packaging below grade C cannot be placed on the market",
-    "dps": [
-     "Recyclability result",
-     "Recycled content %",
-     "Recycled content certificate"
-    ],
-    "affects": [
-     "A",
-     "B",
-     "D"
-    ],
-    "summary": "Packaging must reach recyclability grade C or better; contact-sensitive PET needs 30% recycled content.",
-    "source": "Regulation (EU) 2025/40, Art. 6 and 7",
-    "ready": 40,
-    "means": [
-     "Packaging must reach recyclability grade C or better. The Salad Cream bottle is grade D today.",
-     "Contact-sensitive PET needs 30% recycled content. The ketchup bottle is at 0% today.",
-     "This is not a fee: packaging below grade C cannot be placed on the EU market at all from 1 Jan 2030."
-    ],
-    "worked": {
-     "kind": "block",
-     "sku": "A",
-     "rec": "R1",
-     "title": "Salad Cream cannot be sold in the EU in this bottle",
-     "before": "Grade D · 3.4m bottles a year in Denmark",
-     "after": "Grade B in a mono-material PP bottle",
-     "fix": "Recommendation R1 already fixes this, and pays for itself in fee savings before 2030."
-    }
-   },
-   {
-    "id": "H6",
-    "regime": "DK",
-    "title": "Eco-modulation criteria update",
-    "stage": "Announced",
-    "date": "1 Jan 2028",
-    "needs": [],
-    "fee": "Wider gap between Green and Red expected",
-    "dps": [
-     "Multi-material split"
-    ],
-    "affects": [
-     "A"
-    ],
-    "summary": "The Danish PROs have announced a review of the Green / Yellow / Red criteria. Watch only.",
-    "source": "Danish EPA",
-    "ready": 60,
-    "means": [
-     "The gap between the Green discount and the Red surcharge is expected to widen.",
-     "Announced only, so it is watched — never in the live fee or the forecast.",
-     "If it lands, the Salad Cream bottle is the pack most exposed to it."
-    ]
-   }
-  ],
-  "horizonRules": [
-   {
-    "n": 1,
-    "t": "Scan",
-    "by": "Traces",
-    "who": "Weekly, automated",
-    "d": "Every source on the watch list is read each week. Anything new is classified by regime, stage and whether it touches a data point Heinz already reports."
-   },
-   {
-    "n": 2,
-    "t": "Confirm",
-    "by": "Specialists",
-    "who": "EPR specialist, within 10 working days",
-    "d": "A specialist reads the instrument itself, not a summary of it, and writes what it means for the three Heinz SKUs. Nothing reaches the Heinz dashboard before this step."
-   },
-   {
-    "n": 3,
-    "t": "Work out the collection date",
-    "by": "Traces",
-    "who": "Automatic, on confirmation",
-    "d": "The effective date minus the lead time for each class of data gives the date collection has to start. These dates appear in Brand owner actions the moment the change is confirmed."
-   },
-   {
-    "n": 4,
-    "t": "Open collection",
-    "by": "Traces",
-    "who": "On the start date",
-    "d": "New data points appear in the data point map as upcoming, vendor forms go out with only the new questions added, and the gap list grows by exactly those fields."
-   },
-   {
-    "n": 5,
-    "t": "Dry run",
-    "by": "Traces",
-    "who": "One month before the effective date",
-    "d": "The fee and the report are calculated under the new rule against real data, beside the current rule. Anything that fails is a gap, not a surprise."
-   },
-   {
-    "n": 6,
-    "t": "Go live",
-    "by": "Traces",
-    "who": "On the effective date",
-    "d": "The rule set version changes and live numbers move. Forecasts and scenarios already carried the new rule from the day it was published."
-   }
-  ],
-  "LEAD": [
-   {
-    "id": "tests",
-    "k": "Vendor tests and certificates",
-    "mo": 9,
-    "owner": "Heinz",
-    "heinz": "Book the recyclability, migration or barrier tests with the vendors and upload the certificates.",
-    "tool": "Lists which packs need a test and tracks the certificates as they arrive.",
-    "done": "Every pack on the list has a test booked, and each certificate is uploaded to the Evidence library.",
-    "c": "#7C3AED",
-    "why": "A recyclability, migration or barrier test takes 6 to 8 weeks once booked, and a vendor needs time to book it. Nine months is two attempts, not one."
-   },
-   {
-    "id": "vendor",
-    "k": "Vendor-held data",
-    "mo": 6,
-    "owner": "Traces",
-    "heinz": "Chase any vendor that has not answered its form.",
-    "tool": "Sends each vendor a form with only the new questions and checks the answers.",
-    "done": "Every vendor has answered its form and Traces has accepted the answers.",
-    "c": "#DB2777",
-    "why": "A vendor form takes about three weeks to come back, and roughly one in five needs a chase and a correction."
-   },
-   {
-    "id": "system",
-    "k": "System data",
-    "mo": 3,
-    "owner": "Specialists",
-    "heinz": "Confirm the new field in Devex or Snowflake when asked.",
-    "tool": "Maps the new field and runs one full sync before it is used.",
-    "done": "The new field shows in Devex or Snowflake and one full sync has run without errors.",
-    "c": "var(--navy-700)",
-    "why": "A new field in Devex or Snowflake needs a mapping change and one full sync cycle before it can be trusted."
-   },
-   {
-    "id": "checks",
-    "k": "Gap and validation checks",
-    "mo": 2,
-    "owner": "Traces",
-    "heinz": "Fix the gaps and flags Traces raises.",
-    "tool": "Runs the checks on the new fields and lists every gap and flag.",
-    "done": "No data gap or blocker is open on the new fields.",
-    "c": "var(--amber)",
-    "why": "Enough time to close the gaps the new fields open and clear the flags they raise."
-   },
-   {
-    "id": "dry",
-    "k": "Dry-run calculation and report preview",
-    "mo": 1,
-    "owner": "Traces and the specialists",
-    "heinz": "Review the dry-run fee and report preview.",
-    "tool": "Calculates the fee and the report under the new rule, beside the current one.",
-    "done": "Someone at Heinz has reviewed the dry-run fee and report preview and signed them off.",
-    "c": "var(--green)",
-    "why": "The new rule run against real data, beside the old one, with a month to fix what it shows."
-   }
-  ],
   "STAGES": [
    "Announced",
    "Consultation",
@@ -5636,38 +5286,6 @@
   }
  },
  "organisation": {
-  "DEPTS": {
-   "reg": {
-    "name": "Compliance team",
-    "email": "compliance@khc.example",
-    "holds": "Registrations, scheme contracts and DoC records",
-    "how": "Enter the number or attach the certificate in Traces."
-   },
-   "sales": {
-    "name": "Sales team",
-    "email": "sales@khc.example",
-    "holds": "Units placed, exports and nations in the Snowflake sales ledger",
-    "how": "Correct it in the Snowflake sales ledger. The request closes on the next sync."
-   },
-   "master": {
-    "name": "Master data team",
-    "email": "master-data@khc.example",
-    "holds": "GTINs, product and supplier records in Snowflake",
-    "how": "Correct it in the Snowflake product master. The request closes on the next sync."
-   },
-   "pack": {
-    "name": "Packaging team",
-    "email": "packaging@khc.example",
-    "holds": "Component specifications in Trace One",
-    "how": "Correct it in the Trace One specification. The request closes on the next sync."
-   },
-   "finance": {
-    "name": "Finance team",
-    "email": "finance@khc.example",
-    "holds": "Turnover for the organisation size test",
-    "how": "Enter the figure in Traces."
-   }
-  },
   "SOURCE_GROUPS": [
    {
     "id": "sales",
@@ -6510,7 +6128,7 @@
    {
     "id": "sendback",
     "label": "Sending fixes back",
-    "intro": "Traces sends accepted fixes and vendor answers to Snowflake or Trace One by API; Heinz’s own team updates the record there, and the next sync brings it back.",
+    "intro": "Traces sends accepted fixes and vendor answers to Snowflake or Trace One by API; {company}’s own team updates the record there, and the next sync brings it back.",
     "steps": [
      {
       "label": "Approved",
@@ -6538,7 +6156,7 @@
       ]
      },
      {
-      "label": "Heinz updates",
+      "label": "{company} updates",
       "items": [
        {
         "t": "Owner updates the record",
@@ -6576,7 +6194,7 @@
       "items": [
        {
         "t": "Invite to Traces",
-        "s": "Who Heinz is, what is needed, why, by when",
+        "s": "Who {company} is, what is needed, why, by when",
         "tone": "ask"
        }
       ]
