@@ -1330,6 +1330,24 @@
         "title": "DataSourcePatch",
         "type": "object"
       },
+      "DatasetLockBody": {
+        "properties": {
+          "note": {
+            "default": "",
+            "maxLength": 500,
+            "title": "Note",
+            "type": "string"
+          },
+          "period": {
+            "default": "",
+            "maxLength": 32,
+            "title": "Period",
+            "type": "string"
+          }
+        },
+        "title": "DatasetLockBody",
+        "type": "object"
+      },
       "Declaration": {
         "properties": {
           "components": {
@@ -7615,6 +7633,183 @@
           }
         },
         "summary": "SKUs, components, vendors and factories",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/dataset": {
+      "get": {
+        "operationId": "get_dataset_status_api_v1_client_dataset_get",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Dataset Status Api V1 Client Dataset Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get the latest dataset lock status and version",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/dataset/lock": {
+      "post": {
+        "description": "Freezes the workspace's catalogue and fees into a numbered `dataset_versions` snapshot (`dataset.approve`).",
+        "operationId": "lock_client_dataset_api_v1_client_dataset_lock_post",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/DatasetLockBody"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Lock Client Dataset Api V1 Client Dataset Lock Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Lock the current dataset into a frozen version",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/dataset/unlock": {
+      "post": {
+        "operationId": "unlock_client_dataset_api_v1_client_dataset_unlock_post",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Unlock Client Dataset Api V1 Client Dataset Unlock Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Unlock the active dataset version",
         "tags": [
           "Traces client"
         ]

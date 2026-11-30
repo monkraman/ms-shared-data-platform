@@ -153,6 +153,7 @@ erDiagram
 | `data_requests`, `data_request_answers` | Tenant (RLS) | Requests to a vendor or department for data, their status, and their answers (migration 0016) |
 | `notifications` | Tenant (RLS) | Workspace reminders, overdue request alerts and updates per user or role (migration 0017) |
 | `files` | Tenant (RLS) | Uploaded documents, evidence, reports and issued DoC metadata; bytes in S3/MinIO (migration 0020) |
+| `dataset_versions` | Tenant (RLS) | Frozen dataset snapshots (version, who, when, catalogue + fees) for filings and reports (migration 0021) |
 | `action_items` | Tenant (RLS) | Recommendations turned into tasks |
 | `partners` | Tenant (RLS) | The client's suppliers (`supplier`, V-* codes) and own factories (`plant`), with free-form details |
 | `regimes`, `regime_rate_sets`, `fx_rates` | Platform | The regime registry: each regime's kind (how its fee is worked out), rating and charges; its rates per material and rating with the dates they apply and their status (published, illustrative, indicative); FX rates. Seeded by `python -m app.seed regimes` |
@@ -216,7 +217,6 @@ From [TRACES_TASKS.md](TRACES_TASKS.md); each gets tenant RLS unless it says pla
 | --- | --- | --- |
 | T17 | `access_links` | Links to a form without signing in (hashed token, purpose, expiry) |
 | T18–T19 | `memberships` (role `vendor`, `department`) | Vendor and department logins; RLS by vendor |
-| T22 | `dataset_versions` | The locked copy of the data a filing is made from |
 | T24 | `filings` | Filings submitted, receipt, invoice |
 | T26–T27 | `docs`, `doc_shares` | Declarations of Conformity signed and issued; who they were sent to |
 | T28 | `writeback_items` | Corrections going back to SAP or Trace One, and whether the next sync confirmed them |
@@ -415,6 +415,7 @@ Platform-wide today: the gap rule library, EPR rates, the field catalogue and wo
 
 | Date | Change |
 | --- | --- |
+| 30 Nov 2026 | Dataset lock and versions (T22, B6): added `dataset_versions` (migration 0021, tenant RLS), `GET /client/dataset`, `POST /client/dataset/lock` and `/unlock` (`dataset.approve`). |
 | 30 Nov 2026 | File storage (T25, B7): added `files` (migration 0020, tenant RLS), S3/MinIO SigV4 presigned URLs and upload in `app/core/storage.py`, `POST`/`GET /client/files` and `GET /client/evidence`. |
 | 30 Nov 2026 | Obligations and calendar (T21, B6): added `obligations` (platform), `workspace_obligations` and `calendar_reminders` (migration 0019, tenant RLS), `GET /client/obligations`, `GET /client/calendar.ics`, `POST`/`DELETE /client/reminders`, and seeds (`seeds/{regimes,khc}/obligations.json`). |
 | 30 Nov 2026 | Workspace setup in real tables (T20, B6): added setup columns to `legal_entities` and `memberships` (migration 0018), `GET`/`PUT /client/setup` (`admins.manage` guard on admin roles, audited), and KHC seed (`seeds/khc/setup.json`). |

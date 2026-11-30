@@ -11,6 +11,7 @@ from app.core.db import Base
 from app.core.jobs import Job
 from app.core.storage import StoredFile
 from app.ingestion.models import DataSource, ImportBatch
+from app.modules.datasets import DatasetVersion
 from app.modules.models import ActionItem
 from app.modules.obligations import CalendarReminder, Obligation, WorkspaceObligation
 from app.modules.registry import FxRate, RegimeRateSet, RegimeRow
@@ -24,6 +25,7 @@ __all__ = [
     "CalendarReminder",
     "DataRequest",
     "DataRequestAnswer",
+    "DatasetVersion",
     "Notification",
     "Obligation",
     "WorkspaceObligation",

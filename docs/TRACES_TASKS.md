@@ -29,7 +29,7 @@ cd ../frontend && npm run api:generate         # after any route change; commit 
 Never run tests against the Neon database in `backend/.env`. The Traces frontend checkout must be at
 `EPR-PPWR-KHC-frontend-main/` (git-ignored) with `npm ci` run in it for the `scripts/make_*.mjs` generators.
 
-Next migration number: **0021**, `down_revision = "0020_files"`.
+Next migration number: **0022**, `down_revision = "0021_dataset_versions"`.
 
 Mark a task done here (✅ and the PR) in the same pull request.
 
@@ -177,7 +177,7 @@ Read: `screens/Setup.jsx`, `data/setupDefaults.js`, `screens/ComplianceModule.js
   `calendar_reminders`.
 - `GET /client/obligations`, `GET /client/calendar.ics`. Seed from `seed.js` obligations and `filingHistory.js`.
 
-### T22. Dataset lock and versions
+### T22. Dataset lock and versions ✅ (`traces/t22-dataset-lock`)
 - `POST /client/dataset/lock` and `/unlock` (`dataset.approve`): a frozen copy (version number, who, when) of
   the values a filing uses; fees and files are worked out from the locked version.
 

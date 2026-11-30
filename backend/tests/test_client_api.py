@@ -337,3 +337,26 @@ def test_files_upload_evidence_and_isolation(db_client: TestClient, ws: dict[str
     assert any(f["id"] == fid for f in db_client.get("/api/v1/client/evidence", headers=viewer_h).json())
     assert db_client.get(f"/api/v1/client/files/{fid}", headers=other_h).status_code == 404
     assert db_client.get("/api/v1/client/evidence", headers=other_h).json() == []
+
+
+def test_dataset_lock_unlock_and_permissions(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    viewer_h = _auth(ws["viewer"], ws["a"])
+    analyst_h = _auth(ws["analyst"], ws["a"])
+    admin_h = _auth(ws["admin"], ws["a"])
+    other_h = _auth(ws["other"], ws["b"])
+
+    assert db_client.get("/api/v1/client/dataset", headers=viewer_h).json()["locked"] is False
+    assert (
+        db_client.post("/api/v1/client/dataset/lock", json={"period": "2026-H2"}, headers=viewer_h).status_code == 403
+    )
+    assert (
+        db_client.post("/api/v1/client/dataset/lock", json={"period": "2026-H2"}, headers=analyst_h).status_code == 403
+    )
+
+    locked = db_client.post("/api/v1/client/dataset/lock", json={"period": "2026-H2"}, headers=admin_h)
+    assert locked.status_code == 201 and locked.json()["version"] == 1 and locked.json()["locked"] is True
+    assert db_client.post("/api/v1/client/dataset/lock", json={"period": "2026-H2"}, headers=admin_h).status_code == 409
+    assert db_client.get("/api/v1/client/dataset", headers=other_h).json()["locked"] is False
+
+    unlocked = db_client.post("/api/v1/client/dataset/unlock", headers=admin_h)
+    assert unlocked.status_code == 200 and unlocked.json()["locked"] is False

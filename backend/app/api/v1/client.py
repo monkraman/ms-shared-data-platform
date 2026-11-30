@@ -39,6 +39,7 @@ from app.core.auth import CurrentPrincipal, Principal, TenantDB, require_permiss
 from app.core.errors import ProblemError, invalid_field
 from app.core.permissions import Perm
 from app.core.storage import StoredFile, list_evidence, save_file, serialize_file, validate_upload
+from app.modules import datasets as ds_mod
 from app.modules import fees, registry
 from app.modules import obligations as ob_mod
 from app.modules.ratings import SOURCES as RATING_SOURCES
@@ -921,6 +922,78 @@ async def list_client_evidence(
 ) -> list[dict[str, Any]]:
     rows = await list_evidence(db, category=category, linked_type=linked_type, linked_id=linked_id)
     return [serialize_file(r) for r in rows]
+
+
+# ── Dataset lock and versions (B6 T22) ──────────────────────────────────────
+DatasetApprover = Annotated[Principal, Depends(require_permission(Perm.DATASET_APPROVE))]
+
+
+class DatasetLockBody(BaseModel):
+    period: str = Field(default="", max_length=32)
+    note: str = Field(default="", max_length=500)
+
+
+@router.get(
+    "/dataset",
+    summary="Get the latest dataset lock status and version",
+)
+async def get_dataset_status(principal: Reader, db: TenantDB) -> dict[str, Any]:
+    return ds_mod.serialize_dataset(await ds_mod.latest_dataset(db))
+
+
+@router.post(
+    "/dataset/lock",
+    status_code=201,
+    summary="Lock the current dataset into a frozen version",
+    description="Freezes the workspace's catalogue and fees into a numbered `dataset_versions` snapshot "
+    "(`dataset.approve`).",
+)
+async def lock_client_dataset(
+    principal: DatasetApprover,
+    db: TenantDB,
+    body: DatasetLockBody | None = Body(default=None),
+) -> dict[str, Any]:
+    tenant = await current_tenant(db)
+    markets = _markets(tenant)
+    products = await catalog.all_products(db)
+    partners = list((await db.scalars(select(Partner).order_by(Partner.code))).all())
+    reg = await _registry(db)
+    snapshot = ds_mod.build_snapshot(products, partners, markets, reg)
+    row = await ds_mod.lock_dataset(
+        db,
+        principal.tenant_id,
+        principal.user_id,
+        principal.email,
+        period=body.period if body else "",
+        note=body.note if body else "",
+        snapshot=snapshot,
+    )
+    await record_audit(
+        db,
+        principal,
+        action="dataset.locked",
+        entity_type="dataset_version",
+        entity_id=row.id,
+        after={"version": row.version, "period": row.period, "skus": len(snapshot["catalogue"]["skus"])},
+    )
+    return ds_mod.serialize_dataset(row)
+
+
+@router.post(
+    "/dataset/unlock",
+    summary="Unlock the active dataset version",
+)
+async def unlock_client_dataset(principal: DatasetApprover, db: TenantDB) -> dict[str, Any]:
+    row = await ds_mod.unlock_dataset(db, principal.user_id)
+    await record_audit(
+        db,
+        principal,
+        action="dataset.unlocked",
+        entity_type="dataset_version",
+        entity_id=row.id,
+        after={"version": row.version, "locked": False},
+    )
+    return ds_mod.serialize_dataset(row)
 
 
 # ── One call per screen ─────────────────────────────────────────────────────

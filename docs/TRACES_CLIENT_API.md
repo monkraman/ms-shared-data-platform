@@ -37,6 +37,7 @@ whose token carries the workspace (`POST /api/v1/auth/sign-in`, then `switch-ten
 | `POST /api/v1/client/files` | Upload a file to S3/MinIO (`products.manage`), size/type checked, SHA-256 hashed, audited |
 | `GET /api/v1/client/files/{file_id}` | Get file metadata and signed S3/MinIO download URL |
 | `GET /api/v1/client/evidence` | List evidence and stored files in the workspace |
+| `GET /api/v1/client/dataset`, `POST /dataset/lock`, `/unlock` | Dataset lock status and frozen versions (`dataset.approve`) |
 | `GET /api/v1/client/standard` | The validation standard: every V code, and the parameters of those the backend runs |
 | `GET /api/v1/client/access` | The user's type (Super admin, Admin, Manager, Viewer) and each power by its `access.js` key |
 
