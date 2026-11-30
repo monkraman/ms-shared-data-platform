@@ -190,6 +190,7 @@ def calculate(
     regimes = [(r, s) for r, s in regimes if s is not None and r.kind in CALCULATORS]
 
     lines: list[dict[str, Any]] = []
+    missing_weight = 0
     for s in skus:
         g = 1 + growth.get(s["id"], 0) / 100
         ov = {c["id"]: overrides[c["id"]] for c in s["components"] if c["id"] in overrides}
@@ -201,6 +202,9 @@ def calculate(
                 **({"ram": rr["uk"], "ram2027": rr["uk27"], "dk": rr["dk"]} if rr else {}),
                 **ov.get(c0["id"], {}),
             }
+            if c.get("weight") is None or not c.get("material"):
+                missing_weight += 1
+                continue
             line: dict[str, Any] = {
                 "id": c["id"],
                 "sku": s["id"],
@@ -252,4 +256,5 @@ def calculate(
     out["markets"] = markets_out
     out["on"] = on.isoformat()
     out["fx"] = {"date": registry.fx_date.isoformat() if registry.fx_date else None, "per_eur": registry.fx}
+    out["missing_weight"] = missing_weight
     return out

@@ -171,8 +171,7 @@ So running an engine on today's data finds nothing, and the screens would go emp
 - **B3a** Standard as data with parameters; one checker per rule type; `GET /client/issues` returns
   `{UK: {findings, gaps, suggestions}, DK: {...}}` in `dpData`'s shape. Test: on the Kraft Heinz data the
   engine finds exactly the findings in `dpSample.js`.
-- **B3b** Gaps (R1 present, R6 conditional) with their owner and system from `dpMap` and the data sources
-  form; estimation methods E01–E11; test against `dpSample.js` gaps and estimates.
+- **B3b** Gaps (R1 present, R6 conditional) with their owner and system from `dpMap` (`standard.issues()` computes `gaps` per market, `make_khc_seed.mjs` clears gap fields, `fees.py` skips and counts missing weights — T10 done); estimation methods E01–E11 (T11 next); test against `dpSample.js` gaps and estimates.
 - **B3c** Actions: `POST /client/issues/{key}/accept` (estimate, `estimates.accept`), `/request`
   (`requests.send`), `/approve` and `/dismiss` (`estimates.accept`), `/value`; decisions stored per workspace
   (`gap_states`); the fee engine uses accepted values.

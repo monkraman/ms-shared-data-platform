@@ -38,8 +38,13 @@ _SCOPE: dict[str, set[str] | None] = {
 
 
 @cache
+def _config() -> dict[str, Any]:
+    return json.loads(_PARAMS.read_text(encoding="utf-8"))
+
+
+@cache
 def params() -> dict[str, dict[str, Any]]:
-    return json.loads(_PARAMS.read_text(encoding="utf-8"))["rules"]
+    return _config()["rules"]
 
 
 @cache
@@ -180,6 +185,8 @@ def _required_if(text: str, fields: Any, p: dict[str, Any]) -> str | None:
     When ``blank_unless`` is True: flag if the field has a value but the condition is NOT met.
     """
     when_val = value(fields, p["when_field"])
+    if not when_val:
+        return None
     condition_met = when_val == p["when_value"]
     if p.get("blank_unless") and not condition_met:
         return f'"{text}" should be blank when {p["when_field"].replace("_", " ")} is not {p["when_value"]}.'
@@ -244,16 +251,45 @@ def _sold_in(p: Any, market: str) -> bool:
     )
 
 
+def _is_missing(fields: Any, field: str) -> bool:
+    text = value(fields, field)
+    return text == "" or text.upper() in {"N/A", "TBD", "-"}
+
+
 def issues(products: list[Any], markets: list[str]) -> dict[str, dict[str, list[dict[str, Any]]]]:
+    cfg = _config()
+    gap_rules = cfg.get("gaps", [])
+    source_map = cfg.get("source_map", {})
     out: dict[str, dict[str, list[dict[str, Any]]]] = {}
     for mk in markets:
         findings: list[dict[str, Any]] = []
+        gaps: list[dict[str, Any]] = []
         suggestions: list[dict[str, Any]] = []
+        dp_info = {d["id"]: d for d in reference()["data_points"]["dpMap"].get(mk, [])}
         runnable = [r for r in rules() if r["run"] and r["run"]["check"] in CHECKS and applies(r, mk)]
+        mk_gaps = [g for g in gap_rules if g["dp"] in dp_info]
         for p in products:
             if not _sold_in(p, mk):
                 continue
             recs = _records(p, mk)
+            for g in mk_gaps:
+                dp = dp_info[g["dp"]]
+                src = source_map.get(dp.get("src", ""), {"owner": "Brand owner", "sys": "Company record"})
+                for rid, fields in recs[g["on"]]:
+                    if g.get("when_field") and value(fields, g["when_field"]) != g.get("when_value"):
+                        continue
+                    if _is_missing(fields, g["field"]):
+                        gaps.append(
+                            {
+                                "sku": p.sku,
+                                "rid": rid,
+                                "field": g["field"],
+                                "owner": src["owner"],
+                                "sys": src["sys"],
+                                "est": None,
+                                "basis": f"{dp['label']} missing",
+                            }
+                        )
             for r in runnable:
                 run = r["run"]
                 for rid, fields in recs[run["on"]]:
@@ -291,5 +327,5 @@ def issues(products: list[Any], markets: list[str]) -> dict[str, dict[str, list[
                                 "ref": ev.get("ref", ""),
                             }
                         )
-        out[mk] = {"findings": findings, "gaps": [], "suggestions": suggestions}
+        out[mk] = {"findings": findings, "gaps": gaps, "suggestions": suggestions}
     return out

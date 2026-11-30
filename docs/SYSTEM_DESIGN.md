@@ -415,6 +415,7 @@ Platform-wide today: the gap rule library, EPR rates, the field catalogue and wo
 
 | Date | Change |
 | --- | --- |
+| 30 Nov 2026 | Gaps in validation standard (T10, B3b): `standard.issues()` computes missing-value gaps per market from `dpMap` and `standard_params.json`; KHC seed clears gap fields (`A2.material`, `B2.weight_g`, `B4.weight_g`, `KHC-SALAD-425-UK.channel`); `fees.py` skips and counts components with missing weight/material. |
 | 30 Nov 2026 | Validation standard (T9, B3a): expanded `standard_params.json` to 25 runnable V codes (added V17, V18, V24, V25, V30, V32, V51–V53, V56, V57, V96, V123) and added `is_number`, `required_if`, `fraction`, and `min_exclusive` checkers in `app/quality/standard.py`. |
 | 30 Nov 2026 | SaaS hardening: the shared Traces reference names no client (client examples, horizon narrative and departments moved to the workspace's records; `{company}` filled per workspace); markets only from the workspace; `tests/test_saas.py` runs fees, issues and reference for a second client. |
 | 30 Nov 2026 | Validation standard (B3a): Traces' V codes as data with a checker per check type, `/client/issues`; the Kraft Heinz seed holds the source defects and their evidence; exports above units placed are not used in fees. |

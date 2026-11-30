@@ -136,5 +136,25 @@
       "_note": "R4 warn: a value above 0 and below 1 is probably a fraction (e.g. 0.3 for 30%) rather than a percentage."
     },
     "V126": { "on": "component", "field": "heavy_metals_mgkg", "check": "range", "min": 0, "max": 100 }
-  }
+  },
+  "source_map": {
+    "sales": { "owner": "Brand owner", "sys": "Snowflake" },
+    "pack": { "owner": "Brand owner", "sys": "Trace One" },
+    "vendor": { "owner": "Vendor", "sys": "Vendor" },
+    "heinz": { "owner": "Brand owner", "sys": "Company record" }
+  },
+  "gaps": [
+    { "dp": "DP02", "on": "product", "field": "gtin" },
+    { "dp": "DP04", "on": "component", "field": "packaging_level" },
+    { "dp": "DP05", "on": "component", "field": "units_per_pack" },
+    { "dp": "DP06", "on": "component", "field": "material" },
+    { "dp": "DP07", "on": "component", "field": "polymer", "when_field": "material", "when_value": "Plastic" },
+    { "dp": "DP09", "on": "component", "field": "weight_g" },
+    { "dp": "DP13", "on": "component", "field": "recycled_content_pct" },
+    { "dp": "DP22", "on": "sales", "field": "units_placed" },
+    { "dp": "DP23", "on": "sales", "field": "channel" },
+    { "dp": "DP25", "on": "sales", "field": "units_exported" },
+    { "dp": "DP43", "on": "component", "field": "supplier_id" },
+    { "dp": "DP44", "on": "component", "field": "weight_source" }
+  ]
 }

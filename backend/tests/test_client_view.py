@@ -45,6 +45,6 @@ def test_catalogue_round_trips_the_khc_seed() -> None:
     beanz = next(s for s in out["skus"] if s["code"] == "KHC-BEAN-415")
     assert beanz["units"]["DK"] == 0
     wrap = next(c for s in out["skus"] for c in s["components"] if c["id"] == "B4")
-    assert wrap["piece"] == {"weight": 350, "units": 1440, "per": "pallet"} and wrap["household"] is False
+    assert wrap["piece"] == {"weight": None, "units": 1440, "per": "pallet"} and wrap["household"] is False
     film = next(v for v in out["vendors"] if v["id"] == "V-FILM")
     assert film["city"] == "Łódź" and film["cc"] == "PL" and film["country"] == "Poland"

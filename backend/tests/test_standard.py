@@ -95,3 +95,39 @@ def test_new_checkers() -> None:
     assert standard.CHECKS["fraction"]("0", {}, {}) is None
     assert standard.CHECKS["fraction"]("30", {}, {}) is None
     assert standard.CHECKS["fraction"]("0.3", {}, {}) is not None
+
+
+# Gaps in expected_issues.json (dpSample.js) that are not checked across all records yet:
+#   - material_split (A1): multi-material split only applies to composite packs, not mono-material components.
+#   - recyclability_result (B3), heavy_metals_mgkg (C1): sparse fields (only defect records carry them in KHC seed).
+#   - pfas_declaration_ref (A1), recycled_content_cert (B1, H1), facility_id (B4), epr_registration_number
+#     (DK registration): document/company fields not stored on product/component records yet.
+#   - sales_channel on G3: in the backend `channel` is a sales-line field, not a component field.
+NOT_GAP_CHECKED = {
+    ("A1", "material_split"),
+    ("A1", "pfas_declaration_ref"),
+    ("B1", "recycled_content_cert"),
+    ("C1", "heavy_metals_mgkg"),
+    ("B3", "recyclability_result"),
+    ("H1", "recycled_content_cert"),
+    ("B4", "facility_id"),
+    ("DK registration", "epr_registration_number"),
+    ("G3", "sales_channel"),
+}
+
+
+def test_gaps_come_out_of_the_data() -> None:
+    got = standard.issues(PRODUCTS, ["UK", "DK"])
+    for mk, e in EXPECTED.items():
+        want = {
+            (g["rid"], "channel" if g["field"] == "sales_channel" else g["field"])
+            for g in e["gaps"]
+            if (g["rid"], g["field"]) not in NOT_GAP_CHECKED
+        }
+        have = {(g["rid"], g["field"]) for g in got[mk]["gaps"]}
+        assert have == want, mk
+    # 0 counts as filled (R1); placeholders (N/A, -, TBD) count as missing
+    assert not standard._is_missing({"units_exported": {"value": "0"}}, "units_exported")
+    assert standard._is_missing({"material": {"value": "N/A"}}, "material")
+    assert standard._is_missing({"material": {"value": "-"}}, "material")
+    assert standard._is_missing({"material": {"value": "TBD"}}, "material")

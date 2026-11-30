@@ -66,8 +66,8 @@ Mark a task done here (✅ and the PR) in the same pull request.
 - Done when: `tests/test_standard.py` passes (V18 on B4 "PE", F3 "metallised PP", G3 "PE" documented in `ALSO_FLAGGED`) and
   `test_saas.py` passes.
 
-### T10. B3b: gaps (missing values)
-- Where: `backend/app/quality/standard.py` (`issues()` returns `gaps: []` today).
+### T10. B3b: gaps (missing values) ✅ (`traces/t10-gaps`)
+- Where: `backend/app/quality/standard.py` (`issues()` computes `gaps` per market from `dpMap` and `standard_params.json`).
 - What: for each market, each data point the market needs (`dpMap`) that maps to a field on a record kind,
   a record without a value is a gap: `{sku, rid, field, owner, sys, est, basis}` as in
   `EPR-PPWR-KHC-frontend-main/src/data/dpSample.js` (`req` and `est`). Owner and system from the data point's

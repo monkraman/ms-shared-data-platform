@@ -124,7 +124,11 @@ def prepare(skus: list[dict[str, Any]]) -> list[dict[str, Any]]:
     for s in skus:
         for c in s["components"]:
             if c.get("piece"):
-                c["weight"] = js_round(c["piece"]["weight"] / c["piece"]["units"] * 1000) / 1000
+                c["weight"] = (
+                    js_round(c["piece"]["weight"] / c["piece"]["units"] * 1000) / 1000
+                    if c["piece"].get("weight") is not None
+                    else None
+                )
     for s in skus:
         res = rate_sku(s)
         for c in s["components"]:

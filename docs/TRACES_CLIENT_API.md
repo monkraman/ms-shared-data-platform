@@ -19,7 +19,7 @@ whose token carries the workspace (`POST /api/v1/auth/sign-in`, then `switch-ten
 | `GET`/`POST /api/v1/client/fees` | Traces' `calc()` worked out by the backend for the workspace's markets; POST takes changes (overrides, growth, uplift) for a scenario, nothing saved |
 | `GET /api/v1/client/ratings` | UK RAM 2026 and 2027 and Danish ratings per component with their reasons (what `prepare()` adds) |
 | `GET /api/v1/client/regimes` | Regimes, their rates by period with status, FX |
-| `GET /api/v1/client/issues` | Findings and suggested corrections per market, worked out by the validation standard from the stored data (`dpSample.js` `dpData` shape; gaps from B3b) |
+| `GET /api/v1/client/issues` | Findings, gaps and suggested corrections per market, worked out by the validation standard from the stored data (`dpSample.js` `dpData` shape; estimates from B3b T11) |
 | `GET /api/v1/client/standard` | The validation standard: every V code, and the parameters of those the backend runs |
 | `GET /api/v1/client/access` | The user's type (Super admin, Admin, Manager, Viewer) and each power by its `access.js` key |
 
