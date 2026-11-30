@@ -11,6 +11,8 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { traces } from './traces_import.mjs';
+
 const here = dirname(fileURLToPath(import.meta.url));
 const front = resolve(here, '../../EPR-PPWR-KHC-frontend-main/src/data/seed.js');
 const { skus, vendors, plants, entities, PERIOD } = await import(new URL(`file:///${front.replace(/\\/g, '/')}`));
@@ -74,6 +76,41 @@ const products = skus.map((s) => ({
     })),
 }));
 
+// The data as the source systems give it: the frontend's own list of what is wrong in it (dpSample.js findings)
+// is written into the records, and the evidence each suggested correction cites (a vendor spec sheet, a test
+// report) is kept next to the value (`x_evidence`), so the backend's validation finds the same issues from the data.
+const { dpData } = await traces('dpSample');   // its imports need the bundler's resolution (traces_import.mjs)
+const recordOf = (rid) => {
+  for (const p of products) {
+    if (rid === p.sku) return p.product_fields;
+    const c = p.components.find((x) => x.component_id === rid);
+    if (c) return c;
+    const line = p.sales.find((l) => rid === `${l.id}-${String(PERIOD).slice(0, 4)}`);
+    if (line) return line;
+  }
+  return null;
+};
+let defects = 0;
+for (const mk of Object.keys(dpData)) {
+  for (const f of dpData[mk].findings) {
+    const rec = recordOf(f.rid);
+    if (!rec) continue;
+    if (f.field === 'pack_gtins') {   // the GTINs with units in this market's sales ledger
+      const line = products.find((p) => p.sku === f.rid).sales.find((l) => l.market === mk);
+      line.gtins = `${f.value} · ${f.gtin}`;
+    }
+    rec[f.field] = f.value;
+    defects += 1;
+  }
+  for (const x of dpData[mk].suggestions) {
+    const rec = recordOf(x.rid);
+    if (!rec) continue;
+    const ev = rec.x_evidence ? JSON.parse(rec.x_evidence) : {};
+    ev[x.field] = { value: x.to, basis: x.basis, ref: x.ref || '', rule: x.rule };
+    rec.x_evidence = JSON.stringify(ev);
+  }
+}
+
 const partners = [
   ...vendors.map(({ id, name, country, cc, city, ...details }) => ({
     kind: 'supplier', code: id, name, country: cc, city, details: { country_name: country, ...details },
@@ -86,4 +123,4 @@ const partners = [
 const out = resolve(here, '../seeds/khc/catalogue.json');
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, JSON.stringify({ tenant: 'khc-europe', period: PERIOD, entities, partners, products }, null, 2) + '\n');
-console.log(`Wrote ${out}: ${products.length} products, ${partners.length} partners.`);
+console.log(`Wrote ${out}: ${products.length} products, ${partners.length} partners, ${defects} source defects.`);

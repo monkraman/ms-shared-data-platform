@@ -197,3 +197,12 @@ def test_fees_ratings_and_regimes(db_client: TestClient, ws: dict[str, uuid.UUID
     scenario = db_client.post("/api/v1/client/fees", json={"growth": {"A": 10}}, headers=h)
     assert scenario.status_code == 200, scenario.text
     assert db_client.get("/api/v1/client/ratings", headers=h).json()["components"] == {}
+
+
+def test_issues_and_standard(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    h = _auth(ws["viewer"], ws["a"])
+    got = db_client.get("/api/v1/client/issues", headers=h)
+    assert got.status_code == 200, got.text
+    assert set(got.json()) >= {"UK", "DK"} and got.json()["UK"]["findings"] == []
+    rules = db_client.get("/api/v1/client/standard", headers=h).json()
+    assert any(r["id"] == "V14" and r["run"] for r in rules)

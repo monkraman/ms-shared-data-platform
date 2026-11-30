@@ -490,7 +490,9 @@
         "x_ram": "Amber",
         "x_dk": "Red",
         "x_ppwr_grade": "D",
-        "x_prev_units": "{\"UK\":8500000,\"DK\":3300000}"
+        "x_prev_units": "{\"UK\":8500000,\"DK\":3300000}",
+        "pack_gtins": "5000157140227 · 5000157140234",
+        "x_evidence": "{\"pack_gtins\":{\"value\":\"+ 5000157140241\",\"basis\":\"Trace One spec 41-2207 puts all three recipes (Original, 30% Less Fat, 70% Less Fat) in the same bottle and cap. The 70% Less Fat GTIN was added to the product master in Sep 2026 but not linked to the pack\",\"ref\":\"Snowflake · PRODUCT_MASTER.PACK_RECORD\",\"rule\":\"V121\"}}"
       },
       "passport_fields": {},
       "components": [
@@ -546,7 +548,8 @@
           "market": "UK",
           "channel": "Household",
           "units_placed": 8800000,
-          "units_exported": 0
+          "units_exported": 0,
+          "gtins": "5000157140227 · 5000157140234 · 5000157140241"
         },
         {
           "id": "KHC-SALAD-425-DK",
@@ -837,7 +840,7 @@
           "polymer": "PET",
           "weight_g": 52,
           "weight_source": "Measured",
-          "recycled_content_pct": 25,
+          "recycled_content_pct": "250",
           "supplier_id": "V-BOT",
           "x_position": 1,
           "x_spec": "PET, clear",
@@ -848,7 +851,8 @@
           "x_household": "Yes",
           "x_piece": "",
           "x_devex_spec": "38-1202",
-          "x_rate": "{\"role\":\"main\",\"kind\":\"body\",\"f\":{\"polymer\":\"PET\",\"share\":100,\"form\":\"rigid\",\"colour\":\"clear\",\"pcr\":25,\"foodContact\":true}}"
+          "x_rate": "{\"role\":\"main\",\"kind\":\"body\",\"f\":{\"polymer\":\"PET\",\"share\":100,\"form\":\"rigid\",\"colour\":\"clear\",\"pcr\":25,\"foodContact\":true}}",
+          "x_evidence": "{\"recycled_content_pct\":{\"value\":\"25\",\"basis\":\"The vendor spec sheet gives 25% recycled PET; 250 is a typing error\",\"ref\":\"Trace One Devex · component › recycled content\",\"rule\":\"V33\"}}"
         },
         {
           "component_id": "D2",
@@ -1056,7 +1060,9 @@
           "x_household": "Yes",
           "x_piece": "",
           "x_devex_spec": "52-3401",
-          "x_rate": "{\"role\":\"main\",\"kind\":\"body\",\"f\":{\"glass\":\"soda-lime\",\"colour\":\"flint\",\"glue\":\"water-washable\"}}"
+          "x_rate": "{\"role\":\"main\",\"kind\":\"body\",\"f\":{\"glass\":\"soda-lime\",\"colour\":\"flint\",\"glue\":\"water-washable\"}}",
+          "heavy_metals_mgkg": "42000",
+          "x_evidence": "{\"heavy_metals_mgkg\":{\"value\":\"42\",\"basis\":\"The vendor test report gives 42,000 µg/kg, which is 42 mg/kg; the value was entered in µg/kg instead of mg/kg\",\"ref\":\"Trace One Devex · component › heavy metals\",\"rule\":\"V126\"}}"
         },
         {
           "component_id": "F2",
@@ -1100,7 +1106,9 @@
           "x_household": "Yes",
           "x_piece": "",
           "x_devex_spec": "52-3403",
-          "x_rate": "{\"role\":\"integrated\",\"kind\":\"label\",\"f\":{\"polymer\":\"metallised PP\",\"metallised\":true,\"cover\":60,\"glue\":\"water-washable\"}}"
+          "x_rate": "{\"role\":\"integrated\",\"kind\":\"label\",\"f\":{\"polymer\":\"metallised PP\",\"metallised\":true,\"cover\":60,\"glue\":\"water-washable\"}}",
+          "material_split": "PP 90 · Aluminium 15 · Adhesive 5",
+          "x_evidence": "{\"material_split\":{\"value\":\"PP 90 · Aluminium 5 · Adhesive 5\",\"basis\":\"The vendor spec sheet gives 5% aluminium for the metallised layer; 15 is a typing error\",\"ref\":\"Trace One Devex · component › material composition\",\"rule\":\"V22\"}}"
         }
       ],
       "sales": [
@@ -1110,7 +1118,7 @@
           "market": "UK",
           "channel": "Household",
           "units_placed": 9600000,
-          "units_exported": 0
+          "units_exported": "9900000"
         },
         {
           "id": "KHC-MAYO-460-DK",
@@ -1144,7 +1152,7 @@
           "component_id": "G1",
           "component_name": "Steel can",
           "packaging_level": "Primary",
-          "units_per_pack": 1,
+          "units_per_pack": "0",
           "material": "Steel",
           "polymer": "",
           "weight_g": 48,
@@ -1160,7 +1168,8 @@
           "x_household": "Yes",
           "x_piece": "",
           "x_devex_spec": "61-4101",
-          "x_rate": "{\"role\":\"main\",\"kind\":\"body\",\"f\":{\"maxDimMm\":110}}"
+          "x_rate": "{\"role\":\"main\",\"kind\":\"body\",\"f\":{\"maxDimMm\":110}}",
+          "x_evidence": "{\"units_per_pack\":{\"value\":\"1\",\"basis\":\"It is one can, so it holds one unit\",\"ref\":\"Trace One Devex · component › quantity per pack\",\"rule\":\"V14\"}}"
         },
         {
           "component_id": "G2",
@@ -1182,7 +1191,8 @@
           "x_household": "Yes",
           "x_piece": "",
           "x_devex_spec": "61-4102",
-          "x_rate": "{\"role\":\"integrated\",\"kind\":\"label\",\"f\":{\"polymer\":\"paper\",\"cover\":90}}"
+          "x_rate": "{\"role\":\"integrated\",\"kind\":\"label\",\"f\":{\"polymer\":\"paper\",\"cover\":90}}",
+          "x_evidence": "{\"material\":{\"value\":\"Paper/board\",\"basis\":\"Paper labels are paper/board\",\"ref\":\"Trace One Devex · component › material\",\"rule\":\"V16\"}}"
         },
         {
           "component_id": "G3",
@@ -1204,7 +1214,8 @@
           "x_household": "Yes",
           "x_piece": "{\"weight\":6.4,\"units\":4,\"per\":\"multipack\"}",
           "x_devex_spec": "61-4103",
-          "x_rate": "{\"role\":\"separate\",\"kind\":\"film\",\"f\":{\"polymer\":\"PE\",\"share\":100,\"form\":\"flexible\"}}"
+          "x_rate": "{\"role\":\"separate\",\"kind\":\"film\",\"f\":{\"polymer\":\"PE\",\"share\":100,\"form\":\"flexible\"}}",
+          "recyclability_result": "Red"
         }
       ],
       "sales": [
@@ -1243,7 +1254,7 @@
           "units_per_pack": 1,
           "material": "Steel",
           "polymer": "",
-          "weight_g": 50,
+          "weight_g": "48",
           "weight_source": "Measured",
           "recycled_content_pct": 30,
           "supplier_id": "V-CAN",
@@ -1256,7 +1267,8 @@
           "x_household": "Yes",
           "x_piece": "",
           "x_devex_spec": "61-4201",
-          "x_rate": "{\"role\":\"main\",\"kind\":\"body\",\"f\":{\"maxDimMm\":110}}"
+          "x_rate": "{\"role\":\"main\",\"kind\":\"body\",\"f\":{\"maxDimMm\":110}}",
+          "x_evidence": "{\"weight_g\":{\"value\":\"50\",\"basis\":\"Flandre Canning spec sheet for the Esbjerg site gives 50 g; 48 g is the Lille can used for Beanz\",\"ref\":\"Trace One Devex · component › net weight\",\"rule\":\"V120\"}}"
         },
         {
           "component_id": "H2",

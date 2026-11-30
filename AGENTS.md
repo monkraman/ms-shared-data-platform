@@ -22,6 +22,7 @@ The platform is built **screen by screen** on a secure foundation (the old proto
 | Horizon scanning | `backend/app/modules/horizon.py`, `api/v1/horizon.py`, `frontend/src/app/screens/horizon` | Upcoming requirements, collection lead time per workspace, readiness per milestone; gaps carry their phase |
 | Traces client frontend API | `backend/app/client`, `api/v1/client.py`, `app/catalog/{client_view,partners}.py`, `seeds/khc/` | Every Traces screen's data in that frontend's shapes, in Swagger under "Traces client": `GET /client/screens/<screen>` (one call per screen), `/client/catalogue` (products and partners, migration 0012), `/client/reference/<section>`, `/client/records/<area>` and `/client/state/<store>` (GET and PUT, `client_records`, migration 0013). Built from the frontend's data files by `scripts/make_traces_data.mjs`; `python -m app.seed khc` loads Kraft Heinz. See [docs/TRACES_CLIENT_API.md](docs/TRACES_CLIENT_API.md) |
 | Regime registry and fee engine | `backend/app/modules/{fees,registry}.py`, `app/modules/ratings/`, `seeds/regimes/` | Regimes with dated rate sets and FX in tables (migration 0015, `python -m app.seed regimes`); one calculator per regime kind; UK RAM and Danish Bilag 14 ratings ported from Traces. `GET`/`POST /client/fees` return Traces' `calc()` for any number of markets, `/client/ratings`, `/client/regimes`; `tests/test_fees.py` proves the numbers equal the Traces frontend's |
+| Validation standard (B3a) | `backend/app/quality/standard.py`, `app/quality/reference/standard_params.json` | Traces' V codes run on stored values (one checker per check type, rules as data), per market by `dpMap` and scope; `GET /client/issues` gives findings and the corrections stored evidence supports. The Kraft Heinz seed holds the source systems' defects (`make_khc_seed.mjs`); `tests/test_standard.py` |
 | Screen 18 (part): data sources | `backend/app/api/v1/data_sources.py`, `frontend/src/app/screens/data-sources` | Connect ERP/PLM once, saved mapping, auto-approve, sync history (simulated systems) |
 
 ## Repository map
@@ -56,7 +57,11 @@ reference-docs-teams/        reference material and data sets (input, not app co
 3. **API contract first.** A screen's endpoints are agreed before code. Planned ones live in `frontend/src/app/core/api/contracts.ts`; built ones are in the OpenAPI schema (`npm run api:generate`, checked in CI).
 4. **No data in components.** Screens call `PlatformApi` or `ApiClient`. Demo data lives in `backend/seeds` and `backend/app/catalog/reference` (used by the simulated ERP/PLM sync).
 5. **UI: simple like Linear or Apple Notes.** Labels and data only. No taglines, helper text or secondary labels; if a screen needs them, fix the layout. Use the platform tokens in `styles.css` (`.platform`) and the shared UI pieces.
-6. **Docs move with the code.** Update this file, `docs/README.md`, the foundation guide, the build plan status and [docs/SYSTEM_DESIGN.md](docs/SYSTEM_DESIGN.md) (the HLD: storage, import and re-sync rules, validation, gaps, compliance) in the same change.
+6. **SaaS first, even for the first client.** Nothing shared (platform reference, regimes, rules) names a client;
+   a client's data, people and narrative live in its workspace. Markets come from the workspace, never a default.
+   `tests/test_saas.py` runs the same code for a second client and fails on client names in shared data; extend it
+   when you add a shared section or an engine.
+7. **Docs move with the code.** Update this file, `docs/README.md`, the foundation guide, the build plan status and [docs/SYSTEM_DESIGN.md](docs/SYSTEM_DESIGN.md) (the HLD: storage, import and re-sync rules, validation, gaps, compliance) in the same change.
 
 ## Sign-in and session (screen 1)
 

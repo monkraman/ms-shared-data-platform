@@ -39,7 +39,15 @@ const pick = (mod, ...keys) => Object.fromEntries(keys.map((k) => {
   return [k, m[mod][k]];
 }));
 
-// ── Reference: the same for every workspace ────────────────────────────────
+// The client's name in shared text becomes {company}; the API fills in each workspace's own name.
+function company(v) {
+  if (typeof v === 'string') return v.replace(/Kraft Heinz|Heinz/g, '{company}');
+  if (Array.isArray(v)) return v.map(company);
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, company(x)]));
+  return v;
+}
+
+// ── Reference: the same for every workspace (nothing here may name a client) ─
 const reference = {
   fees: { ...pick('fees', 'MATERIALS', 'YEAR1', 'YEAR2', 'DK_BASE', 'DK_MODIFIER', 'DKK_PER_GBP', 'DRS_START'),
     ...pick('seed', 'RATE_TABLE'), ...pick('feeOutlook', 'FEE_YEARS') },
@@ -51,33 +59,35 @@ const reference = {
   },
   data_points: {
     ...pick('dpCollect', 'dpMap', 'dpOfField', 'dpAsked', 'dpAskLabels'),
-    ...pick('dataPoints', 'dataPoints', 'sources', 'outputs', 'dpExamples', 'MANDATORY_OUTPUTS'),
+    ...pick('dataPoints', 'dataPoints', 'sources', 'outputs', 'MANDATORY_OUTPUTS'),
     ...pick('dpSample', 'dpLabels'),
   },
-  horizon: pick('seed', 'horizon', 'horizonRules', 'LEAD', 'STAGES', 'ppwrReqs', 'REGIME_LABEL'),
+  horizon: pick('seed', 'STAGES', 'ppwrReqs', 'REGIME_LABEL'),
   materials: { switches: materialSwitches() },
   vendor_forms: pick('dpRequests', 'QUESTIONS', 'VENDOR_FORMS', 'CYCLE', 'REMIND_EVERY', 'CHECK', 'MARKET'),
   organisation: {
-    ...pick('dpOwners', 'DEPTS'),
     ...pick('dpSources', 'SOURCE_GROUPS', 'SYSTEMS', 'SOURCE_OF_COL', 'BY', 'COMPANY'),
     ...pick('writeBack', 'WB_SYSTEMS'),
     ...pick('setupDefaults', 'SETUP_MARKETS', 'SETUP_REGIMES', 'PRODUCER_ROLES', 'PRODUCER_ROLE_INFO', 'COMPANY_SIZES',
       'ACCESS_LEVELS', 'ACCESS_INFO', 'DATA_OWNERS'),
   },
   access: { ACCESS: m.access.ACCESS, POWERS: m.access.POWERS, LEVEL_LABEL: m.access.LEVEL_LABEL, LEVELS: m.access.ACCESS_LEVELS },
-  flows: pick('flows', 'FLOWS'),
+  flows: company(pick('flows', 'FLOWS')),
   documents: pick('docData', 'PACK_TYPE', 'TF_REF'),
 };
 
 // ── Workspace records: the Kraft Heinz workspace ───────────────────────────
 const records = {
   workspace: { ...pick('seed', 'PERIOD', 'DATASET_VERSION', 'entities'), ...pick('tenant', 'tenant', 'people') },
-  setup: pick('setupDefaults', 'setupDefaults'),
+  setup: { ...pick('setupDefaults', 'setupDefaults'), ...pick('dpOwners', 'DEPTS') },
   issues: pick('seed', 'gaps', 'flags'),
-  compliance: { ...pick('seed', 'obligations', 'evidence', 'history', 'ppwrMatrix'), ...pick('filingHistory', 'filingHistory') },
+  compliance: {
+    ...pick('seed', 'obligations', 'evidence', 'history', 'ppwrMatrix', 'horizon', 'horizonRules', 'LEAD'),
+    ...pick('filingHistory', 'filingHistory'),
+  },
   insights: { ...pick('seed', 'recs', 'recEvidence', 'startActions'), ...pick('feeHistory', 'feeHistory') },
   supply_chain: pick('seed', 'skuFlow', 'provenance'),
-  data_collection: { ...pick('dpSample', 'DP_COMPANY', 'dpData'), ...pick('dpConnections', 'CONNECTIONS') },
+  data_collection: { ...pick('dpSample', 'DP_COMPANY', 'dpData'), ...pick('dpConnections', 'CONNECTIONS'), ...pick('dataPoints', 'dpExamples') },
 };
 
 // JSON.stringify drops undefined and functions; fail loudly instead of losing a value silently.

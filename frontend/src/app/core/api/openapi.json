@@ -7495,6 +7495,60 @@
         ]
       }
     },
+    "/api/v1/client/issues": {
+      "get": {
+        "description": "The validation standard (V codes) run on the workspace's stored values, in the shape of the frontend's `dpSample.js` `dpData`: per market `findings` (rule, record, field, value, message, severity), `suggestions` (the correction the stored evidence supports) and `gaps` (empty until step B3b). A rule runs for a market when the market needs its data point and its scope covers the market.",
+        "operationId": "get_issues_api_v1_client_issues_get",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Issues Api V1 Client Issues Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Findings and suggested corrections per market (dpData)",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
     "/api/v1/client/ratings": {
       "get": {
         "description": "UK RAM v1.1 (2026 data) and 2027, and the Danish Bilag 14 rating, with the rules that set each, as the frontend's `prepare()` adds them to seed.js components.",
@@ -7551,7 +7605,7 @@
     },
     "/api/v1/client/records": {
       "get": {
-        "description": "- **workspace**: Reporting period, dataset version, legal entities, brand and labels, and the people named on screen (seed.js PERIOD, DATASET_VERSION, entities; tenant.js). Saved with `settings.manage`.\n- **setup**: Company, markets, regimes and team as Setup starts them (setupDefaults.js); edits made in Setup are saved in the khc-demo-state-v3 store. Saved with `settings.manage`.\n- **issues**: Data gaps and validation flags of the main screens (seed.js gaps, flags). Saved with `gaps.resolve`.\n- **compliance**: Obligations, evidence, change history, the PPWR readiness matrix and last year's filings (seed.js obligations, evidence, history, ppwrMatrix; filingHistory.js). Saved with `actions.manage`.\n- **insights**: Recommendations with their evidence, the starting action items and the packaging changes already made (seed.js recs, recEvidence, startActions; feeHistory.js). Saved with `actions.manage`.\n- **supply_chain**: How each SKU is made (components \u2192 vendors \u2192 markets) and where each value came from (seed.js skuFlow, provenance). Saved with `products.manage`.\n- **data_collection**: Findings, gaps and suggested corrections of the data points pages, and the source system connections (dpSample.js dpData; dpConnections.js). Saved with `products.manage`.",
+        "description": "- **workspace**: Reporting period, dataset version, legal entities, brand and labels, and the people named on screen (seed.js PERIOD, DATASET_VERSION, entities; tenant.js). Saved with `settings.manage`.\n- **setup**: Company, markets, regimes and team as Setup starts them (setupDefaults.js), and the client's departments with their contacts (dpOwners.js DEPTS); edits made in Setup are saved in the khc-demo-state-v3 store. Saved with `settings.manage`.\n- **issues**: Data gaps and validation flags of the main screens (seed.js gaps, flags). Saved with `gaps.resolve`.\n- **compliance**: Obligations, evidence, change history, the PPWR readiness matrix, last year's filings, and the upcoming requirements tracked for this client with the steps it needs (seed.js obligations, evidence, history, ppwrMatrix, horizon, horizonRules, LEAD; filingHistory.js). Saved with `actions.manage`.\n- **insights**: Recommendations with their evidence, the starting action items and the packaging changes already made (seed.js recs, recEvidence, startActions; feeHistory.js). Saved with `actions.manage`.\n- **supply_chain**: How each SKU is made (components \u2192 vendors \u2192 markets) and where each value came from (seed.js skuFlow, provenance). Saved with `products.manage`.\n- **data_collection**: Findings, gaps and suggested corrections of the data points pages, the source system connections and example values from this client's data (dpSample.js dpData; dpConnections.js; dataPoints.js dpExamples). Saved with `products.manage`.",
         "operationId": "get_records_api_v1_client_records_get",
         "parameters": [
           {
@@ -7733,7 +7787,7 @@
     },
     "/api/v1/client/reference": {
       "get": {
-        "description": "Platform-wide reference, the same for every workspace:\n\n- **fees**: UK and Denmark fee tables, the rate table names and the fee years for the outlook (fees.js, feeOutlook.js, seed.js RATE_TABLE).\n- **rpd**: Defra's codes and columns for the UK RPD packaging data file (rpdRules.js).\n- **rules**: Validation standard (V codes on DP01\u2013DP56 with their rule types), estimation, correction and fill steps (dpRules.js), and the main demo's estimation, validation and correction rules (seed.js).\n- **data_points**: Data points per market with their sources and outputs, the questions vendors are asked, the data point explorer map and field labels (dpCollect.js, dataPoints.js, dpSample.js dpLabels).\n- **horizon**: Upcoming requirements with their stages and fee outlook, the rules tracked, brand-owner lead times and PPWR requirements (seed.js horizon, horizonRules, LEAD, STAGES, ppwrReqs).\n- **materials**: Materials a packaging part can switch to, by part kind and current material, with the typical weight ratio (materialSwitch.js).\n- **vendor_forms**: The vendor questions, form kinds, request cycle and reminders (dpRequests.js).\n- **organisation**: Departments, data source groups and systems, where vendor answers are written back, and the setup lists: markets, regimes, producer roles, company sizes, access levels, data owners (dpOwners.js, dpSources.js, writeBack.js, setupDefaults.js).\n- **access**: Which screens each user type sees, view or edit, and what each power allows (access.js).\n- **flows**: The 'How it works' flowcharts shown from Setup (flows.js).\n- **documents**: Pack types and the technical file reference used in the Declaration of Conformity (docData.js).",
+        "description": "Platform-wide reference, the same for every workspace:\n\n- **fees**: UK and Denmark fee tables, the rate table names and the fee years for the outlook (fees.js, feeOutlook.js, seed.js RATE_TABLE).\n- **rpd**: Defra's codes and columns for the UK RPD packaging data file (rpdRules.js).\n- **rules**: Validation standard (V codes on DP01\u2013DP56 with their rule types), estimation, correction and fill steps (dpRules.js), and the main demo's estimation, validation and correction rules (seed.js).\n- **data_points**: Data points per market with their sources and outputs, the questions vendors are asked, the data point explorer map and field labels (dpCollect.js, dataPoints.js, dpSample.js dpLabels).\n- **horizon**: The stages a requirement goes through, the PPWR requirements and regime labels (seed.js STAGES, ppwrReqs, REGIME_LABEL). The requirements tracked for a client, with what they mean for its SKUs, are the workspace's (records: compliance).\n- **materials**: Materials a packaging part can switch to, by part kind and current material, with the typical weight ratio (materialSwitch.js).\n- **vendor_forms**: The vendor questions, form kinds, request cycle and reminders (dpRequests.js).\n- **organisation**: Data source groups and systems, where vendor answers are written back, and the setup lists: markets, regimes, producer roles, company sizes, access levels, data owners (dpOwners.js, dpSources.js, writeBack.js, setupDefaults.js).\n- **access**: Which screens each user type sees, view or edit, and what each power allows (access.js).\n- **flows**: The 'How it works' flowcharts shown from Setup (flows.js); {company} is filled in with the workspace's name.\n- **documents**: Pack types and the technical file reference used in the Declaration of Conformity (docData.js).",
         "operationId": "get_reference_api_v1_client_reference_get",
         "parameters": [
           {
@@ -8266,7 +8320,7 @@
     },
     "/api/v1/client/screens/data-gaps": {
       "get": {
-        "description": "Everything `src/screens/DpGaps.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, fees, flows, organisation, rules, vendor_forms\n- records: data_collection, insights, issues, setup, workspace\n- stores: dp-pages-v2, khc-demo-state-v3",
+        "description": "Everything `src/screens/DpGaps.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, fees, organisation, rules, vendor_forms\n- records: data_collection, insights, issues, setup, workspace\n- stores: dp-pages-v2, khc-demo-state-v3",
         "operationId": "client_screen_data_gaps",
         "parameters": [
           {
@@ -8578,7 +8632,7 @@
     },
     "/api/v1/client/screens/setup": {
       "get": {
-        "description": "Everything `src/screens/Setup.jsx` reads, in one call.\n\n- catalogue\n- reference: access, data_points, fees, flows, horizon, organisation, rules, vendor_forms\n- records: compliance, data_collection, insights, issues, setup, workspace\n- stores: dp-pages-v2, khc-demo-state-v3",
+        "description": "Everything `src/screens/Setup.jsx` reads, in one call.\n\n- catalogue\n- reference: access, data_points, fees, horizon, organisation, rules, vendor_forms\n- records: compliance, data_collection, insights, issues, setup, workspace\n- stores: dp-pages-v2, khc-demo-state-v3",
         "operationId": "client_screen_setup",
         "parameters": [
           {
@@ -9039,6 +9093,63 @@
           }
         },
         "summary": "Screen: Vendor portal (demo) (/vendor/portal)",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/standard": {
+      "get": {
+        "description": "Every V code with its text and, for the ones the backend runs, its parameters (`run`).",
+        "operationId": "get_standard_api_v1_client_standard_get",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "title": "Response Get Standard Api V1 Client Standard Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "The validation standard",
         "tags": [
           "Traces client"
         ]

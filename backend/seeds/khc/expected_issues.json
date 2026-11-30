@@ -1,0 +1,126 @@
+{
+ "DK": {
+  "findings": [
+   {
+    "rule": "V33",
+    "rid": "D1",
+    "field": "recycled_content_pct",
+    "value": "250",
+    "sev": "error"
+   },
+   {
+    "rule": "V126",
+    "rid": "F1",
+    "field": "heavy_metals_mgkg",
+    "value": "42000",
+    "sev": "error"
+   },
+   {
+    "rule": "V22",
+    "rid": "F3",
+    "field": "material_split",
+    "value": "PP 90 · Aluminium 15 · Adhesive 5",
+    "sev": "error"
+   },
+   {
+    "rule": "V120",
+    "rid": "H1",
+    "field": "weight_g",
+    "value": "48",
+    "sev": "warning"
+   }
+  ],
+  "suggestions": [
+   {
+    "rid": "D1",
+    "field": "recycled_content_pct",
+    "from": "250",
+    "to": "25",
+    "rule": "V33"
+   },
+   {
+    "rid": "F1",
+    "field": "heavy_metals_mgkg",
+    "from": "42000",
+    "to": "42",
+    "rule": "V126"
+   },
+   {
+    "rid": "F3",
+    "field": "material_split",
+    "from": "PP 90 · Aluminium 15 · Adhesive 5",
+    "to": "PP 90 · Aluminium 5 · Adhesive 5",
+    "rule": "V22"
+   },
+   {
+    "rid": "H1",
+    "field": "weight_g",
+    "from": "48",
+    "to": "50",
+    "rule": "V120"
+   }
+  ]
+ },
+ "UK": {
+  "findings": [
+   {
+    "rule": "V31",
+    "rid": "G3",
+    "field": "recyclability_result",
+    "value": "Red",
+    "sev": "warning"
+   },
+   {
+    "rule": "V121",
+    "rid": "KHC-SALAD-425",
+    "field": "pack_gtins",
+    "value": "5000157140227 · 5000157140234",
+    "sev": "error"
+   },
+   {
+    "rule": "V58",
+    "rid": "KHC-MAYO-460-UK-2026",
+    "field": "units_exported",
+    "value": "9900000",
+    "sev": "error"
+   },
+   {
+    "rule": "V16",
+    "rid": "G2",
+    "field": "material",
+    "value": "Paper and card",
+    "sev": "error"
+   },
+   {
+    "rule": "V14",
+    "rid": "G1",
+    "field": "units_per_pack",
+    "value": "0",
+    "sev": "error"
+   }
+  ],
+  "suggestions": [
+   {
+    "rid": "KHC-SALAD-425",
+    "field": "pack_gtins",
+    "from": "5000157140227 · 5000157140234",
+    "to": "+ 5000157140241",
+    "rule": "V121"
+   },
+   {
+    "rid": "G2",
+    "field": "material",
+    "from": "Paper and card",
+    "to": "Paper/board",
+    "rule": "V16"
+   },
+   {
+    "rid": "G1",
+    "field": "units_per_pack",
+    "from": "0",
+    "to": "1",
+    "rule": "V14"
+   }
+  ]
+ }
+}

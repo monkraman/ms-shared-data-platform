@@ -35,6 +35,7 @@ Start with [../AGENTS.md](../AGENTS.md) for the repository map and the rules eve
 | [../backend/seeds/csv-tests/README.md](../backend/seeds/csv-tests/README.md) | Manual CSV import test pack: nine files, steps and expected results |
 | [DECISIONS.md](DECISIONS.md) | Decision log |
 | [TRACES_CLIENT_API.md](TRACES_CLIENT_API.md) | The Traces client frontend's API: one route per screen, what each reads, how to regenerate the data and wire a screen |
+| [TRACES_TASKS.md](TRACES_TASKS.md) | Small tasks to pick up next (T1–T14), each with where, what and when it is done |
 | [TRACES_BUILD_PLAN.md](TRACES_BUILD_PLAN.md) | Build plan: wiring the Traces frontend to the API (track A) and the backend steps B1–B9 with their endpoints |
 | [TRACES_FEATURE_COVERAGE.md](TRACES_FEATURE_COVERAGE.md) | Every feature the Traces frontend shows the client, what the backend does for each, and the build order |
 | [TRACES_CLIENT_API_STATUS.md](TRACES_CLIENT_API_STATUS.md) | Traces client API: what is done, steps to ship it, what comes next, working in parallel |

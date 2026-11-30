@@ -1,0 +1,22 @@
+{
+  "_note": "Machine-readable parameters for the validation standard's V codes (their text is in app/client/reference/traces.json, rules.dpValidation, from the Traces frontend's dpRules.js). `on`: the record the rule checks (component, product, sales). Rules not listed here are shown but not run yet (see docs/TRACES_BUILD_PLAN.md, B3). Materials follow the fee tables' names (decided 30 Nov 2026).",
+  "rules": {
+    "V05": { "on": "product", "field": "gtin", "check": "digits", "lengths": [8, 12, 13, 14] },
+    "V06": { "on": "product", "field": "gtin", "check": "gtin" },
+    "V13": { "on": "component", "field": "units_per_pack", "check": "integer" },
+    "V14": { "on": "component", "field": "units_per_pack", "check": "range", "min": 1 },
+    "V16": {
+      "on": "component",
+      "field": "material",
+      "check": "list",
+      "values": ["Plastic", "Glass", "Steel", "Aluminium", "Paper and card", "Fibre-based composite", "Wood", "Other"]
+    },
+    "V22": { "on": "component", "field": "material_split", "check": "adds_up", "total": 100, "tolerance": 0.01 },
+    "V31": { "on": "component", "field": "recyclability_result", "check": "flag", "values": ["Red", "E"] },
+    "V33": { "on": "component", "field": "recycled_content_pct", "check": "range", "min": 0, "max": 100 },
+    "V58": { "on": "sales", "field": "units_exported", "check": "not_above", "other": "units_placed" },
+    "V120": { "on": "component", "field": "weight_g", "check": "near_evidence", "pct": 20 },
+    "V121": { "on": "product", "field": "pack_gtins", "check": "contains_all", "other": "sales_gtins" },
+    "V126": { "on": "component", "field": "heavy_metals_mgkg", "check": "range", "min": 0, "max": 100 }
+  }
+}

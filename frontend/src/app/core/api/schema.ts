@@ -355,6 +355,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/client/issues": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Findings and suggested corrections per market (dpData)
+         * @description The validation standard (V codes) run on the workspace's stored values, in the shape of the frontend's `dpSample.js` `dpData`: per market `findings` (rule, record, field, value, message, severity), `suggestions` (the correction the stored evidence supports) and `gaps` (empty until step B3b). A rule runs for a market when the market needs its data point and its scope covers the market.
+         */
+        get: operations["get_issues_api_v1_client_issues_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/client/ratings": {
         parameters: {
             query?: never;
@@ -385,12 +405,12 @@ export interface paths {
         /**
          * All of the workspace's records
          * @description - **workspace**: Reporting period, dataset version, legal entities, brand and labels, and the people named on screen (seed.js PERIOD, DATASET_VERSION, entities; tenant.js). Saved with `settings.manage`.
-         *     - **setup**: Company, markets, regimes and team as Setup starts them (setupDefaults.js); edits made in Setup are saved in the khc-demo-state-v3 store. Saved with `settings.manage`.
+         *     - **setup**: Company, markets, regimes and team as Setup starts them (setupDefaults.js), and the client's departments with their contacts (dpOwners.js DEPTS); edits made in Setup are saved in the khc-demo-state-v3 store. Saved with `settings.manage`.
          *     - **issues**: Data gaps and validation flags of the main screens (seed.js gaps, flags). Saved with `gaps.resolve`.
-         *     - **compliance**: Obligations, evidence, change history, the PPWR readiness matrix and last year's filings (seed.js obligations, evidence, history, ppwrMatrix; filingHistory.js). Saved with `actions.manage`.
+         *     - **compliance**: Obligations, evidence, change history, the PPWR readiness matrix, last year's filings, and the upcoming requirements tracked for this client with the steps it needs (seed.js obligations, evidence, history, ppwrMatrix, horizon, horizonRules, LEAD; filingHistory.js). Saved with `actions.manage`.
          *     - **insights**: Recommendations with their evidence, the starting action items and the packaging changes already made (seed.js recs, recEvidence, startActions; feeHistory.js). Saved with `actions.manage`.
          *     - **supply_chain**: How each SKU is made (components → vendors → markets) and where each value came from (seed.js skuFlow, provenance). Saved with `products.manage`.
-         *     - **data_collection**: Findings, gaps and suggested corrections of the data points pages, and the source system connections (dpSample.js dpData; dpConnections.js). Saved with `products.manage`.
+         *     - **data_collection**: Findings, gaps and suggested corrections of the data points pages, the source system connections and example values from this client's data (dpSample.js dpData; dpConnections.js; dataPoints.js dpExamples). Saved with `products.manage`.
          */
         get: operations["get_records_api_v1_client_records_get"];
         put?: never;
@@ -434,12 +454,12 @@ export interface paths {
          *     - **rpd**: Defra's codes and columns for the UK RPD packaging data file (rpdRules.js).
          *     - **rules**: Validation standard (V codes on DP01–DP56 with their rule types), estimation, correction and fill steps (dpRules.js), and the main demo's estimation, validation and correction rules (seed.js).
          *     - **data_points**: Data points per market with their sources and outputs, the questions vendors are asked, the data point explorer map and field labels (dpCollect.js, dataPoints.js, dpSample.js dpLabels).
-         *     - **horizon**: Upcoming requirements with their stages and fee outlook, the rules tracked, brand-owner lead times and PPWR requirements (seed.js horizon, horizonRules, LEAD, STAGES, ppwrReqs).
+         *     - **horizon**: The stages a requirement goes through, the PPWR requirements and regime labels (seed.js STAGES, ppwrReqs, REGIME_LABEL). The requirements tracked for a client, with what they mean for its SKUs, are the workspace's (records: compliance).
          *     - **materials**: Materials a packaging part can switch to, by part kind and current material, with the typical weight ratio (materialSwitch.js).
          *     - **vendor_forms**: The vendor questions, form kinds, request cycle and reminders (dpRequests.js).
-         *     - **organisation**: Departments, data source groups and systems, where vendor answers are written back, and the setup lists: markets, regimes, producer roles, company sizes, access levels, data owners (dpOwners.js, dpSources.js, writeBack.js, setupDefaults.js).
+         *     - **organisation**: Data source groups and systems, where vendor answers are written back, and the setup lists: markets, regimes, producer roles, company sizes, access levels, data owners (dpOwners.js, dpSources.js, writeBack.js, setupDefaults.js).
          *     - **access**: Which screens each user type sees, view or edit, and what each power allows (access.js).
-         *     - **flows**: The 'How it works' flowcharts shown from Setup (flows.js).
+         *     - **flows**: The 'How it works' flowcharts shown from Setup (flows.js); {company} is filled in with the workspace's name.
          *     - **documents**: Pack types and the technical file reference used in the Declaration of Conformity (docData.js).
          */
         get: operations["get_reference_api_v1_client_reference_get"];
@@ -677,7 +697,7 @@ export interface paths {
          * @description Everything `src/screens/DpGaps.jsx` reads, in one call.
          *
          *     - catalogue
-         *     - reference: data_points, fees, flows, organisation, rules, vendor_forms
+         *     - reference: data_points, fees, organisation, rules, vendor_forms
          *     - records: data_collection, insights, issues, setup, workspace
          *     - stores: dp-pages-v2, khc-demo-state-v3
          */
@@ -827,7 +847,7 @@ export interface paths {
          * @description Everything `src/screens/Setup.jsx` reads, in one call.
          *
          *     - catalogue
-         *     - reference: access, data_points, fees, flows, horizon, organisation, rules, vendor_forms
+         *     - reference: access, data_points, fees, horizon, organisation, rules, vendor_forms
          *     - records: compliance, data_collection, insights, issues, setup, workspace
          *     - stores: dp-pages-v2, khc-demo-state-v3
          */
@@ -1042,6 +1062,26 @@ export interface paths {
          *     Opened from a link without signing in in the frontend; until token links are served, this needs a signed-in user of the workspace.
          */
         get: operations["client_screen_vendor_portal_demo"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/client/standard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The validation standard
+         * @description Every V code with its text and, for the ones the backend runs, its parameters (`run`).
+         */
+        get: operations["get_standard_api_v1_client_standard_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4750,6 +4790,40 @@ export interface operations {
             };
         };
     };
+    get_issues_api_v1_client_issues_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     get_ratings_api_v1_client_ratings_get: {
         parameters: {
             query?: never;
@@ -5685,6 +5759,40 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ScreenData"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_standard_api_v1_client_standard_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    }[];
                 };
             };
             /** @description Validation Error */

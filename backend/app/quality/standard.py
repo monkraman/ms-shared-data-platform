@@ -1,0 +1,242 @@
+"""The validation standard (V codes) run on the stored data: the backend's Data validation.
+
+The rules' text comes from the Traces frontend's ``dpRules.js`` (``app/client/reference/traces.json``,
+``rules.dpValidation``); their machine-readable parameters are in ``reference/standard_params.json``. Each rule
+is one of the standard's rule types; each type is one checker below, so a new rule is data. A rule runs for a
+market when its data point is one the market needs (``dpMap``) and its scope covers the market; it checks the
+records of the SKUs sold there (components, the product, the market's sales lines).
+
+``issues()`` returns the frontend's ``dpData`` shape: per market ``findings`` (values present but wrong) and
+``suggestions`` (the correction the stored evidence supports, ``x_evidence``). Gaps (missing values) and
+estimates come in B3b.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from collections.abc import Callable
+from functools import cache
+from pathlib import Path
+from typing import Any
+
+from app.catalog.fields import number, value
+from app.client.areas import reference
+
+_PARAMS = Path(__file__).resolve().parent / "reference" / "standard_params.json"
+EU_SIX = {"DE", "DK", "ES", "FR", "IT", "NL"}
+_SCOPE: dict[str, set[str] | None] = {
+    "all": None,
+    "eu": EU_SIX,
+    "uk": {"UK"},
+    "drs": {"UK", "DE", "DK", "NL"},
+    "de": {"DE"},
+    "fr": {"FR"},
+    "it": {"IT"},
+    "es": {"ES"},
+}
+
+
+@cache
+def params() -> dict[str, dict[str, Any]]:
+    return json.loads(_PARAMS.read_text(encoding="utf-8"))["rules"]
+
+
+@cache
+def rules() -> list[dict[str, Any]]:
+    """Every V code with its text, and its parameters when it can run."""
+    p = params()
+    return [{**r, "run": p.get(r["id"])} for r in reference()["rules"]["dpValidation"]]
+
+
+def _scope_key(scope_text: str) -> str:
+    """The standard stores scope as its label ("All 7 markets", "EU six", ...)."""
+    labels = reference()["rules"]["SCOPE"]
+    return next((k for k, v in labels.items() if v == scope_text), "all")
+
+
+def applies(rule: dict[str, Any], market: str) -> bool:
+    markets = _SCOPE.get(_scope_key(rule.get("scope", "")))
+    needed = {d["id"] for d in reference()["data_points"]["dpMap"].get(market, [])}
+    return (markets is None or market in markets) and rule["dp"] in needed
+
+
+# ── Checkers, one per kind of check: (value text, record fields, params) → problem message or None ──
+Checker = Callable[[str, Any, dict[str, Any]], str | None]
+
+
+def _num(text: str) -> float | None:
+    return number(text)
+
+
+def _plain(n: float) -> str:
+    return f"{n:,.0f}" if float(n).is_integer() else f"{n:,}"
+
+
+def _digits(text: str, _: Any, p: dict[str, Any]) -> str | None:
+    clean = re.sub(r"[\s-]", "", text)
+    return (
+        None
+        if clean.isdigit() and len(clean) in p["lengths"]
+        else f"{text} is not {', '.join(map(str, p['lengths']))} digits."
+    )
+
+
+def _gtin(text: str, _: Any, __: dict[str, Any]) -> str | None:
+    d = re.sub(r"[\s-]", "", text)
+    if not d.isdigit() or len(d) < 8:
+        return None  # the format rule reports it
+    body, check = d[:-1], int(d[-1])
+    total = sum(int(c) * (3 if i % 2 == 0 else 1) for i, c in enumerate(reversed(body)))
+    return None if (10 - total % 10) % 10 == check else f"The check digit of {text} does not match."
+
+
+def _integer(text: str, _: Any, __: dict[str, Any]) -> str | None:
+    n = _num(text)
+    return None if n is not None and float(n).is_integer() else f"{text} is not a whole number."
+
+
+def _range(text: str, _: Any, p: dict[str, Any]) -> str | None:
+    n = _num(text)
+    if n is None:
+        return f"{text} is not a number."
+    lo, hi = p.get("min"), p.get("max")
+    if lo is not None and n < lo or hi is not None and n > hi:
+        bounds = (
+            f"{_plain(lo)}–{_plain(hi)}"
+            if lo is not None and hi is not None
+            else (f"at least {_plain(lo)}" if lo is not None else f"at most {_plain(hi)}")
+        )
+        return f"{_plain(n)} is outside {bounds}."
+    return None
+
+
+def _list(text: str, _: Any, p: dict[str, Any]) -> str | None:
+    return None if text in p["values"] else f'"{text}" is not an allowed value.'
+
+
+def _flag(text: str, _: Any, p: dict[str, Any]) -> str | None:
+    return f"{text}: flagged ahead of the deadline." if text in p["values"] else None
+
+
+def _adds_up(text: str, _: Any, p: dict[str, Any]) -> str | None:
+    parts = [float(x) for x in re.findall(r"-?\d+(?:\.\d+)?", text)]
+    total = sum(parts)
+    if not parts or abs(total - p["total"]) <= p["tolerance"]:
+        return None
+    return f"The parts add up to {_plain(total)}; they must add up to {_plain(p['total'])}."
+
+
+def _not_above(text: str, fields: Any, p: dict[str, Any]) -> str | None:
+    n, other = _num(text), number(value(fields, p["other"]))
+    if n is None or other is None or n <= other:
+        return None
+    return f"{_plain(n)} is above {p['other'].replace('_', ' ')} ({_plain(other)})."
+
+
+def _near_evidence(text: str, fields: Any, p: dict[str, Any]) -> str | None:
+    ev = _evidence(fields).get(p["field"])
+    n, ref = _num(text), number(str(ev["value"])) if ev else None
+    if n is None or not ref or abs(n - ref) / ref * 100 <= p["pct"]:
+        return None
+    return f"{_plain(n)} differs from {_plain(ref)} on the spec sheet by more than {p['pct']}%."
+
+
+def _contains_all(text: str, fields: Any, p: dict[str, Any]) -> str | None:
+    have = {x.strip() for x in re.split(r"[·,;]", text) if x.strip()}
+    need = {x.strip() for x in re.split(r"[·,;]", value(fields, p["other"]) or "") if x.strip()}
+    missing = sorted(need - have)
+    return f"{', '.join(missing)} {'is' if len(missing) == 1 else 'are'} on no pack record." if missing else None
+
+
+CHECKS: dict[str, Checker] = {
+    "digits": _digits,
+    "gtin": _gtin,
+    "integer": _integer,
+    "range": _range,
+    "list": _list,
+    "flag": _flag,
+    "adds_up": _adds_up,
+    "not_above": _not_above,
+    "near_evidence": _near_evidence,
+    "contains_all": _contains_all,
+}
+
+
+def _evidence(fields: Any) -> dict[str, Any]:
+    raw = value(fields, "x_evidence")
+    try:
+        return json.loads(raw) if raw else {}
+    except ValueError:
+        return {}
+
+
+def _records(p: Any, market: str) -> dict[str, list[tuple[str, Any]]]:
+    """The records of one product for a market: (record id, fields) by kind."""
+    lines = [s for s in p.sales if (value(s.fields, "market") or "").upper() == market]
+    # the product as seen from this market: with the GTINs its sales lines here carry
+    gtins = " · ".join(value(s.fields, "gtins") for s in lines if value(s.fields, "gtins"))
+    product = {**p.fields, "sales_gtins": {"value": gtins}} if gtins else p.fields
+    return {
+        "product": [(p.sku, product)],
+        "component": [(c.code, c.fields) for c in p.components],
+        "sales": [(f"{p.sku}-{market}-{(value(s.fields, 'period') or '')[:4]}", s.fields) for s in lines],
+    }
+
+
+def _sold_in(p: Any, market: str) -> bool:
+    return any(
+        (value(s.fields, "market") or "").upper() == market and (number(value(s.fields, "units_placed")) or 0) > 0
+        for s in p.sales
+    )
+
+
+def issues(products: list[Any], markets: list[str]) -> dict[str, dict[str, list[dict[str, Any]]]]:
+    out: dict[str, dict[str, list[dict[str, Any]]]] = {}
+    for mk in markets:
+        findings: list[dict[str, Any]] = []
+        suggestions: list[dict[str, Any]] = []
+        runnable = [r for r in rules() if r["run"] and r["run"]["check"] in CHECKS and applies(r, mk)]
+        for p in products:
+            if not _sold_in(p, mk):
+                continue
+            recs = _records(p, mk)
+            for r in runnable:
+                run = r["run"]
+                for rid, fields in recs[run["on"]]:
+                    text = value(fields, run["field"])
+                    if text is None or str(text).strip() == "":
+                        continue  # a missing value is a gap, not a finding
+                    msg = CHECKS[run["check"]](str(text), fields, run)
+                    if msg is None:
+                        continue
+                    findings.append(
+                        {
+                            "sev": r.get("sev", "error"),
+                            "rule": r["id"],
+                            "sku": p.sku,
+                            "rid": rid,
+                            "field": run["field"],
+                            "value": str(text),
+                            "msg": msg,
+                            "fail": r.get("fail"),
+                            "tags": r.get("tags", []),
+                        }
+                    )
+                    ev = _evidence(fields).get(run["field"])
+                    if ev:
+                        suggestions.append(
+                            {
+                                "key": f"{rid}|{run['field']}",
+                                "sku": p.sku,
+                                "rid": rid,
+                                "field": run["field"],
+                                "from": str(text),
+                                "to": str(ev["value"]),
+                                "rule": r["id"],
+                                "basis": ev.get("basis", ""),
+                                "ref": ev.get("ref", ""),
+                            }
+                        )
+        out[mk] = {"findings": findings, "gaps": [], "suggestions": suggestions}
+    return out

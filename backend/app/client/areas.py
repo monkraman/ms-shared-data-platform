@@ -25,16 +25,18 @@ REFERENCE: dict[str, str] = {
     "fill steps (dpRules.js), and the main demo's estimation, validation and correction rules (seed.js).",
     "data_points": "Data points per market with their sources and outputs, the questions vendors are asked, "
     "the data point explorer map and field labels (dpCollect.js, dataPoints.js, dpSample.js dpLabels).",
-    "horizon": "Upcoming requirements with their stages and fee outlook, the rules tracked, brand-owner lead "
-    "times and PPWR requirements (seed.js horizon, horizonRules, LEAD, STAGES, ppwrReqs).",
+    "horizon": "The stages a requirement goes through, the PPWR requirements and regime labels "
+    "(seed.js STAGES, ppwrReqs, REGIME_LABEL). The requirements tracked for a client, with what they mean for "
+    "its SKUs, are the workspace's (records: compliance).",
     "materials": "Materials a packaging part can switch to, by part kind and current material, with the "
     "typical weight ratio (materialSwitch.js).",
     "vendor_forms": "The vendor questions, form kinds, request cycle and reminders (dpRequests.js).",
-    "organisation": "Departments, data source groups and systems, where vendor answers are written back, "
+    "organisation": "Data source groups and systems, where vendor answers are written back, "
     "and the setup lists: markets, regimes, producer roles, company sizes, access levels, data owners "
     "(dpOwners.js, dpSources.js, writeBack.js, setupDefaults.js).",
     "access": "Which screens each user type sees, view or edit, and what each power allows (access.js).",
-    "flows": "The 'How it works' flowcharts shown from Setup (flows.js).",
+    "flows": "The 'How it works' flowcharts shown from Setup (flows.js); {company} is filled in with the "
+    "workspace's name.",
     "documents": "Pack types and the technical file reference used in the Declaration of Conformity (docData.js).",
 }
 
@@ -53,14 +55,16 @@ AREAS: dict[str, Area] = {
         Perm.SETTINGS_MANAGE,
     ),
     "setup": Area(
-        "Company, markets, regimes and team as Setup starts them (setupDefaults.js); edits made in "
-        "Setup are saved in the khc-demo-state-v3 store.",
+        "Company, markets, regimes and team as Setup starts them (setupDefaults.js), and the client's "
+        "departments with their contacts (dpOwners.js DEPTS); edits made in Setup are saved in the "
+        "khc-demo-state-v3 store.",
         Perm.SETTINGS_MANAGE,
     ),
     "issues": Area("Data gaps and validation flags of the main screens (seed.js gaps, flags).", Perm.GAPS_RESOLVE),
     "compliance": Area(
-        "Obligations, evidence, change history, the PPWR readiness matrix and last year's filings "
-        "(seed.js obligations, evidence, history, ppwrMatrix; filingHistory.js).",
+        "Obligations, evidence, change history, the PPWR readiness matrix, last year's filings, and the "
+        "upcoming requirements tracked for this client with the steps it needs (seed.js obligations, evidence, "
+        "history, ppwrMatrix, horizon, horizonRules, LEAD; filingHistory.js).",
         Perm.ACTIONS_MANAGE,
     ),
     "insights": Area(
@@ -74,8 +78,9 @@ AREAS: dict[str, Area] = {
         Perm.PRODUCTS_MANAGE,
     ),
     "data_collection": Area(
-        "Findings, gaps and suggested corrections of the data points pages, and the source system "
-        "connections (dpSample.js dpData; dpConnections.js).",
+        "Findings, gaps and suggested corrections of the data points pages, the source system "
+        "connections and example values from this client's data (dpSample.js dpData; dpConnections.js; "
+        "dataPoints.js dpExamples).",
         Perm.PRODUCTS_MANAGE,
     ),
 }
