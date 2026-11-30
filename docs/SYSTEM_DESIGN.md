@@ -416,6 +416,7 @@ Platform-wide today: the gap rule library, EPR rates, the field catalogue and wo
 
 | Date | Change |
 | --- | --- |
+| 30 Nov 2026 | Change log (T31, B9): added `app/client/change_log.py` mapping `audit_events` to Traces `activity.js` `KINDS` + diffs, `GET /client/change-log`, and `GET /client/change-log/export` (`reports.download`). |
 | 30 Nov 2026 | Saved scenarios and hotspots (T30, B9): added `scenarios` (migration 0027, tenant RLS), `GET`/`POST`/`DELETE /client/scenarios`, `app/modules/hotspots.py` (port of `hotspotRule.js` + `feeDrill.js`), and `GET /client/hotspots` with Node parity test (`tests/test_hotspots.py`). |
 | 30 Nov 2026 | Action tracker in full (T29, B9): extended `action_items` (migration 0026: `assignee_id`, `assigned_by`, `assigned_on`, `updated_on`, `history`, `nudges`, `shelved_by`, `shelved_on`), added `app/modules/actions.py`, `/client/actions` (list, create, patch, step, nudge, shelve), and seeded `startActions` in `app/seed.py`. |
 | 30 Nov 2026 | Write-back queue and files (T28, B8): added `writeback_items` (migration 0025, tenant RLS), `GET /client/writeback`, `POST /client/writeback/{system}/export` (SAP & Trace One CSV, Snowflake read-only), and sync reconciliation helper. |

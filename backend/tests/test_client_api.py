@@ -491,3 +491,23 @@ def test_scenarios_and_hotspots(db_client: TestClient, ws: dict[str, uuid.UUID])
     assert db_client.delete(f"/api/v1/client/scenarios/{sid}", headers=other_h).status_code == 404
     assert db_client.delete(f"/api/v1/client/scenarios/{sid}", headers=analyst_h).status_code == 204
     assert db_client.get("/api/v1/client/hotspots", headers=viewer_h).status_code == 200
+
+
+def test_change_log_and_export(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    viewer_h = _auth(ws["viewer"], ws["a"])
+    analyst_h = _auth(ws["analyst"], ws["a"])
+    other_h = _auth(ws["other"], ws["b"])
+
+    # Trigger an audited change in workspace A
+    db_client.post("/api/v1/client/actions", json={"title": "Audited action"}, headers=analyst_h)
+    entries = db_client.get("/api/v1/client/change-log", headers=viewer_h).json()
+    assert any(e["action"] == "action.created" for e in entries)
+
+    # Viewer cannot export CSV (requires reports.download); analyst can
+    assert db_client.get("/api/v1/client/change-log/export", headers=viewer_h).status_code == 403
+    csv_resp = db_client.get("/api/v1/client/change-log/export", headers=analyst_h)
+    assert csv_resp.status_code == 200 and csv_resp.text.startswith("at,who,kind,action,page,detail")
+
+    # Tenant isolation: workspace B does not see workspace A's events
+    other_entries = db_client.get("/api/v1/client/change-log", headers=other_h).json()
+    assert all(e["action"] != "action.created" for e in other_entries)

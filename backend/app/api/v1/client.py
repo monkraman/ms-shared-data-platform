@@ -29,12 +29,12 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.catalog import client_view
 from app.catalog import service as catalog
 from app.catalog.partners import Partner
-from app.client import service
+from app.client import change_log, service
 from app.client import setup as client_setup
 from app.client.areas import AREAS, REFERENCE, SCREEN_TITLES, STATE, STATE_WRITE, reference, screens
 from app.client.models import ClientRecord
 from app.client.powers import POWERS, access_level, check_save
-from app.core.audit import record_audit
+from app.core.audit import AuditEvent, record_audit
 from app.core.auth import CurrentPrincipal, Principal, TenantDB, require_permission
 from app.core.errors import ProblemError, invalid_field
 from app.core.permissions import Perm
@@ -1618,6 +1618,37 @@ async def get_client_hotspots(_: FeeReader, db: TenantDB, on: date | None = None
     reg = await _registry(db)
     fees_out = fees.calculate(skus, reg, markets, on=on)
     return hotspots_mod.compute_hotspots(fees_out, skus, reg.fx)
+
+
+# ── Change log (B9 T31) ─────────────────────────────────────────────────────
+@router.get("/change-log", summary="Workspace change log from audit_events")
+async def get_client_change_log(
+    _: Reader,
+    db: TenantDB,
+    kind: str | None = None,
+    q: str | None = None,
+    limit: int = 200,
+) -> list[dict[str, Any]]:
+    capped = max(1, min(limit, 1000))
+    rows = (await db.scalars(select(AuditEvent).order_by(AuditEvent.created_at.desc()).limit(capped))).all()
+    entries = [change_log.serialize_event(r) for r in rows]
+    return change_log.filter_entries(entries, kind=kind, q=q)
+
+
+@router.get("/change-log/export", summary="Export workspace change log as CSV", response_class=Response)
+async def export_client_change_log(
+    _: Annotated[Principal, Depends(require_permission(Perm.REPORTS_DOWNLOAD))],
+    db: TenantDB,
+    kind: str | None = None,
+    q: str | None = None,
+) -> Response:
+    rows = (await db.scalars(select(AuditEvent).order_by(AuditEvent.created_at.desc()).limit(1000))).all()
+    entries = change_log.filter_entries([change_log.serialize_event(r) for r in rows], kind=kind, q=q)
+    return Response(
+        content=change_log.to_csv(entries),
+        media_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": 'attachment; filename="change-log.csv"'},
+    )
 
 
 # ── One call per screen ─────────────────────────────────────────────────────

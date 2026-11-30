@@ -236,7 +236,7 @@ Read: `screens/WriteBack.jsx`, `screens/DpValidation.jsx` (WriteBack), `screens/
   /client/scenarios` (`scenarios.model`). Port `utils/hotspotRule.js` (75% of the fee, 1.5× intensity) and the
   `utils/feeDrill.js` records onto the `/client/fees` lines: `GET /client/hotspots`, with a parity test.
 
-### T31. Change log
+### T31. Change log ✅ (`traces/t31-change-log`)
 - `GET /client/change-log` from `audit_events` in the frontend's shape (`state/activity.js` KINDS), CSV export
   (`reports.download`).
 
