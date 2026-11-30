@@ -98,12 +98,13 @@ unless noted.
 ### B1. Powers and user types ✅ (30 Nov 2026)
 `GET /client/access`; twelve powers enforced. Frontend: A3.
 
-### B2. Regime registry, ratings and one fee engine ✅ backend (30 Nov 2026)
+### B2. Regime registry, ratings and one fee engine ✅ (30 Nov 2026)
 
-Done: items 1–6 below (`app/modules/fees.py`, `registry.py`, `ratings/`, migration 0015, `seeds/regimes/`,
-`tests/test_fees.py`: same totals, lines and ratings as Traces in six cases; a new country is data only).
-Left: item 7 (the platform's EPR screens onto the registry) and the frontend change below. Rates for the same
-period live as one rate set per regime (rates by material and rating in JSON) rather than one row per rate.
+Done: items 1–7 below (`app/modules/{fees,registry,epr}.py`, `app/modules/ratings/`, `api/v1/compliance.py`,
+migration 0015, `seeds/regimes/regimes.json` including SB 54, `tests/test_fees.py`: same totals, lines and
+ratings as Traces in six cases; `GET /modules/epr/{regime}` matches `GET /client/fees`; `app/modules/reference/regimes.json`
+removed). Left: the frontend change below. Rates for the same period live as one rate set per regime (rates by
+material and rating in JSON) rather than one row per rate.
 
 What the browser does today: `utils/calc.js` `calc()` (used by 22 screens and components) and
 `utils/ratingRules.js` `ratePack()` (UK RAM v1.1 and 2027, Denmark Bilag 14), with rates in `data/fees.js`

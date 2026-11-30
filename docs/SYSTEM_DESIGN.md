@@ -415,6 +415,7 @@ Platform-wide today: the gap rule library, EPR rates, the field catalogue and wo
 
 | Date | Change |
 | --- | --- |
+| 30 Nov 2026 | Platform EPR on the new fee engine (T13, B2 item 7): `app/modules/epr.py` and `GET /modules/epr/{regime}` now read the regime registry (`registry.py`) and `fees.calculate()`; added SB 54 to `seeds/regimes/regimes.json` and removed `app/modules/reference/regimes.json`. |
 | 30 Nov 2026 | Issue actions (T12, B3c): added `POST /client/issues/{key}/{accept,request,approve,dismiss,value}` in `app/api/v1/client.py`, backed by `gap_states`, record field updates with lineage, standard validation on `/value`, and `record_audit`. |
 | 30 Nov 2026 | Estimation rules (T11, B3b): added data-driven estimation methods E01–E15 in `app/quality/estimates.py` and `standard_params.json`, wired into `standard.issues()` so estimable gaps return `est` and `basis`. |
 | 30 Nov 2026 | Gaps in validation standard (T10, B3b): `standard.issues()` computes missing-value gaps per market from `dpMap` and `standard_params.json`; KHC seed clears gap fields (`A2.material`, `B2.weight_g`, `B4.weight_g`, `KHC-SALAD-425-UK.channel`); `fees.py` skips and counts components with missing weight/material. |

@@ -135,3 +135,19 @@ def test_missing_weight_is_skipped_and_counted() -> None:
     # A2 (missing material), B2 (missing weight), B4 (missing weight) are skipped, not treated as 0
     assert got["missing_weight"] == 3
     assert {line["id"] for line in got["lines"]}.isdisjoint({"A2", "B2", "B4"})
+
+
+def test_epr_screen_matches_client_fees() -> None:
+    from app.modules import epr
+
+    raw_products, _ = _stored(json.loads(SEED.read_text(encoding="utf-8")))
+    client_skus = prepare(client_view.catalogue(raw_products, [], ["UK", "DK"])["skus"])
+    client_out = fees.calculate(client_skus, REGISTRY, ["UK", "DK"], on=ON)
+    assert epr.calculate("epr_uk", raw_products, "2026-H2", reg=REGISTRY)["total_fee"] == pytest.approx(
+        client_out["uk"], rel=1e-6
+    )
+    assert epr.calculate("epr_dk", raw_products, "2026-H2", reg=REGISTRY)["total_fee"] == pytest.approx(
+        client_out["dk"], rel=1e-6
+    )
+    assert "sb54_ca" in epr.regimes(REGISTRY)
+    assert not (ROOT / "app" / "modules" / "reference" / "regimes.json").exists()

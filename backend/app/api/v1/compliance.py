@@ -19,7 +19,7 @@ from app.catalog import service as catalog
 from app.core.auth import Principal, TenantDB, require_permission
 from app.core.errors import ProblemError
 from app.core.permissions import Perm
-from app.modules import epr, ppwr_doc
+from app.modules import epr, ppwr_doc, registry
 from app.platform.repository import current_tenant
 
 router = APIRouter(prefix="/modules", tags=["Compliance"])
@@ -27,7 +27,8 @@ router = APIRouter(prefix="/modules", tags=["Compliance"])
 Reader = Annotated[Principal, Depends(require_permission(Perm.COMPLIANCE_READ))]
 EprModule = Annotated[Principal, Depends(require_permission(Perm.MODULE_EPR))]
 PpwrModule = Annotated[Principal, Depends(require_permission(Perm.MODULE_PPWR))]
-EprRegime = Literal["epr_uk", "epr_dk", "sb54_ca"]
+EprRegime = Literal["epr_uk", "epr_dk", "sb54_ca", "epr-uk", "epr-dk", "sb54-ca"]
+RateStatus = Literal["published", "illustrative", "indicative", "placeholder"]
 Status = Literal["ok", "warning", "missing"]
 
 
@@ -38,7 +39,7 @@ class Regime(BaseModel):
     module: str
     country: str
     in_scope: bool
-    rates_status: Literal["published", "placeholder"] | None = None
+    rates_status: RateStatus | None = None
 
 
 class MaterialFee(BaseModel):
@@ -77,7 +78,7 @@ class EprResult(BaseModel):
     currency: str
     year: str | None
     years: list[str]
-    rates_status: Literal["published", "placeholder"]
+    rates_status: RateStatus
     rates_note: str
     fee_channels: list[str]
     modulated: bool
@@ -137,11 +138,17 @@ class Declaration(BaseModel):
     missing_fields: list[str]
 
 
+async def _reg(db: TenantDB) -> Any:
+    loaded = await registry.load(db)
+    return loaded if loaded.regimes else epr.default_registry()
+
+
 @router.get("/regimes", response_model=list[Regime], summary="Regimes this workspace covers")
 async def list_regimes(_: Reader, db: TenantDB) -> list[Regime]:
     tenant = await current_tenant(db)
+    reg = await _reg(db)
     out = []
-    for rid, r in epr.regimes().items():
+    for rid, r in epr.regimes(reg).items():
         out.append(
             Regime(
                 id=rid,
@@ -160,7 +167,8 @@ async def list_regimes(_: Reader, db: TenantDB) -> list[Regime]:
 async def epr_result(
     regime: EprRegime, _: EprModule, db: TenantDB, year: Annotated[str | None, Query(max_length=8)] = None
 ) -> dict[str, Any]:
-    return epr.calculate(regime, await catalog.all_products(db), year)
+    reg = await _reg(db)
+    return epr.calculate(regime, await catalog.all_products(db), year, reg=reg)
 
 
 @router.get("/ppwr/declarations", response_model=list[DeclarationRow], summary="Declaration readiness per product")

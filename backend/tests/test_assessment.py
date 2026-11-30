@@ -102,9 +102,10 @@ def test_fees_follow_markets_and_ram_modulation() -> None:
     p = product([green], [uk_line, dk_line])
     uk = epr.calculate("epr_uk", [p], "2026")
     assert uk["modulated"] and uk["fee_tonnes"] == 1.0  # only the UK line counts
-    assert uk["total_fee"] == round(epr.regimes()["epr_uk"]["rates"]["GL"] * 0.9, 2)  # Green factor
+    uk_reg = next(r for r in epr.default_registry().regimes if r.id == "epr-uk")
+    assert uk["total_fee"] == uk_reg.rate_sets[1].rate("Glass", "Green")  # 2026-27 Green rate (185)
     before = product([green], [{**uk_line, "period": "2025"}])
-    assert epr.calculate("epr_uk", [before], "2025")["total_fee"] == epr.regimes()["epr_uk"]["rates"]["GL"]
+    assert epr.calculate("epr_uk", [before], "2025")["total_fee"] == uk_reg.rate_sets[0].rate("Glass")  # 2025-26 (192)
 
     tenant = NS(modules=["EPR", "PPWR"], countries=["UK", "DK"])
     row = skus.assess([p], tenant, Counter())["SKU-1"]

@@ -2442,7 +2442,7 @@ export interface components {
              * Rates Status
              * @enum {string}
              */
-            rates_status: "published" | "placeholder";
+            rates_status: "published" | "illustrative" | "indicative" | "placeholder";
             /** Regime */
             regime: string;
             /** Targets */
@@ -3555,7 +3555,7 @@ export interface components {
             /** Name */
             name: string;
             /** Rates Status */
-            rates_status?: ("published" | "placeholder") | null;
+            rates_status?: ("published" | "illustrative" | "indicative" | "placeholder") | null;
         };
         /** Requirement */
         Requirement: {
@@ -6772,7 +6772,7 @@ export interface operations {
                 authorization?: string | null;
             };
             path: {
-                regime: "epr_uk" | "epr_dk" | "sb54_ca";
+                regime: "epr_uk" | "epr_dk" | "sb54_ca" | "epr-uk" | "epr-dk" | "sb54-ca";
             };
             cookie?: never;
         };

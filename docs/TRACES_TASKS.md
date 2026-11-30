@@ -98,7 +98,7 @@ Mark a task done here (✅ and the PR) in the same pull request.
 - Done when: after approving H1's correction (48 → 50 g) the fees equal the frontend's (`test_fees.py` then
   needs no corrections applied by hand: remove `_skus()`'s correction step).
 
-### T13. B2 item 7: the platform's EPR screens on the new engine
+### T13. B2 item 7: the platform's EPR screens on the new engine ✅ (`traces/t13-epr-on-registry`)
 - `backend/app/modules/epr.py` and `GET /modules/epr/{regime}` read `app/modules/reference/regimes.json`. Move
   them onto the registry (`app/modules/registry.py`, `fees.py`) and add SB 54 to `seeds/regimes/regimes.json`.
 - Done when: the platform's Compliance screen shows the same fee as `GET /client/fees` for the same workspace,

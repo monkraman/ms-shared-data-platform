@@ -1545,6 +1545,8 @@
           "rates_status": {
             "enum": [
               "published",
+              "illustrative",
+              "indicative",
               "placeholder"
             ],
             "title": "Rates Status",
@@ -4721,6 +4723,8 @@
               {
                 "enum": [
                   "published",
+                  "illustrative",
+                  "indicative",
                   "placeholder"
                 ],
                 "type": "string"
@@ -10731,7 +10735,10 @@
               "enum": [
                 "epr_uk",
                 "epr_dk",
-                "sb54_ca"
+                "sb54_ca",
+                "epr-uk",
+                "epr-dk",
+                "sb54-ca"
               ],
               "title": "Regime",
               "type": "string"
