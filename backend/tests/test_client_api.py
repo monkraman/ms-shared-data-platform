@@ -425,3 +425,13 @@ def test_doc_shares_permissions(db_client: TestClient, ws: dict[str, uuid.UUID])
         ).status_code
         == 403
     )
+
+
+def test_writeback_list_export_and_snowflake_guard(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    viewer_h = _auth(ws["viewer"], ws["a"])
+    analyst_h = _auth(ws["analyst"], ws["a"])
+    assert db_client.get("/api/v1/client/writeback", headers=viewer_h).status_code == 200
+    assert db_client.post("/api/v1/client/writeback/sap/export", headers=viewer_h).status_code == 403
+    assert db_client.post("/api/v1/client/writeback/snowflake/export", headers=analyst_h).status_code == 422
+    r = db_client.post("/api/v1/client/writeback/sap/export", headers=analyst_h)
+    assert r.status_code == 200 and r.text.startswith("material_number,")

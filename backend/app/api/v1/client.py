@@ -39,6 +39,7 @@ from app.core.auth import CurrentPrincipal, Principal, TenantDB, require_permiss
 from app.core.errors import ProblemError, invalid_field
 from app.core.permissions import Perm
 from app.core.storage import StoredFile, list_evidence, save_file, serialize_file, validate_upload
+from app.ingestion import writeback as wb_mod
 from app.modules import datasets as ds_mod
 from app.modules import docs as docs_mod
 from app.modules import fees, registry
@@ -565,6 +566,18 @@ async def approve_issue_correction(
     if sug is None:
         raise ProblemError(404, "Suggestion not found", f"No suggested correction for {key}.")
     _, product, old_val = standard.apply_value(products, sug["rid"], sug["field"], sug["to"], source="correction")
+    await wb_mod.enqueue_writeback(
+        db,
+        principal.tenant_id,
+        principal.user_id,
+        rid=sug["rid"],
+        sku=sug["sku"],
+        field=sug["field"],
+        system_value=old_val,
+        platform_value=str(sug["to"]),
+        why=sug.get("basis", ""),
+        system="trace_one" if sug["rid"] != sug["sku"] else "snowflake",
+    )
     await _upsert_gap_state(db, principal, key, "resolved", body.note if body else None)
     await record_audit(
         db,
@@ -1280,6 +1293,52 @@ async def share_client_doc(
         after={"doc_id": str(doc_id), "sent_to": row.sent_to, "lang": row.lang},
     )
     return docs_mod.serialize_share(row)
+
+
+# ── Write-back queue and export files (B8 T28) ──────────────────────────────
+WritebackActor = Annotated[Principal, Depends(require_permission(Perm.DATA_WRITEBACK))]
+
+
+@router.get("/writeback", summary="List write-back queue items")
+async def list_writeback_items(principal: IssueReader, db: TenantDB) -> list[dict[str, Any]]:
+    return [wb_mod.serialize_writeback(w) for w in await wb_mod.list_writeback(db)]
+
+
+@router.post(
+    "/writeback/{system}/export",
+    summary="Export write-back file for SAP or Trace One",
+    description="Generates a mass-change CSV for `sap` or `trace_one`, stores it in `files`, marks items `sent`, "
+    "and audits (`data.writeback`). Refuses `snowflake` (read-only).",
+    response_class=Response,
+)
+async def export_writeback_file(system: str, principal: WritebackActor, db: TenantDB) -> Response:
+    items = await wb_mod.list_writeback(db)
+    csv_text = wb_mod.export_csv(items, system)
+    sys_key = system.lower().replace("-", "_")
+    stored = await save_file(
+        db,
+        principal.tenant_id,
+        principal.user_id,
+        name=f"writeback-{sys_key}.csv",
+        content_type="text/csv",
+        data=csv_text.encode("utf-8"),
+        category="report",
+        linked_type="writeback",
+        linked_id=sys_key,
+    )
+    await record_audit(
+        db,
+        principal,
+        action="writeback.exported",
+        entity_type="file",
+        entity_id=stored.id,
+        after={"system": sys_key, "items": sum(1 for i in items if i.system == sys_key and i.status == "sent")},
+    )
+    return Response(
+        content=csv_text,
+        media_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": f'attachment; filename="{stored.name}"', "X-File-Id": str(stored.id)},
+    )
 
 
 # ── One call per screen ─────────────────────────────────────────────────────

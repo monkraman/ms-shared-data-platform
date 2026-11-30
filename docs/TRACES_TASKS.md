@@ -29,7 +29,7 @@ cd ../frontend && npm run api:generate         # after any route change; commit 
 Never run tests against the Neon database in `backend/.env`. The Traces frontend checkout must be at
 `EPR-PPWR-KHC-frontend-main/` (git-ignored) with `npm ci` run in it for the `scripts/make_*.mjs` generators.
 
-Next migration number: **0025**, `down_revision = "0024_doc_shares"`.
+Next migration number: **0026**, `down_revision = "0025_writeback_items"`.
 
 Mark a task done here (✅ and the PR) in the same pull request.
 
@@ -217,7 +217,7 @@ Read: `screens/DocTools.jsx`, `data/docData.js`, `data/docI18n.jsx`, `utils/docP
 Read: `screens/WriteBack.jsx`, `screens/DpValidation.jsx` (WriteBack), `screens/DpConnections.jsx`,
 `state/dpSync.js`, `data/writeBack.js`, `docs/feedback-plan-24nov.md` section 1.
 
-### T28. Send-back queue and files
+### T28. Send-back queue and files ✅ (`traces/t28-writeback`)
 - Table `writeback_items` (tenant: record, field, value in the system, value in the platform, why, system,
   status accepted, sent, still old or confirmed). Approved corrections and vendor answers whose home system
   is SAP or Trace One join it.

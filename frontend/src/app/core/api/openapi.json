@@ -11677,6 +11677,116 @@
         ]
       }
     },
+    "/api/v1/client/writeback": {
+      "get": {
+        "operationId": "list_writeback_items_api_v1_client_writeback_get",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "title": "Response List Writeback Items Api V1 Client Writeback Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List write-back queue items",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/writeback/{system}/export": {
+      "post": {
+        "description": "Generates a mass-change CSV for `sap` or `trace_one`, stores it in `files`, marks items `sent`, and audits (`data.writeback`). Refuses `snowflake` (read-only).",
+        "operationId": "export_writeback_file_api_v1_client_writeback__system__export_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "system",
+            "required": true,
+            "schema": {
+              "title": "System",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Export write-back file for SAP or Trace One",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
     "/api/v1/data-overview": {
       "get": {
         "operationId": "data_overview_api_v1_data_overview_get",

@@ -11,6 +11,7 @@ from app.core.db import Base
 from app.core.jobs import Job
 from app.core.storage import StoredFile
 from app.ingestion.models import DataSource, ImportBatch
+from app.ingestion.writeback import WritebackItem
 from app.modules.datasets import DatasetVersion
 from app.modules.docs import DocRecord, DocShare
 from app.modules.filings import Filing
@@ -56,4 +57,5 @@ __all__ = [
     "StoredFile",
     "Tenant",
     "User",
+    "WritebackItem",
 ]
