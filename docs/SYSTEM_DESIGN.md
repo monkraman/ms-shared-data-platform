@@ -155,6 +155,8 @@ erDiagram
 | `action_items` | Tenant (RLS) | Recommendations turned into tasks |
 | `partners` | Tenant (RLS) | The client's suppliers (`supplier`, V-* codes) and own factories (`plant`), with free-form details |
 | `regimes`, `regime_rate_sets`, `fx_rates` | Platform | The regime registry: each regime's kind (how its fee is worked out), rating and charges; its rates per material and rating with the dates they apply and their status (published, illustrative, indicative); FX rates. Seeded by `python -m app.seed regimes` |
+| `obligations` | Platform | Regulatory obligation definitions per regime (what is filed, to whom, deadline rule; migration 0019) |
+| `workspace_obligations`, `calendar_reminders` | Tenant (RLS) | Scheduled compliance deadlines per client (with last year's filing) and personal calendar reminders (migration 0019) |
 | `client_records` | Tenant (RLS) | One JSON document per Traces area (gaps, flags, obligations, recommendations, setup, ...) or saved store (`state:<key>`), with a version that guards against overwriting a newer save |
 | `audit_events` | Tenant (RLS) | Who changed what, before and after |
 | `jobs` | Tenant (RLS) | Background job status and result |
@@ -213,7 +215,6 @@ From [TRACES_TASKS.md](TRACES_TASKS.md); each gets tenant RLS unless it says pla
 | --- | --- | --- |
 | T17 | `access_links` | Links to a form without signing in (hashed token, purpose, expiry) |
 | T18–T19 | `memberships` (role `vendor`, `department`) | Vendor and department logins; RLS by vendor |
-| T21 | `obligations` (platform), `workspace_obligations`, `calendar_reminders` | What is filed when and to whom, per client; personal reminders |
 | T22 | `dataset_versions` | The locked copy of the data a filing is made from |
 | T24 | `filings` | Filings submitted, receipt, invoice |
 | T25 | `files` | Uploaded documents, evidence, issued DoC files |
@@ -414,6 +415,7 @@ Platform-wide today: the gap rule library, EPR rates, the field catalogue and wo
 
 | Date | Change |
 | --- | --- |
+| 30 Nov 2026 | Obligations and calendar (T21, B6): added `obligations` (platform), `workspace_obligations` and `calendar_reminders` (migration 0019, tenant RLS), `GET /client/obligations`, `GET /client/calendar.ics`, `POST`/`DELETE /client/reminders`, and seeds (`seeds/{regimes,khc}/obligations.json`). |
 | 30 Nov 2026 | Workspace setup in real tables (T20, B6): added setup columns to `legal_entities` and `memberships` (migration 0018), `GET`/`PUT /client/setup` (`admins.manage` guard on admin roles, audited), and KHC seed (`seeds/khc/setup.json`). |
 | 30 Nov 2026 | Reminders and notifications (T16, B4): added `notifications` (migration 0017, tenant RLS), `GET /client/notifications`, `POST /client/notifications/{id}/read`, and the daily `requests.remind` job marking overdue requests and sending reminders every 3 days. |
 | 30 Nov 2026 | Data requests (T15, B4): added `data_requests` and `data_request_answers` (migration 0016, tenant RLS), `GET`/`POST /client/requests`, `POST /client/requests/{id}/withdraw`, `POST /client/issues/{key}/request` creating request rows, and KHC seed (`seeds/khc/requests.json`). |

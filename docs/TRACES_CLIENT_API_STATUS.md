@@ -13,16 +13,17 @@ Last checked: 30 Nov 2026.
 | Permissions per area; tenant RLS on `partners` and `client_records` | `app/client/areas.py`, migrations | DB tests |
 | Generated data: reference, screen map, KHC catalogue and records | `scripts/make_*.mjs`, `seeds/khc/`, `app/client/reference/` | Regenerated 30 Nov: no change |
 | Seed: `python -m app.seed khc` | `app/seed.py` | Runs on Windows too (selector event loop) |
-| Typed client | `frontend/src/app/core/api/{openapi.json,schema.ts}` | `npm run api:generate`: updated for `/client/setup` |
+| Typed client | `frontend/src/app/core/api/{openapi.json,schema.ts}` | `npm run api:generate`: updated for `/client/obligations`, `/calendar.ics`, `/reminders` |
 | Powers: `admin` role (migration 0014), twelve powers on endpoints and store saves, `GET /client/access` | `app/core/permissions.py`, `app/client/powers.py` | `test_powers.py`; DB tests in `test_client_api.py` run in CI |
 | Fee engine (B2): regime registry (migration 0015), ratings, `/client/fees`, `/client/ratings`, `/client/regimes`, platform `/modules/epr/{regime}` | `app/modules/{fees,registry,epr}.py`, `app/modules/ratings/`, `seeds/regimes/regimes.json` | `test_fees.py`: same numbers as Traces' `calc()` in 6 cases, same 24 ratings, platform EPR matches `/client/fees` |
 | Validation standard (B3a + B3b + B3c): `/client/issues`, `/client/issues/{key}/{accept,request,approve,dismiss,value}`, `/client/standard`; seed with source defects & gaps | `app/quality/{standard,estimates}.py`, `app/quality/reference/standard_params.json`, `scripts/make_khc_seed.mjs` | `test_standard.py`, `test_client_api.py`: findings, gaps, estimates and actions |
 | Data requests & notifications (B4 T15–T16): `data_requests`, `data_request_answers` (0016), `notifications` (0017), `/client/requests`, `/client/notifications`, `requests.remind` job, `seeds/khc/requests.json` | `app/quality/{requests,notifications}.py`, `app/api/v1/client.py`, `app/seed.py` | `test_requests.py`, `test_client_api.py` (DB tests run in CI) |
 | Workspace setup (B6 T20): `legal_entities` & `memberships` columns (0018), `GET`/`PUT /client/setup`, `seeds/khc/setup.json` | `app/client/setup.py`, `app/platform/models.py`, `app/api/v1/client.py`, `app/seed.py` | `test_setup.py`, `test_client_api.py` (DB tests run in CI) |
+| Obligations & calendar (B6 T21): `obligations` (platform), `workspace_obligations`, `calendar_reminders` (0019), `/client/obligations`, `/client/calendar.ics`, `/client/reminders` | `app/modules/obligations.py`, `seeds/{regimes,khc}/obligations.json`, `app/api/v1/client.py`, `app/seed.py` | `test_obligations.py`, `test_saas.py`, `test_client_api.py` (DB tests run in CI) |
 | SaaS hardening: no client in shared reference, markets only from the workspace | `scripts/make_traces_data.mjs`, `app/api/v1/client.py` | `test_saas.py`: a second client gets only its own fees, issues and name |
 | Docs | AGENTS.md, README, build plan, SYSTEM_DESIGN, TRACES_CLIENT_API | |
 
-Local run on 30 Nov: 56 tests passed, 61 DB tests skipped (no local PostgreSQL; CI runs them). Ruff clean. The Angular build and tests could not run here (Node 22.14; Angular needs 22.22.3 or later); TypeScript type-check passed, CI runs the rest.
+Local run on 30 Nov: 58 tests passed, 62 DB tests skipped (no local PostgreSQL; CI runs them). Ruff clean. The Angular build and tests could not run here (Node 22.14; Angular needs 22.22.3 or later); TypeScript type-check passed, CI runs the rest.
 
 ## What you need to do
 

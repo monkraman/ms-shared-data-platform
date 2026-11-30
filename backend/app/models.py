@@ -11,6 +11,7 @@ from app.core.db import Base
 from app.core.jobs import Job
 from app.ingestion.models import DataSource, ImportBatch
 from app.modules.models import ActionItem
+from app.modules.obligations import CalendarReminder, Obligation, WorkspaceObligation
 from app.modules.registry import FxRate, RegimeRateSet, RegimeRow
 from app.platform.models import LegalEntity, Membership, RefreshToken, Tenant, User
 from app.quality.models import GapRule, GapState
@@ -19,9 +20,12 @@ from app.quality.requests import DataRequest, DataRequestAnswer
 
 __all__ = [
     "ActionItem",
+    "CalendarReminder",
     "DataRequest",
     "DataRequestAnswer",
     "Notification",
+    "Obligation",
+    "WorkspaceObligation",
     "FxRate",
     "RegimeRateSet",
     "RegimeRow",

@@ -21,6 +21,7 @@ from enum import Enum
 from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Body, Depends
+from fastapi.responses import Response
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -38,6 +39,7 @@ from app.core.auth import CurrentPrincipal, Principal, TenantDB, require_permiss
 from app.core.errors import ProblemError, invalid_field
 from app.core.permissions import Perm
 from app.modules import fees, registry
+from app.modules import obligations as ob_mod
 from app.modules.ratings import SOURCES as RATING_SOURCES
 from app.modules.ratings import prepare
 from app.platform.repository import current_tenant
@@ -765,6 +767,89 @@ async def put_workspace_setup(
     if tenant is None:
         raise ProblemError(404, "Workspace not found")
     return await client_setup.update_setup(db, principal, tenant, body)
+
+
+# ── Obligations and calendar (B6 T21) ───────────────────────────────────────
+ComplianceReader = Annotated[Principal, Depends(require_permission(Perm.COMPLIANCE_READ))]
+
+
+class ReminderBody(BaseModel):
+    date: date
+    title: str = Field(min_length=1, max_length=255)
+    note: str = Field(default="", max_length=1000)
+
+
+@router.get(
+    "/obligations",
+    summary="List workspace obligations and personal reminders",
+    description="Returns scheduled compliance obligations (with last year's filing) and personal calendar reminders.",
+)
+async def get_obligations(principal: ComplianceReader, db: TenantDB) -> dict[str, Any]:
+    return await ob_mod.list_obligations(db)
+
+
+@router.get(
+    "/calendar.ics",
+    summary="Download obligations and reminders as an iCalendar (.ics) file",
+    response_class=Response,
+)
+async def get_calendar_ics(principal: ComplianceReader, db: TenantDB) -> Response:
+    tenant = await current_tenant(db)
+    data = await ob_mod.list_obligations(db)
+    ics = ob_mod.build_ics(
+        data["obligations"], data["reminders"], cal_name=f"{tenant.name if tenant else 'Compliance Hub'} · Deadlines"
+    )
+    return Response(
+        content=ics,
+        media_type="text/calendar; charset=utf-8",
+        headers={"Content-Disposition": 'attachment; filename="compliance-obligations.ics"'},
+    )
+
+
+@router.post(
+    "/reminders",
+    status_code=201,
+    summary="Add a personal calendar reminder",
+)
+async def create_reminder(body: ReminderBody, principal: Reader, db: TenantDB) -> dict[str, Any]:
+    row = ob_mod.CalendarReminder(
+        tenant_id=principal.tenant_id,
+        user_id=principal.user_id,
+        date=body.date,
+        title=body.title.strip(),
+        note=body.note.strip(),
+    )
+    db.add(row)
+    await db.flush()
+    await record_audit(
+        db,
+        principal,
+        action="reminder.created",
+        entity_type="calendar_reminder",
+        entity_id=row.id,
+        after={"date": body.date.isoformat(), "title": row.title},
+    )
+    return ob_mod.serialize_reminder(row)
+
+
+@router.delete(
+    "/reminders/{reminder_id}",
+    status_code=204,
+    summary="Delete a personal calendar reminder",
+)
+async def delete_reminder(reminder_id: uuid.UUID, principal: Reader, db: TenantDB) -> None:
+    row = await db.scalar(select(ob_mod.CalendarReminder).where(ob_mod.CalendarReminder.id == reminder_id))
+    if row is None:
+        raise ProblemError(404, "Reminder not found")
+    await db.delete(row)
+    await record_audit(
+        db,
+        principal,
+        action="reminder.deleted",
+        entity_type="calendar_reminder",
+        entity_id=reminder_id,
+        before={"date": row.date.isoformat(), "title": row.title},
+    )
 
 
 # ── One call per screen ─────────────────────────────────────────────────────

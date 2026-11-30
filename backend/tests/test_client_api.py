@@ -291,3 +291,25 @@ def test_setup_endpoints_and_admin_guard(db_client: TestClient, ws: dict[str, uu
         headers=org_h,
     )
     assert ok.status_code == 200 and ok.json()["entities"]["UK"]["reg"] == "100482"
+
+
+def test_obligations_calendar_and_reminders_isolation(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    viewer_h = _auth(ws["viewer"], ws["a"])
+    other_h = _auth(ws["other"], ws["b"])
+
+    obs = db_client.get("/api/v1/client/obligations", headers=viewer_h)
+    assert obs.status_code == 200 and "obligations" in obs.json()
+
+    rem = db_client.post(
+        "/api/v1/client/reminders",
+        json={"date": "2026-12-01", "title": "Board sign-off", "note": "Bring UK fee"},
+        headers=viewer_h,
+    )
+    assert rem.status_code == 201
+    rid = rem.json()["id"]
+
+    ics = db_client.get("/api/v1/client/calendar.ics", headers=viewer_h)
+    assert ics.status_code == 200 and "Board sign-off" in ics.text
+    assert db_client.get("/api/v1/client/obligations", headers=other_h).json()["reminders"] == []
+    assert db_client.delete(f"/api/v1/client/reminders/{rid}", headers=other_h).status_code == 404
+    assert db_client.delete(f"/api/v1/client/reminders/{rid}", headers=viewer_h).status_code == 204

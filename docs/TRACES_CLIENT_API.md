@@ -31,6 +31,9 @@ whose token carries the workspace (`POST /api/v1/auth/sign-in`, then `switch-ten
 | `GET /api/v1/client/notifications` | List reminders and notifications for the signed-in user |
 | `POST /api/v1/client/notifications/{notification_id}/read` | Mark a notification as read |
 | `GET`/`PUT /api/v1/client/setup` | Workspace setup (company, markets, legal entities, team metadata) from real tables (`settings.manage` to save; admin roles require `admins.manage`) |
+| `GET /api/v1/client/obligations` | Workspace obligations (with last year's filing) and personal calendar reminders |
+| `GET /api/v1/client/calendar.ics` | iCalendar (`.ics`) feed of workspace obligations and personal reminders |
+| `POST /api/v1/client/reminders`, `DELETE /reminders/{id}` | Add or delete a personal calendar reminder |
 | `GET /api/v1/client/standard` | The validation standard: every V code, and the parameters of those the backend runs |
 | `GET /api/v1/client/access` | The user's type (Super admin, Admin, Manager, Viewer) and each power by its `access.js` key |
 

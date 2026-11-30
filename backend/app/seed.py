@@ -19,6 +19,7 @@ import json
 import os
 import secrets
 import sys
+from datetime import date
 from pathlib import Path
 
 from sqlalchemy import select
@@ -31,6 +32,7 @@ from app.core.audit import record_audit
 from app.core.config import get_settings
 from app.core.db import dispose_engine
 from app.core.tenancy import tenant_session
+from app.modules import obligations as ob_mod
 from app.modules import registry
 from app.platform import repository as repo
 from app.platform.models import LegalEntity, TenantRole, TenantStatus
@@ -161,6 +163,43 @@ async def load_setup(name: str) -> dict[str, int]:
     return {"setup_entities": len(fixture.get("entities") or {})}
 
 
+async def load_obligations(name: str) -> dict[str, int]:
+    """Load platform obligations (list) or workspace obligations (dict with tenant)."""
+    raw = json.loads((SEEDS_DIR / name / "obligations.json").read_text(encoding="utf-8"))
+    if isinstance(raw, list):
+        async with tenant_session(None, platform_access=True) as session:
+            n = await ob_mod.store_platform(session, raw)
+        return {"obligations": n}
+    async with tenant_session(None, platform_access=True) as session:
+        tenant = await repo.get_tenant_by_slug(session, raw["tenant"])
+        if tenant is None:
+            raise SystemExit(f"Workspace {raw['tenant']!r} does not exist; run `python -m app.seed demo` first.")
+        tenant_id = tenant.id
+    async with tenant_session(tenant_id) as session:
+        for item in raw["obligations"]:
+            due = date.fromisoformat(item["date"])
+            row = await session.scalar(
+                select(ob_mod.WorkspaceObligation).where(
+                    ob_mod.WorkspaceObligation.obligation_id == item["id"],
+                    ob_mod.WorkspaceObligation.due_date == due,
+                )
+            )
+            if row is None:
+                row = ob_mod.WorkspaceObligation(
+                    tenant_id=tenant_id,
+                    obligation_id=item["id"],
+                    due_date=due,
+                )
+                session.add(row)
+            row.owner = item.get("owner", "")
+            row.status = item.get("status", "Scheduled")
+            row.tone = item.get("tone", "grey")
+            row.pct = int(item.get("pct", 0))
+            row.title_override = item.get("title_override")
+            row.last_filed = item.get("last")
+    return {"workspace_obligations": len(raw["obligations"])}
+
+
 async def load_regimes(name: str) -> dict[str, int]:
     """The regime registry (platform data): regimes, dated rate sets, FX rates. Safe to run again."""
     fixture = json.loads((SEEDS_DIR / name / "regimes.json").read_text(encoding="utf-8"))
@@ -246,6 +285,8 @@ def main() -> None:
                 counts |= await load_requests(args.name)
             if (folder / "setup.json").exists():
                 counts |= await load_setup(args.name)
+            if (folder / "obligations.json").exists():
+                counts |= await load_obligations(args.name)
             return counts
         finally:
             await dispose_engine()

@@ -29,7 +29,7 @@ cd ../frontend && npm run api:generate         # after any route change; commit 
 Never run tests against the Neon database in `backend/.env`. The Traces frontend checkout must be at
 `EPR-PPWR-KHC-frontend-main/` (git-ignored) with `npm ci` run in it for the `scripts/make_*.mjs` generators.
 
-Next migration number: **0019**, `down_revision = "0018_setup_tables"`.
+Next migration number: **0020**, `down_revision = "0019_obligations"`.
 
 Mark a task done here (✅ and the PR) in the same pull request.
 
@@ -171,7 +171,7 @@ Read: `screens/Setup.jsx`, `data/setupDefaults.js`, `screens/ComplianceModule.js
 - `GET`/`PUT /client/setup` (`settings.manage`; admin roles only with `admins.manage`). Seed Kraft Heinz from
   `setupDefaults`.
 
-### T21. Obligations and calendar
+### T21. Obligations and calendar ✅ (`traces/t21-obligations`)
 - Table `obligations` per regime (platform: what is filed, to whom, deadline rule) and
   `workspace_obligations` (tenant: due dates for this client, owner, status). Personal reminders in
   `calendar_reminders`.

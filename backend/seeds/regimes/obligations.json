@@ -1,0 +1,20 @@
+[
+  { "id": "O1", "regime": "DK", "kind": "filing", "title": "Q3 quantity report to the PRO", "to_whom": "VANA PRO", "deadline_rule": "15 Nov", "to": "/compliance/dk", "needs": [] },
+  { "id": "O2", "regime": "DK", "kind": "filing", "title": "Danish producer register number due", "to_whom": "DPA", "deadline_rule": "20 Nov", "to": "/setup", "needs": ["G14"] },
+  { "id": "O3", "regime": "PPWR", "kind": "filing", "title": "Primary packaging DoC and technical file", "to_whom": "EU DoC", "deadline_rule": "30 Nov", "to": "/compliance/ppwr", "needs": ["G10", "G11"] },
+  { "id": "O4", "regime": "ALL", "kind": "data", "title": "Vendor forms close", "to_whom": "Vendors", "deadline_rule": "1 Dec", "to": "/data/vendors", "needs": ["G10", "G11", "G12"] },
+  { "id": "O5", "regime": "PPWR", "kind": "filing", "title": "DoC issued in Danish and English", "to_whom": "EU DoC", "deadline_rule": "15 Dec", "to": "/compliance/doc", "needs": ["G13"] },
+  { "id": "O6", "regime": "UK", "kind": "rule", "title": "RAM 2027 methodology in force", "to_whom": "Defra", "deadline_rule": "1 Jan 2027", "to": "/horizon", "needs": [] },
+  { "id": "O7", "regime": "DK", "kind": "filing", "title": "Q4 quantity report to the PRO", "to_whom": "VANA PRO", "deadline_rule": "15 Jan", "to": "/compliance/dk", "needs": ["G14", "G10"] },
+  { "id": "O8", "regime": "ALL", "kind": "data", "title": "Lock the 2026-H2 dataset", "to_whom": "Internal", "deadline_rule": "15 Feb", "to": "/validation/lock", "needs": ["F2"] },
+  { "id": "O9", "regime": "DK", "kind": "filing", "title": "Annual report to the producer register (DPA)", "to_whom": "DPA", "deadline_rule": "31 Mar", "to": "/compliance/dk", "needs": [] },
+  { "id": "O10", "regime": "UK", "kind": "filing", "title": "2026-H2 packaging data to RPD", "to_whom": "Defra RPD", "deadline_rule": "1 Apr", "to": "/compliance/uk", "needs": ["F2", "G01", "G03", "G04"] },
+  { "id": "O11", "regime": "DK", "kind": "filing", "title": "Q1 2027 quantity report to the PRO", "to_whom": "VANA PRO", "deadline_rule": "15 Apr", "to": "/compliance/dk", "needs": [] },
+  { "id": "O12", "regime": "UK", "kind": "review", "title": "RAM assessment refreshed for 2027 packaging", "to_whom": "Internal", "deadline_rule": "31 May", "to": "/compliance/uk/ram", "needs": [] },
+  { "id": "O13", "regime": "PPWR", "kind": "review", "title": "DoC renewal check", "to_whom": "Internal", "deadline_rule": "30 Jun", "to": "/compliance/doc", "needs": [] },
+  { "id": "O14", "regime": "DK", "kind": "filing", "title": "Q2 2027 quantity report to the PRO", "to_whom": "VANA PRO", "deadline_rule": "15 Jul", "to": "/compliance/dk", "needs": [] },
+  { "id": "O15", "regime": "PPWR", "kind": "review", "title": "Annual review of DoCs and technical files", "to_whom": "Internal", "deadline_rule": "12 Aug", "to": "/compliance/library", "needs": [] },
+  { "id": "O16", "regime": "ALL", "kind": "data", "title": "Lock the 2027-H1 dataset", "to_whom": "Internal", "deadline_rule": "15 Sep", "to": "/validation/lock", "needs": [] },
+  { "id": "O17", "regime": "UK", "kind": "filing", "title": "2027-H1 packaging data to RPD", "to_whom": "Defra RPD", "deadline_rule": "1 Oct", "to": "/compliance/uk", "needs": [] },
+  { "id": "O18", "regime": "DK", "kind": "filing", "title": "Q3 2027 quantity report to the PRO", "to_whom": "VANA PRO", "deadline_rule": "15 Oct", "to": "/compliance/dk", "needs": [] }
+]
