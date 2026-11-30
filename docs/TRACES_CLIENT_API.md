@@ -38,6 +38,7 @@ whose token carries the workspace (`POST /api/v1/auth/sign-in`, then `switch-ten
 | `GET /api/v1/client/files/{file_id}` | Get file metadata and signed S3/MinIO download URL |
 | `GET /api/v1/client/evidence` | List evidence and stored files in the workspace |
 | `GET /api/v1/client/dataset`, `POST /dataset/lock`, `/unlock` | Dataset lock status and frozen versions (`dataset.approve`) |
+| `GET /api/v1/client/reports`, `GET /reports/uk-rpd` | List exported reports; generate & download Defra UK RPD CSV from locked dataset (`reports.download`) |
 | `GET /api/v1/client/standard` | The validation standard: every V code, and the parameters of those the backend runs |
 | `GET /api/v1/client/access` | The user's type (Super admin, Admin, Manager, Viewer) and each power by its `access.js` key |
 

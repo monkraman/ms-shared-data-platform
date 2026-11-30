@@ -360,3 +360,16 @@ def test_dataset_lock_unlock_and_permissions(db_client: TestClient, ws: dict[str
 
     unlocked = db_client.post("/api/v1/client/dataset/unlock", headers=admin_h)
     assert unlocked.status_code == 200 and unlocked.json()["locked"] is False
+
+
+def test_uk_rpd_requires_lock_and_stores_export(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    analyst_h = _auth(ws["analyst"], ws["a"])
+    admin_h = _auth(ws["admin"], ws["a"])
+
+    # Requires locked dataset first
+    assert db_client.get("/api/v1/client/reports/uk-rpd", headers=analyst_h).status_code == 409
+    assert db_client.post("/api/v1/client/dataset/lock", json={"period": "2026-H2"}, headers=admin_h).status_code == 201
+    # Empty workspace -> 0 rows -> ok CSV stored in /client/reports
+    r = db_client.get("/api/v1/client/reports/uk-rpd", headers=analyst_h)
+    assert r.status_code == 200 and r.text.startswith("organisation_id,")
+    assert len(db_client.get("/api/v1/client/reports", headers=analyst_h).json()) >= 1

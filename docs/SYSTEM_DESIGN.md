@@ -415,6 +415,7 @@ Platform-wide today: the gap rule library, EPR rates, the field catalogue and wo
 
 | Date | Change |
 | --- | --- |
+| 30 Nov 2026 | UK RPD export (T23, B6): ported `rpdRules.js` to `app/modules/reports/uk_rpd.py`, added `GET /client/reports/uk-rpd` and `GET /client/reports` (from locked dataset, stored in `files`), with Node parity test (`tests/test_uk_rpd.py`). |
 | 30 Nov 2026 | Dataset lock and versions (T22, B6): added `dataset_versions` (migration 0021, tenant RLS), `GET /client/dataset`, `POST /client/dataset/lock` and `/unlock` (`dataset.approve`). |
 | 30 Nov 2026 | File storage (T25, B7): added `files` (migration 0020, tenant RLS), S3/MinIO SigV4 presigned URLs and upload in `app/core/storage.py`, `POST`/`GET /client/files` and `GET /client/evidence`. |
 | 30 Nov 2026 | Obligations and calendar (T21, B6): added `obligations` (platform), `workspace_obligations` and `calendar_reminders` (migration 0019, tenant RLS), `GET /client/obligations`, `GET /client/calendar.ics`, `POST`/`DELETE /client/reminders`, and seeds (`seeds/{regimes,khc}/obligations.json`). |

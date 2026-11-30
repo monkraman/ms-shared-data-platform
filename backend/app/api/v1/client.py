@@ -44,6 +44,7 @@ from app.modules import fees, registry
 from app.modules import obligations as ob_mod
 from app.modules.ratings import SOURCES as RATING_SOURCES
 from app.modules.ratings import prepare
+from app.modules.reports import uk_rpd
 from app.platform.repository import current_tenant
 from app.quality import notifications as notifs
 from app.quality import requests as reqs
@@ -994,6 +995,82 @@ async def unlock_client_dataset(principal: DatasetApprover, db: TenantDB) -> dic
         after={"version": row.version, "locked": False},
     )
     return ds_mod.serialize_dataset(row)
+
+
+# ── Reports: UK RPD & exports (B6 T23) ──────────────────────────────────────
+ReportDownloader = Annotated[Principal, Depends(require_permission(Perm.REPORTS_DOWNLOAD))]
+
+
+@router.get(
+    "/reports",
+    summary="List exported reports",
+)
+async def list_client_reports(principal: ReportDownloader, db: TenantDB) -> list[dict[str, Any]]:
+    return [serialize_file(r, include_url=True) for r in await list_evidence(db, category="report")]
+
+
+@router.get(
+    "/reports/uk-rpd",
+    summary="Generate and download the UK EPR RPD CSV from the locked dataset",
+    description="Builds the Defra RPD CSV from the active locked dataset version (`reports.download`). "
+    "Refuses with 422 and the Defra error list if any check fails; otherwise stores the export in `files`.",
+    response_class=Response,
+)
+async def download_uk_rpd(
+    principal: ReportDownloader,
+    db: TenantDB,
+    period: str = "2026-H2",
+    share: float = 0.5,
+) -> Response:
+    locked = await ds_mod.active_locked_dataset(db)
+    if locked is None:
+        raise ProblemError(409, "Dataset not locked", "Lock the dataset before exporting the UK RPD file.")
+    tenant = await current_tenant(db)
+    uk_ent = next((e for e in (tenant.legal_entities if tenant else []) if e.country == "UK"), None)
+    org_id = uk_ent.registration_number if uk_ent else ""
+    size_code = uk_rpd.SIZE_CODE.get(uk_ent.company_size if uk_ent else "Large", "L")
+    snap = locked.snapshot
+    comp_by_id = {c["id"]: c for s in snap.get("catalogue", {}).get("skus", []) for c in s.get("components", [])}
+    lines = (snap.get("fees") or {}).get("lines", [])
+    inputs = uk_rpd.rpd_inputs_from_lines(
+        lines, org_id=org_id, size=size_code, period=period, share=share, comp_by_id=comp_by_id
+    )
+    rpd_out = uk_rpd.rpd_file(inputs)
+    if not rpd_out["ok"]:
+        raise ProblemError(
+            422,
+            "RPD validation failed",
+            f"{len(rpd_out['errors'])} Defra check(s) failed: {rpd_out['errors'][0]['column']}: "
+            f"{rpd_out['errors'][0]['message']}",
+        )
+    csv_text = uk_rpd.to_csv(rpd_out)
+    stored = await save_file(
+        db,
+        principal.tenant_id,
+        principal.user_id,
+        name=f"uk-rpd-{period}-v{locked.version}.csv",
+        content_type="text/csv",
+        data=csv_text.encode("utf-8"),
+        category="report",
+        linked_type="uk_rpd",
+        linked_id=period,
+    )
+    await record_audit(
+        db,
+        principal,
+        action="report.uk_rpd_exported",
+        entity_type="file",
+        entity_id=stored.id,
+        after={"period": period, "dataset_version": locked.version, "rows": len(rpd_out["rows"])},
+    )
+    return Response(
+        content=csv_text,
+        media_type="text/csv; charset=utf-8",
+        headers={
+            "Content-Disposition": f'attachment; filename="{stored.name}"',
+            "X-File-Id": str(stored.id),
+        },
+    )
 
 
 # ── One call per screen ─────────────────────────────────────────────────────

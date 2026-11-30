@@ -9313,6 +9313,127 @@
         ]
       }
     },
+    "/api/v1/client/reports": {
+      "get": {
+        "operationId": "list_client_reports_api_v1_client_reports_get",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "title": "Response List Client Reports Api V1 Client Reports Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List exported reports",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/reports/uk-rpd": {
+      "get": {
+        "description": "Builds the Defra RPD CSV from the active locked dataset version (`reports.download`). Refuses with 422 and the Defra error list if any check fails; otherwise stores the export in `files`.",
+        "operationId": "download_uk_rpd_api_v1_client_reports_uk_rpd_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "period",
+            "required": false,
+            "schema": {
+              "default": "2026-H2",
+              "title": "Period",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "share",
+            "required": false,
+            "schema": {
+              "default": 0.5,
+              "title": "Share",
+              "type": "number"
+            }
+          },
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Generate and download the UK EPR RPD CSV from the locked dataset",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
     "/api/v1/client/requests": {
       "get": {
         "description": "Every vendor or department data request with its items, status and answers.",
