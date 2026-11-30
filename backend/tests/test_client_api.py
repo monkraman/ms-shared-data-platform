@@ -215,3 +215,29 @@ def test_issue_actions_permissions(db_client: TestClient, ws: dict[str, uuid.UUI
         assert r.status_code == 403, (path, r.status_code)
     r = db_client.post("/api/v1/client/issues/A1|weight_g/value", json={"value": "25"}, headers=viewer_h)
     assert r.status_code == 403
+
+
+def test_requests_lifecycle_and_isolation(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    viewer_h = _auth(ws["viewer"], ws["a"])
+    analyst_h = _auth(ws["analyst"], ws["a"])
+    other_h = _auth(ws["other"], ws["b"])
+
+    payload = {
+        "target_type": "vendor",
+        "target": "V-FILM",
+        "kind": "missing_data",
+        "items": [{"key": "A1|material_split", "rid": "A1", "field": "material_split"}],
+    }
+    assert db_client.post("/api/v1/client/requests", json=payload, headers=viewer_h).status_code == 403
+    created = db_client.post("/api/v1/client/requests", json=payload, headers=analyst_h)
+    assert created.status_code == 201, created.text
+    rid = created.json()["id"]
+    assert created.json()["status"] == "sent"
+
+    assert any(r["id"] == rid for r in db_client.get("/api/v1/client/requests", headers=viewer_h).json())
+    assert db_client.get("/api/v1/client/requests", headers=other_h).json() == []
+    assert db_client.post(f"/api/v1/client/requests/{rid}/withdraw", headers=other_h).status_code == 404
+    assert db_client.post(f"/api/v1/client/requests/{rid}/withdraw", headers=viewer_h).status_code == 403
+
+    withdrawn = db_client.post(f"/api/v1/client/requests/{rid}/withdraw", headers=analyst_h)
+    assert withdrawn.status_code == 200 and withdrawn.json()["status"] == "withdrawn"

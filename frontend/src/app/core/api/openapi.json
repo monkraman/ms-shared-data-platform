@@ -856,6 +856,62 @@
         "title": "CountryOut",
         "type": "object"
       },
+      "CreateRequestBody": {
+        "properties": {
+          "due_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due Date"
+          },
+          "items": {
+            "description": "Issues/fields requested.",
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "kind": {
+            "default": "missing_data",
+            "enum": [
+              "collection",
+              "missing_data",
+              "confirmation"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "target": {
+            "description": "Partner code (V-*) or department name.",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Target",
+            "type": "string"
+          },
+          "target_type": {
+            "default": "vendor",
+            "enum": [
+              "vendor",
+              "department"
+            ],
+            "title": "Target Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "target"
+        ],
+        "title": "CreateRequestBody",
+        "type": "object"
+      },
       "DataHealth": {
         "properties": {
           "estimated": {
@@ -8400,6 +8456,189 @@
           }
         },
         "summary": "Regimes, their rates by period and FX",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/requests": {
+      "get": {
+        "description": "Every vendor or department data request with its items, status and answers.",
+        "operationId": "list_data_requests_api_v1_client_requests_get",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "title": "Response List Data Requests Api V1 Client Requests Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List data requests for the workspace",
+        "tags": [
+          "Traces client"
+        ]
+      },
+      "post": {
+        "description": "Creates a vendor or department data request (`requests.send`), audited.",
+        "operationId": "create_data_request_api_v1_client_requests_post",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRequestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Create Data Request Api V1 Client Requests Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create a data request",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/requests/{request_id}/withdraw": {
+      "post": {
+        "description": "Marks the request `withdrawn` (`requests.send`), audited.",
+        "operationId": "withdraw_data_request_api_v1_client_requests__request_id__withdraw_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Request Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Withdraw Data Request Api V1 Client Requests  Request Id  Withdraw Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Withdraw a data request",
         "tags": [
           "Traces client"
         ]

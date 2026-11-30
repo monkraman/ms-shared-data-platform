@@ -25,6 +25,9 @@ whose token carries the workspace (`POST /api/v1/auth/sign-in`, then `switch-ten
 | `POST /api/v1/client/issues/{key}/approve` | Approve an evidence-backed correction (`estimates.accept`); writes with `source: correction`, resolves `gap_states`, audited |
 | `POST /api/v1/client/issues/{key}/dismiss` | Dismiss an issue (`estimates.accept`); marks `dismissed` in `gap_states`, audited |
 | `POST /api/v1/client/issues/{key}/value` | Fix an issue with a typed value (`gaps.resolve`); validated by the standard first, writes with `source: manual`, audited |
+| `GET /api/v1/client/requests` | List vendor and department data requests (`gaps.read`) |
+| `POST /api/v1/client/requests` | Create a vendor or department data request (`requests.send`), audited |
+| `POST /api/v1/client/requests/{request_id}/withdraw` | Withdraw a data request (`requests.send`), audited |
 | `GET /api/v1/client/standard` | The validation standard: every V code, and the parameters of those the backend runs |
 | `GET /api/v1/client/access` | The user's type (Super admin, Admin, Manager, Viewer) and each power by its `access.js` key |
 

@@ -29,7 +29,7 @@ cd ../frontend && npm run api:generate         # after any route change; commit 
 Never run tests against the Neon database in `backend/.env`. The Traces frontend checkout must be at
 `EPR-PPWR-KHC-frontend-main/` (git-ignored) with `npm ci` run in it for the `scripts/make_*.mjs` generators.
 
-Next migration number: **0016**, `down_revision = "0015_regime_registry"`.
+Next migration number: **0017**, `down_revision = "0016_data_requests"`.
 
 Mark a task done here (✅ and the PR) in the same pull request.
 
@@ -120,7 +120,7 @@ Read in the frontend: `screens/DpVendorRequests.jsx`, `screens/DpSend.jsx`, `scr
 data"), `components/Notifications.jsx`, `data/dpRequests.js` (QUESTIONS, VENDOR_FORMS, CYCLE, REMIND_EVERY),
 `state/dpState.js` (`sent`, `responses`, `csent`, `cresp`, `asked`).
 
-### T15. Requests table and endpoints
+### T15. Requests table and endpoints ✅ (`traces/t15-requests`)
 - Table `data_requests` (tenant RLS): who it goes to (partner code or department), kind (collection, missing
   data, confirmation), the issues and data points asked, due date, status (sent, answered, withdrawn,
   overdue), sent by, timestamps. Answers in `data_request_answers` (field, value, file id later, answered by).

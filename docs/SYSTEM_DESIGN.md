@@ -149,7 +149,8 @@ erDiagram
 | `import_batches` | Tenant (RLS) | Every file or sync: columns, rows, mapping, status, result — the import history |
 | `data_sources` | Tenant (RLS) | Connected ERP/PLM, saved mapping, auto-approve, last sync |
 | `gap_rules` | Platform | The rule library (field, check, severity, modules, countries, estimate method) |
-| `gap_states` | Tenant (RLS) | What people decided about a gap (requested, resolved) |
+| `gap_states` | Tenant (RLS) | What people decided about a gap (requested, resolved, dismissed) |
+| `data_requests`, `data_request_answers` | Tenant (RLS) | Requests to a vendor or department for data, their status, and their answers (migration 0016) |
 | `action_items` | Tenant (RLS) | Recommendations turned into tasks |
 | `partners` | Tenant (RLS) | The client's suppliers (`supplier`, V-* codes) and own factories (`plant`), with free-form details |
 | `regimes`, `regime_rate_sets`, `fx_rates` | Platform | The regime registry: each regime's kind (how its fee is worked out), rating and charges; its rates per material and rating with the dates they apply and their status (published, illustrative, indicative); FX rates. Seeded by `python -m app.seed regimes` |
@@ -209,7 +210,6 @@ From [TRACES_TASKS.md](TRACES_TASKS.md); each gets tenant RLS unless it says pla
 
 | Task | Table | Holds |
 | --- | --- | --- |
-| T15 | `data_requests`, `data_request_answers` | Requests to a vendor or department for data, and their answers |
 | T16 | `notifications` | The bell: reminders, requests answered, values to review |
 | T17 | `access_links` | Links to a form without signing in (hashed token, purpose, expiry) |
 | T18–T19 | `memberships` (role `vendor`, `department`) | Vendor and department logins; RLS by vendor |
@@ -415,6 +415,7 @@ Platform-wide today: the gap rule library, EPR rates, the field catalogue and wo
 
 | Date | Change |
 | --- | --- |
+| 30 Nov 2026 | Data requests (T15, B4): added `data_requests` and `data_request_answers` (migration 0016, tenant RLS), `GET`/`POST /client/requests`, `POST /client/requests/{id}/withdraw`, `POST /client/issues/{key}/request` creating request rows, and KHC seed (`seeds/khc/requests.json`). |
 | 30 Nov 2026 | Platform EPR on the new fee engine (T13, B2 item 7): `app/modules/epr.py` and `GET /modules/epr/{regime}` now read the regime registry (`registry.py`) and `fees.calculate()`; added SB 54 to `seeds/regimes/regimes.json` and removed `app/modules/reference/regimes.json`. |
 | 30 Nov 2026 | Issue actions (T12, B3c): added `POST /client/issues/{key}/{accept,request,approve,dismiss,value}` in `app/api/v1/client.py`, backed by `gap_states`, record field updates with lineage, standard validation on `/value`, and `record_audit`. |
 | 30 Nov 2026 | Estimation rules (T11, B3b): added data-driven estimation methods E01–E15 in `app/quality/estimates.py` and `standard_params.json`, wired into `standard.issues()` so estimable gaps return `est` and `basis`. |

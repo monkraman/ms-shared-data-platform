@@ -15,9 +15,10 @@ someone else is refused with 409 instead of being overwritten.
 from __future__ import annotations
 
 import json
+import uuid
 from datetime import date, datetime
 from enum import Enum
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Body, Depends
 from pydantic import BaseModel, Field
@@ -39,6 +40,7 @@ from app.modules import fees, registry
 from app.modules.ratings import SOURCES as RATING_SOURCES
 from app.modules.ratings import prepare
 from app.platform.repository import current_tenant
+from app.quality import requests as reqs
 from app.quality import standard
 from app.quality.models import GapState
 
@@ -508,7 +510,20 @@ async def request_issue_data(
     found = standard.find_record(products, rid)
     if found is None:
         raise ProblemError(404, "Record not found", f"No record {rid} in this workspace.")
-    _, product, _ = found
+    on, product, target = found
+    supplier = catalog.value(target.fields, "supplier_id") if on == "component" else ""
+    target_type = "vendor" if supplier else "department"
+    target_name = supplier or "Compliance"
+    comp_name = catalog.value(target.fields, "component_name") if on == "component" else ""
+    req = await reqs.create_request(
+        db,
+        principal.tenant_id,
+        target_type=target_type,
+        target=target_name,
+        kind="missing_data",
+        items=[{"key": key, "rid": rid, "sku": product.sku, "comp": comp_name, "field": field}],
+        sent_by=principal.user_id,
+    )
     await _upsert_gap_state(db, principal, key, "requested", body.note if body else None)
     await record_audit(
         db,
@@ -516,7 +531,7 @@ async def request_issue_data(
         action="issue.requested",
         entity_type="product",
         entity_id=product.id,
-        after={"key": key, "field": field, "note": body.note if body else None},
+        after={"key": key, "field": field, "request_id": str(req.id), "note": body.note if body else None},
     )
     return IssueActionOut(key=key, status="requested")
 
@@ -619,6 +634,77 @@ async def set_issue_value(
         after={"rid": rid, "field": field, "value": str(body.value)},
     )
     return IssueActionOut(key=key, status="resolved", value=body.value)
+
+
+# ── Data requests (B4: vendor & department requests, answers) ───────────────
+class CreateRequestBody(BaseModel):
+    target_type: Literal["vendor", "department"] = "vendor"
+    target: str = Field(min_length=1, max_length=64, description="Partner code (V-*) or department name.")
+    kind: Literal["collection", "missing_data", "confirmation"] = "missing_data"
+    items: list[dict[str, Any]] = Field(default_factory=list, description="Issues/fields requested.")
+    due_date: date | None = None
+
+
+@router.get(
+    "/requests",
+    summary="List data requests for the workspace",
+    description="Every vendor or department data request with its items, status and answers.",
+)
+async def list_data_requests(principal: IssueReader, db: TenantDB) -> list[dict[str, Any]]:
+    return [reqs.serialize(r) for r in await reqs.list_requests(db)]
+
+
+@router.post(
+    "/requests",
+    status_code=201,
+    summary="Create a data request",
+    description="Creates a vendor or department data request (`requests.send`), audited.",
+)
+async def create_data_request(body: CreateRequestBody, principal: RequestSender, db: TenantDB) -> dict[str, Any]:
+    row = await reqs.create_request(
+        db,
+        principal.tenant_id,
+        target_type=body.target_type,
+        target=body.target,
+        kind=body.kind,
+        items=body.items,
+        due_date=body.due_date,
+        sent_by=principal.user_id,
+    )
+    await record_audit(
+        db,
+        principal,
+        action="request.sent",
+        entity_type="data_request",
+        entity_id=row.id,
+        after={"target_type": body.target_type, "target": body.target, "kind": body.kind, "items": len(body.items)},
+    )
+    return reqs.serialize(row)
+
+
+@router.post(
+    "/requests/{request_id}/withdraw",
+    summary="Withdraw a data request",
+    description="Marks the request `withdrawn` (`requests.send`), audited.",
+)
+async def withdraw_data_request(request_id: uuid.UUID, principal: RequestSender, db: TenantDB) -> dict[str, Any]:
+    row = await db.scalar(select(reqs.DataRequest).where(reqs.DataRequest.id == request_id))
+    if row is None:
+        raise ProblemError(404, "Request not found", f"No request {request_id} in this workspace.")
+    before_status = row.status
+    row.status = "withdrawn"
+    await db.flush()
+    await db.refresh(row, ["answers"])
+    await record_audit(
+        db,
+        principal,
+        action="request.withdrawn",
+        entity_type="data_request",
+        entity_id=row.id,
+        before={"status": before_status},
+        after={"status": "withdrawn"},
+    )
+    return reqs.serialize(row)
 
 
 # ── One call per screen ─────────────────────────────────────────────────────

@@ -35,6 +35,7 @@ from app.modules import registry
 from app.platform import repository as repo
 from app.platform.models import LegalEntity, TenantRole, TenantStatus
 from app.platform.passwords import hash_password
+from app.quality.requests import DataRequest, create_request
 
 SEEDS_DIR = Path(__file__).resolve().parent.parent / "seeds"
 
@@ -88,6 +89,37 @@ async def load_records(name: str) -> dict[str, int]:
         for area, data in fixture["records"].items():
             await client_records.save(session, None, tenant_id, area, data, actor_email="seed-cli")
     return {"records": len(fixture["records"])}
+
+
+async def load_requests(name: str) -> dict[str, int]:
+    """Seed data requests for a workspace (idempotent by target_type, target, kind)."""
+    fixture = json.loads((SEEDS_DIR / name / "requests.json").read_text(encoding="utf-8"))
+    async with tenant_session(None, platform_access=True) as session:
+        tenant = await repo.get_tenant_by_slug(session, fixture["tenant"])
+        if tenant is None:
+            raise SystemExit(f"Workspace {fixture['tenant']!r} does not exist; run `python -m app.seed demo` first.")
+        tenant_id = tenant.id
+    async with tenant_session(tenant_id) as session:
+        for item in fixture["requests"]:
+            row = await session.scalar(
+                select(DataRequest).where(
+                    DataRequest.target_type == item["target_type"],
+                    DataRequest.target == item["target"],
+                    DataRequest.kind == item["kind"],
+                )
+            )
+            if row is None:
+                await create_request(
+                    session,
+                    tenant_id,
+                    target_type=item["target_type"],
+                    target=item["target"],
+                    kind=item["kind"],
+                    items=item["items"],
+                )
+            else:
+                row.items = item["items"]
+    return {"requests": len(fixture["requests"])}
 
 
 async def load_regimes(name: str) -> dict[str, int]:
@@ -171,6 +203,8 @@ def main() -> None:
                 counts |= await load_catalogue(args.name)
             if (folder / "records.json").exists():
                 counts |= await load_records(args.name)
+            if (folder / "requests.json").exists():
+                counts |= await load_requests(args.name)
             return counts
         finally:
             await dispose_engine()
