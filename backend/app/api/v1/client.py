@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import json
 import uuid
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 from enum import Enum
 from typing import Annotated, Any, Literal
 
@@ -40,6 +40,7 @@ from app.modules import fees, registry
 from app.modules.ratings import SOURCES as RATING_SOURCES
 from app.modules.ratings import prepare
 from app.platform.repository import current_tenant
+from app.quality import notifications as notifs
 from app.quality import requests as reqs
 from app.quality import standard
 from app.quality.models import GapState
@@ -705,6 +706,31 @@ async def withdraw_data_request(request_id: uuid.UUID, principal: RequestSender,
         after={"status": "withdrawn"},
     )
     return reqs.serialize(row)
+
+
+# ── Notifications (B4: reminders, overdue alerts) ───────────────────────────
+@router.get(
+    "/notifications",
+    summary="List notifications for the current user",
+    description="Reminders, overdue request alerts and updates for the signed-in user in this workspace.",
+)
+async def list_user_notifications(principal: Reader, db: TenantDB) -> list[dict[str, Any]]:
+    return [notifs.serialize(n) for n in await notifs.list_notifications(db, principal.user_id)]
+
+
+@router.post(
+    "/notifications/{notification_id}/read",
+    summary="Mark a notification as read",
+    description="Sets `read_at` on the notification if it belongs to this workspace.",
+)
+async def mark_notification_read(notification_id: uuid.UUID, principal: Reader, db: TenantDB) -> dict[str, Any]:
+    row = await db.scalar(select(notifs.Notification).where(notifs.Notification.id == notification_id))
+    if row is None:
+        raise ProblemError(404, "Notification not found", f"No notification {notification_id}.")
+    if row.read_at is None:
+        row.read_at = datetime.now(UTC)
+        await db.flush()
+    return notifs.serialize(row)
 
 
 # ── One call per screen ─────────────────────────────────────────────────────

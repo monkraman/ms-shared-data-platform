@@ -241,3 +241,25 @@ def test_requests_lifecycle_and_isolation(db_client: TestClient, ws: dict[str, u
 
     withdrawn = db_client.post(f"/api/v1/client/requests/{rid}/withdraw", headers=analyst_h)
     assert withdrawn.status_code == 200 and withdrawn.json()["status"] == "withdrawn"
+
+
+def test_notifications_and_read_isolation(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    from app.quality.notifications import Notification
+
+    async def seed_note() -> uuid.UUID:
+        async with tenant_session(ws["a"]) as db:
+            n = Notification(tenant_id=ws["a"], user_id=ws["viewer"], kind="reminder", text="Check V-FILM")
+            db.add(n)
+            await db.flush()
+            return n.id
+
+    nid = db_client.portal.call(seed_note)
+    viewer_h = _auth(ws["viewer"], ws["a"])
+    other_h = _auth(ws["other"], ws["b"])
+
+    notes = db_client.get("/api/v1/client/notifications", headers=viewer_h).json()
+    assert any(n["id"] == str(nid) and n["read_at"] is None for n in notes)
+    assert db_client.get("/api/v1/client/notifications", headers=other_h).json() == []
+    assert db_client.post(f"/api/v1/client/notifications/{nid}/read", headers=other_h).status_code == 404
+    read = db_client.post(f"/api/v1/client/notifications/{nid}/read", headers=viewer_h)
+    assert read.status_code == 200 and read.json()["read_at"] is not None

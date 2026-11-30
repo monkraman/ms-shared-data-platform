@@ -29,7 +29,7 @@ cd ../frontend && npm run api:generate         # after any route change; commit 
 Never run tests against the Neon database in `backend/.env`. The Traces frontend checkout must be at
 `EPR-PPWR-KHC-frontend-main/` (git-ignored) with `npm ci` run in it for the `scripts/make_*.mjs` generators.
 
-Next migration number: **0017**, `down_revision = "0016_data_requests"`.
+Next migration number: **0018**, `down_revision = "0017_notifications"`.
 
 Mark a task done here (✅ and the PR) in the same pull request.
 
@@ -129,7 +129,7 @@ data"), `components/Notifications.jsx`, `data/dpRequests.js` (QUESTIONS, VENDOR_
 - Seed: Kraft Heinz's requests (`dpRequests.js` `vendorRequests`) into the table.
 - Done when: the vendor requests screen's list can be built from `GET /client/requests` alone.
 
-### T16. Reminders and notifications
+### T16. Reminders and notifications ✅ (`traces/t16-notifications`)
 - Table `notifications` (tenant RLS: user or role, kind, text, link, read at). `GET /client/notifications`,
   `POST /client/notifications/{id}/read`.
 - A daily job (`app/core/jobs.py`) marks overdue requests and adds a reminder every `REMIND_EVERY` days until
