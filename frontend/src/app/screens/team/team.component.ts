@@ -47,11 +47,11 @@ type TeamRole = MemberCreate['role'];
               </span>
             }
             @case ('role') {
-              @if (row.role === 'consultant' || row.id === me()) {
+              @if (row.role === 'consultant' || row.id === me() || !roles().includes(row.role)) {
                 {{ roleLabel(row.role) }}
               } @else {
                 <select [attr.aria-label]="'Role of ' + row.full_name" [ngModel]="row.role" (ngModelChange)="setRole(row, $event)">
-                  @for (r of roles; track r) { <option [value]="r">{{ roleLabel(r) }}</option> }
+                  @for (r of roles(); track r) { <option [value]="r">{{ roleLabel(r) }}</option> }
                 </select>
               }
             }
@@ -82,7 +82,7 @@ type TeamRole = MemberCreate['role'];
         </app-form-field>
         <app-form-field label="Role" for="m-role">
           <select id="m-role" [(ngModel)]="draft.role">
-            @for (r of roles; track r) { <option [value]="r">{{ roleLabel(r) }}</option> }
+            @for (r of roles(); track r) { <option [value]="r">{{ roleLabel(r) }}</option> }
           </select>
         </app-form-field>
         <app-form-field label="Temporary password" for="m-pw" [error]="err('password')">
@@ -142,7 +142,10 @@ export class TeamComponent {
 
   protected readonly list = load(() => this.api.team());
   protected readonly me = computed(() => this.session.me()?.user.id ?? '');
-  protected readonly roles: TeamRole[] = ['org_admin', 'analyst', 'viewer'];
+  // only an org admin gives or changes the admin roles (admins.manage)
+  protected readonly roles = computed<TeamRole[]>(() =>
+    this.session.can('admins.manage') ? ['org_admin', 'admin', 'analyst', 'viewer'] : ['analyst', 'viewer'],
+  );
   protected readonly initials = initialsOf;
   protected readonly columns: Column<Member>[] = [
     { key: 'name', label: 'Member' },

@@ -1,0 +1,3519 @@
+{
+ "tenant": "khc-europe",
+ "records": {
+  "workspace": {
+   "PERIOD": "2026-H2",
+   "DATASET_VERSION": "2026-H2 v1",
+   "entities": [
+    {
+     "market": "UK",
+     "name": "Kraft Heinz Foods UK Ltd",
+     "role": "Brand owner",
+     "size": "Large producer",
+     "test": "Turnover over £2m and over 50 t placed",
+     "reg": "RPD · 100482",
+     "regLabel": "UK RPD registration",
+     "scheme": "PackUK (scheme administrator)"
+    },
+    {
+     "market": "DK",
+     "name": "Kraft Heinz Denmark ApS",
+     "role": "Importer",
+     "size": "Obligated",
+     "test": "Over 8 t placed a year",
+     "reg": null,
+     "regLabel": "Danish producer register (DPA)",
+     "scheme": "PRO membership · VANA"
+    }
+   ],
+   "tenant": {
+    "id": "khc",
+    "name": "Kraft Heinz",
+    "shortName": "Heinz",
+    "product": "EPR & Packaging Compliance",
+    "logoText": [
+     "Kraft",
+     "Heinz"
+    ],
+    "dataRegion": "United Kingdom",
+    "retentionYears": 10,
+    "poweredBy": "Monk Spaces",
+    "brand": {
+     "navy": "#1B3C6D",
+     "red": "#E02725",
+     "blue": "#3E8EBF",
+     "pale": "#EEF2F9"
+    },
+    "markets": [
+     {
+      "id": "uk",
+      "label": "UK EPR",
+      "scheme": "Defra · RPD",
+      "enabled": true
+     },
+     {
+      "id": "dk",
+      "label": "Denmark EPR",
+      "scheme": "VANA · DPA",
+      "enabled": true
+     },
+     {
+      "id": "eu",
+      "label": "EU PPWR",
+      "scheme": "DoC and technical file",
+      "enabled": true
+     },
+     {
+      "id": "fr",
+      "label": "France EPR",
+      "scheme": "Citeo · Triman",
+      "enabled": false
+     },
+     {
+      "id": "de",
+      "label": "Germany VerpackG",
+      "scheme": "LUCID · ZSVR",
+      "enabled": false
+     },
+     {
+      "id": "es",
+      "label": "Spain EPR",
+      "scheme": "Ecoembes · producer registry",
+      "enabled": false
+     }
+    ],
+    "user": {
+     "name": "Anna Morgan",
+     "role": "Packaging compliance lead",
+     "initials": "AM"
+    },
+    "sync": {
+     "time": "14:10",
+     "sources": "Trace One Devex, Snowflake"
+    }
+   },
+   "people": [
+    {
+     "initials": "AM",
+     "name": "Anna Morgan",
+     "role": "Packaging compliance lead",
+     "tag": "Super admin"
+    },
+    {
+     "initials": "JP",
+     "name": "James Patel",
+     "role": "Finance controller",
+     "tag": "Admin"
+    },
+    {
+     "initials": "SR",
+     "name": "Sarah Reid",
+     "role": "UK supply chain director",
+     "tag": "Manager"
+    },
+    {
+     "initials": "ML",
+     "name": "Maria Lindqvist",
+     "role": "EU compliance manager",
+     "tag": "Admin"
+    },
+    {
+     "initials": "TH",
+     "name": "Tom Hughes",
+     "role": "Sustainability analyst",
+     "tag": "Viewer"
+    },
+    {
+     "initials": "ST",
+     "name": "Specialist team",
+     "role": "Data, filings, regulatory",
+     "tag": "Service"
+    }
+   ]
+  },
+  "setup": {
+   "setupDefaults": {
+    "company": "Kraft Heinz",
+    "markets": [
+     "UK",
+     "DK"
+    ],
+    "entities": {
+     "UK": {
+      "name": "Kraft Heinz Foods UK Ltd",
+      "role": "Brand owner",
+      "reg": "100482",
+      "size": "Large"
+     },
+     "DK": {
+      "name": "Kraft Heinz Denmark ApS",
+      "role": "Importer",
+      "reg": "",
+      "size": "Large"
+     }
+    },
+    "team": [
+     {
+      "id": "AM",
+      "name": "Anna Morgan",
+      "title": "Packaging compliance lead",
+      "email": "anna.morgan@kraftheinz.example",
+      "owns": "Workspace owner · reminders",
+      "access": "Super admin",
+      "dataOwner": [
+       "heinz"
+      ],
+      "countries": [
+       "UK",
+       "DK"
+      ],
+      "focus": "country"
+     },
+     {
+      "id": "JP",
+      "name": "James Patel",
+      "title": "Finance controller",
+      "email": "james.patel@kraftheinz.example",
+      "owns": "Fee approval · dataset lock",
+      "access": "Admin",
+      "countries": [
+       "UK",
+       "DK"
+      ],
+      "focus": "country"
+     },
+     {
+      "id": "SR",
+      "name": "Sarah Reid",
+      "title": "UK supply chain director",
+      "email": "sarah.reid@kraftheinz.example",
+      "owns": "Filings · RPD, DPA, PRO",
+      "access": "Manager",
+      "dataOwner": [
+       "sales"
+      ],
+      "countries": [
+       "UK"
+      ],
+      "focus": "country"
+     },
+     {
+      "id": "ML",
+      "name": "Maria Lindqvist",
+      "title": "EU compliance manager",
+      "email": "maria.lindqvist@kraftheinz.example",
+      "owns": "Danish DoC signatory",
+      "access": "Admin",
+      "countries": [
+       "DK"
+      ],
+      "focus": "country"
+     },
+     {
+      "id": "TH",
+      "name": "Tom Hughes",
+      "title": "Sustainability analyst",
+      "email": "tom.hughes@kraftheinz.example",
+      "owns": "Reports and dashboards",
+      "access": "Viewer",
+      "countries": [
+       "UK",
+       "DK"
+      ],
+      "focus": "material",
+      "covers": [
+       "Plastic"
+      ]
+     },
+     {
+      "id": "OG",
+      "name": "Oliver Grant",
+      "title": "Packaging technologist",
+      "email": "oliver.grant@kraftheinz.example",
+      "owns": "Component specs · vendor answers",
+      "access": "Manager",
+      "dataOwner": [
+       "pack",
+       "vendor"
+      ],
+      "countries": [
+       "UK",
+       "DK"
+      ],
+      "focus": "material",
+      "covers": [
+       "Plastic",
+       "Glass",
+       "Steel",
+       "Paper and card"
+      ]
+     },
+     {
+      "id": "SM",
+      "name": "Sofie Madsen",
+      "title": "Denmark compliance specialist",
+      "email": "sofie.madsen@kraftheinz.example",
+      "owns": "Denmark data · PRO report",
+      "access": "Manager",
+      "countries": [
+       "DK"
+      ],
+      "focus": "country"
+     },
+     {
+      "id": "RW",
+      "name": "Rachel Ward",
+      "title": "Head of sustainability",
+      "email": "rachel.ward@kraftheinz.example",
+      "owns": "Reports for leadership",
+      "access": "Viewer",
+      "countries": [
+       "UK",
+       "DK"
+      ],
+      "focus": "country"
+     }
+    ]
+   }
+  },
+  "issues": {
+   "gaps": [
+    {
+     "id": "G01",
+     "kind": "est",
+     "sku": "B",
+     "dp": "DP09",
+     "what": "Total pack weight",
+     "rule": "E1",
+     "inputs": "Bottle 38 g + cap 3.0 g + sleeve 1.4 g",
+     "value": "42.4 g",
+     "conf": "High",
+     "blocks": "UK RPD row · Denmark report"
+    },
+    {
+     "id": "G02",
+     "kind": "est",
+     "sku": "C",
+     "dp": "DP09",
+     "what": "Steel lid weight",
+     "rule": "E2",
+     "inputs": "Pack 299.2 g − jar 290 g − label 1.2 g",
+     "value": "8.0 g",
+     "conf": "High",
+     "blocks": "UK RPD row · Denmark report"
+    },
+    {
+     "id": "G03",
+     "kind": "est",
+     "sku": "B",
+     "dp": "DP24",
+     "what": "UK nation split",
+     "rule": "E3",
+     "inputs": "28.0m UK units × sales-ledger share by nation",
+     "value": "EN 84% · SC 8% · WA 5% · NI 3%",
+     "conf": "High",
+     "blocks": "UK RPD row"
+    },
+    {
+     "id": "G04",
+     "kind": "est",
+     "sku": "C",
+     "dp": "DP24",
+     "what": "UK nation split",
+     "rule": "E3",
+     "inputs": "6.2m UK units × sales-ledger share by nation",
+     "value": "EN 83% · SC 9% · WA 5% · NI 3%",
+     "conf": "High",
+     "blocks": "UK RPD row"
+    },
+    {
+     "id": "G05",
+     "kind": "est",
+     "sku": "A",
+     "dp": "DP23",
+     "what": "Household or non-household",
+     "rule": "E4",
+     "inputs": "Sales channel = grocery retail",
+     "value": "Household",
+     "conf": "High",
+     "blocks": "UK fee"
+    },
+    {
+     "id": "G06",
+     "kind": "est",
+     "sku": "A",
+     "dp": "DP06",
+     "what": "Valve cap material class",
+     "rule": "E5",
+     "inputs": "Spec text “PP flip-top, silicone valve”",
+     "value": "Plastic",
+     "conf": "Medium",
+     "blocks": "UK fee · Denmark fee"
+    },
+    {
+     "id": "G07",
+     "kind": "est",
+     "sku": "C",
+     "dp": "DP04",
+     "what": "Label packaging level",
+     "rule": "E6",
+     "inputs": "Pack hierarchy: label sits on the jar",
+     "value": "Primary",
+     "conf": "High",
+     "blocks": "UK RPD row"
+    },
+    {
+     "id": "G08",
+     "kind": "est",
+     "sku": "B",
+     "dp": "DP09",
+     "what": "PP cap weight",
+     "rule": "E8",
+     "inputs": "Ketchup 700 g cap, same vendor and spec CL-PP-38",
+     "value": "3.0 g",
+     "conf": "Medium",
+     "blocks": "UK fee · Denmark fee"
+    },
+    {
+     "id": "G09",
+     "kind": "est",
+     "sku": "B",
+     "dp": "DP12",
+     "what": "Sleeve rating, Denmark",
+     "rule": "E9",
+     "inputs": "PP shrink sleeve on a PET bottle, printed",
+     "value": "Yellow (provisional)",
+     "conf": "Low",
+     "blocks": "Denmark fee"
+    },
+    {
+     "id": "G10",
+     "kind": "open",
+     "sku": "A",
+     "dp": "DP08",
+     "what": "Bottle layer split (PP / EVOH share)",
+     "owner": "V-FILM",
+     "route": "Vendor form",
+     "due": "24 Nov 2026",
+     "blocks": "Salad Cream DoC · Denmark rating",
+     "risk": "Charged as Red in Denmark until the EVOH share is known"
+    },
+    {
+     "id": "G11",
+     "kind": "open",
+     "sku": "A",
+     "dp": "DP17",
+     "what": "PFAS declaration",
+     "owner": "V-FILM",
+     "route": "Vendor form",
+     "due": "24 Nov 2026",
+     "blocks": "Salad Cream DoC (PPWR Art. 5)",
+     "risk": "DoC cannot be issued"
+    },
+    {
+     "id": "G12",
+     "kind": "open",
+     "sku": "B",
+     "dp": "DP13",
+     "what": "Recycled content % with certificate",
+     "owner": "V-BOT",
+     "route": "Vendor form",
+     "due": "1 Dec 2026",
+     "blocks": "PPWR Art. 7 (from 2030)",
+     "risk": "Not due yet · tracked"
+    },
+    {
+     "id": "G13",
+     "kind": "open",
+     "sku": "C",
+     "dp": "DP18",
+     "what": "Heavy-metals declaration",
+     "owner": "V-GLASS",
+     "route": "Document upload",
+     "due": "20 Nov 2026",
+     "blocks": "Jar DoC (PPWR Art. 5)",
+     "risk": "DoC cannot be issued"
+    },
+    {
+     "id": "G14",
+     "kind": "open",
+     "sku": null,
+     "dp": "DP29",
+     "what": "Danish producer register number",
+     "owner": "CLIENT",
+     "route": "Client task",
+     "due": "20 Nov 2026",
+     "blocks": "Denmark report",
+     "risk": "Report cannot be filed"
+    }
+   ],
+   "flags": [
+    {
+     "id": "F1",
+     "regimes": [
+      "UK",
+      "DK"
+     ],
+     "rule": "V1",
+     "sev": "Major",
+     "sku": "A",
+     "comp": "A1",
+     "vendor": "V-FILM",
+     "title": "Salad Cream bottle weight differs between Devex and the vendor",
+     "a": {
+      "src": "Devex",
+      "v": "24 g",
+      "note": "Spec 41-2207 v3 · changed Mar 2024"
+     },
+     "b": {
+      "src": "Vendor",
+      "v": "25.8 g",
+      "note": "Spec sheet Sep 2026 · lab weighing, 20 samples"
+     },
+     "suggest": "25.8 g",
+     "why": "C1 Measured beats declared · C2 newer evidence beats older",
+     "target": "Trace One Devex · spec 41-2207 · net weight",
+     "old": "24 g",
+     "next": "25.8 g"
+    },
+    {
+     "id": "F2",
+     "regimes": [
+      "UK",
+      "DK"
+     ],
+     "rule": "V3",
+     "sev": "Blocker",
+     "sku": "B",
+     "comp": "B1",
+     "vendor": "V-BOT",
+     "title": "Ketchup bottle weight looks like kg entered as g",
+     "a": {
+      "src": "Devex",
+      "v": "0.038 g",
+      "note": "Spec 38-1102 v5 · entered Oct 2026"
+     },
+     "b": {
+      "src": "Vendor",
+      "v": "38 g",
+      "note": "Bottle drawing BV-460-C · 38.0 g ± 0.5"
+     },
+     "suggest": "38 g",
+     "why": "C4 Unit error: value is off by a factor of 1,000",
+     "target": "Trace One Devex · spec 38-1102 · net weight",
+     "old": "0.038 g",
+     "next": "38 g"
+    },
+    {
+     "id": "F3",
+     "regimes": [
+      "DK"
+     ],
+     "rule": "V9",
+     "sev": "Major",
+     "sku": "C",
+     "comp": null,
+     "vendor": null,
+     "title": "Jar units in Denmark up 38% on last year, no note",
+     "a": {
+      "src": "Snowflake",
+      "v": "1.90m units",
+      "note": "Sales ledger 2026 · Denmark"
+     },
+     "b": {
+      "src": "Snowflake",
+      "v": "1.38m units",
+      "note": "Sales ledger 2025 · Denmark"
+     },
+     "suggest": "Keep 1.90m, add a note",
+     "why": "New retail listing from March 2026 explains the rise",
+     "target": "Snowflake · sales ledger · period note",
+     "old": "no note",
+     "next": "Listing note added"
+    },
+    {
+     "id": "F4",
+     "regimes": [
+      "PPWR"
+     ],
+     "rule": "V7",
+     "sev": "Major",
+     "sku": "B",
+     "comp": "B3",
+     "vendor": "V-LAB",
+     "title": "Ketchup sleeve food-contact certificate has expired",
+     "a": {
+      "src": "Vendor",
+      "v": "Valid to 30 Sep 2026",
+      "note": "Certificate FC-LAB-2291"
+     },
+     "b": {
+      "src": "Rule",
+      "v": "Expired 43 days ago",
+      "note": "V7: a claim needs a valid certificate"
+     },
+     "suggest": "Ask the vendor for the renewed certificate",
+     "why": "C5 No valid evidence: send a vendor correction form",
+     "target": "Evidence library · FC-LAB-2291",
+     "old": "Expired",
+     "next": "Renewed certificate"
+    }
+   ]
+  },
+  "compliance": {
+   "obligations": [
+    {
+     "id": "O1",
+     "kind": "filing",
+     "date": "2026-11-15",
+     "regime": "DK",
+     "title": "Q3 quantity report to the PRO",
+     "owner": "Anna Morgan",
+     "status": "Ready to approve",
+     "tone": "green",
+     "to": "/compliance/dk",
+     "pct": 100
+    },
+    {
+     "id": "O2",
+     "kind": "filing",
+     "needs": [
+      "G14"
+     ],
+     "date": "2026-11-20",
+     "regime": "DK",
+     "title": "Danish producer register number due",
+     "owner": "Maria Lindqvist",
+     "status": "Data gap",
+     "tone": "amber",
+     "to": "/setup",
+     "pct": 40
+    },
+    {
+     "id": "O3",
+     "kind": "filing",
+     "needs": [
+      "G10",
+      "G11"
+     ],
+     "date": "2026-11-30",
+     "regime": "PPWR",
+     "title": "Salad Cream DoC and technical file",
+     "owner": "Maria Lindqvist",
+     "status": "Blocked · PFAS",
+     "tone": "red",
+     "to": "/compliance/ppwr",
+     "pct": 62
+    },
+    {
+     "id": "O4",
+     "kind": "data",
+     "needs": [
+      "G10",
+      "G11",
+      "G12"
+     ],
+     "date": "2026-12-01",
+     "regime": "ALL",
+     "title": "Vendor forms close",
+     "owner": "Specialist team",
+     "status": "5 of 6 answered",
+     "tone": "amber",
+     "to": "/data/vendors",
+     "pct": 83
+    },
+    {
+     "id": "O5",
+     "kind": "filing",
+     "needs": [
+      "G13"
+     ],
+     "date": "2026-12-15",
+     "regime": "PPWR",
+     "title": "Jar DoC issued in Danish and English",
+     "owner": "Maria Lindqvist",
+     "status": "Ready to issue",
+     "tone": "green",
+     "to": "/compliance/doc",
+     "pct": 92
+    },
+    {
+     "id": "O6",
+     "kind": "rule",
+     "date": "2027-01-01",
+     "regime": "UK",
+     "title": "RAM 2027 methodology in force",
+     "owner": "Horizon scanning",
+     "status": "Collection open",
+     "tone": "navy",
+     "to": "/horizon",
+     "pct": 70
+    },
+    {
+     "id": "O7",
+     "kind": "filing",
+     "needs": [
+      "G14",
+      "G10"
+     ],
+     "date": "2027-01-15",
+     "regime": "DK",
+     "title": "Q4 quantity report to the PRO",
+     "owner": "Anna Morgan",
+     "status": "Scheduled",
+     "tone": "grey",
+     "to": "/compliance/dk",
+     "pct": 20
+    },
+    {
+     "id": "O8",
+     "kind": "data",
+     "needs": [
+      "F2"
+     ],
+     "date": "2027-02-15",
+     "regime": "ALL",
+     "title": "Lock the 2026-H2 dataset",
+     "owner": "James Patel",
+     "status": "Blockers open",
+     "tone": "amber",
+     "to": "/validation/lock",
+     "pct": 55
+    },
+    {
+     "id": "O9",
+     "kind": "filing",
+     "date": "2027-03-31",
+     "regime": "DK",
+     "title": "Annual report to the producer register (DPA)",
+     "owner": "Anna Morgan",
+     "status": "Scheduled",
+     "tone": "grey",
+     "to": "/compliance/dk",
+     "pct": 30
+    },
+    {
+     "id": "O10",
+     "kind": "filing",
+     "needs": [
+      "F2",
+      "G01",
+      "G03",
+      "G04"
+     ],
+     "date": "2027-04-01",
+     "regime": "UK",
+     "title": "2026-H2 packaging data to RPD",
+     "owner": "Anna Morgan, Finance",
+     "status": "On track",
+     "tone": "green",
+     "to": "/compliance/uk",
+     "pct": 88
+    },
+    {
+     "id": "O11",
+     "kind": "filing",
+     "date": "2027-04-15",
+     "regime": "DK",
+     "title": "Q1 2027 quantity report to the PRO",
+     "owner": "Anna Morgan",
+     "status": "Scheduled",
+     "tone": "grey",
+     "to": "/compliance/dk",
+     "pct": 10
+    },
+    {
+     "id": "O12",
+     "kind": "review",
+     "date": "2027-05-31",
+     "regime": "UK",
+     "title": "RAM assessment refreshed for 2027 packaging",
+     "owner": "Packaging team",
+     "status": "Scheduled",
+     "tone": "grey",
+     "to": "/compliance/uk/ram",
+     "pct": 15
+    },
+    {
+     "id": "O13",
+     "kind": "review",
+     "date": "2027-06-30",
+     "regime": "PPWR",
+     "title": "Ketchup bottle DoC renewal check",
+     "owner": "Maria Lindqvist",
+     "status": "Scheduled",
+     "tone": "grey",
+     "to": "/compliance/doc",
+     "pct": 0
+    },
+    {
+     "id": "O14",
+     "kind": "filing",
+     "date": "2027-07-15",
+     "regime": "DK",
+     "title": "Q2 2027 quantity report to the PRO",
+     "owner": "Anna Morgan",
+     "status": "Scheduled",
+     "tone": "grey",
+     "to": "/compliance/dk",
+     "pct": 0
+    },
+    {
+     "id": "O15",
+     "kind": "review",
+     "date": "2027-08-12",
+     "regime": "PPWR",
+     "title": "Annual review of DoCs and technical files",
+     "owner": "Maria Lindqvist",
+     "status": "Scheduled",
+     "tone": "grey",
+     "to": "/compliance/library",
+     "pct": 0
+    },
+    {
+     "id": "O16",
+     "kind": "data",
+     "date": "2027-09-15",
+     "regime": "ALL",
+     "title": "Lock the 2027-H1 dataset",
+     "owner": "James Patel",
+     "status": "Scheduled",
+     "tone": "grey",
+     "to": "/validation/lock",
+     "pct": 0
+    },
+    {
+     "id": "O17",
+     "kind": "filing",
+     "date": "2027-10-01",
+     "regime": "UK",
+     "title": "2027-H1 packaging data to RPD",
+     "owner": "Anna Morgan, Finance",
+     "status": "Scheduled",
+     "tone": "grey",
+     "to": "/compliance/uk",
+     "pct": 0
+    },
+    {
+     "id": "O18",
+     "kind": "filing",
+     "date": "2027-10-15",
+     "regime": "DK",
+     "title": "Q3 2027 quantity report to the PRO",
+     "owner": "Anna Morgan",
+     "status": "Scheduled",
+     "tone": "grey",
+     "to": "/compliance/dk",
+     "pct": 0
+    }
+   ],
+   "evidence": [
+    {
+     "id": "EV-101",
+     "name": "Bottle spec sheet, Sep 2026",
+     "type": "Vendor spec",
+     "sku": "A",
+     "from": "Vistula Barrier Pack",
+     "status": "Current",
+     "used": "Pending approval: bottle weight · Salad Cream technical file"
+    },
+    {
+     "id": "EV-102",
+     "name": "Lab weighing report, 20 samples",
+     "type": "Test report",
+     "sku": "A",
+     "from": "Vistula Barrier Pack",
+     "status": "Current",
+     "used": "Pending approval: bottle weight"
+    },
+    {
+     "id": "EV-103",
+     "name": "Devex spec 41-2207 v3",
+     "type": "System record",
+     "sku": "A",
+     "from": "Trace One Devex",
+     "status": "Superseded soon",
+     "used": "Calculation trace"
+    },
+    {
+     "id": "EV-110",
+     "name": "Bottle drawing BV-460-C",
+     "type": "Vendor spec",
+     "sku": "B",
+     "from": "Dee Valley Bottles",
+     "status": "Current",
+     "used": "Pending approval: bottle weight · Ketchup technical file"
+    },
+    {
+     "id": "EV-111",
+     "name": "Food-contact certificate FC-LAB-2291",
+     "type": "Certificate",
+     "sku": "B",
+     "from": "Tilburg Label Works",
+     "status": "Expired",
+     "used": "Pending approval: expired certificate"
+    },
+    {
+     "id": "EV-112",
+     "name": "PFAS declaration, PP cap",
+     "type": "Declaration",
+     "sku": "B",
+     "from": "Weser Closures",
+     "status": "Current",
+     "used": "Ketchup technical file"
+    },
+    {
+     "id": "EV-120",
+     "name": "Glass jar specification GJ-500",
+     "type": "Vendor spec",
+     "sku": "C",
+     "from": "Sydsjælland Glass",
+     "status": "Current",
+     "used": "Jar technical file"
+    },
+    {
+     "id": "EV-121",
+     "name": "Recycled glass (cullet) statement, 52%",
+     "type": "Declaration",
+     "sku": "C",
+     "from": "Sydsjælland Glass",
+     "status": "Current",
+     "used": "Jar technical file"
+    },
+    {
+     "id": "EV-122",
+     "name": "Steel lid PFAS and BPA declaration",
+     "type": "Declaration",
+     "sku": "C",
+     "from": "Emilia Lids",
+     "status": "Expiring · 60 days",
+     "used": "Jar technical file"
+    },
+    {
+     "id": "EV-130",
+     "name": "Denmark Q3 quantity report",
+     "type": "Filed report",
+     "sku": null,
+     "from": "Workspace",
+     "status": "Current",
+     "used": "Denmark EPR"
+    }
+   ],
+   "history": [
+    {
+     "when": "18 Nov 2026 02:10",
+     "who": "API sync",
+     "stream": "Dataset",
+     "what": "Second sync: 5 more SKUs, 13 components, 4 new vendors",
+     "src": "Snowflake and Trace One Devex",
+     "to": "/sku"
+    },
+    {
+     "when": "11 Nov 2026 14:10",
+     "who": "API sync",
+     "stream": "Value",
+     "what": "Salad Cream bottle weight read as 24 g",
+     "src": "Trace One Devex",
+     "to": "/sku/A"
+    },
+    {
+     "when": "11 Nov 2026 14:10",
+     "who": "API sync",
+     "stream": "Value",
+     "what": "Units placed, 8 SKUs, 2026",
+     "src": "Snowflake",
+     "to": "/sku/B"
+    },
+    {
+     "when": "10 Nov 2026 16:42",
+     "who": "Vistula Barrier Pack",
+     "stream": "Value",
+     "what": "Salad Cream bottle weight answered 25.8 g with evidence",
+     "src": "Vendor form",
+     "to": "/data/vendor-responses"
+    },
+    {
+     "when": "10 Nov 2026 16:43",
+     "who": "Rule V1",
+     "stream": "Value",
+     "what": "Sent for approval: Salad Cream bottle 24 g vs 25.8 g",
+     "src": "Validation",
+     "to": "/sku/A?issue=F1"
+    },
+    {
+     "when": "9 Nov 2026 09:15",
+     "who": "Rule E1",
+     "stream": "Value",
+     "what": "Ketchup pack weight estimated 42.4 g",
+     "src": "Estimation",
+     "to": "/sku/B?issue=G01"
+    },
+    {
+     "when": "6 Nov 2026 11:30",
+     "who": "Anna Morgan",
+     "stream": "Document",
+     "what": "Denmark Q3 report prepared v1",
+     "src": "Workspace",
+     "to": "/compliance/dk"
+    },
+    {
+     "when": "4 Nov 2026 10:02",
+     "who": "Specialist team",
+     "stream": "Rule set",
+     "what": "Rule set 2026.3: RAM 2027 inputs added as upcoming",
+     "src": "Horizon scanning",
+     "to": "/setup/rules?r=updates"
+    },
+    {
+     "when": "2 Nov 2026 15:20",
+     "who": "Maria Lindqvist",
+     "stream": "Document",
+     "what": "Jar DoC draft v1 created (EN, DA)",
+     "src": "Workspace",
+     "to": "/compliance/doc"
+    },
+    {
+     "when": "28 Oct 2026 12:00",
+     "who": "Anna Morgan",
+     "stream": "Scenario",
+     "what": "Scenario “Ketchup 35 g + 30% rPET” saved",
+     "src": "Workspace",
+     "to": "/scenarios"
+    },
+    {
+     "when": "20 Oct 2026 09:00",
+     "who": "Setup",
+     "stream": "Dataset",
+     "what": "First sync: 8 SKUs, 21 components, 10 vendors",
+     "src": "Onboarding",
+     "to": "/setup/sources"
+    }
+   ],
+   "ppwrMatrix": {
+    "A": {
+     "art5": "missing",
+     "art6": "notdue",
+     "art7": "notdue",
+     "art10": "met",
+     "art12": "notdue"
+    },
+    "B": {
+     "art5": "met",
+     "art6": "notdue",
+     "art7": "notdue",
+     "art10": "met",
+     "art12": "notdue"
+    },
+    "C": {
+     "art5": "met",
+     "art6": "notdue",
+     "art7": "notdue",
+     "art10": "met",
+     "art12": "notdue"
+    },
+    "D": {
+     "art5": "met",
+     "art6": "notdue",
+     "art7": "notdue",
+     "art10": "met",
+     "art12": "notdue"
+    },
+    "E": {
+     "art5": "met",
+     "art6": "notdue",
+     "art7": "notdue",
+     "art10": "met",
+     "art12": "notdue"
+    },
+    "F": {
+     "art5": "met",
+     "art6": "notdue",
+     "art7": "notdue",
+     "art10": "met",
+     "art12": "notdue"
+    },
+    "G": {
+     "art5": "met",
+     "art6": "notdue",
+     "art7": "notdue",
+     "art10": "met",
+     "art12": "notdue"
+    },
+    "H": {
+     "art5": "met",
+     "art6": "notdue",
+     "art7": "notdue",
+     "art10": "met",
+     "art12": "notdue"
+    }
+   },
+   "filingHistory": [
+    {
+     "ob": "O7",
+     "last": {
+      "title": "Q4 2025 quantity report to the PRO",
+      "due": "2026-01-15",
+      "start": "2026-01-05",
+      "filed": "2026-01-19",
+      "by": "Anna Morgan",
+      "receipt": "VANA-Q4-2025-20931",
+      "invoice": "VANA-INV-2026-0112",
+      "note": "Went in 4 days late: the data work only started after the holiday close."
+     }
+    },
+    {
+     "ob": "O9",
+     "last": {
+      "title": "Annual report to the producer register (DPA), 2025",
+      "due": "2026-04-30",
+      "start": "2026-03-25",
+      "filed": "2026-04-27",
+      "by": "Anna Morgan",
+      "receipt": "DPA-2025-KHC-0771",
+      "note": "The deadline moves from 30 April to 31 March from the 2026 report."
+     }
+    },
+    {
+     "ob": "O10",
+     "last": {
+      "title": "2025-H2 packaging data to RPD",
+      "due": "2026-04-01",
+      "start": "2026-02-24",
+      "filed": "2026-03-31",
+      "by": "Anna Morgan",
+      "receipt": "RPD-2025-H2-388104",
+      "note": "Submitted the day before the deadline, after three resubmissions on pack weights."
+     }
+    },
+    {
+     "ob": "O11",
+     "last": {
+      "title": "Q1 2026 quantity report to the PRO",
+      "due": "2026-04-15",
+      "start": "2026-03-30",
+      "filed": "2026-04-10",
+      "by": "Anna Morgan",
+      "receipt": "VANA-Q1-2026-21877",
+      "invoice": "VANA-INV-2026-0498",
+      "note": "On time. It ran alongside the RPD return, which used the same weights."
+     }
+    },
+    {
+     "ob": "O14",
+     "last": {
+      "title": "Q2 2026 quantity report to the PRO",
+      "due": "2026-07-15",
+      "start": "2026-06-24",
+      "filed": "2026-07-08",
+      "by": "Anna Morgan",
+      "receipt": "VANA-Q2-2026-22605",
+      "invoice": "VANA-INV-2026-0861",
+      "note": "On time."
+     }
+    },
+    {
+     "ob": "O17",
+     "last": {
+      "title": "2026-H1 packaging data to RPD",
+      "due": "2026-10-01",
+      "start": "2026-08-20",
+      "filed": "2026-09-26",
+      "by": "Anna Morgan",
+      "receipt": "RPD-2026-H1-418273",
+      "note": "On time. Two vendors answered late, which took a week out of the margin."
+     }
+    },
+    {
+     "ob": "O18",
+     "last": {
+      "title": "Q3 2026 quantity report to the PRO",
+      "due": "2026-11-15",
+      "start": "2026-10-20",
+      "filed": "2026-11-14",
+      "by": "Anna Morgan",
+      "receipt": "VANA-Q3-2026-23388",
+      "note": "The PRO moves the Q3 deadline from 15 November to 15 October from 2027."
+     }
+    }
+   ]
+  },
+  "insights": {
+   "recs": [
+    {
+     "id": "R1",
+     "sku": "A",
+     "comp": "A1",
+     "title": "Salad Cream bottle to mono-material PP",
+     "type": "Material swap",
+     "change": {
+      "A1": {
+       "spec": "Mono-material PP",
+       "facts": {
+        "share": 100,
+        "evoh": 0,
+        "binder": null
+       }
+      }
+     },
+     "ppwr": "Meets the 2030 recyclability requirement",
+     "ppwrNeeded": true,
+     "effort": "High",
+     "conf": "Medium",
+     "critical": "Grade D packaging cannot be placed on the EU market from 1 Jan 2030 — this one has to happen whatever it saves.",
+     "evidence": "Recyclability test on the new bottle",
+     "first": "Line trial with the bottle vendor on mono-PP, 2 runs",
+     "packCost": 21000,
+     "why": "EVOH is 6% of the bottle and its tie layer is not compatible with PP. Denmark rates that Red today; the UK rates it Amber under RAM v1.1 and Red from 2027 data under RAM 2027. Rating, not weight, is what makes this bottle expensive.",
+     "spec": {
+      "system": "Trace One Devex",
+      "record": "Spec 41-2207 · bottle structure",
+      "from": "PP / EVOH / PP barrier bottle",
+      "to": "Mono-material PP",
+      "owner": "Packaging technologist"
+     },
+     "loop": [
+      {
+       "t": "Hotspot found",
+       "who": "Fee engine",
+       "d": "Red in Denmark (a 35% surcharge on every kilo), Amber in the UK, and Red in the UK from 2027 data."
+      },
+      {
+       "t": "Recommendation",
+       "who": "Specialist team",
+       "d": "Drop the EVOH layer for a mono-material PP bottle with an oxygen scavenger in the PP."
+      },
+      {
+       "t": "Action to the brand owner",
+       "who": "Packaging team",
+       "d": "Book a line trial on mono-PP; procurement asks the bottle vendor for the new structure and a shelf-life test."
+      },
+      {
+       "t": "Vendor confirms",
+       "who": "Vistula Barrier Pack",
+       "d": "Returns the new bottle structure and a RecyClass test report through the vendor portal."
+      },
+      {
+       "t": "Back in Heinz data",
+       "who": "Nightly sync",
+       "d": "The new spec is written to Devex; the sync reads it, the rules rate the bottle and its cap Green in both markets, and the fee recalculates."
+      }
+     ]
+    },
+    {
+     "id": "R2",
+     "sku": "C",
+     "comp": "C1",
+     "title": "Lighter jar, 290 g to 260 g",
+     "type": "Weight reduction",
+     "change": {
+      "C1": {
+       "weight": 260
+      }
+     },
+     "ppwr": "Minimisation evidence (Art. 10)",
+     "effort": "Medium",
+     "conf": "High",
+     "evidence": "Drop and top-load test report",
+     "first": "Drop and top-load test on the 260 g jar",
+     "packCost": 0,
+     "why": "At 290 g the jar is the heaviest component in the portfolio. Glass is charged by weight, so 30 g off every jar moves the fee in both markets.",
+     "spec": {
+      "system": "Trace One Devex",
+      "record": "Spec 52-3301 · net weight",
+      "from": "290 g",
+      "to": "260 g",
+      "owner": "Packaging technologist"
+     },
+     "loop": [
+      {
+       "t": "Hotspot found",
+       "who": "Fee engine",
+       "d": "290 g × 6.2m UK jars is 1,798 tonnes — the single largest tonnage in the portfolio."
+      },
+      {
+       "t": "Recommendation",
+       "who": "Specialist team",
+       "d": "A 260 g lightweight jar, same fill volume and the same steel closure."
+      },
+      {
+       "t": "Action to the brand owner",
+       "who": "Packaging team",
+       "d": "Drop and top-load test on the 260 g jar; the glass vendor quotes the lighter mould."
+      },
+      {
+       "t": "Vendor confirms",
+       "who": "Sydsjælland Glass",
+       "d": "Returns spec 52-3301 v4 at 260 g with the test report attached."
+      },
+      {
+       "t": "Back in Heinz data",
+       "who": "Nightly sync",
+       "d": "Devex is updated to 260 g; the sync reads it and both the UK tonnage and the Danish quantity fall."
+      }
+     ]
+    },
+    {
+     "id": "R3",
+     "sku": "B",
+     "comp": "B1",
+     "title": "Ketchup bottle 38 g to 35 g, 30% recycled PET",
+     "type": "Weight reduction",
+     "change": {
+      "B1": {
+       "weight": 35,
+       "recycled": 30
+      }
+     },
+     "ppwr": "Meets recycled content (Art. 7) ahead of 2030",
+     "ppwrNeeded": true,
+     "effort": "Low",
+     "conf": "High",
+     "evidence": "Food-grade rPET certificate",
+     "first": "Line trial with the 35 g preform",
+     "packCost": 64000,
+     "why": "28 million bottles a year, the biggest single line in the fee. In Denmark the bottle is Yellow only because it has under 20% recycled PET; 30% makes it Green and clears the 2030 requirement early.",
+     "spec": {
+      "system": "Trace One Devex",
+      "record": "Spec 38-1102 · net weight and recycled content",
+      "from": "38 g · 0% rPET",
+      "to": "35 g · 30% rPET",
+      "owner": "Packaging technologist"
+     },
+     "loop": [
+      {
+       "t": "Hotspot found",
+       "who": "Fee engine",
+       "d": "28m units × 38 g is 1,064 tonnes at the Amber rate — the biggest single line in the UK fee."
+      },
+      {
+       "t": "Recommendation",
+       "who": "Specialist team",
+       "d": "A 35 g preform and 30% food-grade recycled PET, in one artwork and tooling change."
+      },
+      {
+       "t": "Action to the brand owner",
+       "who": "Packaging team",
+       "d": "Line trial with the 35 g preform; procurement secures the food-grade rPET certificate."
+      },
+      {
+       "t": "Vendor confirms",
+       "who": "Dee Valley Bottles",
+       "d": "Returns drawing BV-460-D at 35.0 g and the rPET certificate through the vendor portal."
+      },
+      {
+       "t": "Back in Heinz data",
+       "who": "Nightly sync",
+       "d": "Devex spec 38-1102 is updated; the sync reads it, the fee drops and PPWR Art. 7 is met ahead of 2030."
+      }
+     ]
+    },
+    {
+     "id": "R4",
+     "sku": "F",
+     "comp": "F1",
+     "title": "Lighter mayonnaise jar, 210 g to 190 g",
+     "type": "Weight reduction",
+     "change": {
+      "F1": {
+       "weight": 190
+      }
+     },
+     "ppwr": "Minimisation evidence (Art. 10)",
+     "effort": "Medium",
+     "conf": "Medium",
+     "evidence": "Drop and top-load test report",
+     "first": "Drop and top-load test on the 190 g jar",
+     "packCost": 0,
+     "why": "The jar is a critical hotspot in both markets: a large share of the fee and about twice the average fee per pack. The jar is Green in the UK; in Denmark it is Red because the label covers 60% of the jar, which this change does not fix. Weight is the lever here, and 20 g off every jar moves the fee in the UK and Denmark.",
+     "spec": {
+      "system": "Trace One Devex",
+      "record": "Spec 52-3401 · net weight",
+      "from": "210 g",
+      "to": "190 g",
+      "owner": "Packaging technologist"
+     },
+     "loop": [
+      {
+       "t": "Hotspot found",
+       "who": "Fee engine",
+       "d": "210 g × 9.6m UK and 1.5m Danish jars: critical in both markets on share and on fee per pack."
+      },
+      {
+       "t": "Recommendation",
+       "who": "Specialist team",
+       "d": "A 190 g lightweight jar, the same fill volume and the same steel lid."
+      },
+      {
+       "t": "Action to the brand owner",
+       "who": "Packaging team",
+       "d": "Drop and top-load test on the 190 g jar; Doncaster Glassworks quotes the lighter mould."
+      },
+      {
+       "t": "Vendor confirms",
+       "who": "Doncaster Glassworks",
+       "d": "Returns spec 52-3401 at 190 g with the test report through the vendor portal."
+      },
+      {
+       "t": "Back in Heinz data",
+       "who": "Nightly sync",
+       "d": "Devex is updated to 190 g; the sync reads it and the UK tonnage and the Danish quantity both fall."
+      }
+     ]
+    },
+    {
+     "id": "R5",
+     "sku": "G",
+     "comp": "G1",
+     "title": "Thinner beans can, 48 g to 45 g",
+     "type": "Weight reduction",
+     "change": {
+      "G1": {
+       "weight": 45
+      }
+     },
+     "ppwr": "Minimisation evidence (Art. 10)",
+     "effort": "Medium",
+     "conf": "Medium",
+     "evidence": "Seaming and retort trial report",
+     "first": "Seaming and retort trial on the down-gauged tinplate",
+     "packCost": 0,
+     "why": "32 million cans a year. The can is Green and cheap per pack, but the volume makes it one of the biggest lines in the UK fee, so 3 g off every can adds up.",
+     "spec": {
+      "system": "Trace One Devex",
+      "record": "Spec 61-4101 · net weight",
+      "from": "48 g",
+      "to": "45 g",
+      "owner": "Packaging technologist"
+     },
+     "loop": [
+      {
+       "t": "Hotspot found",
+       "who": "Fee engine",
+       "d": "48 g × 32m UK cans is 1,536 tonnes of steel: a volume-driven hotspot."
+      },
+      {
+       "t": "Recommendation",
+       "who": "Specialist team",
+       "d": "Down-gauge the tinplate body to 45 g, keeping the easy-open end."
+      },
+      {
+       "t": "Action to the brand owner",
+       "who": "Packaging team",
+       "d": "Seaming and retort trial on the thinner body; the can vendor quotes the new gauge."
+      },
+      {
+       "t": "Vendor confirms",
+       "who": "Flandre Canning",
+       "d": "Returns spec 61-4101 at 45 g with the trial results through the vendor portal."
+      },
+      {
+       "t": "Back in Heinz data",
+       "who": "Nightly sync",
+       "d": "Devex is updated to 45 g; the sync reads it and the steel tonnage falls."
+      }
+     ]
+    },
+    {
+     "id": "R6",
+     "sku": "E",
+     "comp": "E1",
+     "title": "Lighter Top Down bottle, 30 g to 28 g",
+     "type": "Weight reduction",
+     "change": {
+      "E1": {
+       "weight": 28
+      }
+     },
+     "ppwr": "Minimisation evidence (Art. 10)",
+     "effort": "Low",
+     "conf": "High",
+     "evidence": "Squeeze and drop test report",
+     "first": "Squeeze and drop test on the 28 g bottle",
+     "packCost": 0,
+     "why": "14.5 million bottles a year in the UK. The PP bottle is already Green, so the saving comes from weight alone.",
+     "spec": {
+      "system": "Trace One Devex",
+      "record": "Spec 38-1302 · net weight",
+      "from": "30 g",
+      "to": "28 g",
+      "owner": "Packaging technologist"
+     },
+     "loop": [
+      {
+       "t": "Hotspot found",
+       "who": "Fee engine",
+       "d": "30 g × 14.5m UK bottles is 435 tonnes: a volume-driven hotspot."
+      },
+      {
+       "t": "Recommendation",
+       "who": "Specialist team",
+       "d": "A 28 g squeeze bottle with the same valve cap and the same feel in the hand."
+      },
+      {
+       "t": "Action to the brand owner",
+       "who": "Packaging team",
+       "d": "Squeeze and drop test on the 28 g bottle; Vejle Squeeze Packaging confirms the new preform."
+      },
+      {
+       "t": "Vendor confirms",
+       "who": "Vejle Squeeze Packaging",
+       "d": "Returns spec 38-1302 at 28 g through the vendor portal."
+      },
+      {
+       "t": "Back in Heinz data",
+       "who": "Nightly sync",
+       "d": "Devex is updated to 28 g; the sync reads it and the plastic tonnage falls."
+      }
+     ]
+    },
+    {
+     "id": "R7",
+     "sku": "D",
+     "comp": "D1",
+     "title": "Ketchup 910 g bottle 52 g to 49 g, 30% recycled PET",
+     "type": "Weight reduction",
+     "change": {
+      "D1": {
+       "weight": 49,
+       "recycled": 30
+      }
+     },
+     "ppwr": "Meets recycled content (Art. 7) ahead of 2030",
+     "ppwrNeeded": true,
+     "effort": "Low",
+     "conf": "High",
+     "evidence": "Food-grade rPET certificate",
+     "first": "Line trial with the 49 g preform",
+     "packCost": 0,
+     "why": "The bottle has 25% recycled PET, short of the 30% PPWR asks of PET bottles from 2030. Taking it to 30% in the same tooling change as a lighter preform meets Art. 7 and cuts the fee at once.",
+     "spec": {
+      "system": "Trace One Devex",
+      "record": "Spec 38-1202 · net weight and recycled content",
+      "from": "52 g · 25% rPET",
+      "to": "49 g · 30% rPET",
+      "owner": "Packaging technologist"
+     },
+     "loop": [
+      {
+       "t": "Hotspot found",
+       "who": "Regulation check",
+       "d": "25% recycled PET is below the 30% PPWR Art. 7 asks of PET bottles from 2030."
+      },
+      {
+       "t": "Recommendation",
+       "who": "Specialist team",
+       "d": "A 49 g preform and 30% food-grade recycled PET, in one tooling change."
+      },
+      {
+       "t": "Action to the brand owner",
+       "who": "Packaging team",
+       "d": "Line trial with the 49 g preform; procurement extends the food-grade rPET certificate to this bottle."
+      },
+      {
+       "t": "Vendor confirms",
+       "who": "Dee Valley Bottles",
+       "d": "Returns the 49 g drawing and the rPET certificate through the vendor portal."
+      },
+      {
+       "t": "Back in Heinz data",
+       "who": "Nightly sync",
+       "d": "Devex spec 38-1202 is updated; the sync reads it, the fee drops and Art. 7 is met ahead of 2030."
+      }
+     ]
+    },
+    {
+     "id": "R8",
+     "sku": "F",
+     "comp": "F3",
+     "title": "Mayonnaise label from metallised film to paper",
+     "type": "Material swap",
+     "change": {
+      "F3": {
+       "material": "Paper and card",
+       "weight": 1,
+       "ram": "Green",
+       "dk": "Green"
+      }
+     },
+     "effort": "Low",
+     "conf": "Medium",
+     "evidence": "Label specification and recyclability self-assessment",
+     "first": "Artwork trial on a paper label",
+     "packCost": 0,
+     "why": "In the UK the film label is charged at the plastic rate, which is about twice the paper rate per tonne. In Denmark it is rated Red: the metal layer stops the jar being sorted for recycling, and a paper label rates Green. Either way the swap pays, even though paper weighs a little more.",
+     "spec": {
+      "system": "Trace One Devex",
+      "record": "Spec 52-3403 · label",
+      "from": "Metallised film, 0.8 g",
+      "to": "Paper, 1.0 g",
+      "owner": "Packaging technologist"
+     },
+     "loop": [
+      {
+       "t": "Hotspot found",
+       "who": "Fee engine",
+       "d": "A plastic film label on 9.6m UK jars, rated Red in Denmark: a small part with a high rate per kg."
+      },
+      {
+       "t": "Back in Heinz data",
+       "who": "Nightly sync",
+       "d": "Devex is updated to the paper label; the sync reads it and the rules rate the label Green."
+      }
+     ]
+    },
+    {
+     "id": "R9",
+     "sku": "F",
+     "comp": "F2",
+     "title": "Lighter mayonnaise lid, 7.0 g to 6.0 g",
+     "type": "Weight reduction",
+     "change": {
+      "F2": {
+       "weight": 6
+      }
+     },
+     "effort": "Medium",
+     "conf": "Medium",
+     "evidence": "Seal and vacuum test report",
+     "first": "Seal and vacuum test on the 6.0 g lid",
+     "packCost": 0,
+     "why": "The steel lid is already Green, so weight is the only lever: one gram off each of the 9.6m UK lids a year.",
+     "spec": {
+      "system": "Trace One Devex",
+      "record": "Spec 52-3402 · net weight",
+      "from": "7.0 g",
+      "to": "6.0 g",
+      "owner": "Packaging technologist"
+     },
+     "loop": [
+      {
+       "t": "Hotspot found",
+       "who": "Fee engine",
+       "d": "7.0 g × 9.6m UK lids: weight is the only lever on a Green part."
+      },
+      {
+       "t": "Back in Heinz data",
+       "who": "Nightly sync",
+       "d": "Devex is updated to 6.0 g; the sync reads it and the steel tonnage falls."
+      }
+     ]
+    }
+   ],
+   "recEvidence": {
+    "R1": {
+     "origin": {
+      "summary": "Flagged by the hotspot test, explained by a RAM rule, made urgent by PPWR, and matched to a bottle the vendor can already blow.",
+      "steps": [
+       {
+        "when": "2 Sep 2026",
+        "src": "RAM assessment",
+        "ref": "Bilag 14 · 3.2",
+        "t": "The bottle is rated Red in Denmark",
+        "d": "Devex spec 41-2207 has 6% EVOH bonded with a tie layer that is not compatible with PP. Denmark rates that Red; the UK rates it Amber under RAM v1.1 and Red under RAM 2027."
+       },
+       {
+        "when": "28 Oct 2026",
+        "src": "Hotspot test",
+        "ref": "live",
+        "t": "The test flags the bottle",
+        "d": "",
+        "live": true
+       },
+       {
+        "when": "29 Oct 2026",
+        "src": "Regulation check",
+        "ref": "PPWR Art. 6",
+        "t": "A saving becomes a requirement",
+        "d": "The bottle grades D. From 1 Jan 2030 packaging below grade C cannot be placed on the EU market, so this has to change whatever it saves."
+       },
+       {
+        "when": "30 Oct 2026",
+        "src": "Packaging library",
+        "ref": "12 comparable bottles",
+        "t": "Others have already moved",
+        "d": "8 of 12 comparable squeezy dressing bottles in the Monk Spaces packaging library now use mono-material PP with an oxygen scavenger."
+       },
+       {
+        "when": "6 Nov 2026",
+        "src": "Vendor portal",
+        "ref": "Vistula Barrier Pack A",
+        "t": "The vendor can make it",
+        "d": "Vistula Barrier Pack A confirms a mono-PP bottle on the existing line, with two trial runs and a shelf-life test before release."
+       },
+       {
+        "when": "12 Nov 2026",
+        "src": "Specialist team",
+        "ref": "R1 issued",
+        "t": "Three options costed, one chosen",
+        "d": "A lighter barrier bottle and a PET bottle were costed and rejected. Mono-PP is the option that is Green, keeps the line and passes 2030."
+       }
+      ]
+     },
+     "alternatives": [
+      {
+       "t": "Take 10% off the existing barrier bottle",
+       "worth": "About a tenth of the bottle fee",
+       "why": "The pack stays Red in Denmark and Amber in the UK, and still fails the 2030 recyclability grade. It buys a small saving and solves nothing.",
+       "verdict": "Rejected"
+      },
+      {
+       "t": "Move to a clear PET squeezy bottle",
+       "worth": "Green, but a new bottle",
+       "why": "PET does not squeeze like PP, so it needs a new bottle shape, a new valve and new filling parts. A pack redesign, not a material change.",
+       "verdict": "Rejected"
+      },
+      {
+       "t": "Mono-material PP with an oxygen scavenger",
+       "worth": "Green in both markets",
+       "why": "The option that removes the rating penalty and clears 1 Jan 2030 on the same line. Two line trials and a shelf-life test stand between here and there.",
+       "verdict": "Chosen"
+      }
+     ],
+     "assumptions": [
+      "Shelf life holds at 12 months without the EVOH layer. The shelf-life test is what confirms this, and it is the one thing that could stop the change.",
+      "Volumes stay at 8.8m UK and 3.4m Danish bottles. A volume change moves the saving proportionally.",
+      "The UK keeps a Red / Amber / Green banding in 2027-28. The RAM 2027 methodology is already in the radar and tightens the bands rather than removing them."
+     ],
+     "action": {
+      "ref": "MT-A-114",
+      "owner": "Packaging technologist",
+      "team": "Packaging",
+      "due": "31 Jan 2027",
+      "accept": "Devex spec 41-2207 shows a mono-material PP structure, and a RecyClass grade B or better certificate is filed against the bottle.",
+      "proof": "RecyClass test report from the bottle vendor, plus the 12-month shelf-life result from Quality.",
+      "blocks": "The 2030 PPWR grade. Until this lands, Salad Cream cannot be placed on the EU market in this bottle from 1 Jan 2030."
+     }
+    },
+    "R2": {
+     "origin": {
+      "summary": "Flagged by the hotspot test on weight alone, because glass is already rated as well as it can be.",
+      "steps": [
+       {
+        "when": "3 Jul 2026",
+        "src": "Devex",
+        "ref": "Spec 52-3301 v3",
+        "t": "The jar weighs 290 g",
+        "d": "The flint glass jar is recorded at 290 g empty, confirmed by the glass vendor."
+       },
+       {
+        "when": "28 Oct 2026",
+        "src": "Hotspot test",
+        "ref": "live",
+        "t": "The test flags the jar",
+        "d": "",
+        "live": true
+       },
+       {
+        "when": "29 Oct 2026",
+        "src": "Rating check",
+        "ref": "RAM 1.1 rule 2.1",
+        "t": "The rating cannot help",
+        "d": "The jar is already Green in both markets. The only lever left on this fee is the amount of glass."
+       },
+       {
+        "when": "30 Oct 2026",
+        "src": "Packaging library",
+        "ref": "9 comparable jars",
+        "t": "The jar is heavy for its size",
+        "d": "Comparable 500 g pasta sauce jars in the Monk Spaces packaging library weigh 245 to 265 g."
+       },
+       {
+        "when": "31 Oct 2026",
+        "src": "Vendor portal",
+        "ref": "Sydsjælland Glass",
+        "t": "The vendor sets the floor",
+        "d": "The glass vendor simulation puts 260 g as the lightest jar that keeps this neck finish and passes top-load."
+       },
+       {
+        "when": "12 Nov 2026",
+        "src": "Specialist team",
+        "ref": "R2 issued",
+        "t": "Three options costed, one chosen",
+        "d": "PET and a 240 g jar were costed and rejected. The 260 g jar keeps the line, the lid and the artwork."
+       }
+      ]
+     },
+     "alternatives": [
+      {
+       "t": "Switch the jar to PET",
+       "worth": "Far more than 30 g of glass",
+       "why": "A different filling line, a different shelf position and a premium cue lost. Out of scope for a fee decision.",
+       "verdict": "Rejected"
+      },
+      {
+       "t": "Lightweight 240 g jar",
+       "worth": "Roughly twice the 260 g saving",
+       "why": "Fails top-load at full pallet height in the vendor simulation. The risk is breakage in the depot, not the fee.",
+       "verdict": "Rejected"
+      },
+      {
+       "t": "Lightweight 260 g jar, same neck finish",
+       "worth": "30 g off every jar in both markets",
+       "why": "The glass vendor states 260 g is the floor for this neck finish and closure. Same line, same lid, no artwork change.",
+       "verdict": "Chosen"
+      }
+     ],
+     "assumptions": [
+      "Drop and top-load pass at 260 g. The vendor has run the simulation; the physical test is still to come.",
+      "The existing steel lid and neck finish are unchanged, so no closure requalification is needed.",
+      "Glass stays Green in both markets, so the whole saving comes from weight and none from rating."
+     ],
+     "action": {
+      "ref": "MT-C-109",
+      "owner": "Packaging technologist",
+      "team": "Packaging",
+      "due": "28 Feb 2027",
+      "accept": "Devex spec 52-3301 reads 260 g, with a passing drop and top-load report attached to the SKU.",
+      "proof": "Drop and top-load test report from Quality, and the lighter mould quote from the glass vendor.",
+      "blocks": "Nothing today. It also builds the Art. 10 minimisation evidence PPWR will ask for."
+     }
+    },
+    "R3": {
+     "origin": {
+      "summary": "Flagged by the hotspot test on volume, then shaped by a PPWR deadline so the tooling only opens once.",
+      "steps": [
+       {
+        "when": "21 Aug 2026",
+        "src": "Devex",
+        "ref": "Spec 38-1102 v3",
+        "t": "The bottle is 38 g with no recycled PET",
+        "d": "Drawing BV-460-C, clear PET, 0% recycled content, confirmed by the bottle vendor."
+       },
+       {
+        "when": "28 Oct 2026",
+        "src": "Hotspot test",
+        "ref": "live",
+        "t": "The test flags the bottle",
+        "d": "",
+        "live": true
+       },
+       {
+        "when": "30 Oct 2026",
+        "src": "Packaging library",
+        "ref": "11 comparable bottles",
+        "t": "Lighter bottles are normal",
+        "d": "Comparable 460 g PET sauce bottles in the Monk Spaces packaging library weigh 34 to 36 g."
+       },
+       {
+        "when": "31 Oct 2026",
+        "src": "Regulation check",
+        "ref": "PPWR Art. 7",
+        "t": "Recycled content is due in 2030",
+        "d": "Contact-sensitive PET needs 30% recycled content from 2030. Doing it with the weight change means one tooling change, not two."
+       },
+       {
+        "when": "4 Nov 2026",
+        "src": "Vendor portal",
+        "ref": "Dee Valley Bottles",
+        "t": "The vendor can make it",
+        "d": "A 35 g preform runs on the current blow moulder, and food-grade rPET is available at 30% for the full year."
+       },
+       {
+        "when": "12 Nov 2026",
+        "src": "Specialist team",
+        "ref": "R3 issued",
+        "t": "Three options costed, one chosen",
+        "d": "Weight alone and rPET alone were costed. Together they save the fee and meet Art. 7 in one change."
+       }
+      ]
+     },
+     "alternatives": [
+      {
+       "t": "35 g preform only",
+       "worth": "The weight part of the saving",
+       "why": "Moves the fee but leaves the pack short of the 2030 recycled-content requirement, so the tooling would be opened twice.",
+       "verdict": "Partial"
+      },
+      {
+       "t": "30% rPET only",
+       "worth": "Almost nothing on the UK fee",
+       "why": "Recycled content does not change the RAM band, so the fee barely moves. It meets Art. 7 but pays for itself slowly.",
+       "verdict": "Partial"
+      },
+      {
+       "t": "Both in one tooling change",
+       "worth": "The weight saving plus Art. 7 met early",
+       "why": "One preform change, one qualification run, one artwork update. Doing them separately costs the tooling twice.",
+       "verdict": "Chosen"
+      }
+     ],
+     "assumptions": [
+      "Food-grade rPET is available at 30% for the whole year. Supply is the live risk, not the technology.",
+      "The 35 g preform holds top-load for a 460 g bottle through the line trial.",
+      "The sleeve stays as it is, so the bottle remains Amber. Fixing the sleeve is tracked separately and would be worth more than this change."
+     ],
+     "action": {
+      "ref": "MT-B-121",
+      "owner": "Packaging technologist",
+      "team": "Packaging",
+      "due": "15 Dec 2026",
+      "accept": "Devex spec 38-1102 reads 35.0 g and 30% recycled content, with the food-grade rPET certificate filed.",
+      "proof": "Drawing BV-460-D from the bottle vendor and the food-grade rPET certificate, both through the vendor portal.",
+      "blocks": "Nothing today. It clears PPWR Art. 7 three years early."
+     }
+    },
+    "R4": {
+     "alternatives": [
+      {
+       "t": "Switch the jar to PET",
+       "worth": "Far more than 20 g of glass",
+       "why": "A different filling line and the premium glass cue lost. Out of scope for a fee decision.",
+       "verdict": "Rejected"
+      },
+      {
+       "t": "Lightweight 190 g jar, same neck finish",
+       "worth": "20 g off every jar in both markets",
+       "why": "Keeps the line, the lid and the label. Weight is the only lever on a Green glass jar.",
+       "verdict": "Chosen"
+      }
+     ],
+     "assumptions": [
+      "Drop and top-load pass at 190 g. The physical test is still to come.",
+      "The steel lid and neck finish are unchanged, so no closure requalification is needed.",
+      "The ratings do not change (Green in the UK, Red in Denmark because of the label), so the whole saving comes from weight."
+     ],
+     "action": {
+      "ref": "MT-F-131",
+      "owner": "Packaging technologist",
+      "team": "Packaging",
+      "due": "30 Apr 2027",
+      "accept": "Devex spec 52-3401 reads 190 g, with a passing drop and top-load report attached to the SKU.",
+      "proof": "Drop and top-load test report from Quality, and the lighter mould quote from Doncaster Glassworks.",
+      "blocks": "Nothing today. It also builds the Art. 10 minimisation evidence PPWR will ask for."
+     }
+    },
+    "R5": {
+     "alternatives": [
+      {
+       "t": "Move the can to aluminium",
+       "worth": "A much lighter can",
+       "why": "A new seaming line and a different supplier. A pack redesign, not a fee decision.",
+       "verdict": "Rejected"
+      },
+      {
+       "t": "Down-gauge the tinplate body to 45 g",
+       "worth": "3 g off every can",
+       "why": "Same line, same easy-open end, same label. The volume makes a small weight change worth doing.",
+       "verdict": "Chosen"
+      }
+     ],
+     "assumptions": [
+      "The thinner body passes seaming and retort. The trial is still to come.",
+      "Volumes stay at 32m UK cans. A volume change moves the saving proportionally.",
+      "Steel stays Green in both markets, so the whole saving comes from weight."
+     ],
+     "action": {
+      "ref": "MT-G-132",
+      "owner": "Packaging technologist",
+      "team": "Packaging",
+      "due": "31 May 2027",
+      "accept": "Devex spec 61-4101 reads 45 g, with passing seaming and retort results attached to the SKU.",
+      "proof": "Seaming and retort trial report from Quality, and the new gauge from the can vendor.",
+      "blocks": "Nothing today."
+     }
+    },
+    "R6": {
+     "alternatives": [
+      {
+       "t": "Lighter 28 g squeeze bottle",
+       "worth": "2 g off every bottle",
+       "why": "Same preform family, same valve cap. Low effort on a high-volume line.",
+       "verdict": "Chosen"
+      }
+     ],
+     "assumptions": [
+      "The 28 g bottle keeps its squeeze feel and passes the drop test.",
+      "The ratings do not change, so the whole saving comes from weight."
+     ],
+     "action": {
+      "ref": "MT-E-133",
+      "owner": "Packaging technologist",
+      "team": "Packaging",
+      "due": "31 Mar 2027",
+      "accept": "Devex spec 38-1302 reads 28 g, with a passing squeeze and drop report attached to the SKU.",
+      "proof": "Squeeze and drop test report from Quality, and the 28 g drawing from Vejle Squeeze Packaging.",
+      "blocks": "Nothing today."
+     }
+    },
+    "R7": {
+     "alternatives": [
+      {
+       "t": "30% rPET only",
+       "worth": "Almost nothing on the fee",
+       "why": "Meets Art. 7 but leaves the weight, so the tooling would be opened twice.",
+       "verdict": "Partial"
+      },
+      {
+       "t": "Both in one tooling change",
+       "worth": "The weight saving plus Art. 7 met early",
+       "why": "One preform change, one qualification run.",
+       "verdict": "Chosen"
+      }
+     ],
+     "assumptions": [
+      "Food-grade rPET is available at 30% for the 910 g bottle as well as the 460 g one.",
+      "The 49 g preform holds top-load for a 910 g bottle through the line trial."
+     ],
+     "action": {
+      "ref": "MT-D-134",
+      "owner": "Packaging technologist",
+      "team": "Packaging",
+      "due": "28 Feb 2027",
+      "accept": "Devex spec 38-1202 reads 49 g and 30% recycled content, with the food-grade rPET certificate filed.",
+      "proof": "The 49 g drawing from the bottle vendor and the food-grade rPET certificate, through the vendor portal.",
+      "blocks": "PPWR Art. 7 for this bottle from 2030. Until this lands it is short of 30% recycled PET."
+     }
+    }
+   },
+   "startActions": [
+    {
+     "id": "R1",
+     "status": "Accepted",
+     "owner": "OG",
+     "due": "2027-03-31",
+     "updated": "2026-11-18",
+     "assigned": {
+      "by": "Anna Morgan",
+      "on": "2026-11-10"
+     },
+     "history": [
+      {
+       "st": "Proposed",
+       "who": "Anna Morgan",
+       "on": "2026-11-10"
+      },
+      {
+       "st": "Accepted",
+       "who": "Oliver Grant",
+       "on": "2026-11-18"
+      }
+     ]
+    },
+    {
+     "id": "R3",
+     "status": "In trial",
+     "owner": "OG",
+     "due": "2027-02-15",
+     "updated": "2026-11-24",
+     "assigned": {
+      "by": "Anna Morgan",
+      "on": "2026-11-05"
+     },
+     "history": [
+      {
+       "st": "Proposed",
+       "who": "Anna Morgan",
+       "on": "2026-11-05"
+      },
+      {
+       "st": "Accepted",
+       "who": "Oliver Grant",
+       "on": "2026-11-12"
+      },
+      {
+       "st": "In trial",
+       "who": "Oliver Grant",
+       "on": "2026-11-24"
+      }
+     ]
+    },
+    {
+     "id": "R8",
+     "status": "Proposed",
+     "owner": "AM",
+     "due": "2027-05-31",
+     "updated": "2026-11-25",
+     "assigned": {
+      "by": "Maria Lindqvist",
+      "on": "2026-11-25"
+     },
+     "history": [
+      {
+       "st": "Proposed",
+       "who": "Maria Lindqvist",
+       "on": "2026-11-25"
+      }
+     ]
+    }
+   ],
+   "feeHistory": [
+    {
+     "id": "FH-01",
+     "date": "2025-09-15",
+     "comp": "B2",
+     "owner": "OG",
+     "dataset": "2025-H2 v2",
+     "evidence": "Devex spec 38-1103 v2",
+     "title": "PP cap made lighter, 3.4 g to 3.0 g",
+     "before": {
+      "weight": 3.4
+     }
+    },
+    {
+     "id": "FH-02",
+     "date": "2026-03-02",
+     "comp": "C3",
+     "owner": "OG",
+     "dataset": "2026-H1 v1",
+     "evidence": "Devex spec 52-3303 v2",
+     "title": "Plastic film label replaced by a wet-glue paper label",
+     "before": {
+      "material": "Plastic",
+      "weight": 1.6,
+      "ram": "Amber",
+      "dk": "Yellow"
+     }
+    },
+    {
+     "id": "FH-03",
+     "date": "2026-06-20",
+     "comp": "C2",
+     "owner": "OG",
+     "dataset": "2026-H1 v2",
+     "evidence": "Devex spec 52-3302 v1",
+     "title": "Steel lid made lighter, 9.0 g to 8.0 g",
+     "before": {
+      "weight": 9
+     }
+    }
+   ]
+  },
+  "supply_chain": {
+   "skuFlow": {
+    "A": {
+     "note": "3 recipes share this pack",
+     "sub": "3 GTINs on one pack record",
+     "flavours": [
+      "Original",
+      "30% Less Fat",
+      "70% Less Fat"
+     ],
+     "comps": [
+      {
+       "id": "c1",
+       "name": "Squeezy bottle",
+       "vendor": "Vistula Barrier Pack A",
+       "vid": "V-FILM",
+       "site": "Krakow, PL",
+       "src": "Vendor",
+       "to": [
+        "vA"
+       ]
+      },
+      {
+       "id": "c2",
+       "name": "Squeezy bottle",
+       "vendor": "Vistula Barrier Pack A",
+       "vid": "V-FILM",
+       "site": "Poznan, PL",
+       "note": "Same vendor, second site, same spec",
+       "src": "Vendor",
+       "to": [
+        "vA"
+       ]
+      },
+      {
+       "id": "c3",
+       "name": "Squeezy bottle",
+       "vendor": "Aire Barrier Bottles",
+       "vid": "V-FILM2",
+       "site": "Leeds, UK",
+       "note": "Different vendor, own spec",
+       "src": "Vendor",
+       "to": [
+        "vB"
+       ]
+      },
+      {
+       "id": "c4",
+       "name": "Valve cap",
+       "vendor": "Weser Closures",
+       "vid": "V-CLOS",
+       "site": "Bremen, DE",
+       "note": "Shared by both variants",
+       "src": "Devex",
+       "to": [
+        "vA",
+        "vB"
+       ]
+      },
+      {
+       "id": "c5",
+       "name": "Shipper case",
+       "vendor": "Mersey Corrugated",
+       "vid": "V-BOARD",
+       "site": "Warrington, UK",
+       "note": "Shared, secondary packaging",
+       "src": "Devex",
+       "to": [
+        "vA",
+        "vB"
+       ]
+      }
+     ],
+     "variants": [
+      {
+       "id": "vA",
+       "name": "Variant A",
+       "fill": "Filled at Elst, NL",
+       "spec": "Bottle from both Polish sites, 28.4 g plastic",
+       "rating": "Red",
+       "status": "1 issue",
+       "tone": "amber",
+       "flag": "F1"
+      },
+      {
+       "id": "vB",
+       "name": "Variant B",
+       "fill": "Filled at Kitt Green, UK",
+       "spec": "Bottle from Leeds, 29.8 g plastic",
+       "rating": "Red",
+       "status": "Verified",
+       "tone": "green"
+      }
+     ],
+     "markets": [
+      {
+       "id": "m1",
+       "mk": "UK",
+       "name": "UK retail, household",
+       "units": "8.8m units",
+       "note": "Variant A 70%, B 30%, charged in the RPD fee",
+       "from": [
+        "vA",
+        "vB"
+       ]
+      },
+      {
+       "id": "m2",
+       "mk": "UK",
+       "name": "UK food service",
+       "units": "0.4m units",
+       "note": "Non-household, reported but not charged",
+       "from": [
+        "vA"
+       ]
+      },
+      {
+       "id": "m3",
+       "mk": "DK",
+       "name": "Denmark retail",
+       "units": "3.4m units",
+       "note": "Variant A only, reported to VANA",
+       "from": [
+        "vA"
+       ]
+      }
+     ]
+    },
+    "B": {
+     "note": "2 flavour SKUs share this pack",
+     "sub": "2 GTINs on one pack record",
+     "flavours": [
+      "Original",
+      "No added sugar"
+     ],
+     "comps": [
+      {
+       "id": "c1",
+       "name": "PET bottle",
+       "vendor": "Dee Valley Bottles",
+       "vid": "V-BOT",
+       "site": "Wrexham, UK",
+       "note": "Same bottle in both variants",
+       "src": "Devex",
+       "to": [
+        "vA",
+        "vB"
+       ]
+      },
+      {
+       "id": "c2",
+       "name": "PP cap",
+       "vendor": "Weser Closures",
+       "vid": "V-CLOS",
+       "site": "Bremen, DE",
+       "note": "Shared by both variants",
+       "src": "Devex",
+       "to": [
+        "vA",
+        "vB"
+       ]
+      },
+      {
+       "id": "c3",
+       "name": "Sleeve label",
+       "vendor": "Tilburg Label Works",
+       "vid": "V-LAB",
+       "site": "Tilburg, NL",
+       "note": "English artwork",
+       "src": "Vendor",
+       "to": [
+        "vA"
+       ]
+      },
+      {
+       "id": "c4",
+       "name": "Sleeve label",
+       "vendor": "Tilburg Label Works",
+       "vid": "V-LAB",
+       "site": "Valencia, ES",
+       "note": "Second site, Danish artwork",
+       "src": "Vendor",
+       "to": [
+        "vB"
+       ]
+      },
+      {
+       "id": "c5",
+       "name": "Shipper case",
+       "vendor": "Mersey Corrugated",
+       "vid": "V-BOARD",
+       "site": "Warrington, UK",
+       "note": "Shared, secondary packaging",
+       "src": "Devex",
+       "to": [
+        "vA",
+        "vB"
+       ]
+      }
+     ],
+     "variants": [
+      {
+       "id": "vA",
+       "name": "Variant A",
+       "fill": "Filled at Kitt Green, UK",
+       "spec": "English sleeve, 42.4 g pack",
+       "rating": "Amber",
+       "status": "1 issue",
+       "tone": "amber",
+       "flag": "F2"
+      },
+      {
+       "id": "vB",
+       "name": "Variant B",
+       "fill": "Filled at Pudliszki, PL",
+       "spec": "Danish sleeve, 42.4 g pack",
+       "rating": "Amber",
+       "status": "Verified",
+       "tone": "green"
+      }
+     ],
+     "markets": [
+      {
+       "id": "m1",
+       "mk": "UK",
+       "name": "UK retail, household",
+       "units": "28.0m units",
+       "note": "Variant A only, charged in the RPD fee",
+       "from": [
+        "vA"
+       ]
+      },
+      {
+       "id": "m2",
+       "mk": "DK",
+       "name": "Denmark retail",
+       "units": "2.1m units",
+       "note": "Variant B only, reported to VANA",
+       "from": [
+        "vB"
+       ]
+      },
+      {
+       "id": "m3",
+       "mk": "EU",
+       "name": "Netherlands, export",
+       "units": "1.2m units",
+       "note": "Not in the UK fee, EU PPWR applies",
+       "from": [
+        "vB"
+       ]
+      }
+     ]
+    },
+    "C": {
+     "note": "One pack, one SKU",
+     "sub": "1 GTIN",
+     "flavours": [
+      "Tomato and basil"
+     ],
+     "comps": [
+      {
+       "id": "c1",
+       "name": "Glass jar",
+       "vendor": "Sydsjælland Glass",
+       "vid": "V-GLASS",
+       "site": "Holmegaard, DK",
+       "note": "52% recycled cullet",
+       "src": "Devex",
+       "to": [
+        "vA"
+       ]
+      },
+      {
+       "id": "c2",
+       "name": "Steel lid",
+       "vendor": "Emilia Lids",
+       "vid": "V-LID",
+       "site": "Parma, IT",
+       "src": "Devex",
+       "to": [
+        "vA"
+       ]
+      },
+      {
+       "id": "c3",
+       "name": "Paper label",
+       "vendor": "Tilburg Label Works",
+       "vid": "V-LAB",
+       "site": "Tilburg, NL",
+       "src": "Vendor",
+       "to": [
+        "vA"
+       ]
+      },
+      {
+       "id": "c4",
+       "name": "Shipper case",
+       "vendor": "Mersey Corrugated",
+       "vid": "V-BOARD",
+       "site": "Warrington, UK",
+       "note": "Shelf-ready, 6 jars: non-household",
+       "src": "Devex",
+       "to": [
+        "vA"
+       ]
+      }
+     ],
+     "variants": [
+      {
+       "id": "vA",
+       "name": "Variant A",
+       "fill": "Filled at Kitt Green, UK",
+       "spec": "One make, 299.2 g pack",
+       "rating": "Green",
+       "status": "Verified",
+       "tone": "green"
+      }
+     ],
+     "markets": [
+      {
+       "id": "m1",
+       "mk": "UK",
+       "name": "UK retail, household",
+       "units": "6.2m units",
+       "note": "Charged in the RPD fee",
+       "from": [
+        "vA"
+       ]
+      },
+      {
+       "id": "m2",
+       "mk": "DK",
+       "name": "Denmark retail",
+       "units": "1.9m units",
+       "note": "New listing from Mar 2026, reported to VANA",
+       "from": [
+        "vA"
+       ]
+      }
+     ]
+    },
+    "D": {
+     "note": "One pack, one SKU",
+     "sub": "1 GTIN",
+     "flavours": [
+      "Original"
+     ],
+     "comps": [
+      {
+       "id": "c1",
+       "name": "PET bottle",
+       "vendor": "Dee Valley Bottles",
+       "vid": "V-BOT",
+       "site": "Wrexham, UK",
+       "note": "25% recycled PET",
+       "src": "Devex",
+       "to": [
+        "vA"
+       ]
+      },
+      {
+       "id": "c2",
+       "name": "PP cap",
+       "vendor": "Weser Closures",
+       "vid": "V-CLOS",
+       "site": "Bremen, DE",
+       "src": "Devex",
+       "to": [
+        "vA"
+       ]
+      },
+      {
+       "id": "c3",
+       "name": "Sleeve label",
+       "vendor": "Tilburg Label Works",
+       "vid": "V-LAB",
+       "site": "Tilburg, NL",
+       "note": "Partial, perforated sleeve",
+       "src": "Vendor",
+       "to": [
+        "vA"
+       ]
+      }
+     ],
+     "variants": [
+      {
+       "id": "vA",
+       "name": "Variant A",
+       "fill": "Filled at Kitt Green, UK",
+       "spec": "One make, 57.3 g pack",
+       "rating": "Green",
+       "status": "Verified",
+       "tone": "green"
+      }
+     ],
+     "markets": [
+      {
+       "id": "m1",
+       "mk": "UK",
+       "name": "UK retail, household",
+       "units": "6.4m units",
+       "note": "Charged in the RPD fee",
+       "from": [
+        "vA"
+       ]
+      },
+      {
+       "id": "m2",
+       "mk": "DK",
+       "name": "Denmark retail",
+       "units": "0.6m units",
+       "note": "Reported to VANA",
+       "from": [
+        "vA"
+       ]
+      }
+     ]
+    },
+    "E": {
+     "note": "2 recipes share this pack",
+     "sub": "2 GTINs on one pack record",
+     "flavours": [
+      "Original",
+      "50% less sugar and salt"
+     ],
+     "comps": [
+      {
+       "id": "c1",
+       "name": "PP squeeze bottle",
+       "vendor": "Vejle Squeeze Packaging",
+       "vid": "V-BOT2",
+       "site": "Vejle, DK",
+       "note": "Same bottle in both variants",
+       "src": "Devex",
+       "to": [
+        "vA",
+        "vB"
+       ]
+      },
+      {
+       "id": "c2",
+       "name": "Valve cap",
+       "vendor": "Weser Closures",
+       "vid": "V-CLOS",
+       "site": "Bremen, DE",
+       "note": "Shared by both variants",
+       "src": "Devex",
+       "to": [
+        "vA",
+        "vB"
+       ]
+      },
+      {
+       "id": "c3",
+       "name": "Wrap label",
+       "vendor": "Tilburg Label Works",
+       "vid": "V-LAB",
+       "site": "Tilburg, NL",
+       "note": "English artwork",
+       "src": "Vendor",
+       "to": [
+        "vA"
+       ]
+      },
+      {
+       "id": "c4",
+       "name": "Wrap label",
+       "vendor": "Tilburg Label Works",
+       "vid": "V-LAB",
+       "site": "Valencia, ES",
+       "note": "Second site, Danish artwork",
+       "src": "Vendor",
+       "to": [
+        "vB"
+       ]
+      }
+     ],
+     "variants": [
+      {
+       "id": "vA",
+       "name": "Variant A",
+       "fill": "Filled at Kitt Green, UK",
+       "spec": "English label, 35.4 g pack",
+       "rating": "Red",
+       "status": "Verified",
+       "tone": "green"
+      },
+      {
+       "id": "vB",
+       "name": "Variant B",
+       "fill": "Filled at Pudliszki, PL",
+       "spec": "Danish label, 35.4 g pack",
+       "rating": "Red",
+       "status": "Verified",
+       "tone": "green"
+      }
+     ],
+     "markets": [
+      {
+       "id": "m1",
+       "mk": "UK",
+       "name": "UK retail, household",
+       "units": "14.5m units",
+       "note": "Variant A only, charged in the RPD fee",
+       "from": [
+        "vA"
+       ]
+      },
+      {
+       "id": "m2",
+       "mk": "DK",
+       "name": "Denmark retail",
+       "units": "1.2m units",
+       "note": "Variant B only, reported to VANA",
+       "from": [
+        "vB"
+       ]
+      }
+     ]
+    },
+    "F": {
+     "note": "One pack, one SKU",
+     "sub": "1 GTIN",
+     "flavours": [
+      "Seriously Good Mayonnaise"
+     ],
+     "comps": [
+      {
+       "id": "c1",
+       "name": "Glass jar",
+       "vendor": "Doncaster Glassworks",
+       "vid": "V-GLASS2",
+       "site": "Doncaster, UK",
+       "note": "UK make",
+       "src": "Devex",
+       "to": [
+        "vA"
+       ]
+      },
+      {
+       "id": "c2",
+       "name": "Glass jar",
+       "vendor": "Sydsjælland Glass",
+       "vid": "V-GLASS",
+       "site": "Holmegaard, DK",
+       "note": "Different vendor, same spec",
+       "src": "Devex",
+       "to": [
+        "vB"
+       ]
+      },
+      {
+       "id": "c3",
+       "name": "Steel lid",
+       "vendor": "Emilia Lids",
+       "vid": "V-LID",
+       "site": "Parma, IT",
+       "note": "Shared by both variants",
+       "src": "Devex",
+       "to": [
+        "vA",
+        "vB"
+       ]
+      },
+      {
+       "id": "c4",
+       "name": "Metallised label",
+       "vendor": "Tilburg Label Works",
+       "vid": "V-LAB",
+       "site": "Tilburg, NL",
+       "note": "Metallised film covering 60% of the jar",
+       "src": "Vendor",
+       "to": [
+        "vA",
+        "vB"
+       ]
+      }
+     ],
+     "variants": [
+      {
+       "id": "vA",
+       "name": "Variant A",
+       "fill": "Filled at Telford, UK",
+       "spec": "Doncaster Glassworks, 217.8 g pack",
+       "rating": "Red",
+       "status": "Verified",
+       "tone": "green"
+      },
+      {
+       "id": "vB",
+       "name": "Variant B",
+       "fill": "Filled at Elst, NL",
+       "spec": "Sydsjælland Glass, 217.8 g pack",
+       "rating": "Red",
+       "status": "Verified",
+       "tone": "green"
+      }
+     ],
+     "markets": [
+      {
+       "id": "m1",
+       "mk": "UK",
+       "name": "UK retail, household",
+       "units": "9.6m units",
+       "note": "Variant A only, charged in the RPD fee",
+       "from": [
+        "vA"
+       ]
+      },
+      {
+       "id": "m2",
+       "mk": "DK",
+       "name": "Denmark retail",
+       "units": "1.5m units",
+       "note": "Variant B only, reported to VANA",
+       "from": [
+        "vB"
+       ]
+      }
+     ]
+    },
+    "G": {
+     "note": "One pack, one SKU",
+     "sub": "1 GTIN",
+     "flavours": [
+      "Beanz in a rich tomato sauce"
+     ],
+     "comps": [
+      {
+       "id": "c1",
+       "name": "Steel can",
+       "vendor": "Flandre Canning",
+       "vid": "V-CAN",
+       "site": "Lille, FR",
+       "note": "Easy-open end",
+       "src": "Devex",
+       "to": [
+        "vA"
+       ]
+      },
+      {
+       "id": "c2",
+       "name": "Paper label",
+       "vendor": "Tilburg Label Works",
+       "vid": "V-LAB",
+       "site": "Tilburg, NL",
+       "src": "Vendor",
+       "to": [
+        "vA"
+       ]
+      },
+      {
+       "id": "c3",
+       "name": "4-pack shrink film",
+       "vendor": "Emscher Films",
+       "vid": "V-WRAP",
+       "site": "Telford, UK",
+       "note": "Secondary, sold to shoppers: household",
+       "src": "Devex",
+       "to": [
+        "vA"
+       ]
+      }
+     ],
+     "variants": [
+      {
+       "id": "vA",
+       "name": "Variant A",
+       "fill": "Filled at Telford, UK",
+       "spec": "One make, 51.2 g pack with its share of the film",
+       "rating": "Red",
+       "status": "Verified",
+       "tone": "green"
+      }
+     ],
+     "markets": [
+      {
+       "id": "m1",
+       "mk": "UK",
+       "name": "UK retail, household",
+       "units": "32.0m units",
+       "note": "Charged in the RPD fee",
+       "from": [
+        "vA"
+       ]
+      }
+     ]
+    },
+    "H": {
+     "note": "2 recipes share this can",
+     "sub": "2 GTINs on one pack record",
+     "flavours": [
+      "Cream of Tomato",
+      "No Added Sugar Cream of Tomato"
+     ],
+     "comps": [
+      {
+       "id": "c1",
+       "name": "Steel can",
+       "vendor": "Flandre Canning",
+       "vid": "V-CAN",
+       "site": "Esbjerg, DK",
+       "note": "Easy-open end, from the vendor’s Danish site",
+       "src": "Devex",
+       "to": [
+        "vA"
+       ]
+      },
+      {
+       "id": "c2",
+       "name": "Paper label",
+       "vendor": "Tilburg Label Works",
+       "vid": "V-LAB",
+       "site": "Tilburg, NL",
+       "src": "Vendor",
+       "to": [
+        "vA"
+       ]
+      }
+     ],
+     "variants": [
+      {
+       "id": "vA",
+       "name": "Variant A",
+       "fill": "Filled at Kitt Green, UK",
+       "spec": "One make, 51.4 g pack",
+       "rating": "Green",
+       "status": "Verified",
+       "tone": "green"
+      }
+     ],
+     "markets": [
+      {
+       "id": "m2",
+       "mk": "DK",
+       "name": "Denmark retail",
+       "units": "1.8m units",
+       "note": "Sold in Denmark only, reported to VANA",
+       "from": [
+        "vA"
+       ]
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "A1": {
+     "units": {
+      "src": "Snowflake",
+      "ref": "SALES.FACT_SHIPMENTS",
+      "note": "Shipments to UK and Danish customers, 2026-H2",
+      "who": "Nightly sync",
+      "when": "12 Nov 2026 02:10",
+      "kind": "Measured"
+     },
+     "weight": {
+      "src": "Devex",
+      "ref": "Spec 41-2207 v3",
+      "note": "Empty bottle weight, both fill sites",
+      "who": "Vistula Barrier Pack A",
+      "when": "14 Oct 2026",
+      "kind": "Measured",
+      "flag": "F1"
+     },
+     "rate": {
+      "src": "Rule",
+      "ref": "UK pEPR 2026-27 v1",
+      "note": "Plastic, Red band",
+      "who": "Rule set 2026.3",
+      "when": "In force 1 Apr 2026",
+      "kind": "Published rate"
+     },
+     "rating": {
+      "src": "Rule",
+      "ref": "RAM v1.1 · PP rigids · application",
+      "note": "UK Amber · Denmark Red (Bilag 14 · 3.2 Hård plast · barriere)",
+      "who": "Rating rules",
+      "when": "Worked out from the pack facts",
+      "kind": "Assessed",
+      "because": "EVOH is 6% of the weight, above the 5% limit. Denmark: The EVOH barrier is bonded with a tie layer that is not compatible."
+     }
+    },
+    "A2": {
+     "units": {
+      "src": "Snowflake",
+      "ref": "SALES.FACT_SHIPMENTS",
+      "note": "One valve cap per bottle",
+      "who": "Nightly sync",
+      "when": "12 Nov 2026 02:10",
+      "kind": "Measured"
+     },
+     "weight": {
+      "src": "Devex",
+      "ref": "Spec 41-2208 v2",
+      "note": "Flip-top cap with silicone valve, weighed empty",
+      "who": "Weser Closures",
+      "when": "9 Sep 2026",
+      "kind": "Measured"
+     },
+     "rate": {
+      "src": "Rule",
+      "ref": "UK pEPR 2026-27 v1",
+      "note": "Plastic, Green band",
+      "who": "Rule set 2026.3",
+      "when": "In force 1 Apr 2026",
+      "kind": "Published rate"
+     },
+     "rating": {
+      "src": "Rule",
+      "ref": "RAM v1.1 · PP rigids · application",
+      "note": "UK Amber · Denmark Red (Bilag 14 · 3.2 Hård plast · barriere)",
+      "who": "Rating rules",
+      "when": "Worked out from the pack facts",
+      "kind": "Assessed",
+      "because": "EVOH is 6% of the weight, above the 5% limit. Denmark: The EVOH barrier is bonded with a tie layer that is not compatible."
+     }
+    },
+    "B1": {
+     "units": {
+      "src": "Snowflake",
+      "ref": "SALES.FACT_SHIPMENTS",
+      "note": "28.0m UK and 2.1m Danish bottles, 2026-H2",
+      "who": "Nightly sync",
+      "when": "12 Nov 2026 02:10",
+      "kind": "Measured"
+     },
+     "weight": {
+      "src": "Devex",
+      "ref": "Spec 38-1102 v3",
+      "note": "Blown bottle, drawing BV-460-C",
+      "who": "Dee Valley Bottles",
+      "when": "21 Aug 2026",
+      "kind": "Measured",
+      "flag": "F2"
+     },
+     "rate": {
+      "src": "Rule",
+      "ref": "UK pEPR 2026-27 v1",
+      "note": "Plastic, Amber band",
+      "who": "Rule set 2026.3",
+      "when": "In force 1 Apr 2026",
+      "kind": "Published rate"
+     },
+     "rating": {
+      "src": "Rule",
+      "ref": "RAM v1.1 · Plastic (rigids)",
+      "note": "UK Green · Denmark Yellow (Bilag 14 · 3.4 Hård PET · genanvendt indhold)",
+      "who": "Rating rules",
+      "when": "Worked out from the pack facts",
+      "kind": "Assessed",
+      "because": "PET is collected and recycled at scale, and nothing on the item stops it being sorted or reprocessed. Denmark: 0% post-consumer recycled PET, below the 20% for green."
+     }
+    },
+    "B2": {
+     "units": {
+      "src": "Snowflake",
+      "ref": "SALES.FACT_SHIPMENTS",
+      "note": "One cap per bottle",
+      "who": "Nightly sync",
+      "when": "12 Nov 2026 02:10",
+      "kind": "Measured"
+     },
+     "weight": {
+      "src": "Devex",
+      "ref": "Spec 38-1103 v2",
+      "note": "Flip-top closure",
+      "who": "Weser Closures",
+      "when": "9 Sep 2026",
+      "kind": "Measured"
+     },
+     "rate": {
+      "src": "Rule",
+      "ref": "UK pEPR 2026-27 v1",
+      "note": "Plastic, Green band",
+      "who": "Rule set 2026.3",
+      "when": "In force 1 Apr 2026",
+      "kind": "Published rate"
+     },
+     "rating": {
+      "src": "Rule",
+      "ref": "RAM v1.1 · Plastic (rigids)",
+      "note": "UK Green · Denmark Yellow (Bilag 14 · 3.4 Hård PET · genanvendt indhold)",
+      "who": "Rating rules",
+      "when": "Worked out from the pack facts",
+      "kind": "Assessed",
+      "because": "PET is collected and recycled at scale, and nothing on the item stops it being sorted or reprocessed. Denmark: 0% post-consumer recycled PET, below the 20% for green."
+     }
+    },
+    "B3": {
+     "units": {
+      "src": "Snowflake",
+      "ref": "SALES.FACT_SHIPMENTS",
+      "note": "One sleeve per bottle",
+      "who": "Nightly sync",
+      "when": "12 Nov 2026 02:10",
+      "kind": "Measured"
+     },
+     "weight": {
+      "src": "Estimated",
+      "ref": "Rule EST-04",
+      "note": "Printed film weight worked out from area and gauge",
+      "who": "Estimation rule",
+      "when": "12 Nov 2026",
+      "kind": "Estimated"
+     },
+     "rate": {
+      "src": "Rule",
+      "ref": "UK pEPR 2026-27 v1",
+      "note": "Plastic, Amber band",
+      "who": "Rule set 2026.3",
+      "when": "In force 1 Apr 2026",
+      "kind": "Published rate"
+     },
+     "rating": {
+      "src": "Rule",
+      "ref": "RAM v1.1 · Plastic (rigids)",
+      "note": "UK Green · Denmark Yellow (Bilag 14 · 3.4 Hård PET · genanvendt indhold)",
+      "who": "Rating rules",
+      "when": "Worked out from the pack facts",
+      "kind": "Assessed",
+      "because": "PET is collected and recycled at scale, and nothing on the item stops it being sorted or reprocessed. Denmark: 0% post-consumer recycled PET, below the 20% for green."
+     }
+    },
+    "C1": {
+     "units": {
+      "src": "Snowflake",
+      "ref": "SALES.FACT_SHIPMENTS",
+      "note": "6.2m UK and 1.9m Danish jars, 2026-H2",
+      "who": "Nightly sync",
+      "when": "12 Nov 2026 02:10",
+      "kind": "Measured"
+     },
+     "weight": {
+      "src": "Devex",
+      "ref": "Spec 52-3301 v3",
+      "note": "Flint glass jar, empty",
+      "who": "Sydsjælland Glass",
+      "when": "3 Jul 2026",
+      "kind": "Measured"
+     },
+     "rate": {
+      "src": "Rule",
+      "ref": "UK pEPR 2026-27 v1",
+      "note": "Glass, Green band",
+      "who": "Rule set 2026.3",
+      "when": "In force 1 Apr 2026",
+      "kind": "Published rate"
+     },
+     "rating": {
+      "src": "Rule",
+      "ref": "RAM v1.1 · Glass",
+      "note": "UK Green · Denmark Green (Bilag 14 · 3.5 Glas)",
+      "who": "Rating rules",
+      "when": "Worked out from the pack facts",
+      "kind": "Assessed",
+      "because": "Soda-lime glass is collected and recycled at scale. Attached labels are rated with the jar. Denmark: Soda-lime glass, not metallised, with a water-washable label covering no more than half the jar."
+     }
+    },
+    "C2": {
+     "units": {
+      "src": "Snowflake",
+      "ref": "SALES.FACT_SHIPMENTS",
+      "note": "One lid per jar",
+      "who": "Nightly sync",
+      "when": "12 Nov 2026 02:10",
+      "kind": "Measured"
+     },
+     "weight": {
+      "src": "Devex",
+      "ref": "Spec 52-3302 v1",
+      "note": "Tinplate twist-off lid",
+      "who": "Emilia Lids",
+      "when": "17 Jun 2026",
+      "kind": "Measured"
+     },
+     "rate": {
+      "src": "Rule",
+      "ref": "UK pEPR 2026-27 v1",
+      "note": "Steel, Green band",
+      "who": "Rule set 2026.3",
+      "when": "In force 1 Apr 2026",
+      "kind": "Published rate"
+     },
+     "rating": {
+      "src": "Rule",
+      "ref": "RAM v1.1 · Steel",
+      "note": "UK Green · Denmark Green (Bilag 14 · 3.9 Jernholdige metaller)",
+      "who": "Rating rules",
+      "when": "Worked out from the pack facts",
+      "kind": "Assessed",
+      "because": "Steel is collected and recycled at scale; nothing else another material, well under 30%. Denmark: 100% ferrous metal by weight and no aluminium."
+     }
+    },
+    "C3": {
+     "units": {
+      "src": "Snowflake",
+      "ref": "SALES.FACT_SHIPMENTS",
+      "note": "One label per jar",
+      "who": "Nightly sync",
+      "when": "12 Nov 2026 02:10",
+      "kind": "Measured"
+     },
+     "weight": {
+      "src": "Estimated",
+      "ref": "Rule EST-04",
+      "note": "Paper weight worked out from area and grammage",
+      "who": "Estimation rule",
+      "when": "12 Nov 2026",
+      "kind": "Estimated"
+     },
+     "rate": {
+      "src": "Rule",
+      "ref": "UK pEPR 2026-27 v1",
+      "note": "Paper and card, Green band",
+      "who": "Rule set 2026.3",
+      "when": "In force 1 Apr 2026",
+      "kind": "Published rate"
+     },
+     "rating": {
+      "src": "Rule",
+      "ref": "RAM v1.1 · Glass",
+      "note": "UK Green · Denmark Green (Bilag 14 · 3.5 Glas)",
+      "who": "Rating rules",
+      "when": "Worked out from the pack facts",
+      "kind": "Assessed",
+      "because": "Soda-lime glass is collected and recycled at scale. Attached labels are rated with the jar. Denmark: Soda-lime glass, not metallised, with a water-washable label covering no more than half the jar."
+     }
+    }
+   }
+  },
+  "data_collection": {
+   "DP_COMPANY": "Kraft Heinz",
+   "dpData": {
+    "DK": {
+     "findings": [
+      {
+       "sev": "error",
+       "rule": "V33",
+       "sku": "KHC-KET-910",
+       "rid": "D1",
+       "field": "recycled_content_pct",
+       "value": "250",
+       "msg": "Recycled content of 250% is outside 0–100.",
+       "src": "Trace One",
+       "owner": "Vendor"
+      },
+      {
+       "sev": "error",
+       "rule": "V126",
+       "sku": "KHC-MAYO-460",
+       "rid": "F1",
+       "field": "heavy_metals_mgkg",
+       "value": "42000",
+       "msg": "Heavy metals of 42,000 mg/kg are far above the PPWR limit of 100 mg/kg.",
+       "src": "Trace One",
+       "owner": "Vendor"
+      },
+      {
+       "sev": "error",
+       "rule": "V22",
+       "sku": "KHC-MAYO-460",
+       "rid": "F3",
+       "field": "material_split",
+       "value": "PP 90 · Aluminium 15 · Adhesive 5",
+       "msg": "The material split adds up to 110% (PP 90 + Aluminium 15 + Adhesive 5); it must add up to 100%.",
+       "src": "Trace One",
+       "owner": "Vendor"
+      },
+      {
+       "sev": "warning",
+       "rule": "V120",
+       "sku": "KHC-SOUP-400",
+       "rid": "H1",
+       "field": "weight_g",
+       "value": "48",
+       "msg": "Soup can weight is 48 g, the Lille can. This one is made in Esbjerg, where the spec sheet gives 50 g.",
+       "src": "Trace One",
+       "owner": "Vendor"
+      }
+     ],
+     "gaps": [
+      {
+       "sku": "KHC-SALAD-425",
+       "rid": "A1",
+       "field": "material_split",
+       "owner": "Vendor",
+       "sys": "Trace One",
+       "est": null,
+       "basis": "Layer split held by the barrier bottle vendor. Charged as Red in Denmark until the EVOH share is known"
+      },
+      {
+       "sku": "KHC-SALAD-425",
+       "rid": "A2",
+       "field": "material",
+       "owner": "Vendor",
+       "sys": "Trace One",
+       "est": {
+        "value": "Plastic",
+        "rule": "E05"
+       },
+       "basis": "The valve cap on Tomato Ketchup Top Down 700 g, from the same closure vendor, is plastic"
+      },
+      {
+       "sku": "KHC-KET-460",
+       "rid": "B2",
+       "field": "weight_g",
+       "owner": "Vendor",
+       "sys": "Trace One",
+       "est": {
+        "value": 3,
+        "rule": "E01"
+       },
+       "basis": "The same PP flip-top cap from the closure vendor weighs 3.0 g"
+      },
+      {
+       "sku": "KHC-KET-460",
+       "rid": "B4",
+       "field": "weight_g",
+       "owner": "Vendor",
+       "sys": "Trace One",
+       "est": {
+        "value": 350,
+        "rule": "E02"
+       },
+       "basis": "Average stretch wrap on the other ketchup pallets: 350 g a pallet of 1,440 bottles (6 layers of 240). Shared by every bottle on the pallet"
+      },
+      {
+       "sku": "KHC-SALAD-425",
+       "rid": "A1",
+       "field": "pfas_declaration_ref",
+       "owner": "Vendor",
+       "sys": "Trace One",
+       "est": null,
+       "basis": "Declaration signed by the vendor. The Salad Cream DoC cannot be issued without it"
+      },
+      {
+       "sku": "KHC-KET-460",
+       "rid": "B1",
+       "field": "recycled_content_cert",
+       "owner": "Vendor",
+       "sys": "Trace One",
+       "est": null,
+       "basis": "Certificate held by the bottle vendor. Not due until 2030, tracked"
+      },
+      {
+       "sku": "KHC-PASTA-490",
+       "rid": "C1",
+       "field": "heavy_metals_mgkg",
+       "owner": "Vendor",
+       "sys": "Trace One",
+       "est": null,
+       "basis": "Test report held by the glass vendor. The jar DoC cannot be issued without it"
+      },
+      {
+       "sku": "KHC-KET-460",
+       "rid": "B3",
+       "field": "recyclability_result",
+       "owner": "Vendor",
+       "sys": "Trace One",
+       "est": {
+        "value": "Yellow",
+        "rule": "E08"
+       },
+       "basis": "Printed PP shrink sleeve on a PET bottle: provisional Yellow until the vendor confirms. Charged as Red until then"
+      },
+      {
+       "sku": "KHC-SOUP-400",
+       "rid": "H1",
+       "field": "recycled_content_cert",
+       "owner": "Vendor",
+       "sys": "Trace One",
+       "est": null,
+       "basis": "The Esbjerg site declares 30% recycled steel without a certificate. The soup is sold in Denmark only, so only the Danish DoC waits on it"
+      },
+      {
+       "sku": "KHC-KET-460",
+       "rid": "B4",
+       "field": "facility_id",
+       "owner": "Vendor",
+       "sys": "Trace One",
+       "est": null,
+       "basis": "Emscher Films has not given the GLN of its Gelsenkirchen site, which makes the pallet wrap. The PPWR passport names the facility of each component"
+      },
+      {
+       "sku": "(company)",
+       "rid": "DK registration",
+       "field": "epr_registration_number",
+       "owner": "Brand owner",
+       "sys": "Company record",
+       "est": null,
+       "basis": "Issued by the Danish producer register"
+      }
+     ],
+     "suggestions": [
+      {
+       "key": "D1|recycled_content_pct",
+       "sku": "KHC-KET-910",
+       "rid": "D1",
+       "field": "recycled_content_pct",
+       "from": "250",
+       "to": "25",
+       "rule": "V33",
+       "basis": "The vendor spec sheet gives 25% recycled PET; 250 is a typing error",
+       "sys": "Trace One",
+       "ref": "Trace One Devex · component › recycled content"
+      },
+      {
+       "key": "F1|heavy_metals_mgkg",
+       "sku": "KHC-MAYO-460",
+       "rid": "F1",
+       "field": "heavy_metals_mgkg",
+       "from": "42000",
+       "to": "42",
+       "rule": "V126",
+       "basis": "The vendor test report gives 42,000 µg/kg, which is 42 mg/kg; the value was entered in µg/kg instead of mg/kg",
+       "sys": "Trace One",
+       "ref": "Trace One Devex · component › heavy metals"
+      },
+      {
+       "key": "F3|material_split",
+       "sku": "KHC-MAYO-460",
+       "rid": "F3",
+       "field": "material_split",
+       "from": "PP 90 · Aluminium 15 · Adhesive 5",
+       "to": "PP 90 · Aluminium 5 · Adhesive 5",
+       "rule": "V22",
+       "basis": "The vendor spec sheet gives 5% aluminium for the metallised layer; 15 is a typing error",
+       "sys": "Trace One",
+       "ref": "Trace One Devex · component › material composition"
+      },
+      {
+       "key": "H1|weight_g",
+       "sku": "KHC-SOUP-400",
+       "rid": "H1",
+       "field": "weight_g",
+       "from": "48",
+       "to": "50",
+       "rule": "V120",
+       "basis": "Flandre Canning spec sheet for the Esbjerg site gives 50 g; 48 g is the Lille can used for Beanz",
+       "sys": "Trace One",
+       "ref": "Trace One Devex · component › net weight"
+      }
+     ]
+    },
+    "UK": {
+     "findings": [
+      {
+       "sev": "warning",
+       "rule": "V31",
+       "sku": "KHC-BEAN-415",
+       "rid": "G3",
+       "field": "recyclability_result",
+       "value": "Red",
+       "msg": "The 4-pack shrink film grades Red in the UK: flexible plastic, and it goes home with the shopper, so it is charged.",
+       "src": "Trace One",
+       "owner": "Brand owner"
+      },
+      {
+       "sev": "error",
+       "rule": "V121",
+       "sku": "KHC-SALAD-425",
+       "rid": "KHC-SALAD-425",
+       "field": "pack_gtins",
+       "value": "5000157140227 · 5000157140234",
+       "msg": "1.1m units sold in the UK under 5000157140241 (70% Less Fat) are on no pack record, so their packaging is neither charged nor reported.",
+       "src": "Snowflake",
+       "owner": "Brand owner",
+       "units": 1100000,
+       "gtin": "5000157140241"
+      },
+      {
+       "sev": "error",
+       "rule": "V58",
+       "sku": "KHC-MAYO-460",
+       "rid": "KHC-MAYO-460-UK-2026",
+       "field": "units_exported",
+       "value": "9900000",
+       "msg": "Units exported (9,900,000) above units placed (9,600,000).",
+       "src": "Snowflake",
+       "owner": "Brand owner"
+      },
+      {
+       "sev": "error",
+       "rule": "V16",
+       "sku": "KHC-BEAN-415",
+       "rid": "G2",
+       "field": "material",
+       "value": "Paper and card",
+       "msg": "\"Paper and card\" is not an allowed material.",
+       "src": "Trace One",
+       "owner": "Vendor"
+      },
+      {
+       "sev": "error",
+       "rule": "V14",
+       "sku": "KHC-BEAN-415",
+       "rid": "G1",
+       "field": "units_per_pack",
+       "value": "0",
+       "msg": "Units per pack must be a whole number of at least 1.",
+       "src": "Trace One",
+       "owner": "Brand owner"
+      }
+     ],
+     "gaps": [
+      {
+       "sku": "KHC-SALAD-425",
+       "rid": "A1",
+       "field": "material_split",
+       "owner": "Vendor",
+       "sys": "Trace One",
+       "est": null,
+       "basis": "Layer split held by the barrier bottle vendor. Charged as Red in Denmark until the EVOH share is known"
+      },
+      {
+       "sku": "KHC-SALAD-425",
+       "rid": "A2",
+       "field": "material",
+       "owner": "Vendor",
+       "sys": "Trace One",
+       "est": {
+        "value": "Plastic",
+        "rule": "E05"
+       },
+       "basis": "The valve cap on Tomato Ketchup Top Down 700 g, from the same closure vendor, is plastic"
+      },
+      {
+       "sku": "KHC-KET-460",
+       "rid": "B2",
+       "field": "weight_g",
+       "owner": "Vendor",
+       "sys": "Trace One",
+       "est": {
+        "value": 3,
+        "rule": "E01"
+       },
+       "basis": "The same PP flip-top cap from the closure vendor weighs 3.0 g"
+      },
+      {
+       "sku": "KHC-KET-460",
+       "rid": "B4",
+       "field": "weight_g",
+       "owner": "Vendor",
+       "sys": "Trace One",
+       "est": {
+        "value": 350,
+        "rule": "E02"
+       },
+       "basis": "Average stretch wrap on the other ketchup pallets: 350 g a pallet of 1,440 bottles (6 layers of 240). Shared by every bottle on the pallet"
+      },
+      {
+       "sku": "KHC-SALAD-425",
+       "rid": "KHC-SALAD-425-UK-2026",
+       "field": "sales_channel",
+       "owner": "Brand owner",
+       "sys": "Snowflake",
+       "est": {
+        "value": "Household",
+        "rule": "E11"
+       },
+       "basis": "Sold through grocery retail, so it is household packaging"
+      },
+      {
+       "sku": "KHC-BEAN-415",
+       "rid": "G3",
+       "field": "sales_channel",
+       "owner": "Brand owner",
+       "sys": "Trace One",
+       "est": {
+        "value": "Household",
+        "rule": "E11"
+       },
+       "basis": "The 4-pack film goes home with the shopper, so it is household packaging and charged. The shipper case and pallet wrap are not"
+      }
+     ],
+     "suggestions": [
+      {
+       "key": "KHC-SALAD-425|pack_gtins",
+       "sku": "KHC-SALAD-425",
+       "rid": "KHC-SALAD-425",
+       "field": "pack_gtins",
+       "from": "5000157140227 · 5000157140234",
+       "to": "+ 5000157140241",
+       "rule": "V121",
+       "basis": "Trace One spec 41-2207 puts all three recipes (Original, 30% Less Fat, 70% Less Fat) in the same bottle and cap. The 70% Less Fat GTIN was added to the product master in Sep 2026 but not linked to the pack",
+       "sys": "Snowflake",
+       "ref": "Snowflake · PRODUCT_MASTER.PACK_RECORD"
+      },
+      {
+       "key": "G2|material",
+       "sku": "KHC-BEAN-415",
+       "rid": "G2",
+       "field": "material",
+       "from": "Paper and card",
+       "to": "Paper/board",
+       "rule": "V16",
+       "basis": "Paper labels are paper/board",
+       "sys": "Trace One",
+       "ref": "Trace One Devex · component › material"
+      },
+      {
+       "key": "G1|units_per_pack",
+       "sku": "KHC-BEAN-415",
+       "rid": "G1",
+       "field": "units_per_pack",
+       "from": "0",
+       "to": "1",
+       "rule": "V14",
+       "basis": "It is one can, so it holds one unit",
+       "sys": "Trace One",
+       "ref": "Trace One Devex · component › quantity per pack"
+      }
+     ]
+    }
+   },
+   "CONNECTIONS": [
+    {
+     "id": "Snowflake",
+     "what": "Sales ledger and product master",
+     "how": "Snowflake SQL API · service user",
+     "when": "Nightly 02:00",
+     "in": "Units placed, channel, nation, exports, GTIN",
+     "out": "Corrected sales and product master values",
+     "rows": 1248
+    },
+    {
+     "id": "Trace One",
+     "what": "Packaging specifications (Devex)",
+     "how": "Trace One REST API · OAuth client",
+     "when": "Nightly 03:00",
+     "in": "Components, materials, weights, units per pack, covered material category",
+     "out": "Corrected packaging specifications",
+     "rows": 96
+    }
+   ]
+  }
+ }
+}

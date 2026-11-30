@@ -26,7 +26,7 @@ from app.core.audit import record_audit
 from app.core.auth import PlatformDB, Principal, require_permission
 from app.core.db import utcnow
 from app.core.errors import ProblemError, invalid_field
-from app.core.permissions import Perm
+from app.core.permissions import ADMIN_ROLES, Perm
 from app.core.tenancy import tenant_session
 from app.platform import repository as repo
 from app.platform.models import Membership, RefreshToken, Tenant, TenantRole, User, UserStatus
@@ -34,8 +34,8 @@ from app.platform.passwords import hash_password
 
 router = APIRouter(tags=["Users and access"])
 
-Role = Literal["org_admin", "consultant", "analyst", "viewer"]
-TeamRole = Literal["org_admin", "analyst", "viewer"]
+Role = Literal["org_admin", "admin", "consultant", "analyst", "viewer"]
+TeamRole = Literal["org_admin", "admin", "analyst", "viewer"]
 EMAIL_HINT = "Enter a valid email"
 MIN_PASSWORD = 10
 
@@ -331,6 +331,14 @@ async def _member_out(db: AsyncSession, m: Membership, user: User) -> MemberOut:
     )
 
 
+def _check_admin_role(principal: Principal, *roles: TenantRole) -> None:
+    """Org admins and admins are given, changed or removed only by someone with ``admins.manage``."""
+    if any(r in ADMIN_ROLES for r in roles) and not principal.has(Perm.ADMINS_MANAGE):
+        raise ProblemError(
+            403, "Only an org admin can add, change or remove admins.", extra={"permission": Perm.ADMINS_MANAGE}
+        )
+
+
 def _workspace(principal: Principal) -> uuid.UUID:
     if principal.tenant_id is None:
         raise ProblemError(403, "Choose a workspace first.")
@@ -358,6 +366,7 @@ async def add_member(payload: MemberCreate, principal: TeamAdmin) -> MemberOut:
             select(Membership).where(Membership.tenant_id == tenant_id, Membership.user_id == user.id)
         ):
             raise invalid_field("email", "Already a member of this workspace")
+        _check_admin_role(principal, TenantRole(payload.role))
         if user is None:
             user = await repo.upsert_user(
                 db, email=payload.email, full_name=payload.full_name.strip(), status=UserStatus.INVITED
@@ -387,6 +396,7 @@ async def change_role(user_id: uuid.UUID, payload: MemberPatch, principal: TeamA
         m = await _member(db, tenant_id, user_id)
         if m.role == TenantRole.CONSULTANT:
             raise ProblemError(409, "Consultants are assigned by Monk Spaces.")
+        _check_admin_role(principal, m.role, TenantRole(payload.role))
         before = m.role.value
         m.role = TenantRole(payload.role)
         await db.flush()
@@ -411,6 +421,7 @@ async def remove_member(user_id: uuid.UUID, principal: TeamAdmin) -> Response:
         m = await _member(db, tenant_id, user_id)
         if m.role == TenantRole.CONSULTANT:
             raise ProblemError(409, "Consultants are assigned by Monk Spaces.")
+        _check_admin_role(principal, m.role)
         await db.delete(m)
         await _end_sessions(db, user_id)
         await record_audit(db, principal=principal, action="team.member_removed", entity_type="user", entity_id=user_id)
@@ -422,6 +433,8 @@ async def reset_member_password(user_id: uuid.UUID, payload: PasswordIn, princip
     tenant_id = _workspace(principal)
     async with tenant_session(tenant_id, platform_access=True) as db:
         m = await _member(db, tenant_id, user_id)
+        # an admin setting an org admin's password would take over their account
+        _check_admin_role(principal, m.role)
         user = m.user
         elsewhere = await db.scalar(
             select(func.count()).where(Membership.user_id == user.id, Membership.tenant_id != tenant_id)

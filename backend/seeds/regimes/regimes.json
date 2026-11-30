@@ -1,0 +1,75 @@
+{
+  "_note": "Regimes, their dated rate sets and FX rates. Loaded by `python -m app.seed regimes` into regimes, regime_rate_sets and fx_rates (platform data). A new country of an existing kind is a new entry here; a new rate year is a new rate set. Values from the Traces frontend (data/fees.js, utils/calc.js) on 30 Nov 2026.",
+  "fx": {
+    "date": "2026-11-11",
+    "source": "ECB reference rates, 11 Nov 2026",
+    "per_eur": { "EUR": 1, "GBP": 0.86, "DKK": 7.46, "USD": 1.08 }
+  },
+  "regimes": [
+    {
+      "id": "epr-uk",
+      "name": "EPR UK",
+      "country": "UK",
+      "module": "EPR",
+      "currency": "GBP",
+      "kind": "weight_rate_by_rating",
+      "unit": "tonne",
+      "rating": "uk",
+      "charges": "household",
+      "source": "DEFRA / PackUK fee schedule",
+      "rate_sets": [
+        {
+          "valid_from": "2025-04-01",
+          "valid_to": "2026-04-01",
+          "status": "published",
+          "note": "Year 1 (2025-26): flat base fee per tonne, no RAM modulation.",
+          "rates": {
+            "Plastic": { "": 423 }, "Glass": { "": 192 }, "Steel": { "": 259 }, "Aluminium": { "": 266 },
+            "Paper and card": { "": 196 }, "Fibre-based composite": { "": 461 }, "Wood": { "": 280 }, "Other": { "": 259 }
+          }
+        },
+        {
+          "valid_from": "2026-04-01",
+          "valid_to": null,
+          "status": "illustrative",
+          "note": "Year 2 (2026-27): DEFRA's illustrative modulated fees per tonne by RAM rating (Red = 1.2 × Amber). Replace with the published fees before filing.",
+          "rates": {
+            "Plastic": { "Green": 415, "Amber": 455, "Red": 545 },
+            "Glass": { "Green": 185, "Amber": 205, "Red": 245 },
+            "Steel": { "Green": 260, "Amber": 290, "Red": 345 },
+            "Aluminium": { "Green": 245, "Amber": 270, "Red": 325 },
+            "Paper and card": { "Green": 190, "Amber": 210, "Red": 250 },
+            "Fibre-based composite": { "Green": 475, "Amber": 525, "Red": 630 },
+            "Wood": { "Green": 410, "Amber": 450, "Red": 540 },
+            "Other": { "Green": 205, "Amber": 225, "Red": 270 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "epr-dk",
+      "name": "EPR Denmark",
+      "country": "DK",
+      "module": "EPR",
+      "currency": "DKK",
+      "kind": "weight_rate_modulated",
+      "unit": "kg",
+      "rating": "dk",
+      "charges": "all",
+      "source": "Indicative PRO tariff 2026",
+      "rate_sets": [
+        {
+          "valid_from": "2026-01-01",
+          "valid_to": null,
+          "status": "indicative",
+          "note": "Indicative PRO tariff 2026, DKK per kg before eco-modulation; modulated by the Bilag 14 rating. Check against the official tariff before filing.",
+          "rates": {
+            "Plastic": { "": 2.6 }, "Glass": { "": 2.15 }, "Steel": { "": 2.1 }, "Aluminium": { "": 2.2 },
+            "Paper and card": { "": 2.0 }, "Fibre-based composite": { "": 2.75 }, "Wood": { "": 2.6 }, "Other": { "": 2.2 }
+          },
+          "modulation": { "Green": -0.2, "Yellow": 0, "Red": 0.35 }
+        }
+      ]
+    }
+  ]
+}

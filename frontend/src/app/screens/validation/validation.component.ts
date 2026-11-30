@@ -93,7 +93,7 @@ export class ValidationComponent {
   private readonly session = inject(SessionService);
 
   protected readonly list = load(() => this.api.validation());
-  protected readonly canFix = computed(() => this.session.can('products.manage'));
+  protected readonly canFix = computed(() => this.session.can('estimates.accept'));
   protected readonly busy = signal(false);
   protected readonly q = signal('');
   protected readonly source = signal('');

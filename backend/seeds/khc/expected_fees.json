@@ -1,0 +1,4538 @@
+{
+ "ratings": {
+  "A1": {
+   "sku": "A",
+   "weight": 24,
+   "uk": "Amber",
+   "dk": "Red",
+   "uk27": "Red",
+   "dkMaterial": "Plastic",
+   "item": "A1"
+  },
+  "A2": {
+   "sku": "A",
+   "weight": 4.4,
+   "uk": "Amber",
+   "dk": "Red",
+   "uk27": "Red",
+   "dkMaterial": "Plastic",
+   "item": "A1"
+  },
+  "B1": {
+   "sku": "B",
+   "weight": 38,
+   "uk": "Green",
+   "dk": "Yellow",
+   "uk27": "Amber",
+   "dkMaterial": "Plastic",
+   "item": "B1"
+  },
+  "B2": {
+   "sku": "B",
+   "weight": 3,
+   "uk": "Green",
+   "dk": "Yellow",
+   "uk27": "Amber",
+   "dkMaterial": "Plastic",
+   "item": "B1"
+  },
+  "B3": {
+   "sku": "B",
+   "weight": 1.4,
+   "uk": "Green",
+   "dk": "Yellow",
+   "uk27": "Amber",
+   "dkMaterial": "Plastic",
+   "item": "B1"
+  },
+  "B4": {
+   "sku": "B",
+   "weight": 0.243,
+   "uk": "Red",
+   "dk": "Green",
+   "uk27": "Red",
+   "dkMaterial": "Plastic",
+   "item": "B4"
+  },
+  "C1": {
+   "sku": "C",
+   "weight": 290,
+   "uk": "Green",
+   "dk": "Green",
+   "uk27": "Green",
+   "dkMaterial": "Glass",
+   "item": "C1"
+  },
+  "C2": {
+   "sku": "C",
+   "weight": 8,
+   "uk": "Green",
+   "dk": "Green",
+   "uk27": "Green",
+   "dkMaterial": "Steel",
+   "item": "C2"
+  },
+  "C3": {
+   "sku": "C",
+   "weight": 1.2,
+   "uk": "Green",
+   "dk": "Green",
+   "uk27": "Green",
+   "dkMaterial": "Glass",
+   "item": "C1"
+  },
+  "C4": {
+   "sku": "C",
+   "weight": 30,
+   "uk": "Green",
+   "dk": "Green",
+   "uk27": "Green",
+   "dkMaterial": "Paper and card",
+   "item": "C4"
+  },
+  "D1": {
+   "sku": "D",
+   "weight": 52,
+   "uk": "Green",
+   "dk": "Green",
+   "uk27": "Green",
+   "dkMaterial": "Plastic",
+   "item": "D1"
+  },
+  "D2": {
+   "sku": "D",
+   "weight": 4.2,
+   "uk": "Green",
+   "dk": "Green",
+   "uk27": "Green",
+   "dkMaterial": "Plastic",
+   "item": "D1"
+  },
+  "D3": {
+   "sku": "D",
+   "weight": 1.1,
+   "uk": "Green",
+   "dk": "Green",
+   "uk27": "Green",
+   "dkMaterial": "Plastic",
+   "item": "D1"
+  },
+  "E1": {
+   "sku": "E",
+   "weight": 30,
+   "uk": "Green",
+   "dk": "Yellow",
+   "uk27": "Red",
+   "dkMaterial": "Plastic",
+   "item": "E1"
+  },
+  "E2": {
+   "sku": "E",
+   "weight": 4.5,
+   "uk": "Green",
+   "dk": "Yellow",
+   "uk27": "Red",
+   "dkMaterial": "Plastic",
+   "item": "E1"
+  },
+  "E3": {
+   "sku": "E",
+   "weight": 0.9,
+   "uk": "Green",
+   "dk": "Yellow",
+   "uk27": "Red",
+   "dkMaterial": "Plastic",
+   "item": "E1"
+  },
+  "F1": {
+   "sku": "F",
+   "weight": 210,
+   "uk": "Green",
+   "dk": "Red",
+   "uk27": "Green",
+   "dkMaterial": "Glass",
+   "item": "F1"
+  },
+  "F2": {
+   "sku": "F",
+   "weight": 7,
+   "uk": "Green",
+   "dk": "Green",
+   "uk27": "Green",
+   "dkMaterial": "Steel",
+   "item": "F2"
+  },
+  "F3": {
+   "sku": "F",
+   "weight": 0.8,
+   "uk": "Green",
+   "dk": "Red",
+   "uk27": "Green",
+   "dkMaterial": "Glass",
+   "item": "F1"
+  },
+  "G1": {
+   "sku": "G",
+   "weight": 48,
+   "uk": "Green",
+   "dk": "Green",
+   "uk27": "Green",
+   "dkMaterial": "Steel",
+   "item": "G1"
+  },
+  "G2": {
+   "sku": "G",
+   "weight": 1.6,
+   "uk": "Green",
+   "dk": "Green",
+   "uk27": "Green",
+   "dkMaterial": "Steel",
+   "item": "G1"
+  },
+  "G3": {
+   "sku": "G",
+   "weight": 1.6,
+   "uk": "Red",
+   "dk": "Green",
+   "uk27": "Red",
+   "dkMaterial": "Plastic",
+   "item": "G3"
+  },
+  "H1": {
+   "sku": "H",
+   "weight": 50,
+   "uk": "Green",
+   "dk": "Green",
+   "uk27": "Green",
+   "dkMaterial": "Steel",
+   "item": "H1"
+  },
+  "H2": {
+   "sku": "H",
+   "weight": 1.4,
+   "uk": "Green",
+   "dk": "Green",
+   "uk27": "Green",
+   "dkMaterial": "Steel",
+   "item": "H1"
+  }
+ },
+ "fees": {
+  "default": {
+   "options": {},
+   "uk": 2149160.7,
+   "dk": 2912671.1240000003,
+   "totalGBP": 2484937.800085791,
+   "bySku": {
+    "A": {
+     "uk": 113713.6,
+     "dk": 338925.60000000003
+    },
+    "B": {
+     "uk": 492688,
+     "dk": 232565.424
+    },
+    "C": {
+     "uk": 346939.6,
+     "dk": 1068377.6
+    },
+    "D": {
+     "uk": 152188.80000000002,
+     "dk": 71510.40000000001
+    },
+    "E": {
+     "uk": 213019.5,
+     "dk": 110448
+    },
+    "F": {
+     "uk": 393619.2,
+     "dk": 935410.5
+    },
+    "G": {
+     "uk": 436992,
+     "dk": 0
+    },
+    "H": {
+     "uk": 0,
+     "dk": 155433.6
+    }
+   },
+   "lines": [
+    {
+     "id": "A1",
+     "sku": "A",
+     "skuName": "Salad Cream 425 g",
+     "name": "Squeezy bottle",
+     "material": "Plastic",
+     "weight": 24,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 8800000,
+      "tonnes": 211.2,
+      "rating": "Amber",
+      "rate": 455,
+      "fee": 96096
+     },
+     "dk": {
+      "units": 3400000,
+      "kg": 81600,
+      "rating": "Red",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0.35,
+      "rate": 3.5100000000000002,
+      "fee": 286416
+     }
+    },
+    {
+     "id": "A2",
+     "sku": "A",
+     "skuName": "Salad Cream 425 g",
+     "name": "Valve cap",
+     "material": "Plastic",
+     "weight": 4.4,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 8800000,
+      "tonnes": 38.72,
+      "rating": "Amber",
+      "rate": 455,
+      "fee": 17617.6
+     },
+     "dk": {
+      "units": 3400000,
+      "kg": 14960.000000000002,
+      "rating": "Red",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0.35,
+      "rate": 3.5100000000000002,
+      "fee": 52509.60000000001
+     }
+    },
+    {
+     "id": "B1",
+     "sku": "B",
+     "skuName": "Tomato Ketchup 460 g",
+     "name": "PET bottle",
+     "material": "Plastic",
+     "weight": 38,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 28000000,
+      "tonnes": 1064,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 441560
+     },
+     "dk": {
+      "units": 2100000,
+      "kg": 79800,
+      "rating": "Yellow",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0,
+      "rate": 2.6,
+      "fee": 207480
+     }
+    },
+    {
+     "id": "B2",
+     "sku": "B",
+     "skuName": "Tomato Ketchup 460 g",
+     "name": "PP cap",
+     "material": "Plastic",
+     "weight": 3,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 28000000,
+      "tonnes": 84,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 34860
+     },
+     "dk": {
+      "units": 2100000,
+      "kg": 6300,
+      "rating": "Yellow",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0,
+      "rate": 2.6,
+      "fee": 16380
+     }
+    },
+    {
+     "id": "B3",
+     "sku": "B",
+     "skuName": "Tomato Ketchup 460 g",
+     "name": "Sleeve label",
+     "material": "Plastic",
+     "weight": 1.4,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 28000000,
+      "tonnes": 39.2,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 16268.000000000002
+     },
+     "dk": {
+      "units": 2100000,
+      "kg": 2940,
+      "rating": "Yellow",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0,
+      "rate": 2.6,
+      "fee": 7644
+     }
+    },
+    {
+     "id": "B4",
+     "sku": "B",
+     "skuName": "Tomato Ketchup 460 g",
+     "name": "Pallet stretch wrap",
+     "material": "Plastic",
+     "weight": 0.243,
+     "recycled": 0,
+     "level": "Tertiary",
+     "household": false,
+     "uk": {
+      "units": 28000000,
+      "tonnes": 6.804,
+      "rating": "Red",
+      "rate": 0,
+      "fee": 0
+     },
+     "dk": {
+      "units": 2100000,
+      "kg": 510.3,
+      "rating": "Green",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": -0.2,
+      "rate": 2.08,
+      "fee": 1061.424
+     }
+    },
+    {
+     "id": "C1",
+     "sku": "C",
+     "skuName": "Tomato & Basil Margherita Pasta Sauce 490 g",
+     "name": "Glass jar",
+     "material": "Glass",
+     "weight": 290,
+     "recycled": 52,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 6200000,
+      "tonnes": 1798,
+      "rating": "Green",
+      "rate": 185,
+      "fee": 332630
+     },
+     "dk": {
+      "units": 1900000,
+      "kg": 551000,
+      "rating": "Green",
+      "material": "Glass",
+      "base": 2.15,
+      "mod": -0.2,
+      "rate": 1.72,
+      "fee": 947720
+     }
+    },
+    {
+     "id": "C2",
+     "sku": "C",
+     "skuName": "Tomato & Basil Margherita Pasta Sauce 490 g",
+     "name": "Steel lid",
+     "material": "Steel",
+     "weight": 8,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 6200000,
+      "tonnes": 49.6,
+      "rating": "Green",
+      "rate": 260,
+      "fee": 12896
+     },
+     "dk": {
+      "units": 1900000,
+      "kg": 15200,
+      "rating": "Green",
+      "material": "Steel",
+      "base": 2.1,
+      "mod": -0.2,
+      "rate": 1.6800000000000002,
+      "fee": 25536.000000000004
+     }
+    },
+    {
+     "id": "C3",
+     "sku": "C",
+     "skuName": "Tomato & Basil Margherita Pasta Sauce 490 g",
+     "name": "Paper label",
+     "material": "Paper and card",
+     "weight": 1.2,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 6200000,
+      "tonnes": 7.44,
+      "rating": "Green",
+      "rate": 190,
+      "fee": 1413.6000000000001
+     },
+     "dk": {
+      "units": 1900000,
+      "kg": 2280,
+      "rating": "Green",
+      "material": "Glass",
+      "base": 2.15,
+      "mod": -0.2,
+      "rate": 1.72,
+      "fee": 3921.6
+     }
+    },
+    {
+     "id": "C4",
+     "sku": "C",
+     "skuName": "Tomato & Basil Margherita Pasta Sauce 490 g",
+     "name": "Shipper case",
+     "material": "Paper and card",
+     "weight": 30,
+     "recycled": 85,
+     "level": "Secondary",
+     "household": false,
+     "uk": {
+      "units": 6200000,
+      "tonnes": 186,
+      "rating": "Green",
+      "rate": 0,
+      "fee": 0
+     },
+     "dk": {
+      "units": 1900000,
+      "kg": 57000,
+      "rating": "Green",
+      "material": "Paper and card",
+      "base": 2,
+      "mod": -0.2,
+      "rate": 1.6,
+      "fee": 91200
+     }
+    },
+    {
+     "id": "D1",
+     "sku": "D",
+     "skuName": "Tomato Ketchup 910 g",
+     "name": "PET bottle",
+     "material": "Plastic",
+     "weight": 52,
+     "recycled": 25,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 6400000,
+      "tonnes": 332.8,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 138112
+     },
+     "dk": {
+      "units": 600000,
+      "kg": 31200,
+      "rating": "Green",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": -0.2,
+      "rate": 2.08,
+      "fee": 64896
+     }
+    },
+    {
+     "id": "D2",
+     "sku": "D",
+     "skuName": "Tomato Ketchup 910 g",
+     "name": "PP cap",
+     "material": "Plastic",
+     "weight": 4.2,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 6400000,
+      "tonnes": 26.88,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 11155.199999999999
+     },
+     "dk": {
+      "units": 600000,
+      "kg": 2520,
+      "rating": "Green",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": -0.2,
+      "rate": 2.08,
+      "fee": 5241.6
+     }
+    },
+    {
+     "id": "D3",
+     "sku": "D",
+     "skuName": "Tomato Ketchup 910 g",
+     "name": "Sleeve label",
+     "material": "Plastic",
+     "weight": 1.1,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 6400000,
+      "tonnes": 7.040000000000001,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 2921.6000000000004
+     },
+     "dk": {
+      "units": 600000,
+      "kg": 660,
+      "rating": "Green",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": -0.2,
+      "rate": 2.08,
+      "fee": 1372.8
+     }
+    },
+    {
+     "id": "E1",
+     "sku": "E",
+     "skuName": "Tomato Ketchup Top Down 700 g",
+     "name": "PP squeeze bottle",
+     "material": "Plastic",
+     "weight": 30,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 14500000,
+      "tonnes": 435,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 180525
+     },
+     "dk": {
+      "units": 1200000,
+      "kg": 36000,
+      "rating": "Yellow",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0,
+      "rate": 2.6,
+      "fee": 93600
+     }
+    },
+    {
+     "id": "E2",
+     "sku": "E",
+     "skuName": "Tomato Ketchup Top Down 700 g",
+     "name": "Valve cap",
+     "material": "Plastic",
+     "weight": 4.5,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 14500000,
+      "tonnes": 65.25,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 27078.75
+     },
+     "dk": {
+      "units": 1200000,
+      "kg": 5400,
+      "rating": "Yellow",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0,
+      "rate": 2.6,
+      "fee": 14040
+     }
+    },
+    {
+     "id": "E3",
+     "sku": "E",
+     "skuName": "Tomato Ketchup Top Down 700 g",
+     "name": "Wrap label",
+     "material": "Plastic",
+     "weight": 0.9,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 14500000,
+      "tonnes": 13.05,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 5415.75
+     },
+     "dk": {
+      "units": 1200000,
+      "kg": 1080,
+      "rating": "Yellow",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0,
+      "rate": 2.6,
+      "fee": 2808
+     }
+    },
+    {
+     "id": "F1",
+     "sku": "F",
+     "skuName": "Seriously Good Mayonnaise 460 g jar",
+     "name": "Glass jar",
+     "material": "Glass",
+     "weight": 210,
+     "recycled": 40,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 9600000,
+      "tonnes": 2016,
+      "rating": "Green",
+      "rate": 185,
+      "fee": 372960
+     },
+     "dk": {
+      "units": 1500000,
+      "kg": 315000,
+      "rating": "Red",
+      "material": "Glass",
+      "base": 2.15,
+      "mod": 0.35,
+      "rate": 2.9025,
+      "fee": 914287.5
+     }
+    },
+    {
+     "id": "F2",
+     "sku": "F",
+     "skuName": "Seriously Good Mayonnaise 460 g jar",
+     "name": "Steel lid",
+     "material": "Steel",
+     "weight": 7,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 9600000,
+      "tonnes": 67.2,
+      "rating": "Green",
+      "rate": 260,
+      "fee": 17472
+     },
+     "dk": {
+      "units": 1500000,
+      "kg": 10500,
+      "rating": "Green",
+      "material": "Steel",
+      "base": 2.1,
+      "mod": -0.2,
+      "rate": 1.6800000000000002,
+      "fee": 17640
+     }
+    },
+    {
+     "id": "F3",
+     "sku": "F",
+     "skuName": "Seriously Good Mayonnaise 460 g jar",
+     "name": "Metallised label",
+     "material": "Plastic",
+     "weight": 0.8,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 9600000,
+      "tonnes": 7.68,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 3187.2
+     },
+     "dk": {
+      "units": 1500000,
+      "kg": 1200,
+      "rating": "Red",
+      "material": "Glass",
+      "base": 2.15,
+      "mod": 0.35,
+      "rate": 2.9025,
+      "fee": 3483
+     }
+    },
+    {
+     "id": "G1",
+     "sku": "G",
+     "skuName": "Beanz 415 g can",
+     "name": "Steel can",
+     "material": "Steel",
+     "weight": 48,
+     "recycled": 30,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 32000000,
+      "tonnes": 1536,
+      "rating": "Green",
+      "rate": 260,
+      "fee": 399360
+     },
+     "dk": {
+      "units": 0,
+      "kg": 0,
+      "rating": "Green",
+      "material": "Steel",
+      "base": 2.1,
+      "mod": -0.2,
+      "rate": 1.6800000000000002,
+      "fee": 0
+     }
+    },
+    {
+     "id": "G2",
+     "sku": "G",
+     "skuName": "Beanz 415 g can",
+     "name": "Paper label",
+     "material": "Paper and card",
+     "weight": 1.6,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 32000000,
+      "tonnes": 51.2,
+      "rating": "Green",
+      "rate": 190,
+      "fee": 9728
+     },
+     "dk": {
+      "units": 0,
+      "kg": 0,
+      "rating": "Green",
+      "material": "Steel",
+      "base": 2.1,
+      "mod": -0.2,
+      "rate": 1.6800000000000002,
+      "fee": 0
+     }
+    },
+    {
+     "id": "G3",
+     "sku": "G",
+     "skuName": "Beanz 415 g can",
+     "name": "4-pack shrink film",
+     "material": "Plastic",
+     "weight": 1.6,
+     "recycled": 0,
+     "level": "Secondary",
+     "household": true,
+     "uk": {
+      "units": 32000000,
+      "tonnes": 51.2,
+      "rating": "Red",
+      "rate": 545,
+      "fee": 27904
+     },
+     "dk": {
+      "units": 0,
+      "kg": 0,
+      "rating": "Green",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": -0.2,
+      "rate": 2.08,
+      "fee": 0
+     }
+    },
+    {
+     "id": "H1",
+     "sku": "H",
+     "skuName": "Cream of Tomato Soup 400 g",
+     "name": "Steel can",
+     "material": "Steel",
+     "weight": 50,
+     "recycled": 30,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 0,
+      "tonnes": 0,
+      "rating": "Green",
+      "rate": 260,
+      "fee": 0
+     },
+     "dk": {
+      "units": 1800000,
+      "kg": 90000,
+      "rating": "Green",
+      "material": "Steel",
+      "base": 2.1,
+      "mod": -0.2,
+      "rate": 1.6800000000000002,
+      "fee": 151200
+     }
+    },
+    {
+     "id": "H2",
+     "sku": "H",
+     "skuName": "Cream of Tomato Soup 400 g",
+     "name": "Paper label",
+     "material": "Paper and card",
+     "weight": 1.4,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 0,
+      "tonnes": 0,
+      "rating": "Green",
+      "rate": 190,
+      "fee": 0
+     },
+     "dk": {
+      "units": 1800000,
+      "kg": 2520,
+      "rating": "Green",
+      "material": "Steel",
+      "base": 2.1,
+      "mod": -0.2,
+      "rate": 1.6800000000000002,
+      "fee": 4233.6
+     }
+    }
+   ]
+  },
+  "f1": {
+   "options": {
+    "f1": true
+   },
+   "uk": 2156367.9,
+   "dk": 2934152.3240000005,
+   "totalGBP": 2494621.385072386,
+   "bySku": {
+    "A": {
+     "uk": 120920.79999999999,
+     "dk": 360406.80000000005
+    },
+    "B": {
+     "uk": 492688,
+     "dk": 232565.424
+    },
+    "C": {
+     "uk": 346939.6,
+     "dk": 1068377.6
+    },
+    "D": {
+     "uk": 152188.80000000002,
+     "dk": 71510.40000000001
+    },
+    "E": {
+     "uk": 213019.5,
+     "dk": 110448
+    },
+    "F": {
+     "uk": 393619.2,
+     "dk": 935410.5
+    },
+    "G": {
+     "uk": 436992,
+     "dk": 0
+    },
+    "H": {
+     "uk": 0,
+     "dk": 155433.6
+    }
+   },
+   "lines": [
+    {
+     "id": "A1",
+     "sku": "A",
+     "skuName": "Salad Cream 425 g",
+     "name": "Squeezy bottle",
+     "material": "Plastic",
+     "weight": 25.8,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 8800000,
+      "tonnes": 227.04,
+      "rating": "Amber",
+      "rate": 455,
+      "fee": 103303.2
+     },
+     "dk": {
+      "units": 3400000,
+      "kg": 87720,
+      "rating": "Red",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0.35,
+      "rate": 3.5100000000000002,
+      "fee": 307897.2
+     }
+    },
+    {
+     "id": "A2",
+     "sku": "A",
+     "skuName": "Salad Cream 425 g",
+     "name": "Valve cap",
+     "material": "Plastic",
+     "weight": 4.4,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 8800000,
+      "tonnes": 38.72,
+      "rating": "Amber",
+      "rate": 455,
+      "fee": 17617.6
+     },
+     "dk": {
+      "units": 3400000,
+      "kg": 14960.000000000002,
+      "rating": "Red",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0.35,
+      "rate": 3.5100000000000002,
+      "fee": 52509.60000000001
+     }
+    },
+    {
+     "id": "B1",
+     "sku": "B",
+     "skuName": "Tomato Ketchup 460 g",
+     "name": "PET bottle",
+     "material": "Plastic",
+     "weight": 38,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 28000000,
+      "tonnes": 1064,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 441560
+     },
+     "dk": {
+      "units": 2100000,
+      "kg": 79800,
+      "rating": "Yellow",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0,
+      "rate": 2.6,
+      "fee": 207480
+     }
+    },
+    {
+     "id": "B2",
+     "sku": "B",
+     "skuName": "Tomato Ketchup 460 g",
+     "name": "PP cap",
+     "material": "Plastic",
+     "weight": 3,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 28000000,
+      "tonnes": 84,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 34860
+     },
+     "dk": {
+      "units": 2100000,
+      "kg": 6300,
+      "rating": "Yellow",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0,
+      "rate": 2.6,
+      "fee": 16380
+     }
+    },
+    {
+     "id": "B3",
+     "sku": "B",
+     "skuName": "Tomato Ketchup 460 g",
+     "name": "Sleeve label",
+     "material": "Plastic",
+     "weight": 1.4,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 28000000,
+      "tonnes": 39.2,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 16268.000000000002
+     },
+     "dk": {
+      "units": 2100000,
+      "kg": 2940,
+      "rating": "Yellow",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0,
+      "rate": 2.6,
+      "fee": 7644
+     }
+    },
+    {
+     "id": "B4",
+     "sku": "B",
+     "skuName": "Tomato Ketchup 460 g",
+     "name": "Pallet stretch wrap",
+     "material": "Plastic",
+     "weight": 0.243,
+     "recycled": 0,
+     "level": "Tertiary",
+     "household": false,
+     "uk": {
+      "units": 28000000,
+      "tonnes": 6.804,
+      "rating": "Red",
+      "rate": 0,
+      "fee": 0
+     },
+     "dk": {
+      "units": 2100000,
+      "kg": 510.3,
+      "rating": "Green",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": -0.2,
+      "rate": 2.08,
+      "fee": 1061.424
+     }
+    },
+    {
+     "id": "C1",
+     "sku": "C",
+     "skuName": "Tomato & Basil Margherita Pasta Sauce 490 g",
+     "name": "Glass jar",
+     "material": "Glass",
+     "weight": 290,
+     "recycled": 52,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 6200000,
+      "tonnes": 1798,
+      "rating": "Green",
+      "rate": 185,
+      "fee": 332630
+     },
+     "dk": {
+      "units": 1900000,
+      "kg": 551000,
+      "rating": "Green",
+      "material": "Glass",
+      "base": 2.15,
+      "mod": -0.2,
+      "rate": 1.72,
+      "fee": 947720
+     }
+    },
+    {
+     "id": "C2",
+     "sku": "C",
+     "skuName": "Tomato & Basil Margherita Pasta Sauce 490 g",
+     "name": "Steel lid",
+     "material": "Steel",
+     "weight": 8,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 6200000,
+      "tonnes": 49.6,
+      "rating": "Green",
+      "rate": 260,
+      "fee": 12896
+     },
+     "dk": {
+      "units": 1900000,
+      "kg": 15200,
+      "rating": "Green",
+      "material": "Steel",
+      "base": 2.1,
+      "mod": -0.2,
+      "rate": 1.6800000000000002,
+      "fee": 25536.000000000004
+     }
+    },
+    {
+     "id": "C3",
+     "sku": "C",
+     "skuName": "Tomato & Basil Margherita Pasta Sauce 490 g",
+     "name": "Paper label",
+     "material": "Paper and card",
+     "weight": 1.2,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 6200000,
+      "tonnes": 7.44,
+      "rating": "Green",
+      "rate": 190,
+      "fee": 1413.6000000000001
+     },
+     "dk": {
+      "units": 1900000,
+      "kg": 2280,
+      "rating": "Green",
+      "material": "Glass",
+      "base": 2.15,
+      "mod": -0.2,
+      "rate": 1.72,
+      "fee": 3921.6
+     }
+    },
+    {
+     "id": "C4",
+     "sku": "C",
+     "skuName": "Tomato & Basil Margherita Pasta Sauce 490 g",
+     "name": "Shipper case",
+     "material": "Paper and card",
+     "weight": 30,
+     "recycled": 85,
+     "level": "Secondary",
+     "household": false,
+     "uk": {
+      "units": 6200000,
+      "tonnes": 186,
+      "rating": "Green",
+      "rate": 0,
+      "fee": 0
+     },
+     "dk": {
+      "units": 1900000,
+      "kg": 57000,
+      "rating": "Green",
+      "material": "Paper and card",
+      "base": 2,
+      "mod": -0.2,
+      "rate": 1.6,
+      "fee": 91200
+     }
+    },
+    {
+     "id": "D1",
+     "sku": "D",
+     "skuName": "Tomato Ketchup 910 g",
+     "name": "PET bottle",
+     "material": "Plastic",
+     "weight": 52,
+     "recycled": 25,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 6400000,
+      "tonnes": 332.8,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 138112
+     },
+     "dk": {
+      "units": 600000,
+      "kg": 31200,
+      "rating": "Green",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": -0.2,
+      "rate": 2.08,
+      "fee": 64896
+     }
+    },
+    {
+     "id": "D2",
+     "sku": "D",
+     "skuName": "Tomato Ketchup 910 g",
+     "name": "PP cap",
+     "material": "Plastic",
+     "weight": 4.2,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 6400000,
+      "tonnes": 26.88,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 11155.199999999999
+     },
+     "dk": {
+      "units": 600000,
+      "kg": 2520,
+      "rating": "Green",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": -0.2,
+      "rate": 2.08,
+      "fee": 5241.6
+     }
+    },
+    {
+     "id": "D3",
+     "sku": "D",
+     "skuName": "Tomato Ketchup 910 g",
+     "name": "Sleeve label",
+     "material": "Plastic",
+     "weight": 1.1,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 6400000,
+      "tonnes": 7.040000000000001,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 2921.6000000000004
+     },
+     "dk": {
+      "units": 600000,
+      "kg": 660,
+      "rating": "Green",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": -0.2,
+      "rate": 2.08,
+      "fee": 1372.8
+     }
+    },
+    {
+     "id": "E1",
+     "sku": "E",
+     "skuName": "Tomato Ketchup Top Down 700 g",
+     "name": "PP squeeze bottle",
+     "material": "Plastic",
+     "weight": 30,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 14500000,
+      "tonnes": 435,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 180525
+     },
+     "dk": {
+      "units": 1200000,
+      "kg": 36000,
+      "rating": "Yellow",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0,
+      "rate": 2.6,
+      "fee": 93600
+     }
+    },
+    {
+     "id": "E2",
+     "sku": "E",
+     "skuName": "Tomato Ketchup Top Down 700 g",
+     "name": "Valve cap",
+     "material": "Plastic",
+     "weight": 4.5,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 14500000,
+      "tonnes": 65.25,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 27078.75
+     },
+     "dk": {
+      "units": 1200000,
+      "kg": 5400,
+      "rating": "Yellow",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0,
+      "rate": 2.6,
+      "fee": 14040
+     }
+    },
+    {
+     "id": "E3",
+     "sku": "E",
+     "skuName": "Tomato Ketchup Top Down 700 g",
+     "name": "Wrap label",
+     "material": "Plastic",
+     "weight": 0.9,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 14500000,
+      "tonnes": 13.05,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 5415.75
+     },
+     "dk": {
+      "units": 1200000,
+      "kg": 1080,
+      "rating": "Yellow",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0,
+      "rate": 2.6,
+      "fee": 2808
+     }
+    },
+    {
+     "id": "F1",
+     "sku": "F",
+     "skuName": "Seriously Good Mayonnaise 460 g jar",
+     "name": "Glass jar",
+     "material": "Glass",
+     "weight": 210,
+     "recycled": 40,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 9600000,
+      "tonnes": 2016,
+      "rating": "Green",
+      "rate": 185,
+      "fee": 372960
+     },
+     "dk": {
+      "units": 1500000,
+      "kg": 315000,
+      "rating": "Red",
+      "material": "Glass",
+      "base": 2.15,
+      "mod": 0.35,
+      "rate": 2.9025,
+      "fee": 914287.5
+     }
+    },
+    {
+     "id": "F2",
+     "sku": "F",
+     "skuName": "Seriously Good Mayonnaise 460 g jar",
+     "name": "Steel lid",
+     "material": "Steel",
+     "weight": 7,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 9600000,
+      "tonnes": 67.2,
+      "rating": "Green",
+      "rate": 260,
+      "fee": 17472
+     },
+     "dk": {
+      "units": 1500000,
+      "kg": 10500,
+      "rating": "Green",
+      "material": "Steel",
+      "base": 2.1,
+      "mod": -0.2,
+      "rate": 1.6800000000000002,
+      "fee": 17640
+     }
+    },
+    {
+     "id": "F3",
+     "sku": "F",
+     "skuName": "Seriously Good Mayonnaise 460 g jar",
+     "name": "Metallised label",
+     "material": "Plastic",
+     "weight": 0.8,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 9600000,
+      "tonnes": 7.68,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 3187.2
+     },
+     "dk": {
+      "units": 1500000,
+      "kg": 1200,
+      "rating": "Red",
+      "material": "Glass",
+      "base": 2.15,
+      "mod": 0.35,
+      "rate": 2.9025,
+      "fee": 3483
+     }
+    },
+    {
+     "id": "G1",
+     "sku": "G",
+     "skuName": "Beanz 415 g can",
+     "name": "Steel can",
+     "material": "Steel",
+     "weight": 48,
+     "recycled": 30,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 32000000,
+      "tonnes": 1536,
+      "rating": "Green",
+      "rate": 260,
+      "fee": 399360
+     },
+     "dk": {
+      "units": 0,
+      "kg": 0,
+      "rating": "Green",
+      "material": "Steel",
+      "base": 2.1,
+      "mod": -0.2,
+      "rate": 1.6800000000000002,
+      "fee": 0
+     }
+    },
+    {
+     "id": "G2",
+     "sku": "G",
+     "skuName": "Beanz 415 g can",
+     "name": "Paper label",
+     "material": "Paper and card",
+     "weight": 1.6,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 32000000,
+      "tonnes": 51.2,
+      "rating": "Green",
+      "rate": 190,
+      "fee": 9728
+     },
+     "dk": {
+      "units": 0,
+      "kg": 0,
+      "rating": "Green",
+      "material": "Steel",
+      "base": 2.1,
+      "mod": -0.2,
+      "rate": 1.6800000000000002,
+      "fee": 0
+     }
+    },
+    {
+     "id": "G3",
+     "sku": "G",
+     "skuName": "Beanz 415 g can",
+     "name": "4-pack shrink film",
+     "material": "Plastic",
+     "weight": 1.6,
+     "recycled": 0,
+     "level": "Secondary",
+     "household": true,
+     "uk": {
+      "units": 32000000,
+      "tonnes": 51.2,
+      "rating": "Red",
+      "rate": 545,
+      "fee": 27904
+     },
+     "dk": {
+      "units": 0,
+      "kg": 0,
+      "rating": "Green",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": -0.2,
+      "rate": 2.08,
+      "fee": 0
+     }
+    },
+    {
+     "id": "H1",
+     "sku": "H",
+     "skuName": "Cream of Tomato Soup 400 g",
+     "name": "Steel can",
+     "material": "Steel",
+     "weight": 50,
+     "recycled": 30,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 0,
+      "tonnes": 0,
+      "rating": "Green",
+      "rate": 260,
+      "fee": 0
+     },
+     "dk": {
+      "units": 1800000,
+      "kg": 90000,
+      "rating": "Green",
+      "material": "Steel",
+      "base": 2.1,
+      "mod": -0.2,
+      "rate": 1.6800000000000002,
+      "fee": 151200
+     }
+    },
+    {
+     "id": "H2",
+     "sku": "H",
+     "skuName": "Cream of Tomato Soup 400 g",
+     "name": "Paper label",
+     "material": "Paper and card",
+     "weight": 1.4,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 0,
+      "tonnes": 0,
+      "rating": "Green",
+      "rate": 190,
+      "fee": 0
+     },
+     "dk": {
+      "units": 1800000,
+      "kg": 2520,
+      "rating": "Green",
+      "material": "Steel",
+      "base": 2.1,
+      "mod": -0.2,
+      "rate": 1.6800000000000002,
+      "fee": 4233.6
+     }
+    }
+   ]
+  },
+  "ratings": {
+   "options": {
+    "overrides": {
+     "A1": {
+      "ram": "Green",
+      "dk": "Green"
+     },
+     "A2": {
+      "ram": "Green",
+      "dk": "Green"
+     }
+    }
+   },
+   "uk": 2139163.9,
+   "dk": 2774590.3240000005,
+   "totalGBP": 2459022.838155496,
+   "bySku": {
+    "A": {
+     "uk": 103716.8,
+     "dk": 200844.80000000002
+    },
+    "B": {
+     "uk": 492688,
+     "dk": 232565.424
+    },
+    "C": {
+     "uk": 346939.6,
+     "dk": 1068377.6
+    },
+    "D": {
+     "uk": 152188.80000000002,
+     "dk": 71510.40000000001
+    },
+    "E": {
+     "uk": 213019.5,
+     "dk": 110448
+    },
+    "F": {
+     "uk": 393619.2,
+     "dk": 935410.5
+    },
+    "G": {
+     "uk": 436992,
+     "dk": 0
+    },
+    "H": {
+     "uk": 0,
+     "dk": 155433.6
+    }
+   },
+   "lines": [
+    {
+     "id": "A1",
+     "sku": "A",
+     "skuName": "Salad Cream 425 g",
+     "name": "Squeezy bottle",
+     "material": "Plastic",
+     "weight": 24,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 8800000,
+      "tonnes": 211.2,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 87648
+     },
+     "dk": {
+      "units": 3400000,
+      "kg": 81600,
+      "rating": "Green",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": -0.2,
+      "rate": 2.08,
+      "fee": 169728
+     }
+    },
+    {
+     "id": "A2",
+     "sku": "A",
+     "skuName": "Salad Cream 425 g",
+     "name": "Valve cap",
+     "material": "Plastic",
+     "weight": 4.4,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 8800000,
+      "tonnes": 38.72,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 16068.8
+     },
+     "dk": {
+      "units": 3400000,
+      "kg": 14960.000000000002,
+      "rating": "Green",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": -0.2,
+      "rate": 2.08,
+      "fee": 31116.800000000007
+     }
+    },
+    {
+     "id": "B1",
+     "sku": "B",
+     "skuName": "Tomato Ketchup 460 g",
+     "name": "PET bottle",
+     "material": "Plastic",
+     "weight": 38,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 28000000,
+      "tonnes": 1064,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 441560
+     },
+     "dk": {
+      "units": 2100000,
+      "kg": 79800,
+      "rating": "Yellow",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0,
+      "rate": 2.6,
+      "fee": 207480
+     }
+    },
+    {
+     "id": "B2",
+     "sku": "B",
+     "skuName": "Tomato Ketchup 460 g",
+     "name": "PP cap",
+     "material": "Plastic",
+     "weight": 3,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 28000000,
+      "tonnes": 84,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 34860
+     },
+     "dk": {
+      "units": 2100000,
+      "kg": 6300,
+      "rating": "Yellow",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0,
+      "rate": 2.6,
+      "fee": 16380
+     }
+    },
+    {
+     "id": "B3",
+     "sku": "B",
+     "skuName": "Tomato Ketchup 460 g",
+     "name": "Sleeve label",
+     "material": "Plastic",
+     "weight": 1.4,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 28000000,
+      "tonnes": 39.2,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 16268.000000000002
+     },
+     "dk": {
+      "units": 2100000,
+      "kg": 2940,
+      "rating": "Yellow",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0,
+      "rate": 2.6,
+      "fee": 7644
+     }
+    },
+    {
+     "id": "B4",
+     "sku": "B",
+     "skuName": "Tomato Ketchup 460 g",
+     "name": "Pallet stretch wrap",
+     "material": "Plastic",
+     "weight": 0.243,
+     "recycled": 0,
+     "level": "Tertiary",
+     "household": false,
+     "uk": {
+      "units": 28000000,
+      "tonnes": 6.804,
+      "rating": "Red",
+      "rate": 0,
+      "fee": 0
+     },
+     "dk": {
+      "units": 2100000,
+      "kg": 510.3,
+      "rating": "Green",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": -0.2,
+      "rate": 2.08,
+      "fee": 1061.424
+     }
+    },
+    {
+     "id": "C1",
+     "sku": "C",
+     "skuName": "Tomato & Basil Margherita Pasta Sauce 490 g",
+     "name": "Glass jar",
+     "material": "Glass",
+     "weight": 290,
+     "recycled": 52,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 6200000,
+      "tonnes": 1798,
+      "rating": "Green",
+      "rate": 185,
+      "fee": 332630
+     },
+     "dk": {
+      "units": 1900000,
+      "kg": 551000,
+      "rating": "Green",
+      "material": "Glass",
+      "base": 2.15,
+      "mod": -0.2,
+      "rate": 1.72,
+      "fee": 947720
+     }
+    },
+    {
+     "id": "C2",
+     "sku": "C",
+     "skuName": "Tomato & Basil Margherita Pasta Sauce 490 g",
+     "name": "Steel lid",
+     "material": "Steel",
+     "weight": 8,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 6200000,
+      "tonnes": 49.6,
+      "rating": "Green",
+      "rate": 260,
+      "fee": 12896
+     },
+     "dk": {
+      "units": 1900000,
+      "kg": 15200,
+      "rating": "Green",
+      "material": "Steel",
+      "base": 2.1,
+      "mod": -0.2,
+      "rate": 1.6800000000000002,
+      "fee": 25536.000000000004
+     }
+    },
+    {
+     "id": "C3",
+     "sku": "C",
+     "skuName": "Tomato & Basil Margherita Pasta Sauce 490 g",
+     "name": "Paper label",
+     "material": "Paper and card",
+     "weight": 1.2,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 6200000,
+      "tonnes": 7.44,
+      "rating": "Green",
+      "rate": 190,
+      "fee": 1413.6000000000001
+     },
+     "dk": {
+      "units": 1900000,
+      "kg": 2280,
+      "rating": "Green",
+      "material": "Glass",
+      "base": 2.15,
+      "mod": -0.2,
+      "rate": 1.72,
+      "fee": 3921.6
+     }
+    },
+    {
+     "id": "C4",
+     "sku": "C",
+     "skuName": "Tomato & Basil Margherita Pasta Sauce 490 g",
+     "name": "Shipper case",
+     "material": "Paper and card",
+     "weight": 30,
+     "recycled": 85,
+     "level": "Secondary",
+     "household": false,
+     "uk": {
+      "units": 6200000,
+      "tonnes": 186,
+      "rating": "Green",
+      "rate": 0,
+      "fee": 0
+     },
+     "dk": {
+      "units": 1900000,
+      "kg": 57000,
+      "rating": "Green",
+      "material": "Paper and card",
+      "base": 2,
+      "mod": -0.2,
+      "rate": 1.6,
+      "fee": 91200
+     }
+    },
+    {
+     "id": "D1",
+     "sku": "D",
+     "skuName": "Tomato Ketchup 910 g",
+     "name": "PET bottle",
+     "material": "Plastic",
+     "weight": 52,
+     "recycled": 25,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 6400000,
+      "tonnes": 332.8,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 138112
+     },
+     "dk": {
+      "units": 600000,
+      "kg": 31200,
+      "rating": "Green",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": -0.2,
+      "rate": 2.08,
+      "fee": 64896
+     }
+    },
+    {
+     "id": "D2",
+     "sku": "D",
+     "skuName": "Tomato Ketchup 910 g",
+     "name": "PP cap",
+     "material": "Plastic",
+     "weight": 4.2,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 6400000,
+      "tonnes": 26.88,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 11155.199999999999
+     },
+     "dk": {
+      "units": 600000,
+      "kg": 2520,
+      "rating": "Green",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": -0.2,
+      "rate": 2.08,
+      "fee": 5241.6
+     }
+    },
+    {
+     "id": "D3",
+     "sku": "D",
+     "skuName": "Tomato Ketchup 910 g",
+     "name": "Sleeve label",
+     "material": "Plastic",
+     "weight": 1.1,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 6400000,
+      "tonnes": 7.040000000000001,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 2921.6000000000004
+     },
+     "dk": {
+      "units": 600000,
+      "kg": 660,
+      "rating": "Green",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": -0.2,
+      "rate": 2.08,
+      "fee": 1372.8
+     }
+    },
+    {
+     "id": "E1",
+     "sku": "E",
+     "skuName": "Tomato Ketchup Top Down 700 g",
+     "name": "PP squeeze bottle",
+     "material": "Plastic",
+     "weight": 30,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 14500000,
+      "tonnes": 435,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 180525
+     },
+     "dk": {
+      "units": 1200000,
+      "kg": 36000,
+      "rating": "Yellow",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0,
+      "rate": 2.6,
+      "fee": 93600
+     }
+    },
+    {
+     "id": "E2",
+     "sku": "E",
+     "skuName": "Tomato Ketchup Top Down 700 g",
+     "name": "Valve cap",
+     "material": "Plastic",
+     "weight": 4.5,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 14500000,
+      "tonnes": 65.25,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 27078.75
+     },
+     "dk": {
+      "units": 1200000,
+      "kg": 5400,
+      "rating": "Yellow",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0,
+      "rate": 2.6,
+      "fee": 14040
+     }
+    },
+    {
+     "id": "E3",
+     "sku": "E",
+     "skuName": "Tomato Ketchup Top Down 700 g",
+     "name": "Wrap label",
+     "material": "Plastic",
+     "weight": 0.9,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 14500000,
+      "tonnes": 13.05,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 5415.75
+     },
+     "dk": {
+      "units": 1200000,
+      "kg": 1080,
+      "rating": "Yellow",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0,
+      "rate": 2.6,
+      "fee": 2808
+     }
+    },
+    {
+     "id": "F1",
+     "sku": "F",
+     "skuName": "Seriously Good Mayonnaise 460 g jar",
+     "name": "Glass jar",
+     "material": "Glass",
+     "weight": 210,
+     "recycled": 40,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 9600000,
+      "tonnes": 2016,
+      "rating": "Green",
+      "rate": 185,
+      "fee": 372960
+     },
+     "dk": {
+      "units": 1500000,
+      "kg": 315000,
+      "rating": "Red",
+      "material": "Glass",
+      "base": 2.15,
+      "mod": 0.35,
+      "rate": 2.9025,
+      "fee": 914287.5
+     }
+    },
+    {
+     "id": "F2",
+     "sku": "F",
+     "skuName": "Seriously Good Mayonnaise 460 g jar",
+     "name": "Steel lid",
+     "material": "Steel",
+     "weight": 7,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 9600000,
+      "tonnes": 67.2,
+      "rating": "Green",
+      "rate": 260,
+      "fee": 17472
+     },
+     "dk": {
+      "units": 1500000,
+      "kg": 10500,
+      "rating": "Green",
+      "material": "Steel",
+      "base": 2.1,
+      "mod": -0.2,
+      "rate": 1.6800000000000002,
+      "fee": 17640
+     }
+    },
+    {
+     "id": "F3",
+     "sku": "F",
+     "skuName": "Seriously Good Mayonnaise 460 g jar",
+     "name": "Metallised label",
+     "material": "Plastic",
+     "weight": 0.8,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 9600000,
+      "tonnes": 7.68,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 3187.2
+     },
+     "dk": {
+      "units": 1500000,
+      "kg": 1200,
+      "rating": "Red",
+      "material": "Glass",
+      "base": 2.15,
+      "mod": 0.35,
+      "rate": 2.9025,
+      "fee": 3483
+     }
+    },
+    {
+     "id": "G1",
+     "sku": "G",
+     "skuName": "Beanz 415 g can",
+     "name": "Steel can",
+     "material": "Steel",
+     "weight": 48,
+     "recycled": 30,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 32000000,
+      "tonnes": 1536,
+      "rating": "Green",
+      "rate": 260,
+      "fee": 399360
+     },
+     "dk": {
+      "units": 0,
+      "kg": 0,
+      "rating": "Green",
+      "material": "Steel",
+      "base": 2.1,
+      "mod": -0.2,
+      "rate": 1.6800000000000002,
+      "fee": 0
+     }
+    },
+    {
+     "id": "G2",
+     "sku": "G",
+     "skuName": "Beanz 415 g can",
+     "name": "Paper label",
+     "material": "Paper and card",
+     "weight": 1.6,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 32000000,
+      "tonnes": 51.2,
+      "rating": "Green",
+      "rate": 190,
+      "fee": 9728
+     },
+     "dk": {
+      "units": 0,
+      "kg": 0,
+      "rating": "Green",
+      "material": "Steel",
+      "base": 2.1,
+      "mod": -0.2,
+      "rate": 1.6800000000000002,
+      "fee": 0
+     }
+    },
+    {
+     "id": "G3",
+     "sku": "G",
+     "skuName": "Beanz 415 g can",
+     "name": "4-pack shrink film",
+     "material": "Plastic",
+     "weight": 1.6,
+     "recycled": 0,
+     "level": "Secondary",
+     "household": true,
+     "uk": {
+      "units": 32000000,
+      "tonnes": 51.2,
+      "rating": "Red",
+      "rate": 545,
+      "fee": 27904
+     },
+     "dk": {
+      "units": 0,
+      "kg": 0,
+      "rating": "Green",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": -0.2,
+      "rate": 2.08,
+      "fee": 0
+     }
+    },
+    {
+     "id": "H1",
+     "sku": "H",
+     "skuName": "Cream of Tomato Soup 400 g",
+     "name": "Steel can",
+     "material": "Steel",
+     "weight": 50,
+     "recycled": 30,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 0,
+      "tonnes": 0,
+      "rating": "Green",
+      "rate": 260,
+      "fee": 0
+     },
+     "dk": {
+      "units": 1800000,
+      "kg": 90000,
+      "rating": "Green",
+      "material": "Steel",
+      "base": 2.1,
+      "mod": -0.2,
+      "rate": 1.6800000000000002,
+      "fee": 151200
+     }
+    },
+    {
+     "id": "H2",
+     "sku": "H",
+     "skuName": "Cream of Tomato Soup 400 g",
+     "name": "Paper label",
+     "material": "Paper and card",
+     "weight": 1.4,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 0,
+      "tonnes": 0,
+      "rating": "Green",
+      "rate": 190,
+      "fee": 0
+     },
+     "dk": {
+      "units": 1800000,
+      "kg": 2520,
+      "rating": "Green",
+      "material": "Steel",
+      "base": 2.1,
+      "mod": -0.2,
+      "rate": 1.6800000000000002,
+      "fee": 4233.6
+     }
+    }
+   ]
+  },
+  "recycled": {
+   "options": {
+    "overrides": {
+     "B1": {
+      "weight": 35,
+      "recycled": 30
+     }
+    }
+   },
+   "uk": 2114300.7,
+   "dk": 2853266.3240000005,
+   "totalGBP": 2443229.52555496,
+   "bySku": {
+    "A": {
+     "uk": 113713.6,
+     "dk": 338925.60000000003
+    },
+    "B": {
+     "uk": 457828,
+     "dk": 173160.624
+    },
+    "C": {
+     "uk": 346939.6,
+     "dk": 1068377.6
+    },
+    "D": {
+     "uk": 152188.80000000002,
+     "dk": 71510.40000000001
+    },
+    "E": {
+     "uk": 213019.5,
+     "dk": 110448
+    },
+    "F": {
+     "uk": 393619.2,
+     "dk": 935410.5
+    },
+    "G": {
+     "uk": 436992,
+     "dk": 0
+    },
+    "H": {
+     "uk": 0,
+     "dk": 155433.6
+    }
+   },
+   "lines": [
+    {
+     "id": "A1",
+     "sku": "A",
+     "skuName": "Salad Cream 425 g",
+     "name": "Squeezy bottle",
+     "material": "Plastic",
+     "weight": 24,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 8800000,
+      "tonnes": 211.2,
+      "rating": "Amber",
+      "rate": 455,
+      "fee": 96096
+     },
+     "dk": {
+      "units": 3400000,
+      "kg": 81600,
+      "rating": "Red",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0.35,
+      "rate": 3.5100000000000002,
+      "fee": 286416
+     }
+    },
+    {
+     "id": "A2",
+     "sku": "A",
+     "skuName": "Salad Cream 425 g",
+     "name": "Valve cap",
+     "material": "Plastic",
+     "weight": 4.4,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 8800000,
+      "tonnes": 38.72,
+      "rating": "Amber",
+      "rate": 455,
+      "fee": 17617.6
+     },
+     "dk": {
+      "units": 3400000,
+      "kg": 14960.000000000002,
+      "rating": "Red",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0.35,
+      "rate": 3.5100000000000002,
+      "fee": 52509.60000000001
+     }
+    },
+    {
+     "id": "B1",
+     "sku": "B",
+     "skuName": "Tomato Ketchup 460 g",
+     "name": "PET bottle",
+     "material": "Plastic",
+     "weight": 35,
+     "recycled": 30,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 28000000,
+      "tonnes": 980,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 406700
+     },
+     "dk": {
+      "units": 2100000,
+      "kg": 73500,
+      "rating": "Green",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": -0.2,
+      "rate": 2.08,
+      "fee": 152880
+     }
+    },
+    {
+     "id": "B2",
+     "sku": "B",
+     "skuName": "Tomato Ketchup 460 g",
+     "name": "PP cap",
+     "material": "Plastic",
+     "weight": 3,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 28000000,
+      "tonnes": 84,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 34860
+     },
+     "dk": {
+      "units": 2100000,
+      "kg": 6300,
+      "rating": "Green",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": -0.2,
+      "rate": 2.08,
+      "fee": 13104
+     }
+    },
+    {
+     "id": "B3",
+     "sku": "B",
+     "skuName": "Tomato Ketchup 460 g",
+     "name": "Sleeve label",
+     "material": "Plastic",
+     "weight": 1.4,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 28000000,
+      "tonnes": 39.2,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 16268.000000000002
+     },
+     "dk": {
+      "units": 2100000,
+      "kg": 2940,
+      "rating": "Green",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": -0.2,
+      "rate": 2.08,
+      "fee": 6115.2
+     }
+    },
+    {
+     "id": "B4",
+     "sku": "B",
+     "skuName": "Tomato Ketchup 460 g",
+     "name": "Pallet stretch wrap",
+     "material": "Plastic",
+     "weight": 0.243,
+     "recycled": 0,
+     "level": "Tertiary",
+     "household": false,
+     "uk": {
+      "units": 28000000,
+      "tonnes": 6.804,
+      "rating": "Red",
+      "rate": 0,
+      "fee": 0
+     },
+     "dk": {
+      "units": 2100000,
+      "kg": 510.3,
+      "rating": "Green",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": -0.2,
+      "rate": 2.08,
+      "fee": 1061.424
+     }
+    },
+    {
+     "id": "C1",
+     "sku": "C",
+     "skuName": "Tomato & Basil Margherita Pasta Sauce 490 g",
+     "name": "Glass jar",
+     "material": "Glass",
+     "weight": 290,
+     "recycled": 52,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 6200000,
+      "tonnes": 1798,
+      "rating": "Green",
+      "rate": 185,
+      "fee": 332630
+     },
+     "dk": {
+      "units": 1900000,
+      "kg": 551000,
+      "rating": "Green",
+      "material": "Glass",
+      "base": 2.15,
+      "mod": -0.2,
+      "rate": 1.72,
+      "fee": 947720
+     }
+    },
+    {
+     "id": "C2",
+     "sku": "C",
+     "skuName": "Tomato & Basil Margherita Pasta Sauce 490 g",
+     "name": "Steel lid",
+     "material": "Steel",
+     "weight": 8,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 6200000,
+      "tonnes": 49.6,
+      "rating": "Green",
+      "rate": 260,
+      "fee": 12896
+     },
+     "dk": {
+      "units": 1900000,
+      "kg": 15200,
+      "rating": "Green",
+      "material": "Steel",
+      "base": 2.1,
+      "mod": -0.2,
+      "rate": 1.6800000000000002,
+      "fee": 25536.000000000004
+     }
+    },
+    {
+     "id": "C3",
+     "sku": "C",
+     "skuName": "Tomato & Basil Margherita Pasta Sauce 490 g",
+     "name": "Paper label",
+     "material": "Paper and card",
+     "weight": 1.2,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 6200000,
+      "tonnes": 7.44,
+      "rating": "Green",
+      "rate": 190,
+      "fee": 1413.6000000000001
+     },
+     "dk": {
+      "units": 1900000,
+      "kg": 2280,
+      "rating": "Green",
+      "material": "Glass",
+      "base": 2.15,
+      "mod": -0.2,
+      "rate": 1.72,
+      "fee": 3921.6
+     }
+    },
+    {
+     "id": "C4",
+     "sku": "C",
+     "skuName": "Tomato & Basil Margherita Pasta Sauce 490 g",
+     "name": "Shipper case",
+     "material": "Paper and card",
+     "weight": 30,
+     "recycled": 85,
+     "level": "Secondary",
+     "household": false,
+     "uk": {
+      "units": 6200000,
+      "tonnes": 186,
+      "rating": "Green",
+      "rate": 0,
+      "fee": 0
+     },
+     "dk": {
+      "units": 1900000,
+      "kg": 57000,
+      "rating": "Green",
+      "material": "Paper and card",
+      "base": 2,
+      "mod": -0.2,
+      "rate": 1.6,
+      "fee": 91200
+     }
+    },
+    {
+     "id": "D1",
+     "sku": "D",
+     "skuName": "Tomato Ketchup 910 g",
+     "name": "PET bottle",
+     "material": "Plastic",
+     "weight": 52,
+     "recycled": 25,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 6400000,
+      "tonnes": 332.8,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 138112
+     },
+     "dk": {
+      "units": 600000,
+      "kg": 31200,
+      "rating": "Green",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": -0.2,
+      "rate": 2.08,
+      "fee": 64896
+     }
+    },
+    {
+     "id": "D2",
+     "sku": "D",
+     "skuName": "Tomato Ketchup 910 g",
+     "name": "PP cap",
+     "material": "Plastic",
+     "weight": 4.2,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 6400000,
+      "tonnes": 26.88,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 11155.199999999999
+     },
+     "dk": {
+      "units": 600000,
+      "kg": 2520,
+      "rating": "Green",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": -0.2,
+      "rate": 2.08,
+      "fee": 5241.6
+     }
+    },
+    {
+     "id": "D3",
+     "sku": "D",
+     "skuName": "Tomato Ketchup 910 g",
+     "name": "Sleeve label",
+     "material": "Plastic",
+     "weight": 1.1,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 6400000,
+      "tonnes": 7.040000000000001,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 2921.6000000000004
+     },
+     "dk": {
+      "units": 600000,
+      "kg": 660,
+      "rating": "Green",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": -0.2,
+      "rate": 2.08,
+      "fee": 1372.8
+     }
+    },
+    {
+     "id": "E1",
+     "sku": "E",
+     "skuName": "Tomato Ketchup Top Down 700 g",
+     "name": "PP squeeze bottle",
+     "material": "Plastic",
+     "weight": 30,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 14500000,
+      "tonnes": 435,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 180525
+     },
+     "dk": {
+      "units": 1200000,
+      "kg": 36000,
+      "rating": "Yellow",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0,
+      "rate": 2.6,
+      "fee": 93600
+     }
+    },
+    {
+     "id": "E2",
+     "sku": "E",
+     "skuName": "Tomato Ketchup Top Down 700 g",
+     "name": "Valve cap",
+     "material": "Plastic",
+     "weight": 4.5,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 14500000,
+      "tonnes": 65.25,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 27078.75
+     },
+     "dk": {
+      "units": 1200000,
+      "kg": 5400,
+      "rating": "Yellow",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0,
+      "rate": 2.6,
+      "fee": 14040
+     }
+    },
+    {
+     "id": "E3",
+     "sku": "E",
+     "skuName": "Tomato Ketchup Top Down 700 g",
+     "name": "Wrap label",
+     "material": "Plastic",
+     "weight": 0.9,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 14500000,
+      "tonnes": 13.05,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 5415.75
+     },
+     "dk": {
+      "units": 1200000,
+      "kg": 1080,
+      "rating": "Yellow",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0,
+      "rate": 2.6,
+      "fee": 2808
+     }
+    },
+    {
+     "id": "F1",
+     "sku": "F",
+     "skuName": "Seriously Good Mayonnaise 460 g jar",
+     "name": "Glass jar",
+     "material": "Glass",
+     "weight": 210,
+     "recycled": 40,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 9600000,
+      "tonnes": 2016,
+      "rating": "Green",
+      "rate": 185,
+      "fee": 372960
+     },
+     "dk": {
+      "units": 1500000,
+      "kg": 315000,
+      "rating": "Red",
+      "material": "Glass",
+      "base": 2.15,
+      "mod": 0.35,
+      "rate": 2.9025,
+      "fee": 914287.5
+     }
+    },
+    {
+     "id": "F2",
+     "sku": "F",
+     "skuName": "Seriously Good Mayonnaise 460 g jar",
+     "name": "Steel lid",
+     "material": "Steel",
+     "weight": 7,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 9600000,
+      "tonnes": 67.2,
+      "rating": "Green",
+      "rate": 260,
+      "fee": 17472
+     },
+     "dk": {
+      "units": 1500000,
+      "kg": 10500,
+      "rating": "Green",
+      "material": "Steel",
+      "base": 2.1,
+      "mod": -0.2,
+      "rate": 1.6800000000000002,
+      "fee": 17640
+     }
+    },
+    {
+     "id": "F3",
+     "sku": "F",
+     "skuName": "Seriously Good Mayonnaise 460 g jar",
+     "name": "Metallised label",
+     "material": "Plastic",
+     "weight": 0.8,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 9600000,
+      "tonnes": 7.68,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 3187.2
+     },
+     "dk": {
+      "units": 1500000,
+      "kg": 1200,
+      "rating": "Red",
+      "material": "Glass",
+      "base": 2.15,
+      "mod": 0.35,
+      "rate": 2.9025,
+      "fee": 3483
+     }
+    },
+    {
+     "id": "G1",
+     "sku": "G",
+     "skuName": "Beanz 415 g can",
+     "name": "Steel can",
+     "material": "Steel",
+     "weight": 48,
+     "recycled": 30,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 32000000,
+      "tonnes": 1536,
+      "rating": "Green",
+      "rate": 260,
+      "fee": 399360
+     },
+     "dk": {
+      "units": 0,
+      "kg": 0,
+      "rating": "Green",
+      "material": "Steel",
+      "base": 2.1,
+      "mod": -0.2,
+      "rate": 1.6800000000000002,
+      "fee": 0
+     }
+    },
+    {
+     "id": "G2",
+     "sku": "G",
+     "skuName": "Beanz 415 g can",
+     "name": "Paper label",
+     "material": "Paper and card",
+     "weight": 1.6,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 32000000,
+      "tonnes": 51.2,
+      "rating": "Green",
+      "rate": 190,
+      "fee": 9728
+     },
+     "dk": {
+      "units": 0,
+      "kg": 0,
+      "rating": "Green",
+      "material": "Steel",
+      "base": 2.1,
+      "mod": -0.2,
+      "rate": 1.6800000000000002,
+      "fee": 0
+     }
+    },
+    {
+     "id": "G3",
+     "sku": "G",
+     "skuName": "Beanz 415 g can",
+     "name": "4-pack shrink film",
+     "material": "Plastic",
+     "weight": 1.6,
+     "recycled": 0,
+     "level": "Secondary",
+     "household": true,
+     "uk": {
+      "units": 32000000,
+      "tonnes": 51.2,
+      "rating": "Red",
+      "rate": 545,
+      "fee": 27904
+     },
+     "dk": {
+      "units": 0,
+      "kg": 0,
+      "rating": "Green",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": -0.2,
+      "rate": 2.08,
+      "fee": 0
+     }
+    },
+    {
+     "id": "H1",
+     "sku": "H",
+     "skuName": "Cream of Tomato Soup 400 g",
+     "name": "Steel can",
+     "material": "Steel",
+     "weight": 50,
+     "recycled": 30,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 0,
+      "tonnes": 0,
+      "rating": "Green",
+      "rate": 260,
+      "fee": 0
+     },
+     "dk": {
+      "units": 1800000,
+      "kg": 90000,
+      "rating": "Green",
+      "material": "Steel",
+      "base": 2.1,
+      "mod": -0.2,
+      "rate": 1.6800000000000002,
+      "fee": 151200
+     }
+    },
+    {
+     "id": "H2",
+     "sku": "H",
+     "skuName": "Cream of Tomato Soup 400 g",
+     "name": "Paper label",
+     "material": "Paper and card",
+     "weight": 1.4,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 0,
+      "tonnes": 0,
+      "rating": "Green",
+      "rate": 190,
+      "fee": 0
+     },
+     "dk": {
+      "units": 1800000,
+      "kg": 2520,
+      "rating": "Green",
+      "material": "Steel",
+      "base": 2.1,
+      "mod": -0.2,
+      "rate": 1.6800000000000002,
+      "fee": 4233.6
+     }
+    }
+   ]
+  },
+  "weight": {
+   "options": {
+    "overrides": {
+     "C1": {
+      "weight": 260
+     }
+    }
+   },
+   "uk": 2114750.7,
+   "dk": 2814631.1240000003,
+   "totalGBP": 2439225.60169437,
+   "bySku": {
+    "A": {
+     "uk": 113713.6,
+     "dk": 338925.60000000003
+    },
+    "B": {
+     "uk": 492688,
+     "dk": 232565.424
+    },
+    "C": {
+     "uk": 312529.6,
+     "dk": 970337.6
+    },
+    "D": {
+     "uk": 152188.80000000002,
+     "dk": 71510.40000000001
+    },
+    "E": {
+     "uk": 213019.5,
+     "dk": 110448
+    },
+    "F": {
+     "uk": 393619.2,
+     "dk": 935410.5
+    },
+    "G": {
+     "uk": 436992,
+     "dk": 0
+    },
+    "H": {
+     "uk": 0,
+     "dk": 155433.6
+    }
+   },
+   "lines": [
+    {
+     "id": "A1",
+     "sku": "A",
+     "skuName": "Salad Cream 425 g",
+     "name": "Squeezy bottle",
+     "material": "Plastic",
+     "weight": 24,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 8800000,
+      "tonnes": 211.2,
+      "rating": "Amber",
+      "rate": 455,
+      "fee": 96096
+     },
+     "dk": {
+      "units": 3400000,
+      "kg": 81600,
+      "rating": "Red",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0.35,
+      "rate": 3.5100000000000002,
+      "fee": 286416
+     }
+    },
+    {
+     "id": "A2",
+     "sku": "A",
+     "skuName": "Salad Cream 425 g",
+     "name": "Valve cap",
+     "material": "Plastic",
+     "weight": 4.4,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 8800000,
+      "tonnes": 38.72,
+      "rating": "Amber",
+      "rate": 455,
+      "fee": 17617.6
+     },
+     "dk": {
+      "units": 3400000,
+      "kg": 14960.000000000002,
+      "rating": "Red",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0.35,
+      "rate": 3.5100000000000002,
+      "fee": 52509.60000000001
+     }
+    },
+    {
+     "id": "B1",
+     "sku": "B",
+     "skuName": "Tomato Ketchup 460 g",
+     "name": "PET bottle",
+     "material": "Plastic",
+     "weight": 38,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 28000000,
+      "tonnes": 1064,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 441560
+     },
+     "dk": {
+      "units": 2100000,
+      "kg": 79800,
+      "rating": "Yellow",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0,
+      "rate": 2.6,
+      "fee": 207480
+     }
+    },
+    {
+     "id": "B2",
+     "sku": "B",
+     "skuName": "Tomato Ketchup 460 g",
+     "name": "PP cap",
+     "material": "Plastic",
+     "weight": 3,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 28000000,
+      "tonnes": 84,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 34860
+     },
+     "dk": {
+      "units": 2100000,
+      "kg": 6300,
+      "rating": "Yellow",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0,
+      "rate": 2.6,
+      "fee": 16380
+     }
+    },
+    {
+     "id": "B3",
+     "sku": "B",
+     "skuName": "Tomato Ketchup 460 g",
+     "name": "Sleeve label",
+     "material": "Plastic",
+     "weight": 1.4,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 28000000,
+      "tonnes": 39.2,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 16268.000000000002
+     },
+     "dk": {
+      "units": 2100000,
+      "kg": 2940,
+      "rating": "Yellow",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0,
+      "rate": 2.6,
+      "fee": 7644
+     }
+    },
+    {
+     "id": "B4",
+     "sku": "B",
+     "skuName": "Tomato Ketchup 460 g",
+     "name": "Pallet stretch wrap",
+     "material": "Plastic",
+     "weight": 0.243,
+     "recycled": 0,
+     "level": "Tertiary",
+     "household": false,
+     "uk": {
+      "units": 28000000,
+      "tonnes": 6.804,
+      "rating": "Red",
+      "rate": 0,
+      "fee": 0
+     },
+     "dk": {
+      "units": 2100000,
+      "kg": 510.3,
+      "rating": "Green",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": -0.2,
+      "rate": 2.08,
+      "fee": 1061.424
+     }
+    },
+    {
+     "id": "C1",
+     "sku": "C",
+     "skuName": "Tomato & Basil Margherita Pasta Sauce 490 g",
+     "name": "Glass jar",
+     "material": "Glass",
+     "weight": 260,
+     "recycled": 52,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 6200000,
+      "tonnes": 1612,
+      "rating": "Green",
+      "rate": 185,
+      "fee": 298220
+     },
+     "dk": {
+      "units": 1900000,
+      "kg": 494000,
+      "rating": "Green",
+      "material": "Glass",
+      "base": 2.15,
+      "mod": -0.2,
+      "rate": 1.72,
+      "fee": 849680
+     }
+    },
+    {
+     "id": "C2",
+     "sku": "C",
+     "skuName": "Tomato & Basil Margherita Pasta Sauce 490 g",
+     "name": "Steel lid",
+     "material": "Steel",
+     "weight": 8,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 6200000,
+      "tonnes": 49.6,
+      "rating": "Green",
+      "rate": 260,
+      "fee": 12896
+     },
+     "dk": {
+      "units": 1900000,
+      "kg": 15200,
+      "rating": "Green",
+      "material": "Steel",
+      "base": 2.1,
+      "mod": -0.2,
+      "rate": 1.6800000000000002,
+      "fee": 25536.000000000004
+     }
+    },
+    {
+     "id": "C3",
+     "sku": "C",
+     "skuName": "Tomato & Basil Margherita Pasta Sauce 490 g",
+     "name": "Paper label",
+     "material": "Paper and card",
+     "weight": 1.2,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 6200000,
+      "tonnes": 7.44,
+      "rating": "Green",
+      "rate": 190,
+      "fee": 1413.6000000000001
+     },
+     "dk": {
+      "units": 1900000,
+      "kg": 2280,
+      "rating": "Green",
+      "material": "Glass",
+      "base": 2.15,
+      "mod": -0.2,
+      "rate": 1.72,
+      "fee": 3921.6
+     }
+    },
+    {
+     "id": "C4",
+     "sku": "C",
+     "skuName": "Tomato & Basil Margherita Pasta Sauce 490 g",
+     "name": "Shipper case",
+     "material": "Paper and card",
+     "weight": 30,
+     "recycled": 85,
+     "level": "Secondary",
+     "household": false,
+     "uk": {
+      "units": 6200000,
+      "tonnes": 186,
+      "rating": "Green",
+      "rate": 0,
+      "fee": 0
+     },
+     "dk": {
+      "units": 1900000,
+      "kg": 57000,
+      "rating": "Green",
+      "material": "Paper and card",
+      "base": 2,
+      "mod": -0.2,
+      "rate": 1.6,
+      "fee": 91200
+     }
+    },
+    {
+     "id": "D1",
+     "sku": "D",
+     "skuName": "Tomato Ketchup 910 g",
+     "name": "PET bottle",
+     "material": "Plastic",
+     "weight": 52,
+     "recycled": 25,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 6400000,
+      "tonnes": 332.8,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 138112
+     },
+     "dk": {
+      "units": 600000,
+      "kg": 31200,
+      "rating": "Green",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": -0.2,
+      "rate": 2.08,
+      "fee": 64896
+     }
+    },
+    {
+     "id": "D2",
+     "sku": "D",
+     "skuName": "Tomato Ketchup 910 g",
+     "name": "PP cap",
+     "material": "Plastic",
+     "weight": 4.2,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 6400000,
+      "tonnes": 26.88,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 11155.199999999999
+     },
+     "dk": {
+      "units": 600000,
+      "kg": 2520,
+      "rating": "Green",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": -0.2,
+      "rate": 2.08,
+      "fee": 5241.6
+     }
+    },
+    {
+     "id": "D3",
+     "sku": "D",
+     "skuName": "Tomato Ketchup 910 g",
+     "name": "Sleeve label",
+     "material": "Plastic",
+     "weight": 1.1,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 6400000,
+      "tonnes": 7.040000000000001,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 2921.6000000000004
+     },
+     "dk": {
+      "units": 600000,
+      "kg": 660,
+      "rating": "Green",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": -0.2,
+      "rate": 2.08,
+      "fee": 1372.8
+     }
+    },
+    {
+     "id": "E1",
+     "sku": "E",
+     "skuName": "Tomato Ketchup Top Down 700 g",
+     "name": "PP squeeze bottle",
+     "material": "Plastic",
+     "weight": 30,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 14500000,
+      "tonnes": 435,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 180525
+     },
+     "dk": {
+      "units": 1200000,
+      "kg": 36000,
+      "rating": "Yellow",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0,
+      "rate": 2.6,
+      "fee": 93600
+     }
+    },
+    {
+     "id": "E2",
+     "sku": "E",
+     "skuName": "Tomato Ketchup Top Down 700 g",
+     "name": "Valve cap",
+     "material": "Plastic",
+     "weight": 4.5,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 14500000,
+      "tonnes": 65.25,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 27078.75
+     },
+     "dk": {
+      "units": 1200000,
+      "kg": 5400,
+      "rating": "Yellow",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0,
+      "rate": 2.6,
+      "fee": 14040
+     }
+    },
+    {
+     "id": "E3",
+     "sku": "E",
+     "skuName": "Tomato Ketchup Top Down 700 g",
+     "name": "Wrap label",
+     "material": "Plastic",
+     "weight": 0.9,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 14500000,
+      "tonnes": 13.05,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 5415.75
+     },
+     "dk": {
+      "units": 1200000,
+      "kg": 1080,
+      "rating": "Yellow",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0,
+      "rate": 2.6,
+      "fee": 2808
+     }
+    },
+    {
+     "id": "F1",
+     "sku": "F",
+     "skuName": "Seriously Good Mayonnaise 460 g jar",
+     "name": "Glass jar",
+     "material": "Glass",
+     "weight": 210,
+     "recycled": 40,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 9600000,
+      "tonnes": 2016,
+      "rating": "Green",
+      "rate": 185,
+      "fee": 372960
+     },
+     "dk": {
+      "units": 1500000,
+      "kg": 315000,
+      "rating": "Red",
+      "material": "Glass",
+      "base": 2.15,
+      "mod": 0.35,
+      "rate": 2.9025,
+      "fee": 914287.5
+     }
+    },
+    {
+     "id": "F2",
+     "sku": "F",
+     "skuName": "Seriously Good Mayonnaise 460 g jar",
+     "name": "Steel lid",
+     "material": "Steel",
+     "weight": 7,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 9600000,
+      "tonnes": 67.2,
+      "rating": "Green",
+      "rate": 260,
+      "fee": 17472
+     },
+     "dk": {
+      "units": 1500000,
+      "kg": 10500,
+      "rating": "Green",
+      "material": "Steel",
+      "base": 2.1,
+      "mod": -0.2,
+      "rate": 1.6800000000000002,
+      "fee": 17640
+     }
+    },
+    {
+     "id": "F3",
+     "sku": "F",
+     "skuName": "Seriously Good Mayonnaise 460 g jar",
+     "name": "Metallised label",
+     "material": "Plastic",
+     "weight": 0.8,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 9600000,
+      "tonnes": 7.68,
+      "rating": "Green",
+      "rate": 415,
+      "fee": 3187.2
+     },
+     "dk": {
+      "units": 1500000,
+      "kg": 1200,
+      "rating": "Red",
+      "material": "Glass",
+      "base": 2.15,
+      "mod": 0.35,
+      "rate": 2.9025,
+      "fee": 3483
+     }
+    },
+    {
+     "id": "G1",
+     "sku": "G",
+     "skuName": "Beanz 415 g can",
+     "name": "Steel can",
+     "material": "Steel",
+     "weight": 48,
+     "recycled": 30,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 32000000,
+      "tonnes": 1536,
+      "rating": "Green",
+      "rate": 260,
+      "fee": 399360
+     },
+     "dk": {
+      "units": 0,
+      "kg": 0,
+      "rating": "Green",
+      "material": "Steel",
+      "base": 2.1,
+      "mod": -0.2,
+      "rate": 1.6800000000000002,
+      "fee": 0
+     }
+    },
+    {
+     "id": "G2",
+     "sku": "G",
+     "skuName": "Beanz 415 g can",
+     "name": "Paper label",
+     "material": "Paper and card",
+     "weight": 1.6,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 32000000,
+      "tonnes": 51.2,
+      "rating": "Green",
+      "rate": 190,
+      "fee": 9728
+     },
+     "dk": {
+      "units": 0,
+      "kg": 0,
+      "rating": "Green",
+      "material": "Steel",
+      "base": 2.1,
+      "mod": -0.2,
+      "rate": 1.6800000000000002,
+      "fee": 0
+     }
+    },
+    {
+     "id": "G3",
+     "sku": "G",
+     "skuName": "Beanz 415 g can",
+     "name": "4-pack shrink film",
+     "material": "Plastic",
+     "weight": 1.6,
+     "recycled": 0,
+     "level": "Secondary",
+     "household": true,
+     "uk": {
+      "units": 32000000,
+      "tonnes": 51.2,
+      "rating": "Red",
+      "rate": 545,
+      "fee": 27904
+     },
+     "dk": {
+      "units": 0,
+      "kg": 0,
+      "rating": "Green",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": -0.2,
+      "rate": 2.08,
+      "fee": 0
+     }
+    },
+    {
+     "id": "H1",
+     "sku": "H",
+     "skuName": "Cream of Tomato Soup 400 g",
+     "name": "Steel can",
+     "material": "Steel",
+     "weight": 50,
+     "recycled": 30,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 0,
+      "tonnes": 0,
+      "rating": "Green",
+      "rate": 260,
+      "fee": 0
+     },
+     "dk": {
+      "units": 1800000,
+      "kg": 90000,
+      "rating": "Green",
+      "material": "Steel",
+      "base": 2.1,
+      "mod": -0.2,
+      "rate": 1.6800000000000002,
+      "fee": 151200
+     }
+    },
+    {
+     "id": "H2",
+     "sku": "H",
+     "skuName": "Cream of Tomato Soup 400 g",
+     "name": "Paper label",
+     "material": "Paper and card",
+     "weight": 1.4,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 0,
+      "tonnes": 0,
+      "rating": "Green",
+      "rate": 190,
+      "fee": 0
+     },
+     "dk": {
+      "units": 1800000,
+      "kg": 2520,
+      "rating": "Green",
+      "material": "Steel",
+      "base": 2.1,
+      "mod": -0.2,
+      "rate": 1.6800000000000002,
+      "fee": 4233.6
+     }
+    }
+   ]
+  },
+  "growth": {
+   "options": {
+    "growth": {
+     "A": 10,
+     "B": -5
+    },
+    "ukUplift": 5
+   },
+   "uk": 2242692.543,
+   "dk": 2934935.4128000005,
+   "totalGBP": 2581036.303724933,
+   "bySku": {
+    "A": {
+     "uk": 131339.20799999998,
+     "dk": 372818.1600000001
+    },
+    "B": {
+     "uk": 491456.27999999997,
+     "dk": 220937.15279999998
+    },
+    "C": {
+     "uk": 364286.58,
+     "dk": 1068377.6
+    },
+    "D": {
+     "uk": 159798.24,
+     "dk": 71510.40000000001
+    },
+    "E": {
+     "uk": 223670.475,
+     "dk": 110448
+    },
+    "F": {
+     "uk": 413300.16,
+     "dk": 935410.5
+    },
+    "G": {
+     "uk": 458841.60000000003,
+     "dk": 0
+    },
+    "H": {
+     "uk": 0,
+     "dk": 155433.6
+    }
+   },
+   "lines": [
+    {
+     "id": "A1",
+     "sku": "A",
+     "skuName": "Salad Cream 425 g",
+     "name": "Squeezy bottle",
+     "material": "Plastic",
+     "weight": 24,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 9680000,
+      "tonnes": 232.32,
+      "rating": "Amber",
+      "rate": 477.75,
+      "fee": 110990.87999999999
+     },
+     "dk": {
+      "units": 3740000.0000000005,
+      "kg": 89760.00000000001,
+      "rating": "Red",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0.35,
+      "rate": 3.5100000000000002,
+      "fee": 315057.6000000001
+     }
+    },
+    {
+     "id": "A2",
+     "sku": "A",
+     "skuName": "Salad Cream 425 g",
+     "name": "Valve cap",
+     "material": "Plastic",
+     "weight": 4.4,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 9680000,
+      "tonnes": 42.592,
+      "rating": "Amber",
+      "rate": 477.75,
+      "fee": 20348.327999999998
+     },
+     "dk": {
+      "units": 3740000.0000000005,
+      "kg": 16456.000000000004,
+      "rating": "Red",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0.35,
+      "rate": 3.5100000000000002,
+      "fee": 57760.56000000002
+     }
+    },
+    {
+     "id": "B1",
+     "sku": "B",
+     "skuName": "Tomato Ketchup 460 g",
+     "name": "PET bottle",
+     "material": "Plastic",
+     "weight": 38,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 26600000,
+      "tonnes": 1010.8,
+      "rating": "Green",
+      "rate": 435.75,
+      "fee": 440456.1
+     },
+     "dk": {
+      "units": 1995000,
+      "kg": 75810,
+      "rating": "Yellow",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0,
+      "rate": 2.6,
+      "fee": 197106
+     }
+    },
+    {
+     "id": "B2",
+     "sku": "B",
+     "skuName": "Tomato Ketchup 460 g",
+     "name": "PP cap",
+     "material": "Plastic",
+     "weight": 3,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 26600000,
+      "tonnes": 79.8,
+      "rating": "Green",
+      "rate": 435.75,
+      "fee": 34772.85
+     },
+     "dk": {
+      "units": 1995000,
+      "kg": 5985,
+      "rating": "Yellow",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0,
+      "rate": 2.6,
+      "fee": 15561
+     }
+    },
+    {
+     "id": "B3",
+     "sku": "B",
+     "skuName": "Tomato Ketchup 460 g",
+     "name": "Sleeve label",
+     "material": "Plastic",
+     "weight": 1.4,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 26600000,
+      "tonnes": 37.24,
+      "rating": "Green",
+      "rate": 435.75,
+      "fee": 16227.330000000002
+     },
+     "dk": {
+      "units": 1995000,
+      "kg": 2793,
+      "rating": "Yellow",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0,
+      "rate": 2.6,
+      "fee": 7261.8
+     }
+    },
+    {
+     "id": "B4",
+     "sku": "B",
+     "skuName": "Tomato Ketchup 460 g",
+     "name": "Pallet stretch wrap",
+     "material": "Plastic",
+     "weight": 0.243,
+     "recycled": 0,
+     "level": "Tertiary",
+     "household": false,
+     "uk": {
+      "units": 26600000,
+      "tonnes": 6.4638,
+      "rating": "Red",
+      "rate": 0,
+      "fee": 0
+     },
+     "dk": {
+      "units": 1995000,
+      "kg": 484.785,
+      "rating": "Green",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": -0.2,
+      "rate": 2.08,
+      "fee": 1008.3528000000001
+     }
+    },
+    {
+     "id": "C1",
+     "sku": "C",
+     "skuName": "Tomato & Basil Margherita Pasta Sauce 490 g",
+     "name": "Glass jar",
+     "material": "Glass",
+     "weight": 290,
+     "recycled": 52,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 6200000,
+      "tonnes": 1798,
+      "rating": "Green",
+      "rate": 194.25,
+      "fee": 349261.5
+     },
+     "dk": {
+      "units": 1900000,
+      "kg": 551000,
+      "rating": "Green",
+      "material": "Glass",
+      "base": 2.15,
+      "mod": -0.2,
+      "rate": 1.72,
+      "fee": 947720
+     }
+    },
+    {
+     "id": "C2",
+     "sku": "C",
+     "skuName": "Tomato & Basil Margherita Pasta Sauce 490 g",
+     "name": "Steel lid",
+     "material": "Steel",
+     "weight": 8,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 6200000,
+      "tonnes": 49.6,
+      "rating": "Green",
+      "rate": 273,
+      "fee": 13540.800000000001
+     },
+     "dk": {
+      "units": 1900000,
+      "kg": 15200,
+      "rating": "Green",
+      "material": "Steel",
+      "base": 2.1,
+      "mod": -0.2,
+      "rate": 1.6800000000000002,
+      "fee": 25536.000000000004
+     }
+    },
+    {
+     "id": "C3",
+     "sku": "C",
+     "skuName": "Tomato & Basil Margherita Pasta Sauce 490 g",
+     "name": "Paper label",
+     "material": "Paper and card",
+     "weight": 1.2,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 6200000,
+      "tonnes": 7.44,
+      "rating": "Green",
+      "rate": 199.5,
+      "fee": 1484.28
+     },
+     "dk": {
+      "units": 1900000,
+      "kg": 2280,
+      "rating": "Green",
+      "material": "Glass",
+      "base": 2.15,
+      "mod": -0.2,
+      "rate": 1.72,
+      "fee": 3921.6
+     }
+    },
+    {
+     "id": "C4",
+     "sku": "C",
+     "skuName": "Tomato & Basil Margherita Pasta Sauce 490 g",
+     "name": "Shipper case",
+     "material": "Paper and card",
+     "weight": 30,
+     "recycled": 85,
+     "level": "Secondary",
+     "household": false,
+     "uk": {
+      "units": 6200000,
+      "tonnes": 186,
+      "rating": "Green",
+      "rate": 0,
+      "fee": 0
+     },
+     "dk": {
+      "units": 1900000,
+      "kg": 57000,
+      "rating": "Green",
+      "material": "Paper and card",
+      "base": 2,
+      "mod": -0.2,
+      "rate": 1.6,
+      "fee": 91200
+     }
+    },
+    {
+     "id": "D1",
+     "sku": "D",
+     "skuName": "Tomato Ketchup 910 g",
+     "name": "PET bottle",
+     "material": "Plastic",
+     "weight": 52,
+     "recycled": 25,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 6400000,
+      "tonnes": 332.8,
+      "rating": "Green",
+      "rate": 435.75,
+      "fee": 145017.6
+     },
+     "dk": {
+      "units": 600000,
+      "kg": 31200,
+      "rating": "Green",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": -0.2,
+      "rate": 2.08,
+      "fee": 64896
+     }
+    },
+    {
+     "id": "D2",
+     "sku": "D",
+     "skuName": "Tomato Ketchup 910 g",
+     "name": "PP cap",
+     "material": "Plastic",
+     "weight": 4.2,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 6400000,
+      "tonnes": 26.88,
+      "rating": "Green",
+      "rate": 435.75,
+      "fee": 11712.96
+     },
+     "dk": {
+      "units": 600000,
+      "kg": 2520,
+      "rating": "Green",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": -0.2,
+      "rate": 2.08,
+      "fee": 5241.6
+     }
+    },
+    {
+     "id": "D3",
+     "sku": "D",
+     "skuName": "Tomato Ketchup 910 g",
+     "name": "Sleeve label",
+     "material": "Plastic",
+     "weight": 1.1,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 6400000,
+      "tonnes": 7.040000000000001,
+      "rating": "Green",
+      "rate": 435.75,
+      "fee": 3067.6800000000003
+     },
+     "dk": {
+      "units": 600000,
+      "kg": 660,
+      "rating": "Green",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": -0.2,
+      "rate": 2.08,
+      "fee": 1372.8
+     }
+    },
+    {
+     "id": "E1",
+     "sku": "E",
+     "skuName": "Tomato Ketchup Top Down 700 g",
+     "name": "PP squeeze bottle",
+     "material": "Plastic",
+     "weight": 30,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 14500000,
+      "tonnes": 435,
+      "rating": "Green",
+      "rate": 435.75,
+      "fee": 189551.25
+     },
+     "dk": {
+      "units": 1200000,
+      "kg": 36000,
+      "rating": "Yellow",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0,
+      "rate": 2.6,
+      "fee": 93600
+     }
+    },
+    {
+     "id": "E2",
+     "sku": "E",
+     "skuName": "Tomato Ketchup Top Down 700 g",
+     "name": "Valve cap",
+     "material": "Plastic",
+     "weight": 4.5,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 14500000,
+      "tonnes": 65.25,
+      "rating": "Green",
+      "rate": 435.75,
+      "fee": 28432.6875
+     },
+     "dk": {
+      "units": 1200000,
+      "kg": 5400,
+      "rating": "Yellow",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0,
+      "rate": 2.6,
+      "fee": 14040
+     }
+    },
+    {
+     "id": "E3",
+     "sku": "E",
+     "skuName": "Tomato Ketchup Top Down 700 g",
+     "name": "Wrap label",
+     "material": "Plastic",
+     "weight": 0.9,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 14500000,
+      "tonnes": 13.05,
+      "rating": "Green",
+      "rate": 435.75,
+      "fee": 5686.5375
+     },
+     "dk": {
+      "units": 1200000,
+      "kg": 1080,
+      "rating": "Yellow",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": 0,
+      "rate": 2.6,
+      "fee": 2808
+     }
+    },
+    {
+     "id": "F1",
+     "sku": "F",
+     "skuName": "Seriously Good Mayonnaise 460 g jar",
+     "name": "Glass jar",
+     "material": "Glass",
+     "weight": 210,
+     "recycled": 40,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 9600000,
+      "tonnes": 2016,
+      "rating": "Green",
+      "rate": 194.25,
+      "fee": 391608
+     },
+     "dk": {
+      "units": 1500000,
+      "kg": 315000,
+      "rating": "Red",
+      "material": "Glass",
+      "base": 2.15,
+      "mod": 0.35,
+      "rate": 2.9025,
+      "fee": 914287.5
+     }
+    },
+    {
+     "id": "F2",
+     "sku": "F",
+     "skuName": "Seriously Good Mayonnaise 460 g jar",
+     "name": "Steel lid",
+     "material": "Steel",
+     "weight": 7,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 9600000,
+      "tonnes": 67.2,
+      "rating": "Green",
+      "rate": 273,
+      "fee": 18345.600000000002
+     },
+     "dk": {
+      "units": 1500000,
+      "kg": 10500,
+      "rating": "Green",
+      "material": "Steel",
+      "base": 2.1,
+      "mod": -0.2,
+      "rate": 1.6800000000000002,
+      "fee": 17640
+     }
+    },
+    {
+     "id": "F3",
+     "sku": "F",
+     "skuName": "Seriously Good Mayonnaise 460 g jar",
+     "name": "Metallised label",
+     "material": "Plastic",
+     "weight": 0.8,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 9600000,
+      "tonnes": 7.68,
+      "rating": "Green",
+      "rate": 435.75,
+      "fee": 3346.56
+     },
+     "dk": {
+      "units": 1500000,
+      "kg": 1200,
+      "rating": "Red",
+      "material": "Glass",
+      "base": 2.15,
+      "mod": 0.35,
+      "rate": 2.9025,
+      "fee": 3483
+     }
+    },
+    {
+     "id": "G1",
+     "sku": "G",
+     "skuName": "Beanz 415 g can",
+     "name": "Steel can",
+     "material": "Steel",
+     "weight": 48,
+     "recycled": 30,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 32000000,
+      "tonnes": 1536,
+      "rating": "Green",
+      "rate": 273,
+      "fee": 419328
+     },
+     "dk": {
+      "units": 0,
+      "kg": 0,
+      "rating": "Green",
+      "material": "Steel",
+      "base": 2.1,
+      "mod": -0.2,
+      "rate": 1.6800000000000002,
+      "fee": 0
+     }
+    },
+    {
+     "id": "G2",
+     "sku": "G",
+     "skuName": "Beanz 415 g can",
+     "name": "Paper label",
+     "material": "Paper and card",
+     "weight": 1.6,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 32000000,
+      "tonnes": 51.2,
+      "rating": "Green",
+      "rate": 199.5,
+      "fee": 10214.400000000001
+     },
+     "dk": {
+      "units": 0,
+      "kg": 0,
+      "rating": "Green",
+      "material": "Steel",
+      "base": 2.1,
+      "mod": -0.2,
+      "rate": 1.6800000000000002,
+      "fee": 0
+     }
+    },
+    {
+     "id": "G3",
+     "sku": "G",
+     "skuName": "Beanz 415 g can",
+     "name": "4-pack shrink film",
+     "material": "Plastic",
+     "weight": 1.6,
+     "recycled": 0,
+     "level": "Secondary",
+     "household": true,
+     "uk": {
+      "units": 32000000,
+      "tonnes": 51.2,
+      "rating": "Red",
+      "rate": 572.25,
+      "fee": 29299.2
+     },
+     "dk": {
+      "units": 0,
+      "kg": 0,
+      "rating": "Green",
+      "material": "Plastic",
+      "base": 2.6,
+      "mod": -0.2,
+      "rate": 2.08,
+      "fee": 0
+     }
+    },
+    {
+     "id": "H1",
+     "sku": "H",
+     "skuName": "Cream of Tomato Soup 400 g",
+     "name": "Steel can",
+     "material": "Steel",
+     "weight": 50,
+     "recycled": 30,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 0,
+      "tonnes": 0,
+      "rating": "Green",
+      "rate": 273,
+      "fee": 0
+     },
+     "dk": {
+      "units": 1800000,
+      "kg": 90000,
+      "rating": "Green",
+      "material": "Steel",
+      "base": 2.1,
+      "mod": -0.2,
+      "rate": 1.6800000000000002,
+      "fee": 151200
+     }
+    },
+    {
+     "id": "H2",
+     "sku": "H",
+     "skuName": "Cream of Tomato Soup 400 g",
+     "name": "Paper label",
+     "material": "Paper and card",
+     "weight": 1.4,
+     "recycled": 0,
+     "level": "Primary",
+     "household": true,
+     "uk": {
+      "units": 0,
+      "tonnes": 0,
+      "rating": "Green",
+      "rate": 199.5,
+      "fee": 0
+     },
+     "dk": {
+      "units": 1800000,
+      "kg": 2520,
+      "rating": "Green",
+      "material": "Steel",
+      "base": 2.1,
+      "mod": -0.2,
+      "rate": 1.6800000000000002,
+      "fee": 4233.6
+     }
+    }
+   ]
+  }
+ }
+}

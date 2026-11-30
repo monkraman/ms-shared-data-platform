@@ -1,0 +1,199 @@
+"""Traces client API: the generated data matches what the API serves, and records save safely.
+
+The first tests need no database. The rest need PostgreSQL (TEST_DATABASE_URL), like the other DB tests.
+"""
+
+from __future__ import annotations
+
+import json
+import uuid
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app.client.areas import AREAS, REFERENCE, SCREEN_TITLES, STATE, reference, screens
+from app.core.auth import create_platform_token
+from app.core.tenancy import tenant_session
+from app.platform import repository as repo
+from app.platform.models import TenantRole, TenantStatus
+
+RECORDS = Path(__file__).resolve().parent.parent / "seeds" / "khc" / "records.json"
+
+
+# ── Generated data (no database) ────────────────────────────────────────────
+def test_reference_sections_match_the_api() -> None:
+    assert set(reference()) == set(REFERENCE)
+    ref = reference()
+    assert {"MATERIALS", "YEAR2", "DK_BASE", "RATE_TABLE", "FEE_YEARS"} <= ref["fees"].keys()
+    assert ref["rules"]["dpValidation"][0]["id"].startswith("V")
+    assert {"UK", "DK"} <= ref["data_points"]["dpMap"].keys()
+    assert ref["materials"]["switches"]["body"]["Plastic"]
+
+
+def test_khc_records_cover_every_area() -> None:
+    fixture = json.loads(RECORDS.read_text(encoding="utf-8"))
+    assert fixture["tenant"] == "khc-europe"
+    assert set(fixture["records"]) == set(AREAS)
+    issues = fixture["records"]["issues"]
+    assert len(issues["gaps"]) == 14 and issues["gaps"][0]["id"] == "G01"
+    assert fixture["records"]["compliance"]["obligations"]
+
+
+def test_every_screen_names_only_what_the_api_serves() -> None:
+    assert set(screens()) == set(SCREEN_TITLES)
+    for sid, need in screens().items():
+        assert set(need["reference"]) <= set(REFERENCE), sid
+        assert set(need["records"]) <= set(AREAS), sid
+        assert set(need["state"]) <= set(STATE), sid
+    assert screens()["home"]["catalogue"] is True
+    assert "issues" in screens()["data-gaps"]["records"]
+
+
+def test_swagger_lists_one_route_per_screen(client: TestClient) -> None:
+    paths = client.app.openapi()["paths"]
+    for sid in screens():
+        assert f"/api/v1/client/screens/{sid}" in paths
+    assert "put" in paths["/api/v1/client/records/{area}"]
+    assert "put" in paths["/api/v1/client/state/{store}"]
+
+
+# ── Saving records (PostgreSQL) ─────────────────────────────────────────────
+def _auth(user_id: uuid.UUID, tenant_id: uuid.UUID | None = None) -> dict[str, str]:
+    return {"Authorization": f"Bearer {create_platform_token(user_id, tenant_id)}"}
+
+
+@pytest.fixture(scope="module")
+def ws(db_client: TestClient) -> dict[str, uuid.UUID]:
+    async def build() -> dict[str, uuid.UUID]:
+        s = uuid.uuid4().hex[:6]
+        async with tenant_session(None, platform_access=True) as db:
+            a = await repo.upsert_tenant(db, slug=f"cl-a-{s}", name="A", status=TenantStatus.ACTIVE)
+            b = await repo.upsert_tenant(db, slug=f"cl-b-{s}", name="B", status=TenantStatus.ACTIVE)
+            oa = await repo.upsert_user(db, email=f"cl-oa-{s}@x.test", full_name="Org A")
+            an = await repo.upsert_user(db, email=f"cl-an-{s}@x.test", full_name="Analyst A")
+            viewer = await repo.upsert_user(db, email=f"cl-v-{s}@x.test", full_name="Viewer A")
+            ob = await repo.upsert_user(db, email=f"cl-ob-{s}@x.test", full_name="Org B")
+            ad = await repo.upsert_user(db, email=f"cl-ad-{s}@x.test", full_name="Admin A")
+            await repo.ensure_membership(db, tenant_id=a.id, user_id=ad.id, role=TenantRole.ADMIN)
+            await repo.ensure_membership(db, tenant_id=a.id, user_id=oa.id, role=TenantRole.ORG_ADMIN)
+            await repo.ensure_membership(db, tenant_id=a.id, user_id=an.id, role=TenantRole.ANALYST)
+            await repo.ensure_membership(db, tenant_id=a.id, user_id=viewer.id, role=TenantRole.VIEWER)
+            await repo.ensure_membership(db, tenant_id=b.id, user_id=ob.id, role=TenantRole.ORG_ADMIN)
+            return {"a": a.id, "b": b.id, "oa": oa.id, "an": an.id, "viewer": viewer.id, "ob": ob.id, "ad": ad.id}
+
+    return db_client.portal.call(build)
+
+
+def test_empty_workspace_has_nothing_stored(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    res = db_client.get("/api/v1/client/records/issues", headers=_auth(ws["oa"], ws["a"]))
+    assert res.status_code == 200, res.text
+    assert res.json() == {"stored": False, "version": None, "updated_at": None, "data": None}
+
+
+def test_save_read_and_version_conflict(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    h = _auth(ws["oa"], ws["a"])
+    gaps = {"gaps": [{"id": "G01", "what": "Total pack weight"}], "flags": []}
+    first = db_client.put("/api/v1/client/records/issues", json={"data": gaps}, headers=h)
+    assert first.status_code == 200, first.text
+    assert first.json()["version"] == 1 and first.json()["stored"] is True
+
+    again = db_client.put("/api/v1/client/records/issues", json={"data": gaps, "version": 1}, headers=h)
+    assert again.json()["version"] == 2
+    stale = db_client.put("/api/v1/client/records/issues", json={"data": {}, "version": 1}, headers=h)
+    assert stale.status_code == 409
+    assert db_client.get("/api/v1/client/records/issues", headers=h).json()["data"] == gaps
+
+
+def test_writes_need_the_area_permission(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    body = {"data": {"setupDefaults": {}}}
+    # an analyst saves stores and data, but not the workspace's setup; a viewer saves nothing
+    assert db_client.put("/api/v1/client/records/setup", json=body, headers=_auth(ws["an"], ws["a"])).status_code == 403
+    store = {"data": {"markets": ["UK"]}}
+    assert (
+        db_client.put(
+            "/api/v1/client/state/khc-demo-state-v3", json=store, headers=_auth(ws["an"], ws["a"])
+        ).status_code
+        == 200
+    )
+    viewer = _auth(ws["viewer"], ws["a"])
+    assert db_client.put("/api/v1/client/state/khc-demo-state-v3", json=store, headers=viewer).status_code == 403
+    assert db_client.get("/api/v1/client/state/khc-demo-state-v3", headers=viewer).json()["data"] == store["data"]
+
+
+def test_records_stay_in_their_workspace(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    db_client.put(
+        "/api/v1/client/records/compliance", json={"data": {"obligations": [1]}}, headers=_auth(ws["oa"], ws["a"])
+    )
+    other = db_client.get("/api/v1/client/records/compliance", headers=_auth(ws["ob"], ws["b"]))
+    assert other.json()["stored"] is False
+
+
+def test_screen_returns_everything_it_reads(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    res = db_client.get("/api/v1/client/screens/data-gaps", headers=_auth(ws["oa"], ws["a"]))
+    assert res.status_code == 200, res.text
+    body = res.json()
+    need = screens()["data-gaps"]
+    assert set(body["reference"]) == set(need["reference"])
+    assert set(body["records"]) == set(need["records"])
+    assert body["records"]["issues"]["stored"] is True
+    assert body["catalogue"]["skus"] == []
+    assert db_client.get("/api/v1/client/screens/data-gaps").status_code == 401
+
+
+def test_access_names_the_user_type_and_powers(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    manager = db_client.get("/api/v1/client/access", headers=_auth(ws["an"], ws["a"])).json()
+    assert manager["access_level"] == "Manager"
+    assert manager["powers"]["writeback"] is True and manager["powers"]["approve"] is False
+    admin = db_client.get("/api/v1/client/access", headers=_auth(ws["ad"], ws["a"])).json()
+    assert admin["access_level"] == "Admin" and admin["powers"]["sign"] and not admin["powers"]["add-admins"]
+    assert db_client.get("/api/v1/client/access", headers=_auth(ws["viewer"], ws["a"])).json()["access_level"] == (
+        "Viewer"
+    )
+
+
+def test_store_save_needs_the_power(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    store = "/api/v1/client/state/khc-demo-state-v3"
+    manager, admin = _auth(ws["an"], ws["a"]), _auth(ws["ad"], ws["a"])
+    current = db_client.get(store, headers=manager).json()
+    base = {**(current["data"] or {}), "locked": False}
+    saved = db_client.put(store, json={"data": base}, headers=manager)
+    assert saved.status_code == 200, saved.text
+    refused = db_client.put(store, json={"data": {**base, "locked": True}}, headers=manager)
+    assert refused.status_code == 403 and "dataset.approve" in refused.json()["permissions"]
+    assert db_client.put(store, json={"data": {**base, "locked": True}}, headers=admin).status_code == 200
+
+
+def test_only_org_admins_manage_admins(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    admin, org = _auth(ws["ad"], ws["a"]), _auth(ws["oa"], ws["a"])
+    s = uuid.uuid4().hex[:6]
+    new_admin = {"email": f"cl-na-{s}@x.test", "full_name": "New admin", "role": "admin"}
+    assert db_client.post("/api/v1/team", json=new_admin, headers=admin).status_code == 403
+    assert db_client.patch(f"/api/v1/team/{ws['oa']}", json={"role": "viewer"}, headers=admin).status_code == 403
+    reset = {"password": "Temporary-Pass-2026"}
+    assert db_client.post(f"/api/v1/team/{ws['oa']}/password", json=reset, headers=admin).status_code == 403
+    manager = {"email": f"cl-nm-{s}@x.test", "full_name": "New manager", "role": "analyst"}
+    assert db_client.post("/api/v1/team", json=manager, headers=admin).status_code == 201
+    assert db_client.post("/api/v1/team", json=new_admin, headers=org).status_code == 201
+
+
+def test_fees_ratings_and_regimes(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    from app.modules import registry
+
+    seed_file = Path(__file__).resolve().parent.parent / "seeds" / "regimes" / "regimes.json"
+    data = json.loads(seed_file.read_text("utf-8"))
+
+    async def seed() -> None:
+        async with tenant_session(None, platform_access=True) as db:
+            await registry.store(db, data)
+
+    db_client.portal.call(seed)
+    h = _auth(ws["viewer"], ws["a"])
+    regimes = db_client.get("/api/v1/client/regimes", headers=h)
+    assert regimes.status_code == 200, regimes.text
+    assert {r["id"] for r in regimes.json()["regimes"]} >= {"epr-uk", "epr-dk"}
+    got = db_client.get("/api/v1/client/fees", headers=h).json()
+    assert got["lines"] == [] and {m["key"] for m in got["markets"]} == {"uk", "dk"}
+    scenario = db_client.post("/api/v1/client/fees", json={"growth": {"A": 10}}, headers=h)
+    assert scenario.status_code == 200, scenario.text
+    assert db_client.get("/api/v1/client/ratings", headers=h).json()["components"] == {}

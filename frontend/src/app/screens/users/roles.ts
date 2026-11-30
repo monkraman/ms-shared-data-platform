@@ -4,6 +4,7 @@ import { ChipTone } from '../../shared/ui';
 /** Shared by the Users (platform) and Team (workspace) screens. */
 export const ROLE_LABELS: Record<WorkspaceRole, string> = {
   org_admin: 'Org admin',
+  admin: 'Admin',
   consultant: 'Consultant',
   analyst: 'Analyst',
   viewer: 'Viewer',

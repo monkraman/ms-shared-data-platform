@@ -281,6 +281,800 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/client/access": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The signed-in user's user type and powers
+         * @description Read this instead of working the user type out from the role: the backend enforces the same powers on every save.
+         *
+         *     - **sign** (`docs.sign`): Sign and issue DoCs, send DoCs, publish passports
+         *     - **approve** (`dataset.approve`): Lock the dataset and approve the fee
+         *     - **submit** (`filings.submit`): Submit filings
+         *     - **writeback** (`data.writeback`): Sync now and write corrections back to source systems
+         *     - **accept** (`estimates.accept`): Accept estimates, approve or dismiss data pending approval
+         *     - **send** (`requests.send`): Send vendor forms and data requests
+         *     - **model** (`scenarios.model`): Build and save scenarios
+         *     - **download** (`reports.download`): Download reports and exports (including the RPD file)
+         *     - **doc-download** (`docs.download`): Download DoCs
+         *     - **sources** (`sources.apply`): Send the data sources form and apply its answers
+         *     - **connections** (`connections.manage`): Manage connections (Snowflake, Trace One)
+         *     - **add-admins** (`admins.manage`): Add or remove Admins
+         */
+        get: operations["get_access_api_v1_client_access_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/client/catalogue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** SKUs, components, vendors and factories */
+        get: operations["get_catalogue_api_v1_client_catalogue_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/client/fees": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Fees for the workspace (calc())
+         * @description What the frontend's `calc()` (utils/calc.js) returns, worked out by the backend for the workspace's markets: `lines` (one per component, with a part per market: `uk` {units, tonnes, rating, rate, fee}, `dk` {units, kg, rating, material, base, mod, rate, fee}, ...), the total per market in its currency (`uk` in GBP, `dk` in DKK), `bySku`, `totalGBP`, and `markets` (regime, currency, which rates and their status).
+         */
+        get: operations["get_fees_api_v1_client_fees_get"];
+        put?: never;
+        /**
+         * Fees with changes (a scenario; nothing is saved)
+         * @description What the frontend's `calc()` (utils/calc.js) returns, worked out by the backend for the workspace's markets: `lines` (one per component, with a part per market: `uk` {units, tonnes, rating, rate, fee}, `dk` {units, kg, rating, material, base, mod, rate, fee}, ...), the total per market in its currency (`uk` in GBP, `dk` in DKK), `bySku`, `totalGBP`, and `markets` (regime, currency, which rates and their status). Send the changes to try, as calc()'s options.
+         */
+        post: operations["post_fees_api_v1_client_fees_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/client/ratings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Recyclability ratings per component (prepare())
+         * @description UK RAM v1.1 (2026 data) and 2027, and the Danish Bilag 14 rating, with the rules that set each, as the frontend's `prepare()` adds them to seed.js components.
+         */
+        get: operations["get_ratings_api_v1_client_ratings_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/client/records": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * All of the workspace's records
+         * @description - **workspace**: Reporting period, dataset version, legal entities, brand and labels, and the people named on screen (seed.js PERIOD, DATASET_VERSION, entities; tenant.js). Saved with `settings.manage`.
+         *     - **setup**: Company, markets, regimes and team as Setup starts them (setupDefaults.js); edits made in Setup are saved in the khc-demo-state-v3 store. Saved with `settings.manage`.
+         *     - **issues**: Data gaps and validation flags of the main screens (seed.js gaps, flags). Saved with `gaps.resolve`.
+         *     - **compliance**: Obligations, evidence, change history, the PPWR readiness matrix and last year's filings (seed.js obligations, evidence, history, ppwrMatrix; filingHistory.js). Saved with `actions.manage`.
+         *     - **insights**: Recommendations with their evidence, the starting action items and the packaging changes already made (seed.js recs, recEvidence, startActions; feeHistory.js). Saved with `actions.manage`.
+         *     - **supply_chain**: How each SKU is made (components → vendors → markets) and where each value came from (seed.js skuFlow, provenance). Saved with `products.manage`.
+         *     - **data_collection**: Findings, gaps and suggested corrections of the data points pages, and the source system connections (dpSample.js dpData; dpConnections.js). Saved with `products.manage`.
+         */
+        get: operations["get_records_api_v1_client_records_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/client/records/{area}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One of the workspace's records */
+        get: operations["get_record_api_v1_client_records__area__get"];
+        /** Save one of the workspace's records */
+        put: operations["put_record_api_v1_client_records__area__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/client/reference": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * All reference sections
+         * @description Platform-wide reference, the same for every workspace:
+         *
+         *     - **fees**: UK and Denmark fee tables, the rate table names and the fee years for the outlook (fees.js, feeOutlook.js, seed.js RATE_TABLE).
+         *     - **rpd**: Defra's codes and columns for the UK RPD packaging data file (rpdRules.js).
+         *     - **rules**: Validation standard (V codes on DP01–DP56 with their rule types), estimation, correction and fill steps (dpRules.js), and the main demo's estimation, validation and correction rules (seed.js).
+         *     - **data_points**: Data points per market with their sources and outputs, the questions vendors are asked, the data point explorer map and field labels (dpCollect.js, dataPoints.js, dpSample.js dpLabels).
+         *     - **horizon**: Upcoming requirements with their stages and fee outlook, the rules tracked, brand-owner lead times and PPWR requirements (seed.js horizon, horizonRules, LEAD, STAGES, ppwrReqs).
+         *     - **materials**: Materials a packaging part can switch to, by part kind and current material, with the typical weight ratio (materialSwitch.js).
+         *     - **vendor_forms**: The vendor questions, form kinds, request cycle and reminders (dpRequests.js).
+         *     - **organisation**: Departments, data source groups and systems, where vendor answers are written back, and the setup lists: markets, regimes, producer roles, company sizes, access levels, data owners (dpOwners.js, dpSources.js, writeBack.js, setupDefaults.js).
+         *     - **access**: Which screens each user type sees, view or edit, and what each power allows (access.js).
+         *     - **flows**: The 'How it works' flowcharts shown from Setup (flows.js).
+         *     - **documents**: Pack types and the technical file reference used in the Declaration of Conformity (docData.js).
+         */
+        get: operations["get_reference_api_v1_client_reference_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/client/reference/{section}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One reference section */
+        get: operations["get_reference_section_api_v1_client_reference__section__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/client/regimes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Regimes, their rates by period and FX
+         * @description The regime registry: each regime's kind, rating and dated rate sets (with their status: published, illustrative, indicative), and the FX rates used for totals.
+         */
+        get: operations["get_regimes_api_v1_client_regimes_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/client/screens/actions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Screen: Actions (/actions)
+         * @description Everything `src/screens/ActionTracker.jsx` reads, in one call.
+         *
+         *     - catalogue
+         *     - reference: fees, materials, organisation
+         *     - records: compliance, insights, issues, setup, supply_chain, workspace
+         *     - stores: khc-demo-state-v3
+         */
+        get: operations["client_screen_actions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/client/screens/change-log": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Screen: Change log (/change-log)
+         * @description Everything `src/screens/ChangeLog.jsx` reads, in one call.
+         *
+         *     - catalogue
+         *     - reference: none
+         *     - records: issues
+         *     - stores: none
+         */
+        get: operations["client_screen_change_log"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/client/screens/client-sources-form": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Screen: Client data sources form (link) (/client/sources/:token)
+         * @description Everything `src/screens/ClientSources.jsx` reads, in one call.
+         *
+         *     - catalogue
+         *     - reference: data_points, fees, organisation, vendor_forms
+         *     - records: data_collection, insights, issues, setup, workspace
+         *     - stores: dp-pages-v2, khc-demo-state-v3
+         *
+         *     Opened from a link without signing in in the frontend; until token links are served, this needs a signed-in user of the workspace.
+         */
+        get: operations["client_screen_client_sources_form"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/client/screens/compliance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Screen: Compliance (/compliance)
+         * @description Everything `src/screens/ComplianceModule.jsx` reads, in one call.
+         *
+         *     - catalogue
+         *     - reference: data_points, documents, fees, horizon, organisation, rules, vendor_forms
+         *     - records: compliance, data_collection, insights, issues, setup, workspace
+         *     - stores: dp-pages-v2, khc-demo-state-v3
+         */
+        get: operations["client_screen_compliance"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/client/screens/compliance-risk": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Screen: Compliance risk (/risk)
+         * @description Everything `src/screens/RiskModule.jsx` reads, in one call.
+         *
+         *     - catalogue
+         *     - reference: fees, horizon, organisation
+         *     - records: compliance, insights, issues, setup, workspace
+         *     - stores: khc-demo-state-v3
+         */
+        get: operations["client_screen_compliance_risk"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/client/screens/component-library": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Screen: Component library (/data/components)
+         * @description Everything `src/screens/ComponentLibrary.jsx` reads, in one call.
+         *
+         *     - catalogue
+         *     - reference: fees, organisation
+         *     - records: insights, issues, setup, workspace
+         *     - stores: khc-demo-state-v3
+         */
+        get: operations["client_screen_component_library"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/client/screens/data-collection": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Screen: Data collection (/data)
+         * @description Everything `src/screens/DpCollection.jsx` reads, in one call.
+         *
+         *     - catalogue
+         *     - reference: data_points, fees, organisation, vendor_forms
+         *     - records: data_collection, insights, issues, setup, workspace
+         *     - stores: dp-pages-v2, khc-demo-state-v3
+         */
+        get: operations["client_screen_data_collection"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/client/screens/data-gaps": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Screen: Data gaps (/gaps)
+         * @description Everything `src/screens/DpGaps.jsx` reads, in one call.
+         *
+         *     - catalogue
+         *     - reference: data_points, fees, flows, organisation, rules, vendor_forms
+         *     - records: data_collection, insights, issues, setup, workspace
+         *     - stores: dp-pages-v2, khc-demo-state-v3
+         */
+        get: operations["client_screen_data_gaps"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/client/screens/data-validation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Screen: Data validation (/validation)
+         * @description Everything `src/screens/DpValidation.jsx` reads, in one call.
+         *
+         *     - catalogue
+         *     - reference: data_points, fees, organisation, rules, vendor_forms
+         *     - records: data_collection, insights, issues, setup, workspace
+         *     - stores: dp-pages-v2, khc-demo-state-v3
+         */
+        get: operations["client_screen_data_validation"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/client/screens/home": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Screen: Home (/home)
+         * @description Everything `src/screens/Home.jsx` reads, in one call.
+         *
+         *     - catalogue
+         *     - reference: data_points, fees, horizon, materials, organisation, vendor_forms
+         *     - records: compliance, data_collection, insights, issues, setup, supply_chain, workspace
+         *     - stores: dp-pages-v2, khc-demo-state-v3
+         */
+        get: operations["client_screen_home"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/client/screens/horizon": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Screen: Horizon scanning (/horizon)
+         * @description Everything `src/screens/HorizonModule.jsx` reads, in one call.
+         *
+         *     - catalogue
+         *     - reference: fees, horizon, organisation
+         *     - records: compliance, insights, issues, setup, workspace
+         *     - stores: khc-demo-state-v3
+         */
+        get: operations["client_screen_horizon"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/client/screens/hotspots-scenarios": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Screen: Hotspots & scenarios (/hotspots-scenarios)
+         * @description Everything `src/screens/HotspotsScenarios.jsx` reads, in one call.
+         *
+         *     - catalogue
+         *     - reference: fees, materials, organisation
+         *     - records: compliance, insights, issues, setup, supply_chain, workspace
+         *     - stores: khc-demo-state-v3
+         */
+        get: operations["client_screen_hotspots_scenarios"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/client/screens/product-passport": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Screen: Product passport (/passport)
+         * @description Everything `src/screens/ProductPassport.jsx` reads, in one call.
+         *
+         *     - catalogue
+         *     - reference: fees, organisation
+         *     - records: compliance, insights, issues, setup, workspace
+         *     - stores: khc-demo-state-v3
+         */
+        get: operations["client_screen_product_passport"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/client/screens/setup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Screen: Setup (/setup)
+         * @description Everything `src/screens/Setup.jsx` reads, in one call.
+         *
+         *     - catalogue
+         *     - reference: access, data_points, fees, flows, horizon, organisation, rules, vendor_forms
+         *     - records: compliance, data_collection, insights, issues, setup, workspace
+         *     - stores: dp-pages-v2, khc-demo-state-v3
+         */
+        get: operations["client_screen_setup"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/client/screens/shell": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Screen: App shell (menu, top bar, notifications) ((every signed-in page))
+         * @description Everything `src/components/AppShell.jsx` reads, in one call.
+         *
+         *     - catalogue
+         *     - reference: data_points, fees, horizon, materials, organisation, vendor_forms
+         *     - records: compliance, data_collection, insights, issues, setup, supply_chain, workspace
+         *     - stores: dp-pages-v2, khc-demo-state-v3, khc-vendor-portal-v1
+         */
+        get: operations["client_screen_shell"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/client/screens/sku-library": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Screen: SKU library (/sku)
+         * @description Everything `src/screens/SkuLibrary.jsx` reads, in one call.
+         *
+         *     - catalogue
+         *     - reference: documents, fees, materials, organisation
+         *     - records: compliance, data_collection, insights, issues, setup, supply_chain, workspace
+         *     - stores: khc-demo-state-v3
+         */
+        get: operations["client_screen_sku_library"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/client/screens/vendor-correction": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Screen: Vendor correction (demo) (/vendor/correction)
+         * @description Everything `src/screens/VendorCorrection.jsx` reads, in one call.
+         *
+         *     - catalogue
+         *     - reference: fees
+         *     - records: insights, issues, setup, workspace
+         *     - stores: khc-demo-state-v3
+         *
+         *     Opened from a link without signing in in the frontend; until token links are served, this needs a signed-in user of the workspace.
+         */
+        get: operations["client_screen_vendor_correction"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/client/screens/vendor-document-upload": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Screen: Vendor document upload (demo) (/vendor/upload)
+         * @description Everything `src/screens/VendorDocUpload.jsx` reads, in one call.
+         *
+         *     - catalogue
+         *     - reference: fees
+         *     - records: insights, issues, setup, workspace
+         *     - stores: khc-demo-state-v3
+         *
+         *     Opened from a link without signing in in the frontend; until token links are served, this needs a signed-in user of the workspace.
+         */
+        get: operations["client_screen_vendor_document_upload"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/client/screens/vendor-form": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Screen: Vendor form (link) (/vendor/form/:token)
+         * @description Everything `src/screens/DpVendorForm.jsx` reads, in one call.
+         *
+         *     - catalogue
+         *     - reference: data_points, vendor_forms
+         *     - records: data_collection, workspace
+         *     - stores: dp-pages-v2
+         *
+         *     Opened from a link without signing in in the frontend; until token links are served, this needs a signed-in user of the workspace.
+         */
+        get: operations["client_screen_vendor_form"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/client/screens/vendor-onboarding": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Screen: Vendor onboarding (link) (/vendor/onboard/:token)
+         * @description Everything `src/screens/VendorOnboarding.jsx` reads, in one call.
+         *
+         *     - catalogue
+         *     - reference: data_points, fees, vendor_forms
+         *     - records: data_collection, insights, issues, setup, workspace
+         *     - stores: dp-pages-v2, khc-demo-state-v3
+         *
+         *     Opened from a link without signing in in the frontend; until token links are served, this needs a signed-in user of the workspace.
+         */
+        get: operations["client_screen_vendor_onboarding"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/client/screens/vendor-portal-app": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Screen: Supplier portal (/portal)
+         * @description Everything `src/screens/vendor/VendorPortalApp.jsx` reads, in one call.
+         *
+         *     - catalogue
+         *     - reference: data_points, fees, organisation, vendor_forms
+         *     - records: compliance, data_collection, insights, issues, setup, workspace
+         *     - stores: dp-pages-v2, khc-demo-state-v3, khc-vendor-portal-v1
+         */
+        get: operations["client_screen_vendor_portal_app"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/client/screens/vendor-portal-demo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Screen: Vendor portal (demo) (/vendor/portal)
+         * @description Everything `src/screens/VendorPortal.jsx` reads, in one call.
+         *
+         *     - catalogue
+         *     - reference: fees
+         *     - records: insights, issues, setup, workspace
+         *     - stores: khc-demo-state-v3
+         *
+         *     Opened from a link without signing in in the frontend; until token links are served, this needs a signed-in user of the workspace.
+         */
+        get: operations["client_screen_vendor_portal_demo"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/client/state/{store}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * One saved store
+         * @description - **khc-demo-state-v3**: Main screens: markets, currency, setup, gaps, flags, lock, DoCs, actions (state/DemoContext.jsx).
+         *     - **dp-pages-v2**: Data points pages: estimates used, vendor requests and answers, confirmations, sync log, data source answers (state/dpState.js).
+         *     - **khc-vendor-portal-v1**: Supplier portal: which vendor it is shown as, which vendors registered (state/vendorPortal.js).
+         *     - **kh-scenario-modelling-v7**: Saved scenarios (scenarios/scenarioApp.js).
+         *     - **kh-scenario-assumptions-v1**: Scenario assumptions (scenarios/scenarioApp.js).
+         */
+        get: operations["get_state_api_v1_client_state__store__get"];
+        /** Save one store */
+        put: operations["put_state_api_v1_client_state__store__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/data-overview": {
         parameters: {
             query?: never;
@@ -950,6 +1744,26 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** Access */
+        Access: {
+            /**
+             * Access Level
+             * @description The Traces user type: Super admin, Admin, Manager or Viewer.
+             */
+            access_level: string;
+            /**
+             * Permissions
+             * @description The backend permissions behind them.
+             */
+            permissions: string[];
+            /**
+             * Powers
+             * @description Each power in Traces' access.js POWERS, by key: may this user?
+             */
+            powers: {
+                [key: string]: boolean;
+            };
+        };
         /** ActionCreate */
         ActionCreate: {
             /** Currency */
@@ -1090,6 +1904,40 @@ export interface components {
             field: string;
             /** Label */
             label: string;
+        };
+        /** ClientCatalogue */
+        ClientCatalogue: {
+            /**
+             * Markets
+             * @description The workspace's countries (UK, DK, ...).
+             */
+            markets: string[];
+            /**
+             * Plants
+             * @description The client's own factories, as seed.js `plants`.
+             */
+            plants: {
+                [key: string]: unknown;
+            }[];
+            /**
+             * Skus
+             * @description SKUs with their components, as seed.js `skus`.
+             */
+            skus: {
+                [key: string]: unknown;
+            }[];
+            /**
+             * Vendors
+             * @description Suppliers, as seed.js `vendors` (V-* ids).
+             */
+            vendors: {
+                [key: string]: unknown;
+            }[];
+            /**
+             * Workspace
+             * @description The workspace's name.
+             */
+            workspace: string;
         };
         /** ComponentAssessment */
         ComponentAssessment: {
@@ -1517,6 +2365,37 @@ export interface components {
             total_fee: number;
             /** Year */
             year: string | null;
+        };
+        /** FeeOptions */
+        FeeOptions: {
+            /**
+             * Growth
+             * @description SKU id → percent change in units.
+             */
+            growth?: {
+                [key: string]: number;
+            };
+            /**
+             * On
+             * @description Rates in force on this day; today when left out.
+             */
+            on?: string | null;
+            /**
+             * Overrides
+             * @description Component id → changes: weight, material, ram, dk, recycled, household, facts. A change to recycled content or facts re-rates the pack. Calc()'s `f1` is `{"A1": {"weight": 25.8}}`.
+             */
+            overrides?: {
+                [key: string]: {
+                    [key: string]: unknown;
+                };
+            };
+            /**
+             * Uplift
+             * @description Market key (uk, dk) or regime id → percent on its rates (calc()'s ukUplift).
+             */
+            uplift?: {
+                [key: string]: number;
+            };
         };
         /** FieldInfo */
         FieldInfo: {
@@ -2114,7 +2993,7 @@ export interface components {
              * Role
              * @enum {string}
              */
-            role: "org_admin" | "analyst" | "viewer";
+            role: "org_admin" | "admin" | "analyst" | "viewer";
         };
         /** MemberOut */
         MemberOut: {
@@ -2135,7 +3014,7 @@ export interface components {
              * Role
              * @enum {string}
              */
-            role: "org_admin" | "consultant" | "analyst" | "viewer";
+            role: "org_admin" | "admin" | "consultant" | "analyst" | "viewer";
             /**
              * Status
              * @enum {string}
@@ -2148,7 +3027,7 @@ export interface components {
              * Role
              * @enum {string}
              */
-            role: "org_admin" | "analyst" | "viewer";
+            role: "org_admin" | "admin" | "analyst" | "viewer";
         };
         /** MembershipIn */
         MembershipIn: {
@@ -2156,7 +3035,7 @@ export interface components {
              * Role
              * @enum {string}
              */
-            role: "org_admin" | "consultant" | "analyst" | "viewer";
+            role: "org_admin" | "admin" | "consultant" | "analyst" | "viewer";
             /**
              * Tenant Id
              * Format: uuid
@@ -2169,7 +3048,7 @@ export interface components {
              * Role
              * @enum {string}
              */
-            role: "org_admin" | "consultant" | "analyst" | "viewer";
+            role: "org_admin" | "admin" | "consultant" | "analyst" | "viewer";
             /**
              * Tenant Id
              * Format: uuid
@@ -2467,6 +3346,11 @@ export interface components {
             /** Title */
             title: string;
         };
+        /**
+         * RecordArea
+         * @enum {string}
+         */
+        RecordArea: "workspace" | "setup" | "issues" | "compliance" | "insights" | "supply_chain" | "data_collection";
         /** RecycledUnit */
         RecycledUnit: {
             /** Basis */
@@ -2484,6 +3368,11 @@ export interface components {
             /** Target Pct */
             target_pct: number;
         };
+        /**
+         * ReferenceSection
+         * @enum {string}
+         */
+        ReferenceSection: "fees" | "rpd" | "rules" | "data_points" | "horizon" | "materials" | "vendor_forms" | "organisation" | "access" | "flows" | "documents";
         /** Regime */
         Regime: {
             /** Country */
@@ -2542,6 +3431,19 @@ export interface components {
             units_exported: number;
             /** Units Placed */
             units_placed: number;
+        };
+        /** SaveRecord */
+        SaveRecord: {
+            /**
+             * Data
+             * @description The whole record; it replaces what is stored.
+             */
+            data: unknown;
+            /**
+             * Version
+             * @description The version you read; omit to save regardless.
+             */
+            version?: number | null;
         };
         /** Saving */
         Saving: {
@@ -2602,6 +3504,46 @@ export interface components {
             /** Year */
             year: string | null;
         };
+        /** ScreenData */
+        ScreenData: {
+            /** @description Present when the screen reads the catalogue. */
+            catalogue?: components["schemas"]["ClientCatalogue"] | null;
+            /**
+             * Path
+             * @description The screen's address in the Traces frontend.
+             */
+            path: string;
+            /**
+             * Public
+             * @description Opened from a link without signing in (vendor and client forms).
+             */
+            public: boolean;
+            /**
+             * Records
+             * @description Workspace areas the screen reads, by name.
+             */
+            records: {
+                [key: string]: components["schemas"]["StoredRecord"];
+            };
+            /**
+             * Reference
+             * @description Reference sections the screen reads, by name.
+             */
+            reference: {
+                [key: string]: unknown;
+            };
+            /** Screen */
+            screen: string;
+            /**
+             * State
+             * @description Saved stores the screen reads and writes, by name.
+             */
+            state: {
+                [key: string]: components["schemas"]["StoredRecord"];
+            };
+            /** Title */
+            title: string;
+        };
         /** SkuFee */
         SkuFee: {
             /** Currency */
@@ -2628,6 +3570,31 @@ export interface components {
              * @enum {string}
              */
             source: "erp" | "supplier" | "plm" | "man";
+        };
+        /**
+         * StateStore
+         * @enum {string}
+         */
+        StateStore: "khc-demo-state-v3" | "dp-pages-v2" | "khc-vendor-portal-v1" | "kh-scenario-modelling-v7" | "kh-scenario-assumptions-v1";
+        /** StoredRecord */
+        StoredRecord: {
+            /**
+             * Data
+             * @description The record as the frontend's data file holds it.
+             */
+            data?: unknown;
+            /**
+             * Stored
+             * @description False when the workspace has nothing saved yet: keep the built-in data.
+             */
+            stored: boolean;
+            /** Updated At */
+            updated_at?: string | null;
+            /**
+             * Version
+             * @description Send it back on PUT to avoid overwriting a newer save.
+             */
+            version?: number | null;
         };
         /** SwitchTenantRequest */
         SwitchTenantRequest: {
@@ -2659,7 +3626,7 @@ export interface components {
          * @description Roles inside one client workspace.
          * @enum {string}
          */
-        TenantRole: "org_admin" | "consultant" | "analyst" | "viewer";
+        TenantRole: "org_admin" | "admin" | "consultant" | "analyst" | "viewer";
         /**
          * TenantStatus
          * @enum {string}
@@ -3632,6 +4599,1164 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AuthTokenResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_access_api_v1_client_access_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Access"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_catalogue_api_v1_client_catalogue_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClientCatalogue"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_fees_api_v1_client_fees_get: {
+        parameters: {
+            query?: {
+                on?: string | null;
+            };
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_fees_api_v1_client_fees_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FeeOptions"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_ratings_api_v1_client_ratings_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_records_api_v1_client_records_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: components["schemas"]["StoredRecord"];
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_record_api_v1_client_records__area__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path: {
+                area: components["schemas"]["RecordArea"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StoredRecord"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_record_api_v1_client_records__area__put: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path: {
+                area: components["schemas"]["RecordArea"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveRecord"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StoredRecord"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_reference_api_v1_client_reference_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_reference_section_api_v1_client_reference__section__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path: {
+                section: components["schemas"]["ReferenceSection"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_regimes_api_v1_client_regimes_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    client_screen_actions: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScreenData"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    client_screen_change_log: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScreenData"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    client_screen_client_sources_form: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScreenData"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    client_screen_compliance: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScreenData"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    client_screen_compliance_risk: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScreenData"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    client_screen_component_library: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScreenData"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    client_screen_data_collection: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScreenData"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    client_screen_data_gaps: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScreenData"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    client_screen_data_validation: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScreenData"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    client_screen_home: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScreenData"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    client_screen_horizon: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScreenData"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    client_screen_hotspots_scenarios: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScreenData"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    client_screen_product_passport: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScreenData"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    client_screen_setup: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScreenData"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    client_screen_shell: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScreenData"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    client_screen_sku_library: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScreenData"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    client_screen_vendor_correction: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScreenData"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    client_screen_vendor_document_upload: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScreenData"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    client_screen_vendor_form: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScreenData"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    client_screen_vendor_onboarding: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScreenData"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    client_screen_vendor_portal_app: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScreenData"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    client_screen_vendor_portal_demo: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScreenData"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_state_api_v1_client_state__store__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path: {
+                store: components["schemas"]["StateStore"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StoredRecord"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_state_api_v1_client_state__store__put: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path: {
+                store: components["schemas"]["StateStore"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveRecord"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StoredRecord"];
                 };
             };
             /** @description Validation Error */

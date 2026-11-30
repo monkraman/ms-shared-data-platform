@@ -1,0 +1,6697 @@
+{
+ "fees": {
+  "MATERIALS": [
+   "Plastic",
+   "Glass",
+   "Steel",
+   "Aluminium",
+   "Paper and card",
+   "Fibre-based composite",
+   "Wood",
+   "Other"
+  ],
+  "YEAR1": {
+   "Plastic": 423,
+   "Glass": 192,
+   "Steel": 259,
+   "Aluminium": 266,
+   "Paper and card": 196,
+   "Fibre-based composite": 461,
+   "Wood": 280,
+   "Other": 259
+  },
+  "YEAR2": {
+   "Plastic": {
+    "Green": 415,
+    "Amber": 455,
+    "Red": 545
+   },
+   "Glass": {
+    "Green": 185,
+    "Amber": 205,
+    "Red": 245
+   },
+   "Steel": {
+    "Green": 260,
+    "Amber": 290,
+    "Red": 345
+   },
+   "Aluminium": {
+    "Green": 245,
+    "Amber": 270,
+    "Red": 325
+   },
+   "Paper and card": {
+    "Green": 190,
+    "Amber": 210,
+    "Red": 250
+   },
+   "Fibre-based composite": {
+    "Green": 475,
+    "Amber": 525,
+    "Red": 630
+   },
+   "Wood": {
+    "Green": 410,
+    "Amber": 450,
+    "Red": 540
+   },
+   "Other": {
+    "Green": 205,
+    "Amber": 225,
+    "Red": 270
+   }
+  },
+  "DK_BASE": {
+   "Plastic": 300,
+   "Glass": 250,
+   "Steel": 245,
+   "Aluminium": 255,
+   "Paper and card": 230,
+   "Fibre-based composite": 320,
+   "Wood": 300,
+   "Other": 255
+  },
+  "DK_MODIFIER": {
+   "Green": -0.2,
+   "Yellow": 0,
+   "Red": 0.35
+  },
+  "DKK_PER_GBP": 8.6,
+  "DRS_START": "2027-10-01",
+  "RATE_TABLE": {
+   "UK": "UK pEPR 2026-27 v1",
+   "DK": "DK PRO tariff 2026 v2"
+  },
+  "FEE_YEARS": [
+   {
+    "y": 2026,
+    "uk": "2026–27",
+    "dk": "2026",
+    "rules": []
+   },
+   {
+    "y": 2027,
+    "uk": "2027–28",
+    "dk": "2027",
+    "rules": [
+     "H2"
+    ]
+   },
+   {
+    "y": 2028,
+    "uk": "2028–29",
+    "dk": "2028",
+    "rules": [
+     "H2",
+     "H1"
+    ]
+   },
+   {
+    "y": 2029,
+    "uk": "2029–30",
+    "dk": "2029",
+    "rules": [
+     "H2",
+     "H1"
+    ]
+   }
+  ]
+ },
+ "rpd": {
+  "LISTS": {
+   "periods": [
+    [
+     "1 Jan 2023 to 30 Jun 2023 - (2023-P1)",
+     "2023-P1"
+    ],
+    [
+     "1 Mar 2023 to 30 Jun 2023 - (2023-P2)",
+     "2023-P2"
+    ],
+    [
+     "1 Jul 2023 to 31 Dec 2023 - (2023-P3)",
+     "2023-P3"
+    ],
+    [
+     "1 Jan 2024 to 30 Jun 2024 - (2024-P1)",
+     "2024-P1"
+    ],
+    [
+     "1 Apr 2024 to 30 Jun 2024 - (2024-P2)",
+     "2024-P2"
+    ],
+    [
+     "1 May 2024 to 30 Jun 2024 - (2024-P3)",
+     "2024-P3"
+    ],
+    [
+     "1 Jul 2024 to 31 Dec 2024 - (2024-P4)",
+     "2024-P4"
+    ],
+    [
+     "1 Jan 2024 to 30 Dec 2024 - (2024-P0)",
+     "2024-P0"
+    ],
+    [
+     "1 Jan 2025 to 30 Jun 2025 - (2025-H1)",
+     "2025-H1"
+    ],
+    [
+     "1 Jul 2025 to 31 Dec 2025 - (2025-H2)",
+     "2025-H2"
+    ],
+    [
+     "1 Jan 2025 to 31 Dec 2025 - (2025-P0)",
+     "2025-P0"
+    ],
+    [
+     "1 Jan 2026 to 30 Jun 2026 - (2026-H1)",
+     "2026-H1"
+    ],
+    [
+     "1 Jul 2026 to 31 Dec 2026 - (2026-H2)",
+     "2026-H2"
+    ]
+   ],
+   "sizes": {
+    "L": "Large",
+    "S": "Small"
+   },
+   "types": {
+    "HH": "Household packaging",
+    "NH": "Non-Household packaging",
+    "CW": "Self-managed consumer waste",
+    "OW": "Self-managed organisation waste",
+    "PB": "Commonly ends up in public bins",
+    "RU": "Reusable packaging",
+    "HDC": "Household drinks containers",
+    "NDC": "Non-household drinks containers",
+    "SP": "Small organisation packaging - all"
+   },
+   "activities": {
+    "SO": "Supplied under your brand",
+    "PF": "Packed or filled as unbranded",
+    "IM": "Imported",
+    "SE": "Supplied as empty",
+    "HL": "Hired or loaned",
+    "OM": "Supplied through an online marketplace that you own"
+   },
+   "materials": {
+    "AL": "Aluminium",
+    "FC": "Fibre Composite",
+    "GL": "Glass",
+    "PC": "Paper or card",
+    "PL": "Plastic",
+    "ST": "Steel",
+    "WD": "Wood",
+    "OT": "Other"
+   },
+   "classes": {
+    "P1": "Primary packaging",
+    "P2": "Secondary packaging",
+    "P3": "Shipment packaging",
+    "P4": "Tertiary packaging",
+    "P5": "Non-primary reusable packaging",
+    "P6": "Online marketplace total",
+    "O1": "Consumer waste",
+    "O2": "Organisation waste",
+    "B1": "Public bin"
+   },
+   "subMaterials": [
+    "Bamboo",
+    "Ceramic",
+    "Copper",
+    "Cork",
+    "Hemp",
+    "Rubber",
+    "Silicone"
+   ],
+   "plasticSubtypes": [
+    "Rigid",
+    "Flexible"
+   ],
+   "nations": {
+    "EN": "England",
+    "NI": "Northern Ireland",
+    "SC": "Scotland",
+    "WS": "Wales"
+   },
+   "ram": {
+    "R": "Red",
+    "A": "Amber",
+    "G": "Green",
+    "R-M": "Red - Medical",
+    "A-M": "Amber - Medical",
+    "G-M": "Green - Medical"
+   }
+  },
+  "RPD_COLUMNS": [
+   "organisation_id",
+   "subsidiary_id",
+   "organisation_size",
+   "submission_period",
+   "packaging_activity",
+   "packaging_type",
+   "packaging_class",
+   "packaging_material",
+   "packaging_material_subtype",
+   "from_country",
+   "to_country",
+   "packaging_material_weight",
+   "packaging_material_units",
+   "transitional_packaging_units",
+   "ram_rag_rating"
+  ]
+ },
+ "rules": {
+  "DP_VERSION": "Standard v1.0",
+  "IMPACT": {
+   "fee": "Fee impact",
+   "report": "EPR report",
+   "doc": "EU DoC",
+   "label": "PPWR label"
+  },
+  "SCOPE": {
+   "all": "All 7 markets",
+   "eu": "EU six",
+   "uk": "UK only",
+   "de": "Germany only",
+   "fr": "France only",
+   "it": "Italy only",
+   "es": "Spain only",
+   "drs": "UK, DE, DK, NL"
+  },
+  "dpRuleTypes": [
+   {
+    "id": "R1",
+    "name": "Present",
+    "check": "A value is there. Trimmed first; blank or a placeholder (N/A, -, TBD) fails; 0 counts as filled."
+   },
+   {
+    "id": "R2",
+    "name": "Format",
+    "check": "The value has the right shape: a number, a whole number, a code of the right length, a link."
+   },
+   {
+    "id": "R3",
+    "name": "Allowed list",
+    "check": "The value is one of the allowed values."
+   },
+   {
+    "id": "R4",
+    "name": "Range",
+    "check": "A number is inside its minimum and maximum."
+   },
+   {
+    "id": "R5",
+    "name": "Unique",
+    "check": "No duplicate, ignoring capitals and spaces."
+   },
+   {
+    "id": "R6",
+    "name": "Conditional",
+    "check": "Required, or blank, depending on another value."
+   },
+   {
+    "id": "R7",
+    "name": "Adds up",
+    "check": "Parts add up to their total, within a small tolerance."
+   },
+   {
+    "id": "R8",
+    "name": "Compare",
+    "check": "One value checked against another, e.g. not above it, or contains it."
+   },
+   {
+    "id": "R9",
+    "name": "Calculated",
+    "check": "The value is worked out from other values, not typed."
+   },
+   {
+    "id": "R10",
+    "name": "Date",
+    "check": "Dates in order, inside their window, not in the future, before a deadline."
+   },
+   {
+    "id": "R11",
+    "name": "Document attached",
+    "check": "The supporting document is attached and readable."
+   },
+   {
+    "id": "R12",
+    "name": "Check digit",
+    "check": "The check digit matches the other digits (GS1)."
+   },
+   {
+    "id": "R13",
+    "name": "Applies from a year",
+    "check": "A requirement that starts in a later year is warned about ahead of time."
+   },
+   {
+    "id": "R14",
+    "name": "Person confirms",
+    "check": "A named person approves, with a reason and a date."
+   }
+  ],
+  "dpValidation": [
+   {
+    "id": "V01",
+    "dp": "DP01",
+    "type": "R1",
+    "name": "SKU number present",
+    "setting": "Trimmed; blank or a placeholder fails.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Article / SKU number",
+    "typeName": "Present",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "doc"
+    ],
+    "why": "The EU DoC can’t go out until it is corrected.",
+    "how": "Missing value: handled in Data gaps.",
+    "by": "Data gaps"
+   },
+   {
+    "id": "V02",
+    "dp": "DP01",
+    "type": "R5",
+    "name": "SKU number unique",
+    "setting": "Across live and archived SKUs, ignoring capitals and spaces.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Article / SKU number",
+    "typeName": "Unique",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "doc"
+    ],
+    "why": "The EU DoC can’t go out until it is corrected.",
+    "how": "No fix: the owner merges or renumbers the duplicate.",
+    "by": "Brand owner"
+   },
+   {
+    "id": "V03",
+    "dp": "DP01",
+    "type": "R2",
+    "name": "SKU number in the company pattern",
+    "setting": "Matches the company’s SKU pattern.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Article / SKU number",
+    "typeName": "Format",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "doc"
+    ],
+    "why": "The EU DoC can’t go out until it is corrected.",
+    "how": "No fix: the owner re-enters it in the right format.",
+    "by": "Brand owner"
+   },
+   {
+    "id": "V04",
+    "dp": "DP02",
+    "type": "R1",
+    "name": "GTIN present",
+    "setting": "Trimmed; blank or a placeholder fails.",
+    "fail": "Stop",
+    "note": "",
+    "area": "GTIN / barcode",
+    "typeName": "Present",
+    "sev": "error",
+    "scope": "EU six",
+    "tags": [
+     "doc",
+     "label"
+    ],
+    "why": "The DoC and the label quote the GTIN; a wrong one doesn’t identify the product.",
+    "how": "Missing value: handled in Data gaps.",
+    "by": "Data gaps"
+   },
+   {
+    "id": "V05",
+    "dp": "DP02",
+    "type": "R2",
+    "name": "GTIN is 8, 12, 13 or 14 digits",
+    "setting": "Spaces and hyphens removed first.",
+    "fail": "Stop",
+    "note": "",
+    "area": "GTIN / barcode",
+    "typeName": "Format",
+    "sev": "error",
+    "scope": "EU six",
+    "tags": [
+     "doc",
+     "label"
+    ],
+    "why": "The DoC and the label quote the GTIN; a wrong one doesn’t identify the product.",
+    "how": "No fix: the owner re-enters it in the right format.",
+    "by": "Brand owner"
+   },
+   {
+    "id": "V06",
+    "dp": "DP02",
+    "type": "R12",
+    "name": "GTIN check digit",
+    "setting": "GS1 check digit.",
+    "fail": "Stop",
+    "note": "",
+    "area": "GTIN / barcode",
+    "typeName": "Check digit",
+    "sev": "error",
+    "scope": "EU six",
+    "tags": [
+     "doc",
+     "label"
+    ],
+    "why": "The DoC and the label quote the GTIN; a wrong one doesn’t identify the product.",
+    "how": "Recompute the check digit from the other digits of the GTIN.",
+    "by": "Proposed"
+   },
+   {
+    "id": "V07",
+    "dp": "DP02",
+    "type": "R5",
+    "name": "GTIN unique",
+    "setting": "One SKU per GTIN.",
+    "fail": "Stop",
+    "note": "",
+    "area": "GTIN / barcode",
+    "typeName": "Unique",
+    "sev": "error",
+    "scope": "EU six",
+    "tags": [
+     "doc",
+     "label"
+    ],
+    "why": "The DoC and the label quote the GTIN; a wrong one doesn’t identify the product.",
+    "how": "Look up the product in the GS1 registry by name and pack size; the GTIN printed on the pack wins.",
+    "by": "Proposed"
+   },
+   {
+    "id": "V08",
+    "dp": "DP02",
+    "type": "R14",
+    "name": "GTIN override approved",
+    "setting": "A GTIN that fails a check is kept only with a named approver and a reason.",
+    "fail": "Stop",
+    "note": "",
+    "area": "GTIN / barcode",
+    "typeName": "Person confirms",
+    "sev": "error",
+    "scope": "EU six",
+    "tags": [
+     "doc",
+     "label"
+    ],
+    "why": "The DoC and the label quote the GTIN; a wrong one doesn’t identify the product.",
+    "how": "A named person approves it, with a reason and a date.",
+    "by": "Brand owner"
+   },
+   {
+    "id": "V09",
+    "dp": "DP03",
+    "type": "R1",
+    "name": "Packaging components recorded",
+    "setting": "At least one component per SKU.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Packaging component list",
+    "typeName": "Present",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "fee",
+     "report",
+     "doc"
+    ],
+    "why": "Without components nothing can be weighed, charged or declared.",
+    "how": "No fix: the component list comes from Trace One.",
+    "by": "Brand owner"
+   },
+   {
+    "id": "V10",
+    "dp": "DP03",
+    "type": "R5",
+    "name": "No duplicate component on a SKU",
+    "setting": "Same component listed once.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Packaging component list",
+    "typeName": "Unique",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "fee",
+     "report",
+     "doc"
+    ],
+    "why": "Without components nothing can be weighed, charged or declared.",
+    "how": "No fix: the owner merges or renumbers the duplicate.",
+    "by": "Brand owner"
+   },
+   {
+    "id": "V11",
+    "dp": "DP03",
+    "type": "R14",
+    "name": "Imported components confirmed",
+    "setting": "Rows loaded from a file are confirmed by a named person.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Packaging component list",
+    "typeName": "Person confirms",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "fee",
+     "report",
+     "doc"
+    ],
+    "why": "Without components nothing can be weighed, charged or declared.",
+    "how": "A named person approves it, with a reason and a date.",
+    "by": "Brand owner"
+   },
+   {
+    "id": "V12",
+    "dp": "DP04",
+    "type": "R3",
+    "name": "Packaging level from the list",
+    "setting": "Primary, secondary, transit; UK packaging class P1–P6.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Packaging level",
+    "typeName": "Allowed list",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "fee",
+     "report"
+    ],
+    "why": "The fee is wrong or can’t be calculated, and the EPR report can’t go out until it is corrected.",
+    "how": "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "by": "Proposed"
+   },
+   {
+    "id": "V13",
+    "dp": "DP05",
+    "type": "R2",
+    "name": "Units per pack is a whole number",
+    "setting": "Numeric, no decimals.",
+    "fail": "Stop",
+    "note": "Spec: numeric. A pack holds whole units, so decimals fail too.",
+    "area": "Units per pack",
+    "typeName": "Format",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "fee",
+     "report"
+    ],
+    "why": "A wrong pack count multiplies the tonnage, the fee and the reported quantity.",
+    "how": "Pack count from the component name (E03); primary packaging = 1 (E04).",
+    "by": "Proposed"
+   },
+   {
+    "id": "V14",
+    "dp": "DP05",
+    "type": "R4",
+    "name": "Units per pack at least 1",
+    "setting": "Above 0.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Units per pack",
+    "typeName": "Range",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "fee",
+     "report"
+    ],
+    "why": "A wrong pack count multiplies the tonnage, the fee and the reported quantity.",
+    "how": "Pack count from the component name (E03); primary packaging = 1 (E04).",
+    "by": "Proposed"
+   },
+   {
+    "id": "V15",
+    "dp": "DP06",
+    "type": "R1",
+    "name": "Component material present",
+    "setting": "Trimmed; blank or a placeholder fails.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Component material",
+    "typeName": "Present",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "fee",
+     "report",
+     "doc",
+     "label"
+    ],
+    "why": "Material sets the fee rate, the reporting category and the sorting label.",
+    "how": "Missing value: handled in Data gaps (E05, E06).",
+    "by": "Data gaps"
+   },
+   {
+    "id": "V16",
+    "dp": "DP06",
+    "type": "R3",
+    "name": "Material from the list",
+    "setting": "Plastic, Paper/board, Glass, Aluminium, Steel, Wood, Other.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Component material",
+    "typeName": "Allowed list",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "fee",
+     "report",
+     "doc",
+     "label"
+    ],
+    "why": "Material sets the fee rate, the reporting category and the sorting label.",
+    "how": "Map the value to the allowed list by meaning: Cardboard, Corrugated, Fiberboard → Paper/board; Tin → Steel; a polymer such as PET → Plastic, kept as the polymer (E05, E06).",
+    "by": "Proposed"
+   },
+   {
+    "id": "V17",
+    "dp": "DP07",
+    "type": "R6",
+    "name": "Plastic components name the polymer",
+    "setting": "Required when the material is Plastic; blank otherwise.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Polymer type",
+    "typeName": "Conditional",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "fee",
+     "report",
+     "label"
+    ],
+    "why": "The polymer sets the recyclability grade, which changes the fee and the label.",
+    "how": "Polymer of the same component from the same supplier (E07).",
+    "by": "Proposed"
+   },
+   {
+    "id": "V18",
+    "dp": "DP07",
+    "type": "R3",
+    "name": "Polymer from the list",
+    "setting": "PET, HDPE, PP, LDPE, PS, PVC, Other.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Polymer type",
+    "typeName": "Allowed list",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "fee",
+     "report",
+     "label"
+    ],
+    "why": "The polymer sets the recyclability grade, which changes the fee and the label.",
+    "how": "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "by": "Proposed"
+   },
+   {
+    "id": "V19",
+    "dp": "DP08",
+    "type": "R4",
+    "name": "Each share above 0 and at most 100",
+    "setting": "Per material in the split.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Multi-material split",
+    "typeName": "Range",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "fee",
+     "report",
+     "doc"
+    ],
+    "why": "The composition is wrong, so the fee and the DoC are wrong.",
+    "how": "No fix: a value out of range has no safe correction; the owner re-enters it.",
+    "by": "Vendor"
+   },
+   {
+    "id": "V20",
+    "dp": "DP08",
+    "type": "R3",
+    "name": "Split materials from the list",
+    "setting": "Same list as the material.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Multi-material split",
+    "typeName": "Allowed list",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "fee",
+     "report",
+     "doc"
+    ],
+    "why": "The composition is wrong, so the fee and the DoC are wrong.",
+    "how": "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "by": "Proposed"
+   },
+   {
+    "id": "V21",
+    "dp": "DP08",
+    "type": "R5",
+    "name": "Each material once in the split",
+    "setting": "No material listed twice.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Multi-material split",
+    "typeName": "Unique",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "fee",
+     "report",
+     "doc"
+    ],
+    "why": "The composition is wrong, so the fee and the DoC are wrong.",
+    "how": "No fix: the owner merges or renumbers the duplicate.",
+    "by": "Brand owner"
+   },
+   {
+    "id": "V22",
+    "dp": "DP08",
+    "type": "R7",
+    "name": "Material split adds up to 100",
+    "setting": "100 ± 0.01.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Multi-material split",
+    "typeName": "Adds up",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "fee",
+     "report",
+     "doc"
+    ],
+    "why": "The composition is wrong, so the fee and the DoC are wrong.",
+    "how": "No fix: shares can’t be rescaled safely; the vendor confirms the specification.",
+    "by": "Vendor"
+   },
+   {
+    "id": "V23",
+    "dp": "DP09",
+    "type": "R1",
+    "name": "Component weight present",
+    "setting": "Trimmed; blank or a placeholder fails.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Component weight (empty)",
+    "typeName": "Present",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "fee",
+     "report",
+     "doc"
+    ],
+    "why": "Weight drives the tonnage that is charged and reported.",
+    "how": "Missing value: handled in Data gaps (E01, E02).",
+    "by": "Data gaps"
+   },
+   {
+    "id": "V24",
+    "dp": "DP09",
+    "type": "R2",
+    "name": "Weight is a number",
+    "setting": "Units such as \"g\" removed first.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Component weight (empty)",
+    "typeName": "Format",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "fee",
+     "report",
+     "doc"
+    ],
+    "why": "Weight drives the tonnage that is charged and reported.",
+    "how": "Strip units and separators, e.g. \"12 g\" → 12.",
+    "by": "Proposed"
+   },
+   {
+    "id": "V25",
+    "dp": "DP09",
+    "type": "R4",
+    "name": "Weight above 0",
+    "setting": "Grams, above 0.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Component weight (empty)",
+    "typeName": "Range",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "fee",
+     "report",
+     "doc"
+    ],
+    "why": "Weight drives the tonnage that is charged and reported.",
+    "how": "No fix: a value out of range has no safe correction; the owner re-enters it.",
+    "by": "Vendor"
+   },
+   {
+    "id": "V26",
+    "dp": "DP10",
+    "type": "R6",
+    "name": "Plastic components give colour and opacity",
+    "setting": "Required when the material is Plastic.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Colour and opacity",
+    "typeName": "Conditional",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "fee",
+     "doc"
+    ],
+    "why": "The fee is wrong or can’t be calculated, and the EU DoC can’t go out until it is corrected.",
+    "how": "Missing value: handled in Data gaps.",
+    "by": "Data gaps"
+   },
+   {
+    "id": "V27",
+    "dp": "DP10",
+    "type": "R3",
+    "name": "Colour and opacity from the list",
+    "setting": "Clear, light tint, dark, opaque, carbon black.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Colour and opacity",
+    "typeName": "Allowed list",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "fee",
+     "doc"
+    ],
+    "why": "The fee is wrong or can’t be calculated, and the EU DoC can’t go out until it is corrected.",
+    "how": "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "by": "Proposed"
+   },
+   {
+    "id": "V28",
+    "dp": "DP11",
+    "type": "R1",
+    "name": "Additives declared",
+    "setting": "\"None declared\" counts as an answer.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Additives, inks and adhesives",
+    "typeName": "Present",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "fee",
+     "doc"
+    ],
+    "why": "The fee is wrong or can’t be calculated, and the EU DoC can’t go out until it is corrected.",
+    "how": "Missing value: handled in Data gaps.",
+    "by": "Data gaps"
+   },
+   {
+    "id": "V29",
+    "dp": "DP11",
+    "type": "R3",
+    "name": "Additives from the list",
+    "setting": "Inks, coatings, adhesives, barriers, or none declared.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Additives, inks and adhesives",
+    "typeName": "Allowed list",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "fee",
+     "doc"
+    ],
+    "why": "The fee is wrong or can’t be calculated, and the EU DoC can’t go out until it is corrected.",
+    "how": "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "by": "Proposed"
+   },
+   {
+    "id": "V30",
+    "dp": "DP12",
+    "type": "R3",
+    "name": "Recyclability result from the list",
+    "setting": "UK: Green, Amber, Red. PPWR: grade A–E.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Recyclability result",
+    "typeName": "Allowed list",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "fee",
+     "doc"
+    ],
+    "why": "The fee is wrong or can’t be calculated, and the EU DoC can’t go out until it is corrected.",
+    "how": "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "by": "Proposed"
+   },
+   {
+    "id": "V31",
+    "dp": "DP12",
+    "type": "R13",
+    "name": "Low recyclability flagged",
+    "setting": "Red or grade E warned ahead of 2030; grade D ahead of 2038.",
+    "fail": "Warn",
+    "note": "",
+    "area": "Recyclability result",
+    "typeName": "Applies from a year",
+    "sev": "warning",
+    "scope": "All 7 markets",
+    "tags": [
+     "fee"
+    ],
+    "why": "Allowed, but a Red grade raises the modulated fee.",
+    "how": "No fix: a design decision, see Hotspots and Scenarios.",
+    "by": "Brand owner"
+   },
+   {
+    "id": "V32",
+    "dp": "DP13",
+    "type": "R2",
+    "name": "Recycled content is a number",
+    "setting": "Percent sign removed first.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Recycled content %",
+    "typeName": "Format",
+    "sev": "error",
+    "scope": "EU six",
+    "tags": [
+     "fee",
+     "doc"
+    ],
+    "why": "The recycled content claim can’t go in the DoC until it is right.",
+    "how": "Strip the percent sign, e.g. \"30 %\" → 30.",
+    "by": "Proposed"
+   },
+   {
+    "id": "V33",
+    "dp": "DP13",
+    "type": "R4",
+    "name": "Recycled content within 0–100",
+    "setting": "Percent.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Recycled content %",
+    "typeName": "Range",
+    "sev": "error",
+    "scope": "EU six",
+    "tags": [
+     "fee",
+     "doc"
+    ],
+    "why": "The recycled content claim can’t go in the DoC until it is right.",
+    "how": "No fix: a value out of range has no safe correction; the owner re-enters it.",
+    "by": "Vendor"
+   },
+   {
+    "id": "V34",
+    "dp": "DP13",
+    "type": "R13",
+    "name": "Recycled content meets the PPWR minimum",
+    "setting": "Plastic: the 2030 and 2040 minimums for its packaging type.",
+    "fail": "Warn",
+    "note": "",
+    "area": "Recycled content %",
+    "typeName": "Applies from a year",
+    "sev": "warning",
+    "scope": "EU six",
+    "tags": [
+     "fee"
+    ],
+    "why": "Allowed today; below the minimum the pack can’t be placed on the EU market from 2030.",
+    "how": "No fix: a design decision, see Hotspots and Scenarios.",
+    "by": "Brand owner"
+   },
+   {
+    "id": "V35",
+    "dp": "DP14",
+    "type": "R6",
+    "name": "Recycled content has a certificate",
+    "setting": "Required when recycled content is above 0.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Recycled content certificate",
+    "typeName": "Conditional",
+    "sev": "error",
+    "scope": "EU six",
+    "tags": [
+     "fee",
+     "doc"
+    ],
+    "why": "Recycled content can’t be claimed in the DoC without the certificate.",
+    "how": "Missing value: handled in Data gaps.",
+    "by": "Data gaps"
+   },
+   {
+    "id": "V36",
+    "dp": "DP14",
+    "type": "R11",
+    "name": "Certificate attached",
+    "setting": "The certificate file is attached and readable.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Recycled content certificate",
+    "typeName": "Document attached",
+    "sev": "error",
+    "scope": "EU six",
+    "tags": [
+     "fee",
+     "doc"
+    ],
+    "why": "Recycled content can’t be claimed in the DoC without the certificate.",
+    "how": "No fix: the document is requested from its owner.",
+    "by": "Vendor"
+   },
+   {
+    "id": "V37",
+    "dp": "DP14",
+    "type": "R10",
+    "name": "Certificate valid for the period",
+    "setting": "Its validity overlaps the reporting period.",
+    "fail": "Warn",
+    "note": "",
+    "area": "Recycled content certificate",
+    "typeName": "Date",
+    "sev": "warning",
+    "scope": "EU six",
+    "tags": [
+     "fee"
+    ],
+    "why": "Allowed, but it can raise the fee; reviewed before submission.",
+    "how": "No fix: the owner renews the document or corrects the date.",
+    "by": "Vendor"
+   },
+   {
+    "id": "V38",
+    "dp": "DP15",
+    "type": "R3",
+    "name": "Reusable or single-use",
+    "setting": "Exactly one of the two.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Reusable or single-use",
+    "typeName": "Allowed list",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "fee",
+     "report",
+     "doc",
+     "label"
+    ],
+    "why": "The fee is wrong or can’t be calculated, and the EPR report, EU DoC and PPWR label can’t go out until it is corrected.",
+    "how": "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "by": "Proposed"
+   },
+   {
+    "id": "V39",
+    "dp": "DP16",
+    "type": "R3",
+    "name": "Food contact is yes or no",
+    "setting": "Yes or no.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Food-contact packaging",
+    "typeName": "Allowed list",
+    "sev": "error",
+    "scope": "EU six",
+    "tags": [
+     "doc"
+    ],
+    "why": "The EU DoC can’t go out until it is corrected.",
+    "how": "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "by": "Proposed"
+   },
+   {
+    "id": "V40",
+    "dp": "DP17",
+    "type": "R11",
+    "name": "Food-contact components have a PFAS declaration",
+    "setting": "Declaration attached.",
+    "fail": "Stop",
+    "note": "",
+    "area": "PFAS declaration",
+    "typeName": "Document attached",
+    "sev": "error",
+    "scope": "EU six",
+    "tags": [
+     "doc"
+    ],
+    "why": "The DoC for food-contact packaging can’t be issued without it.",
+    "how": "No fix: the document is requested from its owner.",
+    "by": "Vendor"
+   },
+   {
+    "id": "V41",
+    "dp": "DP17",
+    "type": "R10",
+    "name": "PFAS declaration not future-dated",
+    "setting": "Issue date today or earlier.",
+    "fail": "Stop",
+    "note": "",
+    "area": "PFAS declaration",
+    "typeName": "Date",
+    "sev": "error",
+    "scope": "EU six",
+    "tags": [
+     "doc"
+    ],
+    "why": "The DoC for food-contact packaging can’t be issued without it.",
+    "how": "No fix: the owner renews the document or corrects the date.",
+    "by": "Vendor"
+   },
+   {
+    "id": "V42",
+    "dp": "DP18",
+    "type": "R11",
+    "name": "Heavy metals test attached",
+    "setting": "Test result attached.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Heavy metals",
+    "typeName": "Document attached",
+    "sev": "error",
+    "scope": "EU six",
+    "tags": [
+     "doc"
+    ],
+    "why": "The EU DoC can’t go out until it is corrected.",
+    "how": "No fix: the document is requested from its owner.",
+    "by": "Vendor"
+   },
+   {
+    "id": "V43",
+    "dp": "DP18",
+    "type": "R10",
+    "name": "Heavy metals test not future-dated",
+    "setting": "Test date today or earlier.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Heavy metals",
+    "typeName": "Date",
+    "sev": "error",
+    "scope": "EU six",
+    "tags": [
+     "doc"
+    ],
+    "why": "The EU DoC can’t go out until it is corrected.",
+    "how": "No fix: the owner renews the document or corrects the date.",
+    "by": "Vendor"
+   },
+   {
+    "id": "V44",
+    "dp": "DP19",
+    "type": "R1",
+    "name": "Substances of concern screened",
+    "setting": "\"None\" counts as an answer.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Substances of concern",
+    "typeName": "Present",
+    "sev": "error",
+    "scope": "EU six",
+    "tags": [
+     "doc"
+    ],
+    "why": "The EU DoC can’t go out until it is corrected.",
+    "how": "Missing value: handled in Data gaps.",
+    "by": "Data gaps"
+   },
+   {
+    "id": "V45",
+    "dp": "DP19",
+    "type": "R3",
+    "name": "Substances from the list",
+    "setting": "From the substances of concern list, or none.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Substances of concern",
+    "typeName": "Allowed list",
+    "sev": "error",
+    "scope": "EU six",
+    "tags": [
+     "doc"
+    ],
+    "why": "The EU DoC can’t go out until it is corrected.",
+    "how": "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "by": "Proposed"
+   },
+   {
+    "id": "V46",
+    "dp": "DP20",
+    "type": "R11",
+    "name": "Minimisation evidence attached",
+    "setting": "Where the pack type requires it.",
+    "fail": "Warn",
+    "note": "",
+    "area": "Minimisation evidence",
+    "typeName": "Document attached",
+    "sev": "warning",
+    "scope": "EU six",
+    "tags": [],
+    "why": "Allowed; reviewed before submission.",
+    "how": "No fix: the document is requested from its owner.",
+    "by": "Brand owner"
+   },
+   {
+    "id": "V47",
+    "dp": "DP21",
+    "type": "R2",
+    "name": "Empty space ratio is a number",
+    "setting": "Percent sign removed first.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Empty space ratio",
+    "typeName": "Format",
+    "sev": "error",
+    "scope": "EU six",
+    "tags": [
+     "doc"
+    ],
+    "why": "The EU DoC can’t go out until it is corrected.",
+    "how": "Strip the percent sign, e.g. \"30 %\" → 30.",
+    "by": "Proposed"
+   },
+   {
+    "id": "V48",
+    "dp": "DP21",
+    "type": "R4",
+    "name": "Empty space ratio within 0–100",
+    "setting": "Percent.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Empty space ratio",
+    "typeName": "Range",
+    "sev": "error",
+    "scope": "EU six",
+    "tags": [
+     "doc"
+    ],
+    "why": "The EU DoC can’t go out until it is corrected.",
+    "how": "No fix: a value out of range has no safe correction; the owner re-enters it.",
+    "by": "Brand owner"
+   },
+   {
+    "id": "V49",
+    "dp": "DP21",
+    "type": "R4",
+    "name": "Empty space ratio at most 50%",
+    "setting": "Grouped, transport and e-commerce packaging.",
+    "fail": "Warn",
+    "note": "",
+    "area": "Empty space ratio",
+    "typeName": "Range",
+    "sev": "warning",
+    "scope": "EU six",
+    "tags": [],
+    "why": "Allowed; reviewed before submission.",
+    "how": "No fix: a value out of range has no safe correction; the owner re-enters it.",
+    "by": "Brand owner"
+   },
+   {
+    "id": "V50",
+    "dp": "DP22",
+    "type": "R1",
+    "name": "Sales recorded for the market",
+    "setting": "Units placed for each selling country.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Units placed on the market",
+    "typeName": "Present",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "fee",
+     "report"
+    ],
+    "why": "No units placed means nothing is charged or reported for the market.",
+    "how": "Missing value: handled in Data gaps (E10).",
+    "by": "Data gaps"
+   },
+   {
+    "id": "V51",
+    "dp": "DP22",
+    "type": "R2",
+    "name": "Units placed is a number",
+    "setting": "Separators removed first.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Units placed on the market",
+    "typeName": "Format",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "fee",
+     "report"
+    ],
+    "why": "No units placed means nothing is charged or reported for the market.",
+    "how": "Strip separators, e.g. \"45,900\" → 45900.",
+    "by": "Proposed"
+   },
+   {
+    "id": "V52",
+    "dp": "DP22",
+    "type": "R4",
+    "name": "Units placed at least 0",
+    "setting": "0 or more.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Units placed on the market",
+    "typeName": "Range",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "fee",
+     "report"
+    ],
+    "why": "No units placed means nothing is charged or reported for the market.",
+    "how": "No fix: a value out of range has no safe correction; the owner re-enters it.",
+    "by": "Brand owner"
+   },
+   {
+    "id": "V53",
+    "dp": "DP23",
+    "type": "R3",
+    "name": "Sales channel from the list",
+    "setting": "Household or non-household.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Sales channel",
+    "typeName": "Allowed list",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "fee",
+     "report"
+    ],
+    "why": "The fee is wrong or can’t be calculated, and the EPR report can’t go out until it is corrected.",
+    "how": "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "by": "Proposed"
+   },
+   {
+    "id": "V54",
+    "dp": "DP24",
+    "type": "R4",
+    "name": "Units by UK nation at least 0",
+    "setting": "England, Northern Ireland, Scotland, Wales.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Delivery nation",
+    "typeName": "Range",
+    "sev": "error",
+    "scope": "UK only",
+    "tags": [
+     "report"
+    ],
+    "why": "The EPR report can’t go out until it is corrected.",
+    "how": "No fix: a value out of range has no safe correction; the owner re-enters it.",
+    "by": "Brand owner"
+   },
+   {
+    "id": "V55",
+    "dp": "DP24",
+    "type": "R7",
+    "name": "UK nations add up to UK units placed",
+    "setting": "Sum of the four nations equals units placed in the UK.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Delivery nation",
+    "typeName": "Adds up",
+    "sev": "error",
+    "scope": "UK only",
+    "tags": [
+     "report"
+    ],
+    "why": "The EPR report can’t go out until it is corrected.",
+    "how": "No fix: shares can’t be rescaled safely; the vendor confirms the specification.",
+    "by": "Vendor"
+   },
+   {
+    "id": "V56",
+    "dp": "DP25",
+    "type": "R2",
+    "name": "Exports is a number",
+    "setting": "Separators removed first.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Exports out of the country",
+    "typeName": "Format",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "fee",
+     "report"
+    ],
+    "why": "Reported quantities go negative, so the fee and the report are wrong.",
+    "how": "Strip separators, e.g. \"45,900\" → 45900.",
+    "by": "Proposed"
+   },
+   {
+    "id": "V57",
+    "dp": "DP25",
+    "type": "R4",
+    "name": "Exports at least 0",
+    "setting": "0 or more.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Exports out of the country",
+    "typeName": "Range",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "fee",
+     "report"
+    ],
+    "why": "Reported quantities go negative, so the fee and the report are wrong.",
+    "how": "No fix: a value out of range has no safe correction; the owner re-enters it.",
+    "by": "Brand owner"
+   },
+   {
+    "id": "V58",
+    "dp": "DP25",
+    "type": "R8",
+    "name": "Exports not above units placed",
+    "setting": "Units exported ≤ units placed.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Exports out of the country",
+    "typeName": "Compare",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "fee",
+     "report"
+    ],
+    "why": "Reported quantities go negative, so the fee and the report are wrong.",
+    "how": "No fix: the brand owner checks exports against the sales ledger.",
+    "by": "Brand owner"
+   },
+   {
+    "id": "V59",
+    "dp": "DP26",
+    "type": "R3",
+    "name": "Deposit scheme status from the list",
+    "setting": "In the scheme, not in the scheme, exempt.",
+    "fail": "Warn",
+    "note": "",
+    "area": "Deposit scheme status",
+    "typeName": "Allowed list",
+    "sev": "warning",
+    "scope": "UK, DE, DK, NL",
+    "tags": [
+     "fee"
+    ],
+    "why": "Allowed, but it can raise the fee; reviewed before submission.",
+    "how": "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "by": "Proposed"
+   },
+   {
+    "id": "V60",
+    "dp": "DP27",
+    "type": "R6",
+    "name": "Importers give the country of origin",
+    "setting": "Required when the producer role is importer.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Import country of origin",
+    "typeName": "Conditional",
+    "sev": "error",
+    "scope": "UK only",
+    "tags": [
+     "report"
+    ],
+    "why": "The EPR report can’t go out until it is corrected.",
+    "how": "Missing value: handled in Data gaps.",
+    "by": "Data gaps"
+   },
+   {
+    "id": "V61",
+    "dp": "DP27",
+    "type": "R2",
+    "name": "Country of origin is a two-letter code",
+    "setting": "ISO 3166 code.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Import country of origin",
+    "typeName": "Format",
+    "sev": "error",
+    "scope": "UK only",
+    "tags": [
+     "report"
+    ],
+    "why": "The EPR report can’t go out until it is corrected.",
+    "how": "No fix: the owner re-enters it in the right format.",
+    "by": "Brand owner"
+   },
+   {
+    "id": "V62",
+    "dp": "DP28",
+    "type": "R1",
+    "name": "Producer role present",
+    "setting": "Trimmed; blank or a placeholder fails.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Producer role",
+    "typeName": "Present",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "report",
+     "doc"
+    ],
+    "why": "The EPR report and EU DoC can’t go out until it is corrected.",
+    "how": "Missing value: handled in Data gaps.",
+    "by": "Data gaps"
+   },
+   {
+    "id": "V63",
+    "dp": "DP28",
+    "type": "R3",
+    "name": "Producer role from the list",
+    "setting": "Brand owner, packer/filler, importer, distributor, online marketplace.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Producer role",
+    "typeName": "Allowed list",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "report",
+     "doc"
+    ],
+    "why": "The EPR report and EU DoC can’t go out until it is corrected.",
+    "how": "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "by": "Proposed"
+   },
+   {
+    "id": "V64",
+    "dp": "DP29",
+    "type": "R1",
+    "name": "EPR registration number for each country",
+    "setting": "One per selling country.",
+    "fail": "Stop",
+    "note": "",
+    "area": "EPR registration number",
+    "typeName": "Present",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "report",
+     "label"
+    ],
+    "why": "The EPR report and PPWR label can’t go out until it is corrected.",
+    "how": "Missing value: handled in Data gaps.",
+    "by": "Data gaps"
+   },
+   {
+    "id": "V65",
+    "dp": "DP29",
+    "type": "R2",
+    "name": "UK organisation ID is 6 digits",
+    "setting": "Exactly 6 digits.",
+    "fail": "Stop",
+    "note": "",
+    "area": "EPR registration number",
+    "typeName": "Format",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "report",
+     "label"
+    ],
+    "why": "The EPR report and PPWR label can’t go out until it is corrected.",
+    "how": "No fix: the owner re-enters it in the right format.",
+    "by": "Brand owner"
+   },
+   {
+    "id": "V66",
+    "dp": "DP30",
+    "type": "R3",
+    "name": "Compliance scheme from the list",
+    "setting": "A listed scheme, or none.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Compliance scheme membership",
+    "typeName": "Allowed list",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "fee",
+     "report"
+    ],
+    "why": "The fee is wrong or can’t be calculated, and the EPR report can’t go out until it is corrected.",
+    "how": "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "by": "Proposed"
+   },
+   {
+    "id": "V67",
+    "dp": "DP31",
+    "type": "R1",
+    "name": "Authorised representative named",
+    "setting": "Where the producer is not established in the country.",
+    "fail": "Warn",
+    "note": "",
+    "area": "Authorised representative",
+    "typeName": "Present",
+    "sev": "warning",
+    "scope": "EU six",
+    "tags": [],
+    "why": "Allowed; reviewed before submission.",
+    "how": "Missing value: handled in Data gaps.",
+    "by": "Data gaps"
+   },
+   {
+    "id": "V68",
+    "dp": "DP31",
+    "type": "R11",
+    "name": "Representative mandate attached",
+    "setting": "Signed mandate attached.",
+    "fail": "Warn",
+    "note": "",
+    "area": "Authorised representative",
+    "typeName": "Document attached",
+    "sev": "warning",
+    "scope": "EU six",
+    "tags": [],
+    "why": "Allowed; reviewed before submission.",
+    "how": "No fix: the document is requested from its owner.",
+    "by": "Brand owner"
+   },
+   {
+    "id": "V69",
+    "dp": "DP32",
+    "type": "R9",
+    "name": "UK producer size worked out",
+    "setting": "From turnover and tonnage: large, small or below the threshold.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Organisation size and thresholds",
+    "typeName": "Calculated",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "fee",
+     "report"
+    ],
+    "why": "The fee is wrong or can’t be calculated, and the EPR report can’t go out until it is corrected.",
+    "how": "Worked out again from the values it depends on.",
+    "by": "Proposed"
+   },
+   {
+    "id": "V70",
+    "dp": "DP32",
+    "type": "R9",
+    "name": "Lighter PPWR reporting suggested",
+    "setting": "For micro companies in the EU markets.",
+    "fail": "Warn",
+    "note": "",
+    "area": "Organisation size and thresholds",
+    "typeName": "Calculated",
+    "sev": "warning",
+    "scope": "All 7 markets",
+    "tags": [
+     "fee"
+    ],
+    "why": "Allowed, but it can raise the fee; reviewed before submission.",
+    "how": "Worked out again from the values it depends on.",
+    "by": "Proposed"
+   },
+   {
+    "id": "V74",
+    "dp": "DP34",
+    "type": "R11",
+    "name": "Declaration of Completeness attached",
+    "setting": "Declaration file attached.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Declaration of Completeness",
+    "typeName": "Document attached",
+    "sev": "error",
+    "scope": "Germany only",
+    "tags": [],
+    "why": "Must be corrected before the data is used.",
+    "how": "No fix: the document is requested from its owner.",
+    "by": "Brand owner"
+   },
+   {
+    "id": "V75",
+    "dp": "DP34",
+    "type": "R10",
+    "name": "Declaration filed by 15 May",
+    "setting": "For the previous calendar year.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Declaration of Completeness",
+    "typeName": "Date",
+    "sev": "error",
+    "scope": "Germany only",
+    "tags": [],
+    "why": "Must be corrected before the data is used.",
+    "how": "No fix: the owner renews the document or corrects the date.",
+    "by": "Brand owner"
+   },
+   {
+    "id": "V76",
+    "dp": "DP34",
+    "type": "R3",
+    "name": "Declaration confirmed by an approved auditor",
+    "setting": "Auditor from the register.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Declaration of Completeness",
+    "typeName": "Allowed list",
+    "sev": "error",
+    "scope": "Germany only",
+    "tags": [],
+    "why": "Must be corrected before the data is used.",
+    "how": "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "by": "Proposed"
+   },
+   {
+    "id": "V77",
+    "dp": "DP34",
+    "type": "R14",
+    "name": "Register entry verified",
+    "setting": "A named person confirms the register entry.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Declaration of Completeness",
+    "typeName": "Person confirms",
+    "sev": "error",
+    "scope": "Germany only",
+    "tags": [],
+    "why": "Must be corrected before the data is used.",
+    "how": "A named person approves it, with a reason and a date.",
+    "by": "Brand owner"
+   },
+   {
+    "id": "V78",
+    "dp": "DP35",
+    "type": "R1",
+    "name": "Triman logo on the pack",
+    "setting": "Recorded for each pack.",
+    "fail": "Warn",
+    "note": "",
+    "area": "Triman logo",
+    "typeName": "Present",
+    "sev": "warning",
+    "scope": "France only",
+    "tags": [],
+    "why": "Allowed; reviewed before submission.",
+    "how": "Missing value: handled in Data gaps.",
+    "by": "Data gaps"
+   },
+   {
+    "id": "V79",
+    "dp": "DP36",
+    "type": "R1",
+    "name": "Environmental label code on the pack",
+    "setting": "Recorded for each component.",
+    "fail": "Warn",
+    "note": "",
+    "area": "Environmental label code",
+    "typeName": "Present",
+    "sev": "warning",
+    "scope": "Italy only",
+    "tags": [],
+    "why": "Allowed; reviewed before submission.",
+    "how": "Missing value: handled in Data gaps.",
+    "by": "Data gaps"
+   },
+   {
+    "id": "V80",
+    "dp": "DP37",
+    "type": "R1",
+    "name": "CONAI plastic band given",
+    "setting": "Recorded for each plastic component.",
+    "fail": "Warn",
+    "note": "",
+    "area": "CONAI plastic band",
+    "typeName": "Present",
+    "sev": "warning",
+    "scope": "Italy only",
+    "tags": [],
+    "why": "Allowed; reviewed before submission.",
+    "how": "Missing value: handled in Data gaps.",
+    "by": "Data gaps"
+   },
+   {
+    "id": "V81",
+    "dp": "DP37",
+    "type": "R3",
+    "name": "CONAI band is A, B or C",
+    "setting": "A, B or C.",
+    "fail": "Warn",
+    "note": "",
+    "area": "CONAI plastic band",
+    "typeName": "Allowed list",
+    "sev": "warning",
+    "scope": "Italy only",
+    "tags": [],
+    "why": "Allowed; reviewed before submission.",
+    "how": "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "by": "Proposed"
+   },
+   {
+    "id": "V82",
+    "dp": "DP38",
+    "type": "R4",
+    "name": "Non-recycled plastic at least 0",
+    "setting": "Grams, 0 or more.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Non-recycled plastic weight",
+    "typeName": "Range",
+    "sev": "error",
+    "scope": "Spain only",
+    "tags": [],
+    "why": "Must be corrected before the data is used.",
+    "how": "No fix: a value out of range has no safe correction; the owner re-enters it.",
+    "by": "Vendor"
+   },
+   {
+    "id": "V83",
+    "dp": "DP38",
+    "type": "R8",
+    "name": "Non-recycled plastic not above total plastic",
+    "setting": "At most the total plastic weight.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Non-recycled plastic weight",
+    "typeName": "Compare",
+    "sev": "error",
+    "scope": "Spain only",
+    "tags": [],
+    "why": "Must be corrected before the data is used.",
+    "how": "No fix: the owner checks both values against the source record.",
+    "by": "Vendor"
+   },
+   {
+    "id": "V84",
+    "dp": "DP38",
+    "type": "R9",
+    "name": "Total plastic weight worked out",
+    "setting": "Sum of the plastic components.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Non-recycled plastic weight",
+    "typeName": "Calculated",
+    "sev": "error",
+    "scope": "Spain only",
+    "tags": [],
+    "why": "Must be corrected before the data is used.",
+    "how": "Worked out again from the values it depends on.",
+    "by": "Proposed"
+   },
+   {
+    "id": "V85",
+    "dp": "DP39",
+    "type": "R3",
+    "name": "Material label from the list",
+    "setting": "EU harmonised label codes.",
+    "fail": "Warn",
+    "note": "",
+    "area": "Harmonised material label",
+    "typeName": "Allowed list",
+    "sev": "warning",
+    "scope": "EU six",
+    "tags": [],
+    "why": "Allowed; reviewed before submission.",
+    "how": "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "by": "Proposed"
+   },
+   {
+    "id": "V86",
+    "dp": "DP39",
+    "type": "R8",
+    "name": "Material label matches the material",
+    "setting": "Label code matches the component material.",
+    "fail": "Warn",
+    "note": "",
+    "area": "Harmonised material label",
+    "typeName": "Compare",
+    "sev": "warning",
+    "scope": "EU six",
+    "tags": [],
+    "why": "Allowed; reviewed before submission.",
+    "how": "No fix: the owner checks both values against the source record.",
+    "by": "Brand owner"
+   },
+   {
+    "id": "V89",
+    "dp": "DP41",
+    "type": "R1",
+    "name": "DoC reference and version present",
+    "setting": "Trimmed; blank or a placeholder fails.",
+    "fail": "Stop",
+    "note": "",
+    "area": "DoC reference and version",
+    "typeName": "Present",
+    "sev": "error",
+    "scope": "EU six",
+    "tags": [
+     "doc"
+    ],
+    "why": "The EU DoC can’t go out until it is corrected.",
+    "how": "Missing value: handled in Data gaps.",
+    "by": "Data gaps"
+   },
+   {
+    "id": "V90",
+    "dp": "DP41",
+    "type": "R11",
+    "name": "DoC attached",
+    "setting": "Signed DoC attached.",
+    "fail": "Stop",
+    "note": "",
+    "area": "DoC reference and version",
+    "typeName": "Document attached",
+    "sev": "error",
+    "scope": "EU six",
+    "tags": [
+     "doc"
+    ],
+    "why": "The EU DoC can’t go out until it is corrected.",
+    "how": "No fix: the document is requested from its owner.",
+    "by": "Brand owner"
+   },
+   {
+    "id": "V91",
+    "dp": "DP41",
+    "type": "R8",
+    "name": "One DoC covers only identical packaging",
+    "setting": "Every SKU on a DoC has the same packaging.",
+    "fail": "Warn",
+    "note": "Added: not in the spec. Kept from the tool’s earlier rules.",
+    "area": "DoC reference and version",
+    "typeName": "Compare",
+    "sev": "warning",
+    "scope": "EU six",
+    "tags": [],
+    "why": "A DoC that covers different packaging won’t hold up.",
+    "how": "No fix: split the DoC by packaging type.",
+    "by": "Brand owner"
+   },
+   {
+    "id": "V92",
+    "dp": "DP42",
+    "type": "R11",
+    "name": "Every technical file attached",
+    "setting": "Each referenced file attached.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Technical file references",
+    "typeName": "Document attached",
+    "sev": "error",
+    "scope": "EU six",
+    "tags": [
+     "doc"
+    ],
+    "why": "The EU DoC can’t go out until it is corrected.",
+    "how": "No fix: the document is requested from its owner.",
+    "by": "Brand owner"
+   },
+   {
+    "id": "V93",
+    "dp": "DP43",
+    "type": "R1",
+    "name": "Supplier named for each component",
+    "setting": "Trimmed; blank or a placeholder fails.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Supplier per component",
+    "typeName": "Present",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "doc"
+    ],
+    "why": "The EU DoC can’t go out until it is corrected.",
+    "how": "Missing value: handled in Data gaps.",
+    "by": "Data gaps"
+   },
+   {
+    "id": "V94",
+    "dp": "DP43",
+    "type": "R3",
+    "name": "Supplier from the approved list",
+    "setting": "An approved supplier.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Supplier per component",
+    "typeName": "Allowed list",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "doc"
+    ],
+    "why": "The EU DoC can’t go out until it is corrected.",
+    "how": "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "by": "Proposed"
+   },
+   {
+    "id": "V95",
+    "dp": "DP43",
+    "type": "R14",
+    "name": "New supplier approved",
+    "setting": "A named person approves a supplier not yet on the list.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Supplier per component",
+    "typeName": "Person confirms",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "doc"
+    ],
+    "why": "The EU DoC can’t go out until it is corrected.",
+    "how": "A named person approves it, with a reason and a date.",
+    "by": "Brand owner"
+   },
+   {
+    "id": "V96",
+    "dp": "DP44",
+    "type": "R3",
+    "name": "Weight source from the list",
+    "setting": "Measured, supplier or estimated.",
+    "fail": "Warn",
+    "note": "",
+    "area": "Weight source and sampling",
+    "typeName": "Allowed list",
+    "sev": "warning",
+    "scope": "All 7 markets",
+    "tags": [],
+    "why": "Allowed; reviewed before submission.",
+    "how": "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "by": "Proposed"
+   },
+   {
+    "id": "V97",
+    "dp": "DP44",
+    "type": "R10",
+    "name": "Weight sampling date in range",
+    "setting": "Not in the future, and not older than the allowed age.",
+    "fail": "Warn",
+    "note": "",
+    "area": "Weight source and sampling",
+    "typeName": "Date",
+    "sev": "warning",
+    "scope": "All 7 markets",
+    "tags": [],
+    "why": "Allowed; reviewed before submission.",
+    "how": "No fix: the owner renews the document or corrects the date.",
+    "by": "Vendor"
+   },
+   {
+    "id": "V98",
+    "dp": "DP44",
+    "type": "R14",
+    "name": "Estimated weights confirmed before submission",
+    "setting": "The vendor or a named person confirms each estimate.",
+    "fail": "Warn",
+    "note": "Added: not in the spec. Kept from the tool’s earlier rules.",
+    "area": "Weight source and sampling",
+    "typeName": "Person confirms",
+    "sev": "warning",
+    "scope": "All 7 markets",
+    "tags": [],
+    "why": "Estimates are allowed but must be confirmed before the report is submitted.",
+    "how": "No fix: the vendor confirms the estimated weight.",
+    "by": "Vendor"
+   },
+   {
+    "id": "V99",
+    "dp": "DP45",
+    "type": "R1",
+    "name": "Sign-off owner named",
+    "setting": "A named person per submission.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Sign-off owner",
+    "typeName": "Present",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "report"
+    ],
+    "why": "The EPR report can’t go out until it is corrected.",
+    "how": "Missing value: handled in Data gaps.",
+    "by": "Data gaps"
+   },
+   {
+    "id": "V100",
+    "dp": "DP45",
+    "type": "R3",
+    "name": "Sign-off owner has signing rights",
+    "setting": "From the list of people who may sign.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Sign-off owner",
+    "typeName": "Allowed list",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "report"
+    ],
+    "why": "The EPR report can’t go out until it is corrected.",
+    "how": "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "by": "Proposed"
+   },
+   {
+    "id": "V101",
+    "dp": "DP46",
+    "type": "R1",
+    "name": "Unique product identifier present",
+    "setting": "Trimmed; blank or a placeholder fails.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Unique product identifier",
+    "typeName": "Present",
+    "sev": "error",
+    "scope": "EU six",
+    "tags": [],
+    "why": "Must be corrected before the data is used.",
+    "how": "Missing value: handled in Data gaps.",
+    "by": "Data gaps"
+   },
+   {
+    "id": "V102",
+    "dp": "DP46",
+    "type": "R5",
+    "name": "Unique product identifier unique",
+    "setting": "Ignoring capitals and spaces.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Unique product identifier",
+    "typeName": "Unique",
+    "sev": "error",
+    "scope": "EU six",
+    "tags": [],
+    "why": "Must be corrected before the data is used.",
+    "how": "No fix: the owner merges or renumbers the duplicate.",
+    "by": "Brand owner"
+   },
+   {
+    "id": "V103",
+    "dp": "DP46",
+    "type": "R6",
+    "name": "Identifier locked once registered",
+    "setting": "Can’t change once the DPP registry entry exists.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Unique product identifier",
+    "typeName": "Conditional",
+    "sev": "error",
+    "scope": "EU six",
+    "tags": [],
+    "why": "Must be corrected before the data is used.",
+    "how": "Missing value: handled in Data gaps.",
+    "by": "Data gaps"
+   },
+   {
+    "id": "V104",
+    "dp": "DP47",
+    "type": "R1",
+    "name": "Economic operator identifier present",
+    "setting": "Warned; stops once the DPP registry entry exists.",
+    "fail": "Warn",
+    "note": "",
+    "area": "Economic operator identifier",
+    "typeName": "Present",
+    "sev": "warning",
+    "scope": "EU six",
+    "tags": [],
+    "why": "Allowed; reviewed before submission.",
+    "how": "Missing value: handled in Data gaps.",
+    "by": "Data gaps"
+   },
+   {
+    "id": "V105",
+    "dp": "DP47",
+    "type": "R3",
+    "name": "Operator identifier scheme from the list",
+    "setting": "An accepted identifier scheme.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Economic operator identifier",
+    "typeName": "Allowed list",
+    "sev": "error",
+    "scope": "EU six",
+    "tags": [],
+    "why": "Must be corrected before the data is used.",
+    "how": "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "by": "Proposed"
+   },
+   {
+    "id": "V106",
+    "dp": "DP47",
+    "type": "R14",
+    "name": "New economic operator approved",
+    "setting": "A named person approves a new operator.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Economic operator identifier",
+    "typeName": "Person confirms",
+    "sev": "error",
+    "scope": "EU six",
+    "tags": [],
+    "why": "Must be corrected before the data is used.",
+    "how": "A named person approves it, with a reason and a date.",
+    "by": "Brand owner"
+   },
+   {
+    "id": "V107",
+    "dp": "DP48",
+    "type": "R1",
+    "name": "Facility identifier present",
+    "setting": "Warned; stops once the DPP registry entry exists.",
+    "fail": "Warn",
+    "note": "",
+    "area": "Facility identifier",
+    "typeName": "Present",
+    "sev": "warning",
+    "scope": "EU six",
+    "tags": [],
+    "why": "Allowed; reviewed before submission.",
+    "how": "Missing value: handled in Data gaps.",
+    "by": "Data gaps"
+   },
+   {
+    "id": "V108",
+    "dp": "DP48",
+    "type": "R3",
+    "name": "Facility identifier scheme from the list",
+    "setting": "An accepted identifier scheme.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Facility identifier",
+    "typeName": "Allowed list",
+    "sev": "error",
+    "scope": "EU six",
+    "tags": [],
+    "why": "Must be corrected before the data is used.",
+    "how": "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "by": "Proposed"
+   },
+   {
+    "id": "V109",
+    "dp": "DP48",
+    "type": "R14",
+    "name": "New facility approved",
+    "setting": "A named person approves a new facility.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Facility identifier",
+    "typeName": "Person confirms",
+    "sev": "error",
+    "scope": "EU six",
+    "tags": [],
+    "why": "Must be corrected before the data is used.",
+    "how": "A named person approves it, with a reason and a date.",
+    "by": "Brand owner"
+   },
+   {
+    "id": "V110",
+    "dp": "DP49",
+    "type": "R3",
+    "name": "Passport level from the list",
+    "setting": "Model, batch or item.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Passport level",
+    "typeName": "Allowed list",
+    "sev": "error",
+    "scope": "EU six",
+    "tags": [],
+    "why": "Must be corrected before the data is used.",
+    "how": "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "by": "Proposed"
+   },
+   {
+    "id": "V111",
+    "dp": "DP50",
+    "type": "R2",
+    "name": "Carbon footprint is a number",
+    "setting": "Units removed first.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Carbon footprint",
+    "typeName": "Format",
+    "sev": "error",
+    "scope": "EU six",
+    "tags": [],
+    "why": "Must be corrected before the data is used.",
+    "how": "No fix: the owner re-enters it in the right format.",
+    "by": "Brand owner"
+   },
+   {
+    "id": "V112",
+    "dp": "DP50",
+    "type": "R4",
+    "name": "Carbon footprint at least 0",
+    "setting": "0 or more.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Carbon footprint",
+    "typeName": "Range",
+    "sev": "error",
+    "scope": "EU six",
+    "tags": [],
+    "why": "Must be corrected before the data is used.",
+    "how": "No fix: a value out of range has no safe correction; the owner re-enters it.",
+    "by": "Brand owner"
+   },
+   {
+    "id": "V113",
+    "dp": "DP51",
+    "type": "R1",
+    "name": "End-of-life information present",
+    "setting": "Trimmed; blank or a placeholder fails.",
+    "fail": "Warn",
+    "note": "",
+    "area": "End-of-life information",
+    "typeName": "Present",
+    "sev": "warning",
+    "scope": "EU six",
+    "tags": [],
+    "why": "Allowed; reviewed before submission.",
+    "how": "Missing value: handled in Data gaps.",
+    "by": "Data gaps"
+   },
+   {
+    "id": "V114",
+    "dp": "DP52",
+    "type": "R2",
+    "name": "Commodity code is 6, 8 or 10 digits",
+    "setting": "Digits only.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Commodity code",
+    "typeName": "Format",
+    "sev": "error",
+    "scope": "EU six",
+    "tags": [],
+    "why": "Must be corrected before the data is used.",
+    "how": "No fix: the owner re-enters it in the right format.",
+    "by": "Brand owner"
+   },
+   {
+    "id": "V115",
+    "dp": "DP53",
+    "type": "R1",
+    "name": "Passport host and backup named",
+    "setting": "Both given.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Passport hosting and backup",
+    "typeName": "Present",
+    "sev": "error",
+    "scope": "EU six",
+    "tags": [],
+    "why": "Must be corrected before the data is used.",
+    "how": "Missing value: handled in Data gaps.",
+    "by": "Data gaps"
+   },
+   {
+    "id": "V116",
+    "dp": "DP54",
+    "type": "R8",
+    "name": "Registry entry contains the product identifier",
+    "setting": "Checked when an entry exists.",
+    "fail": "Stop",
+    "note": "",
+    "area": "DPP registry entry",
+    "typeName": "Compare",
+    "sev": "error",
+    "scope": "EU six",
+    "tags": [],
+    "why": "Must be corrected before the data is used.",
+    "how": "No fix: the owner checks both values against the source record.",
+    "by": "Brand owner"
+   },
+   {
+    "id": "V117",
+    "dp": "DP55",
+    "type": "R1",
+    "name": "DoC manufacturer and address present",
+    "setting": "Trimmed; blank or a placeholder fails.",
+    "fail": "Stop",
+    "note": "",
+    "area": "DoC manufacturer and signatory",
+    "typeName": "Present",
+    "sev": "error",
+    "scope": "EU six",
+    "tags": [
+     "doc"
+    ],
+    "why": "The EU DoC can’t go out until it is corrected.",
+    "how": "Missing value: handled in Data gaps.",
+    "by": "Data gaps"
+   },
+   {
+    "id": "V118",
+    "dp": "DP56",
+    "type": "R2",
+    "name": "Retention period in whole years",
+    "setting": "Whole years.",
+    "fail": "Stop",
+    "note": "",
+    "area": "Document retention period",
+    "typeName": "Format",
+    "sev": "error",
+    "scope": "EU six",
+    "tags": [
+     "doc"
+    ],
+    "why": "Breaks the legal duty to keep the DoC and technical file.",
+    "how": "No fix: the owner re-enters it in the right format.",
+    "by": "Brand owner"
+   },
+   {
+    "id": "V119",
+    "dp": "DP56",
+    "type": "R4",
+    "name": "DoC and technical file kept long enough",
+    "setting": "5 years for single-use packaging, 10 for reusable.",
+    "fail": "Stop",
+    "note": "Spec: at least 1 year. PPWR requires 5 years (single-use) and 10 (reusable).",
+    "area": "Document retention period",
+    "typeName": "Range",
+    "sev": "error",
+    "scope": "EU six",
+    "tags": [
+     "doc"
+    ],
+    "why": "Breaks the legal duty to keep the DoC and technical file.",
+    "how": "Set from the regime: 5 years for single-use packaging, 10 for reusable.",
+    "by": "Proposed"
+   },
+   {
+    "id": "V121",
+    "dp": "DP22",
+    "type": "R8",
+    "name": "Every GTIN sold is on a pack record",
+    "setting": "Each GTIN with units in the sales ledger belongs to a SKU and its packaging.",
+    "fail": "Stop",
+    "note": "Added: not in the spec. Recipes that share a pack share its record.",
+    "area": "Units placed on the market",
+    "typeName": "Compare",
+    "sev": "error",
+    "scope": "All 7 markets",
+    "tags": [
+     "fee",
+     "report"
+    ],
+    "why": "Units sold under an unlinked GTIN are left out of the fee and the report.",
+    "how": "Link the GTIN to the pack record its specification names; recipes that share a pack share its record.",
+    "by": "Proposed"
+   },
+   {
+    "id": "V120",
+    "dp": "DP09",
+    "type": "R8",
+    "name": "Weight in line with the same component",
+    "setting": "Within 20% of the vendor spec sheet for that site and of the previous period.",
+    "fail": "Warn",
+    "note": "Added: not in the spec. Catches unit slips and weights copied from another site.",
+    "area": "Component weight (empty)",
+    "typeName": "Compare",
+    "sev": "warning",
+    "scope": "All 7 markets",
+    "tags": [
+     "fee"
+    ],
+    "why": "Allowed, but a wrong weight charges the wrong tonnage until it is checked.",
+    "how": "The weight on the vendor spec sheet for the site that makes it; a slip of 10 or 1,000 is put back.",
+    "by": "Proposed"
+   },
+   {
+    "id": "V122",
+    "dp": "DP09",
+    "type": "R8",
+    "name": "Weight not copied across components",
+    "setting": "Two different components from the same vendor with exactly the same weight are checked.",
+    "fail": "Warn",
+    "note": "Added: not in the spec. Catches an answer copied from one component to the next.",
+    "area": "Component weight (empty)",
+    "typeName": "Compare",
+    "sev": "warning",
+    "scope": "All 7 markets",
+    "tags": [
+     "fee"
+    ],
+    "why": "Allowed, but a copied weight charges the wrong tonnage until the vendor checks it.",
+    "how": "No fix: the vendor confirms the weight of each component.",
+    "by": "Vendor"
+   },
+   {
+    "id": "V123",
+    "dp": "DP13",
+    "type": "R4",
+    "name": "Recycled content not given as a fraction",
+    "setting": "A value above 0 and below 1 (0.3 for 30%) is checked.",
+    "fail": "Warn",
+    "note": "Added: not in the spec. Catches a share typed as a fraction instead of a percent.",
+    "area": "Recycled content %",
+    "typeName": "Range",
+    "sev": "warning",
+    "scope": "EU six",
+    "tags": [
+     "fee"
+    ],
+    "why": "Allowed, but 0.3 is read as 0.3%, so the recycled content claim and the fee are too low.",
+    "how": "The value × 100 (0.3 → 30%), once the vendor confirms.",
+    "by": "Proposed"
+   },
+   {
+    "id": "V124",
+    "dp": "DP12",
+    "type": "R8",
+    "name": "Recyclability result in line with the colour",
+    "setting": "Carbon black plastic can’t be graded Green or A: sorting machines can’t detect it.",
+    "fail": "Warn",
+    "note": "Added: not in the spec. Catches a grade that doesn’t fit the vendor’s colour answer.",
+    "area": "Recyclability result",
+    "typeName": "Compare",
+    "sev": "warning",
+    "scope": "All 7 markets",
+    "tags": [
+     "fee"
+    ],
+    "why": "Allowed, but a grade that is too good lowers the modulated fee and misstates the label.",
+    "how": "No fix: the vendor checks the grade against the colour, or a test report shows the pack is detected.",
+    "by": "Vendor"
+   },
+   {
+    "id": "V125",
+    "dp": "DP16",
+    "type": "R8",
+    "name": "Food contact in line with the packaging level",
+    "setting": "Primary packaging of a food SKU is in contact with the food unless the vendor says why not.",
+    "fail": "Warn",
+    "note": "Added: not in the spec. Catches food contact answered No by mistake.",
+    "area": "Food-contact packaging",
+    "typeName": "Compare",
+    "sev": "warning",
+    "scope": "EU six",
+    "tags": [],
+    "why": "Allowed, but packaging wrongly marked as not food contact skips the PFAS and substance checks the DoC needs.",
+    "how": "No fix: the vendor confirms food contact, or says why the packaging doesn’t touch the food.",
+    "by": "Vendor"
+   },
+   {
+    "id": "V126",
+    "dp": "DP18",
+    "type": "R4",
+    "name": "Heavy metals within the PPWR limit",
+    "setting": "Lead, cadmium, mercury and hexavalent chromium together at most 100 mg/kg.",
+    "fail": "Stop",
+    "note": "Added: not in the spec. PPWR Article 5 limit; a value of 1,000 or more is usually given in µg/kg instead of mg/kg.",
+    "area": "Heavy metals",
+    "typeName": "Range",
+    "sev": "error",
+    "scope": "EU six",
+    "tags": [
+     "doc"
+    ],
+    "why": "Above the limit the packaging can’t be placed on the EU market, so the DoC can’t be issued.",
+    "how": "A value of 1,000 or more is divided by 1,000 (µg/kg → mg/kg), once the vendor confirms; otherwise the vendor sends a new test.",
+    "by": "Proposed"
+   },
+   {
+    "id": "V127",
+    "dp": "DP17",
+    "type": "R10",
+    "name": "PFAS declaration newer than the last material change",
+    "setting": "A declaration dated before the component’s material or resin changed no longer covers it.",
+    "fail": "Warn",
+    "note": "Added: not in the spec. Catches an old declaration sent again after a change.",
+    "area": "PFAS declaration",
+    "typeName": "Date",
+    "sev": "warning",
+    "scope": "EU six",
+    "tags": [],
+    "why": "Allowed, but the DoC can’t rely on a declaration that no longer covers the component.",
+    "how": "No fix: the vendor sends a declaration dated after the change.",
+    "by": "Vendor"
+   },
+   {
+    "id": "V128",
+    "dp": "DP14",
+    "type": "R8",
+    "name": "Certificate matches the component material",
+    "setting": "The certificate names the same material and polymer as the component.",
+    "fail": "Warn",
+    "note": "Added: not in the spec. Catches a certificate for another component or material.",
+    "area": "Recycled content certificate",
+    "typeName": "Compare",
+    "sev": "warning",
+    "scope": "EU six",
+    "tags": [
+     "fee"
+    ],
+    "why": "Allowed, but recycled content can’t be claimed in the DoC on another material’s certificate.",
+    "how": "No fix: the vendor sends the certificate for this component’s material.",
+    "by": "Vendor"
+   }
+  ],
+  "dpEstimation": [
+   {
+    "id": "E01",
+    "field": "Empty weight",
+    "name": "Same component, same supplier",
+    "method": "Weight of the same kind of component, same material and supplier, on the SKU with the nearest container volume.",
+    "conf": "High"
+   },
+   {
+    "id": "E02",
+    "field": "Empty weight",
+    "name": "Average of similar components",
+    "method": "Average weight of components of the same kind and material with a measured or supplier weight.",
+    "conf": "Medium"
+   },
+   {
+    "id": "E03",
+    "field": "Units per pack",
+    "name": "Pack count in the name",
+    "method": "Number in the component name before bottle, can, jar, sachet, carton, pack, tin, unit or pouch.",
+    "conf": "High"
+   },
+   {
+    "id": "E04",
+    "field": "Units per pack",
+    "name": "Primary packaging = 1",
+    "method": "A primary component wraps one sales unit.",
+    "conf": "High"
+   },
+   {
+    "id": "E05",
+    "field": "Material",
+    "name": "Same component, same supplier",
+    "method": "Material of the same kind of component from the same supplier on another SKU.",
+    "conf": "High"
+   },
+   {
+    "id": "E06",
+    "field": "Material",
+    "name": "Material from the component kind",
+    "method": "Cartons, cases, trays, boxes and shippers are paper/board; films, sachets, pouches and bags are plastic.",
+    "conf": "Medium"
+   },
+   {
+    "id": "E07",
+    "field": "Polymer",
+    "name": "Same component, same supplier",
+    "method": "Polymer of the same kind of plastic component from the same supplier.",
+    "conf": "High"
+   },
+   {
+    "id": "E08",
+    "field": "Recyclability result",
+    "name": "Grade from material",
+    "method": "Glass, metal, paper/board and mono PET, HDPE or PP rigid → Green; LDPE or PP film → Amber; other plastics, PET-G, laminates and multi-material → Red.",
+    "conf": "Medium"
+   },
+   {
+    "id": "E09",
+    "field": "UK nation",
+    "name": "Nation from the period's other lines",
+    "method": "When the SKU's other lines for the period cover three nations, the blank line is the fourth; otherwise England.",
+    "conf": "High"
+   },
+   {
+    "id": "E10",
+    "field": "Units placed on the market",
+    "name": "Same nation, other periods",
+    "method": "Average units of the same SKU, channel and nation in the other periods.",
+    "conf": "Medium"
+   },
+   {
+    "id": "E11",
+    "field": "Channel",
+    "name": "Household by default",
+    "method": "A blank channel is treated as household, which is charged.",
+    "conf": "Low"
+   },
+   {
+    "id": "E12",
+    "field": "Container volume",
+    "name": "Volume from the product name",
+    "method": "The g or ml figure in the product name.",
+    "conf": "Medium"
+   },
+   {
+    "id": "E13",
+    "field": "Colour",
+    "name": "Same component, same supplier",
+    "method": "Colour of the same kind of component from the same supplier.",
+    "conf": "High"
+   },
+   {
+    "id": "E14",
+    "field": "Recycled content %",
+    "name": "No proof = 0%",
+    "method": "Recycled content with no figure counts as 0%.",
+    "conf": "Low"
+   },
+   {
+    "id": "E15",
+    "field": "Units exported",
+    "name": "No exports recorded = 0",
+    "method": "A blank export figure counts as 0, so the full volume is charged.",
+    "conf": "Low"
+   }
+  ],
+  "dpNotEstimable": [
+   [
+    "GTIN / barcode",
+    "Brand owner",
+    "Identifier assigned through GS1",
+    "Task for the Master data team in Traces, sent automatically"
+   ],
+   [
+    "Empty weight",
+    "Vendor",
+    "No comparable component with a known weight",
+    "Missing data form, sent automatically"
+   ],
+   [
+    "Material",
+    "Vendor",
+    "No comparable component",
+    "Missing data form, sent automatically"
+   ],
+   [
+    "Polymer",
+    "Vendor",
+    "No comparable plastic component",
+    "Missing data form, sent automatically"
+   ],
+   [
+    "Material split",
+    "Vendor",
+    "Specification of the component",
+    "Missing data form, sent automatically"
+   ],
+   [
+    "Recycled content certificate",
+    "Vendor",
+    "Certificate held by the supplier",
+    "Missing data form, sent automatically"
+   ],
+   [
+    "PFAS declaration",
+    "Vendor",
+    "Declaration signed by the supplier",
+    "Missing data form, sent automatically"
+   ],
+   [
+    "Substances of concern declaration",
+    "Vendor",
+    "Declaration signed by the supplier",
+    "Missing data form, sent automatically"
+   ],
+   [
+    "Heavy metals",
+    "Vendor",
+    "Test result from the supplier",
+    "Missing data form, sent automatically"
+   ],
+   [
+    "Food contact",
+    "Brand owner",
+    "Product use decided by the brand owner",
+    "Task for the Packaging team in Traces, sent automatically"
+   ],
+   [
+    "Supplier",
+    "Brand owner",
+    "Procurement record",
+    "Task for the Master data team in Traces, sent automatically"
+   ],
+   [
+    "Reusable",
+    "Brand owner",
+    "Product design decision",
+    "Task for the Packaging team in Traces, sent automatically"
+   ],
+   [
+    "DoC reference, version, manufacturer, signatory, issue date, retention",
+    "Brand owner",
+    "Set when the DoC is issued",
+    "Filled from the DoC record"
+   ],
+   [
+    "EPR registration number",
+    "Brand owner",
+    "Issued by the regulator or scheme",
+    "Task for the Compliance team in Traces, sent automatically"
+   ],
+   [
+    "Compliance scheme",
+    "Brand owner",
+    "Contract held by the company",
+    "Task for the Compliance team in Traces, sent automatically"
+   ],
+   [
+    "Organisation size",
+    "Brand owner",
+    "Turnover and tonnage test",
+    "Task for the Finance team in Traces, sent automatically"
+   ]
+  ],
+  "dpCorrection": [
+   [
+    "V01",
+    "Missing value: handled in Data gaps.",
+    "Data gaps"
+   ],
+   [
+    "V02",
+    "No fix: the owner merges or renumbers the duplicate.",
+    "Brand owner"
+   ],
+   [
+    "V03",
+    "No fix: the owner re-enters it in the right format.",
+    "Brand owner"
+   ],
+   [
+    "V04",
+    "Missing value: handled in Data gaps.",
+    "Data gaps"
+   ],
+   [
+    "V05",
+    "No fix: the owner re-enters it in the right format.",
+    "Brand owner"
+   ],
+   [
+    "V06",
+    "Recompute the check digit from the other digits of the GTIN.",
+    "Proposed"
+   ],
+   [
+    "V07",
+    "Look up the product in the GS1 registry by name and pack size; the GTIN printed on the pack wins.",
+    "Proposed"
+   ],
+   [
+    "V08",
+    "A named person approves it, with a reason and a date.",
+    "Brand owner"
+   ],
+   [
+    "V09",
+    "No fix: the component list comes from Trace One.",
+    "Brand owner"
+   ],
+   [
+    "V10",
+    "No fix: the owner merges or renumbers the duplicate.",
+    "Brand owner"
+   ],
+   [
+    "V11",
+    "A named person approves it, with a reason and a date.",
+    "Brand owner"
+   ],
+   [
+    "V12",
+    "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "Proposed"
+   ],
+   [
+    "V13",
+    "Pack count from the component name (E03); primary packaging = 1 (E04).",
+    "Proposed"
+   ],
+   [
+    "V14",
+    "Pack count from the component name (E03); primary packaging = 1 (E04).",
+    "Proposed"
+   ],
+   [
+    "V15",
+    "Missing value: handled in Data gaps (E05, E06).",
+    "Data gaps"
+   ],
+   [
+    "V16",
+    "Map the value to the allowed list by meaning: Cardboard, Corrugated, Fiberboard → Paper/board; Tin → Steel; a polymer such as PET → Plastic, kept as the polymer (E05, E06).",
+    "Proposed"
+   ],
+   [
+    "V17",
+    "Polymer of the same component from the same supplier (E07).",
+    "Proposed"
+   ],
+   [
+    "V18",
+    "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "Proposed"
+   ],
+   [
+    "V19",
+    "No fix: a value out of range has no safe correction; the owner re-enters it.",
+    "Vendor"
+   ],
+   [
+    "V20",
+    "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "Proposed"
+   ],
+   [
+    "V21",
+    "No fix: the owner merges or renumbers the duplicate.",
+    "Brand owner"
+   ],
+   [
+    "V22",
+    "No fix: shares can’t be rescaled safely; the vendor confirms the specification.",
+    "Vendor"
+   ],
+   [
+    "V23",
+    "Missing value: handled in Data gaps (E01, E02).",
+    "Data gaps"
+   ],
+   [
+    "V24",
+    "Strip units and separators, e.g. \"12 g\" → 12.",
+    "Proposed"
+   ],
+   [
+    "V25",
+    "No fix: a value out of range has no safe correction; the owner re-enters it.",
+    "Vendor"
+   ],
+   [
+    "V26",
+    "Missing value: handled in Data gaps.",
+    "Data gaps"
+   ],
+   [
+    "V27",
+    "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "Proposed"
+   ],
+   [
+    "V28",
+    "Missing value: handled in Data gaps.",
+    "Data gaps"
+   ],
+   [
+    "V29",
+    "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "Proposed"
+   ],
+   [
+    "V30",
+    "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "Proposed"
+   ],
+   [
+    "V31",
+    "No fix: a design decision, see Hotspots and Scenarios.",
+    "Brand owner"
+   ],
+   [
+    "V32",
+    "Strip the percent sign, e.g. \"30 %\" → 30.",
+    "Proposed"
+   ],
+   [
+    "V33",
+    "No fix: a value out of range has no safe correction; the owner re-enters it.",
+    "Vendor"
+   ],
+   [
+    "V34",
+    "No fix: a design decision, see Hotspots and Scenarios.",
+    "Brand owner"
+   ],
+   [
+    "V35",
+    "Missing value: handled in Data gaps.",
+    "Data gaps"
+   ],
+   [
+    "V36",
+    "No fix: the document is requested from its owner.",
+    "Vendor"
+   ],
+   [
+    "V37",
+    "No fix: the owner renews the document or corrects the date.",
+    "Vendor"
+   ],
+   [
+    "V38",
+    "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "Proposed"
+   ],
+   [
+    "V39",
+    "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "Proposed"
+   ],
+   [
+    "V40",
+    "No fix: the document is requested from its owner.",
+    "Vendor"
+   ],
+   [
+    "V41",
+    "No fix: the owner renews the document or corrects the date.",
+    "Vendor"
+   ],
+   [
+    "V42",
+    "No fix: the document is requested from its owner.",
+    "Vendor"
+   ],
+   [
+    "V43",
+    "No fix: the owner renews the document or corrects the date.",
+    "Vendor"
+   ],
+   [
+    "V44",
+    "Missing value: handled in Data gaps.",
+    "Data gaps"
+   ],
+   [
+    "V45",
+    "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "Proposed"
+   ],
+   [
+    "V46",
+    "No fix: the document is requested from its owner.",
+    "Brand owner"
+   ],
+   [
+    "V47",
+    "Strip the percent sign, e.g. \"30 %\" → 30.",
+    "Proposed"
+   ],
+   [
+    "V48",
+    "No fix: a value out of range has no safe correction; the owner re-enters it.",
+    "Brand owner"
+   ],
+   [
+    "V49",
+    "No fix: a value out of range has no safe correction; the owner re-enters it.",
+    "Brand owner"
+   ],
+   [
+    "V50",
+    "Missing value: handled in Data gaps (E10).",
+    "Data gaps"
+   ],
+   [
+    "V51",
+    "Strip separators, e.g. \"45,900\" → 45900.",
+    "Proposed"
+   ],
+   [
+    "V52",
+    "No fix: a value out of range has no safe correction; the owner re-enters it.",
+    "Brand owner"
+   ],
+   [
+    "V53",
+    "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "Proposed"
+   ],
+   [
+    "V54",
+    "No fix: a value out of range has no safe correction; the owner re-enters it.",
+    "Brand owner"
+   ],
+   [
+    "V55",
+    "No fix: shares can’t be rescaled safely; the vendor confirms the specification.",
+    "Vendor"
+   ],
+   [
+    "V56",
+    "Strip separators, e.g. \"45,900\" → 45900.",
+    "Proposed"
+   ],
+   [
+    "V57",
+    "No fix: a value out of range has no safe correction; the owner re-enters it.",
+    "Brand owner"
+   ],
+   [
+    "V58",
+    "No fix: the brand owner checks exports against the sales ledger.",
+    "Brand owner"
+   ],
+   [
+    "V59",
+    "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "Proposed"
+   ],
+   [
+    "V60",
+    "Missing value: handled in Data gaps.",
+    "Data gaps"
+   ],
+   [
+    "V61",
+    "No fix: the owner re-enters it in the right format.",
+    "Brand owner"
+   ],
+   [
+    "V62",
+    "Missing value: handled in Data gaps.",
+    "Data gaps"
+   ],
+   [
+    "V63",
+    "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "Proposed"
+   ],
+   [
+    "V64",
+    "Missing value: handled in Data gaps.",
+    "Data gaps"
+   ],
+   [
+    "V65",
+    "No fix: the owner re-enters it in the right format.",
+    "Brand owner"
+   ],
+   [
+    "V66",
+    "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "Proposed"
+   ],
+   [
+    "V67",
+    "Missing value: handled in Data gaps.",
+    "Data gaps"
+   ],
+   [
+    "V68",
+    "No fix: the document is requested from its owner.",
+    "Brand owner"
+   ],
+   [
+    "V69",
+    "Worked out again from the values it depends on.",
+    "Proposed"
+   ],
+   [
+    "V70",
+    "Worked out again from the values it depends on.",
+    "Proposed"
+   ],
+   [
+    "V74",
+    "No fix: the document is requested from its owner.",
+    "Brand owner"
+   ],
+   [
+    "V75",
+    "No fix: the owner renews the document or corrects the date.",
+    "Brand owner"
+   ],
+   [
+    "V76",
+    "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "Proposed"
+   ],
+   [
+    "V77",
+    "A named person approves it, with a reason and a date.",
+    "Brand owner"
+   ],
+   [
+    "V78",
+    "Missing value: handled in Data gaps.",
+    "Data gaps"
+   ],
+   [
+    "V79",
+    "Missing value: handled in Data gaps.",
+    "Data gaps"
+   ],
+   [
+    "V80",
+    "Missing value: handled in Data gaps.",
+    "Data gaps"
+   ],
+   [
+    "V81",
+    "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "Proposed"
+   ],
+   [
+    "V82",
+    "No fix: a value out of range has no safe correction; the owner re-enters it.",
+    "Vendor"
+   ],
+   [
+    "V83",
+    "No fix: the owner checks both values against the source record.",
+    "Vendor"
+   ],
+   [
+    "V84",
+    "Worked out again from the values it depends on.",
+    "Proposed"
+   ],
+   [
+    "V85",
+    "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "Proposed"
+   ],
+   [
+    "V86",
+    "No fix: the owner checks both values against the source record.",
+    "Brand owner"
+   ],
+   [
+    "V89",
+    "Missing value: handled in Data gaps.",
+    "Data gaps"
+   ],
+   [
+    "V90",
+    "No fix: the document is requested from its owner.",
+    "Brand owner"
+   ],
+   [
+    "V91",
+    "No fix: split the DoC by packaging type.",
+    "Brand owner"
+   ],
+   [
+    "V92",
+    "No fix: the document is requested from its owner.",
+    "Brand owner"
+   ],
+   [
+    "V93",
+    "Missing value: handled in Data gaps.",
+    "Data gaps"
+   ],
+   [
+    "V94",
+    "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "Proposed"
+   ],
+   [
+    "V95",
+    "A named person approves it, with a reason and a date.",
+    "Brand owner"
+   ],
+   [
+    "V96",
+    "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "Proposed"
+   ],
+   [
+    "V97",
+    "No fix: the owner renews the document or corrects the date.",
+    "Vendor"
+   ],
+   [
+    "V98",
+    "No fix: the vendor confirms the estimated weight.",
+    "Vendor"
+   ],
+   [
+    "V99",
+    "Missing value: handled in Data gaps.",
+    "Data gaps"
+   ],
+   [
+    "V100",
+    "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "Proposed"
+   ],
+   [
+    "V101",
+    "Missing value: handled in Data gaps.",
+    "Data gaps"
+   ],
+   [
+    "V102",
+    "No fix: the owner merges or renumbers the duplicate.",
+    "Brand owner"
+   ],
+   [
+    "V103",
+    "Missing value: handled in Data gaps.",
+    "Data gaps"
+   ],
+   [
+    "V104",
+    "Missing value: handled in Data gaps.",
+    "Data gaps"
+   ],
+   [
+    "V105",
+    "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "Proposed"
+   ],
+   [
+    "V106",
+    "A named person approves it, with a reason and a date.",
+    "Brand owner"
+   ],
+   [
+    "V107",
+    "Missing value: handled in Data gaps.",
+    "Data gaps"
+   ],
+   [
+    "V108",
+    "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "Proposed"
+   ],
+   [
+    "V109",
+    "A named person approves it, with a reason and a date.",
+    "Brand owner"
+   ],
+   [
+    "V110",
+    "Map the value to the allowed list by meaning, where one value clearly matches.",
+    "Proposed"
+   ],
+   [
+    "V111",
+    "No fix: the owner re-enters it in the right format.",
+    "Brand owner"
+   ],
+   [
+    "V112",
+    "No fix: a value out of range has no safe correction; the owner re-enters it.",
+    "Brand owner"
+   ],
+   [
+    "V113",
+    "Missing value: handled in Data gaps.",
+    "Data gaps"
+   ],
+   [
+    "V114",
+    "No fix: the owner re-enters it in the right format.",
+    "Brand owner"
+   ],
+   [
+    "V115",
+    "Missing value: handled in Data gaps.",
+    "Data gaps"
+   ],
+   [
+    "V116",
+    "No fix: the owner checks both values against the source record.",
+    "Brand owner"
+   ],
+   [
+    "V117",
+    "Missing value: handled in Data gaps.",
+    "Data gaps"
+   ],
+   [
+    "V118",
+    "No fix: the owner re-enters it in the right format.",
+    "Brand owner"
+   ],
+   [
+    "V119",
+    "Set from the regime: 5 years for single-use packaging, 10 for reusable.",
+    "Proposed"
+   ],
+   [
+    "V121",
+    "Link the GTIN to the pack record its specification names; recipes that share a pack share its record.",
+    "Proposed"
+   ],
+   [
+    "V120",
+    "The weight on the vendor spec sheet for the site that makes it; a slip of 10 or 1,000 is put back.",
+    "Proposed"
+   ],
+   [
+    "V122",
+    "No fix: the vendor confirms the weight of each component.",
+    "Vendor"
+   ],
+   [
+    "V123",
+    "The value × 100 (0.3 → 30%), once the vendor confirms.",
+    "Proposed"
+   ],
+   [
+    "V124",
+    "No fix: the vendor checks the grade against the colour, or a test report shows the pack is detected.",
+    "Vendor"
+   ],
+   [
+    "V125",
+    "No fix: the vendor confirms food contact, or says why the packaging doesn’t touch the food.",
+    "Vendor"
+   ],
+   [
+    "V126",
+    "A value of 1,000 or more is divided by 1,000 (µg/kg → mg/kg), once the vendor confirms; otherwise the vendor sends a new test.",
+    "Proposed"
+   ],
+   [
+    "V127",
+    "No fix: the vendor sends a declaration dated after the change.",
+    "Vendor"
+   ],
+   [
+    "V128",
+    "No fix: the vendor sends the certificate for this component’s material.",
+    "Vendor"
+   ]
+  ],
+  "dpCorrectionSteps": [
+   [
+    "Propose",
+    "The rule above proposes the corrected value, with its basis."
+   ],
+   [
+    "Decide",
+    "The brand owner approves or dismisses the proposed correction, or requests the data from its owner; vendor values go on the vendor form."
+   ],
+   [
+    "Update",
+    "Approved corrections are sent to the source system through its connection."
+   ],
+   [
+    "Confirm",
+    "The next sync from that system is checked again. If the corrected value is back, the finding closes; if the old value is back, it shows Not updated and stays open until a later sync brings the correction."
+   ]
+  ],
+  "dpFillSteps": [
+   [
+    "Find",
+    "Each field's estimation rules are tried in order; the first one that applies gives the suggested estimate and its basis."
+   ],
+   [
+    "Choose",
+    "Option A: apply the estimate. Option B: request the primary data from its owner, the vendor on its form or the brand owner department with a task in Traces."
+   ],
+   [
+    "Record",
+    "An applied estimate fills the gap with its rule and basis, and is recorded as an estimate."
+   ],
+   [
+    "Confirm",
+    "Estimated weights stay under V98 until they are confirmed before submission."
+   ],
+   [
+    "Replace",
+    "When the primary data arrives from the vendor form or the source system, it replaces the estimate."
+   ]
+  ],
+  "dpEarlierIds": {
+   "V01": "V06",
+   "V02": "V24",
+   "V03": "V16",
+   "V04": "V09",
+   "V05": "V23",
+   "V06": "V15",
+   "V07": "V14",
+   "V08": "V17",
+   "V09": "V22",
+   "V10": "V33",
+   "V11": "V35",
+   "V12": "V40",
+   "V13": "V50",
+   "V14": "V58",
+   "V15": "V119",
+   "V16": "V91",
+   "V17": "V98",
+   "V18": "V31",
+   "V19": "V01"
+  },
+  "RULESET": "Rule set 2026.3",
+  "estimationRules": [
+   [
+    "E1",
+    "Pack weight = sum of component weights",
+    "High"
+   ],
+   [
+    "E2",
+    "One missing component = pack weight minus the others",
+    "High"
+   ],
+   [
+    "E3",
+    "UK nation split = UK units × sales-ledger share by nation",
+    "High"
+   ],
+   [
+    "E4",
+    "Household or not, from sales channel (retail = household, food service = non-household)",
+    "High"
+   ],
+   [
+    "E5",
+    "Material class from polymer or spec text",
+    "Medium"
+   ],
+   [
+    "E6",
+    "Packaging level from the pack hierarchy",
+    "High"
+   ],
+   [
+    "E7",
+    "Case weight per unit = case weight ÷ units per case",
+    "High"
+   ],
+   [
+    "E8",
+    "Same component on a sibling SKU from the same vendor and spec",
+    "Medium"
+   ],
+   [
+    "E9",
+    "Provisional rating from material, format and colour; always shown as provisional",
+    "Low"
+   ]
+  ],
+  "validationRules": [
+   [
+    "V1",
+    "Cross-source mismatch",
+    "System and vendor differ by more than 5%"
+   ],
+   [
+    "V2",
+    "Range",
+    "Weight outside the normal band for that format and size"
+   ],
+   [
+    "V3",
+    "Unit",
+    "Value off by a factor of 1,000 (g entered as kg)"
+   ],
+   [
+    "V4",
+    "Sums",
+    "Layer split = 100%; components add up to pack weight ± 2%"
+   ],
+   [
+    "V5",
+    "Mass balance",
+    "Units sold not above units produced plus stock"
+   ],
+   [
+    "V6",
+    "Code vs description",
+    "Material code says PET, text says PP"
+   ],
+   [
+    "V7",
+    "Evidence",
+    "A claim without a valid certificate, or an expired one"
+   ],
+   [
+    "V8",
+    "Stale",
+    "Spec older than 24 months, or older than the last pack change"
+   ],
+   [
+    "V9",
+    "Outlier",
+    "Units or weight move more than 20% vs last period with no note"
+   ],
+   [
+    "V10",
+    "Rating logic",
+    "Declared Green but attributes say Red (carbon black, multi-layer)"
+   ]
+  ],
+  "correctionRules": [
+   [
+    "C1",
+    "Measured beats declared beats estimated"
+   ],
+   [
+    "C2",
+    "Newer dated evidence beats older"
+   ],
+   [
+    "C3",
+    "Source of truth per data point: weights = packaging system, units = sales system, declarations = vendor, registrations = client team"
+   ],
+   [
+    "C4",
+    "Unit errors: suggest the converted value"
+   ],
+   [
+    "C5",
+    "No evidence either way: ask for a re-weigh or send a vendor correction form"
+   ],
+   [
+    "C6",
+    "Every suggestion shows its reason; a person approves"
+   ]
+  ]
+ },
+ "data_points": {
+  "dpMap": {
+   "DK": [
+    {
+     "id": "DP01",
+     "label": "Article / SKU number",
+     "src": "sales",
+     "to": [
+      "audit",
+      "doc"
+     ],
+     "desc": "Unique product code that every packaging record links to."
+    },
+    {
+     "id": "DP02",
+     "label": "GTIN / barcode",
+     "src": "sales",
+     "to": [
+      "doc",
+      "label"
+     ],
+     "desc": "Global trade item number, used to match the product across systems and on the data carrier."
+    },
+    {
+     "id": "DP03",
+     "label": "Packaging component list",
+     "src": "pack",
+     "to": [
+      "reports",
+      "fees",
+      "doc"
+     ],
+     "desc": "Every component of the pack: bottle, closure, label, carton, case, film."
+    },
+    {
+     "id": "DP04",
+     "label": "Packaging level",
+     "src": "pack",
+     "to": [
+      "reports",
+      "fees"
+     ],
+     "desc": "Whether each component is primary, secondary or transit packaging."
+    },
+    {
+     "id": "DP05",
+     "label": "Units per pack",
+     "src": "pack",
+     "to": [
+      "reports",
+      "fees"
+     ],
+     "desc": "How many sales units share a secondary or transit component."
+    },
+    {
+     "id": "DP06",
+     "label": "Component material",
+     "src": "vendor",
+     "to": [
+      "reports",
+      "fees",
+      "doc",
+      "label"
+     ],
+     "desc": "Main material of each component."
+    },
+    {
+     "id": "DP07",
+     "label": "Polymer type",
+     "src": "vendor",
+     "to": [
+      "reports",
+      "fees",
+      "label"
+     ],
+     "desc": "Plastic type for plastic components (PET, HDPE, PP, LDPE)."
+    },
+    {
+     "id": "DP08",
+     "label": "Multi-material split",
+     "src": "vendor",
+     "to": [
+      "reports",
+      "fees",
+      "doc"
+     ],
+     "desc": "Share of each material in composite components, by weight."
+    },
+    {
+     "id": "DP09",
+     "label": "Component weight (empty)",
+     "src": "vendor",
+     "to": [
+      "reports",
+      "fees",
+      "doc"
+     ],
+     "desc": "Weight of each empty component in grams."
+    },
+    {
+     "id": "DP10",
+     "label": "Colour and opacity",
+     "src": "vendor",
+     "to": [
+      "fees",
+      "doc"
+     ],
+     "desc": "Colour and opacity of each component, which affect sorting and recycling."
+    },
+    {
+     "id": "DP11",
+     "label": "Additives, inks and adhesives",
+     "src": "vendor",
+     "to": [
+      "fees",
+      "doc"
+     ],
+     "desc": "Additives, inks, coatings and adhesives that can disrupt recycling."
+    },
+    {
+     "id": "DP12",
+     "label": "Recyclability result",
+     "src": "vendor",
+     "to": [
+      "fees",
+      "doc"
+     ],
+     "desc": "Result of the recyclability assessment for each component."
+    },
+    {
+     "id": "DP13",
+     "label": "Recycled content %",
+     "src": "vendor",
+     "to": [
+      "fees",
+      "doc"
+     ],
+     "desc": "Share of recycled material in each component."
+    },
+    {
+     "id": "DP14",
+     "label": "Recycled content certificate",
+     "src": "vendor",
+     "to": [
+      "fees",
+      "doc",
+      "audit"
+     ],
+     "desc": "Chain-of-custody evidence for the recycled content claimed."
+    },
+    {
+     "id": "DP15",
+     "label": "Reusable or single-use",
+     "src": "pack",
+     "to": [
+      "reports",
+      "fees",
+      "doc",
+      "label"
+     ],
+     "desc": "Whether the packaging is designed to be reused."
+    },
+    {
+     "id": "DP16",
+     "label": "Food-contact packaging",
+     "src": "pack",
+     "to": [
+      "doc"
+     ],
+     "desc": "Whether the component is in contact with the product."
+    },
+    {
+     "id": "DP17",
+     "label": "PFAS declaration",
+     "src": "vendor",
+     "to": [
+      "doc"
+     ],
+     "desc": "Supplier confirmation that food-contact components meet the PFAS limits."
+    },
+    {
+     "id": "DP18",
+     "label": "Heavy metals",
+     "src": "vendor",
+     "to": [
+      "doc"
+     ],
+     "desc": "Combined lead, cadmium, mercury and hexavalent chromium content."
+    },
+    {
+     "id": "DP19",
+     "label": "Substances of concern",
+     "src": "vendor",
+     "to": [
+      "doc"
+     ],
+     "desc": "Screening for substances of concern in each component."
+    },
+    {
+     "id": "DP20",
+     "label": "Minimisation evidence",
+     "src": "pack",
+     "to": [
+      "doc"
+     ],
+     "desc": "Why the pack cannot be lighter or smaller."
+    },
+    {
+     "id": "DP21",
+     "label": "Empty space ratio",
+     "src": "pack",
+     "to": [
+      "doc"
+     ],
+     "desc": "Empty space in grouped, transport and e-commerce packaging."
+    },
+    {
+     "id": "DP22",
+     "label": "Units placed on the market",
+     "src": "sales",
+     "to": [
+      "reports",
+      "fees"
+     ],
+     "desc": "Number of sales units supplied in the country during the period."
+    },
+    {
+     "id": "DP23",
+     "label": "Sales channel",
+     "src": "sales",
+     "to": [
+      "reports",
+      "fees"
+     ],
+     "desc": "Whether units go to households (retail) or businesses (on-trade)."
+    },
+    {
+     "id": "DP25",
+     "label": "Exports out of the country",
+     "src": "sales",
+     "to": [
+      "reports",
+      "fees"
+     ],
+     "desc": "Units shipped out of the country, which are removed from the obligation."
+    },
+    {
+     "id": "DP26",
+     "label": "Deposit scheme status",
+     "src": "heinz",
+     "to": [
+      "reports",
+      "fees"
+     ],
+     "desc": "Whether the drinks container is in a deposit return scheme."
+    },
+    {
+     "id": "DP28",
+     "label": "Producer role",
+     "src": "heinz",
+     "to": [
+      "reports",
+      "doc"
+     ],
+     "desc": "Brand owner, packer/filler or importer for each product."
+    },
+    {
+     "id": "DP29",
+     "label": "EPR registration number",
+     "src": "heinz",
+     "to": [
+      "reports",
+      "label"
+     ],
+     "desc": "The producer's registration number in the national register."
+    },
+    {
+     "id": "DP30",
+     "label": "Compliance scheme membership",
+     "src": "heinz",
+     "to": [
+      "reports",
+      "fees"
+     ],
+     "desc": "The scheme or PRO the producer belongs to in the country."
+    },
+    {
+     "id": "DP31",
+     "label": "Authorised representative",
+     "src": "heinz",
+     "to": [
+      "reports",
+      "doc"
+     ],
+     "desc": "EU representative where the producer is not established in the country."
+    },
+    {
+     "id": "DP32",
+     "label": "Organisation size and thresholds",
+     "src": "sales",
+     "to": [
+      "reports",
+      "fees"
+     ],
+     "desc": "Turnover and tonnage that decide which obligations apply."
+    },
+    {
+     "id": "DP39",
+     "label": "Harmonised material label",
+     "src": "pack",
+     "to": [
+      "label"
+     ],
+     "desc": "EU label showing material composition and sorting."
+    },
+    {
+     "id": "DP41",
+     "label": "DoC reference and version",
+     "src": "heinz",
+     "to": [
+      "doc"
+     ],
+     "desc": "Reference of the Declaration of Conformity for the packaging."
+    },
+    {
+     "id": "DP42",
+     "label": "Technical file references",
+     "src": "pack",
+     "to": [
+      "doc"
+     ],
+     "desc": "Test reports, certificates and assessments behind the DoC."
+    },
+    {
+     "id": "DP43",
+     "label": "Supplier per component",
+     "src": "sales",
+     "to": [
+      "audit",
+      "doc"
+     ],
+     "desc": "The supplier of each packaging component."
+    },
+    {
+     "id": "DP44",
+     "label": "Weight source and sampling",
+     "src": "vendor",
+     "to": [
+      "audit"
+     ],
+     "desc": "Whether each weight was measured, supplier-provided or estimated."
+    },
+    {
+     "id": "DP45",
+     "label": "Sign-off owner",
+     "src": "heinz",
+     "to": [
+      "reports",
+      "audit"
+     ],
+     "desc": "Named person who approves each submission."
+    },
+    {
+     "id": "DP55",
+     "label": "DoC manufacturer and signatory",
+     "src": "heinz",
+     "to": [
+      "doc"
+     ],
+     "desc": "The manufacturer responsible for the DoC and the person authorised to sign it."
+    },
+    {
+     "id": "DP56",
+     "label": "Document retention period",
+     "src": "heinz",
+     "to": [
+      "doc",
+      "audit"
+     ],
+     "desc": "How long the DoC and technical file must be kept."
+    }
+   ],
+   "UK": [
+    {
+     "id": "DP01",
+     "label": "Article / SKU number",
+     "src": "sales",
+     "to": [
+      "audit"
+     ],
+     "desc": "Unique product code that every packaging record links to."
+    },
+    {
+     "id": "DP03",
+     "label": "Packaging component list",
+     "src": "pack",
+     "to": [
+      "reports",
+      "fees"
+     ],
+     "desc": "Every component of the pack: bottle, closure, label, carton, case, film."
+    },
+    {
+     "id": "DP04",
+     "label": "Packaging level",
+     "src": "pack",
+     "to": [
+      "reports",
+      "fees"
+     ],
+     "desc": "Whether each component is primary, secondary or transit packaging."
+    },
+    {
+     "id": "DP05",
+     "label": "Units per pack",
+     "src": "pack",
+     "to": [
+      "reports",
+      "fees"
+     ],
+     "desc": "How many sales units share a secondary or transit component."
+    },
+    {
+     "id": "DP06",
+     "label": "Component material",
+     "src": "vendor",
+     "to": [
+      "reports",
+      "fees"
+     ],
+     "desc": "Main material of each component."
+    },
+    {
+     "id": "DP07",
+     "label": "Polymer type",
+     "src": "vendor",
+     "to": [
+      "reports",
+      "fees"
+     ],
+     "desc": "Plastic type for plastic components (PET, HDPE, PP, LDPE)."
+    },
+    {
+     "id": "DP08",
+     "label": "Multi-material split",
+     "src": "vendor",
+     "to": [
+      "reports",
+      "fees"
+     ],
+     "desc": "Share of each material in composite components, by weight."
+    },
+    {
+     "id": "DP09",
+     "label": "Component weight (empty)",
+     "src": "vendor",
+     "to": [
+      "reports",
+      "fees"
+     ],
+     "desc": "Weight of each empty component in grams."
+    },
+    {
+     "id": "DP10",
+     "label": "Colour and opacity",
+     "src": "vendor",
+     "to": [
+      "fees"
+     ],
+     "desc": "Colour and opacity of each component, which affect sorting and recycling."
+    },
+    {
+     "id": "DP11",
+     "label": "Additives, inks and adhesives",
+     "src": "vendor",
+     "to": [
+      "fees"
+     ],
+     "desc": "Additives, inks, coatings and adhesives that can disrupt recycling."
+    },
+    {
+     "id": "DP12",
+     "label": "Recyclability result",
+     "src": "vendor",
+     "to": [
+      "fees"
+     ],
+     "desc": "Result of the recyclability assessment for each component."
+    },
+    {
+     "id": "DP15",
+     "label": "Reusable or single-use",
+     "src": "pack",
+     "to": [
+      "reports",
+      "fees"
+     ],
+     "desc": "Whether the packaging is designed to be reused."
+    },
+    {
+     "id": "DP22",
+     "label": "Units placed on the market",
+     "src": "sales",
+     "to": [
+      "reports",
+      "fees"
+     ],
+     "desc": "Number of sales units supplied in the country during the period."
+    },
+    {
+     "id": "DP23",
+     "label": "Sales channel",
+     "src": "sales",
+     "to": [
+      "reports",
+      "fees"
+     ],
+     "desc": "Whether units go to households (retail) or businesses (on-trade)."
+    },
+    {
+     "id": "DP24",
+     "label": "Delivery nation",
+     "src": "sales",
+     "to": [
+      "reports"
+     ],
+     "desc": "England, Scotland, Wales or Northern Ireland."
+    },
+    {
+     "id": "DP25",
+     "label": "Exports out of the country",
+     "src": "sales",
+     "to": [
+      "reports",
+      "fees"
+     ],
+     "desc": "Units shipped out of the country, which are removed from the obligation."
+    },
+    {
+     "id": "DP26",
+     "label": "Deposit scheme status",
+     "src": "heinz",
+     "to": [
+      "reports",
+      "fees"
+     ],
+     "desc": "Whether the drinks container is in a deposit return scheme."
+    },
+    {
+     "id": "DP27",
+     "label": "Import country of origin",
+     "src": "sales",
+     "to": [
+      "reports"
+     ],
+     "desc": "Country the packaged product was imported from."
+    },
+    {
+     "id": "DP28",
+     "label": "Producer role",
+     "src": "heinz",
+     "to": [
+      "reports"
+     ],
+     "desc": "Brand owner, packer/filler or importer for each product."
+    },
+    {
+     "id": "DP29",
+     "label": "EPR registration number",
+     "src": "heinz",
+     "to": [
+      "reports"
+     ],
+     "desc": "The producer's registration number in the national register."
+    },
+    {
+     "id": "DP30",
+     "label": "Compliance scheme membership",
+     "src": "heinz",
+     "to": [
+      "reports",
+      "fees"
+     ],
+     "desc": "The scheme or PRO the producer belongs to in the country."
+    },
+    {
+     "id": "DP32",
+     "label": "Organisation size and thresholds",
+     "src": "sales",
+     "to": [
+      "reports",
+      "fees"
+     ],
+     "desc": "Turnover and tonnage that decide which obligations apply."
+    },
+    {
+     "id": "DP43",
+     "label": "Supplier per component",
+     "src": "sales",
+     "to": [
+      "audit"
+     ],
+     "desc": "The supplier of each packaging component."
+    },
+    {
+     "id": "DP44",
+     "label": "Weight source and sampling",
+     "src": "vendor",
+     "to": [
+      "audit"
+     ],
+     "desc": "Whether each weight was measured, supplier-provided or estimated."
+    },
+    {
+     "id": "DP45",
+     "label": "Sign-off owner",
+     "src": "heinz",
+     "to": [
+      "reports",
+      "audit"
+     ],
+     "desc": "Named person who approves each submission."
+    }
+   ]
+  },
+  "dpOfField": {
+   "units_per_pack": "DP05",
+   "material": "DP06",
+   "weight_g": "DP09",
+   "recyclability_result": "DP12",
+   "recycled_content_cert": "DP14",
+   "pfas_declaration_ref": "DP17",
+   "units_placed": "DP22",
+   "uk_nation": "DP24",
+   "epr_registration_number": "DP29",
+   "gtin": "DP02",
+   "material_split": "DP08",
+   "recycled_content_pct": "DP13",
+   "heavy_metals_mgkg": "DP18",
+   "sales_channel": "DP23",
+   "units_exported": "DP25",
+   "facility_id": "DP48",
+   "pack_gtins": "DP22",
+   "polymer": "DP07",
+   "colour": "DP10",
+   "additives": "DP11",
+   "food_contact": "DP16",
+   "soc_declaration_ref": "DP19",
+   "weight_source": "DP44"
+  },
+  "dpAsked": {
+   "DK": [
+    "material",
+    "polymer",
+    "material_split",
+    "weight_g",
+    "weight_source",
+    "colour",
+    "additives",
+    "recyclability_result",
+    "recycled_content_pct",
+    "recycled_content_cert",
+    "food_contact",
+    "pfas_declaration_ref",
+    "heavy_metals_mgkg",
+    "soc_declaration_ref"
+   ],
+   "UK": [
+    "material",
+    "polymer",
+    "material_split",
+    "weight_g",
+    "weight_source",
+    "colour",
+    "additives",
+    "recyclability_result"
+   ]
+  },
+  "dpAskLabels": {
+   "material": "Material",
+   "polymer": "Polymer",
+   "material_split": "Material split",
+   "weight_g": "Empty weight",
+   "weight_source": "Weight source",
+   "colour": "Colour and opacity",
+   "additives": "Additives, inks and adhesives",
+   "recyclability_result": "Recyclability result",
+   "recycled_content_pct": "Recycled content",
+   "recycled_content_cert": "Recycled content certificate",
+   "food_contact": "Food contact",
+   "pfas_declaration_ref": "PFAS declaration",
+   "heavy_metals_mgkg": "Heavy metals",
+   "soc_declaration_ref": "Substances of concern declaration"
+  },
+  "dataPoints": [
+   {
+    "id": "DP01",
+    "src": "sales",
+    "label": "Article / SKU number",
+    "to": [
+     "reports",
+     "fees",
+     "doc"
+    ],
+    "dots": [
+     "green",
+     "green"
+    ]
+   },
+   {
+    "id": "DP02",
+    "src": "sales",
+    "label": "GTIN / barcode",
+    "to": [
+     "reports",
+     "label"
+    ],
+    "dots": [
+     "green",
+     "green",
+     "violet"
+    ]
+   },
+   {
+    "id": "DP03",
+    "src": "sales",
+    "label": "Packaging component list",
+    "to": [
+     "fees",
+     "doc"
+    ],
+    "dots": [
+     "green",
+     "green",
+     "green"
+    ]
+   },
+   {
+    "id": "DP05",
+    "src": "sales",
+    "label": "Units per pack",
+    "to": [
+     "reports",
+     "fees"
+    ],
+    "dots": [
+     "green"
+    ]
+   },
+   {
+    "id": "DP22",
+    "src": "sales",
+    "label": "Units placed on the market",
+    "to": [
+     "reports",
+     "fees"
+    ],
+    "dots": [
+     "green"
+    ],
+    "hero": true
+   },
+   {
+    "id": "DP23",
+    "src": "sales",
+    "label": "Sales channel",
+    "to": [
+     "reports"
+    ],
+    "dots": [
+     "green"
+    ]
+   },
+   {
+    "id": "DP24",
+    "src": "sales",
+    "label": "Delivery nation (UK)",
+    "to": [
+     "reports"
+    ],
+    "dots": [
+     "green"
+    ]
+   },
+   {
+    "id": "DP25",
+    "src": "sales",
+    "label": "Exports out of the country",
+    "to": [
+     "reports",
+     "doc"
+    ],
+    "dots": [
+     "green"
+    ]
+   },
+   {
+    "id": "DP27",
+    "src": "sales",
+    "label": "Import country (UK)",
+    "to": [
+     "reports"
+    ],
+    "dots": [
+     "green"
+    ]
+   },
+   {
+    "id": "DP43",
+    "src": "sales",
+    "label": "Vendor per component",
+    "to": [
+     "fees",
+     "audit"
+    ],
+    "dots": [
+     "green",
+     "green"
+    ]
+   },
+   {
+    "id": "DP04",
+    "src": "pack",
+    "label": "Packaging level",
+    "to": [
+     "reports",
+     "fees"
+    ],
+    "dots": [
+     "blue",
+     "amber"
+    ]
+   },
+   {
+    "id": "DP06",
+    "src": "pack",
+    "label": "Component material",
+    "to": [
+     "reports",
+     "fees",
+     "doc",
+     "label"
+    ],
+    "dots": [
+     "blue",
+     "amber",
+     "green",
+     "red"
+    ]
+   },
+   {
+    "id": "DP09",
+    "src": "pack",
+    "label": "Component weight (empty)",
+    "to": [
+     "reports",
+     "fees",
+     "doc"
+    ],
+    "dots": [
+     "blue",
+     "amber",
+     "green"
+    ],
+    "hero": true
+   },
+   {
+    "id": "DP15",
+    "src": "pack",
+    "label": "Reusable or single-use",
+    "to": [
+     "fees",
+     "doc"
+    ],
+    "dots": [
+     "blue",
+     "amber",
+     "green",
+     "violet"
+    ]
+   },
+   {
+    "id": "DP16",
+    "src": "pack",
+    "label": "Food-contact packaging",
+    "to": [
+     "doc",
+     "label"
+    ],
+    "dots": [
+     "blue",
+     "amber"
+    ]
+   },
+   {
+    "id": "DP20",
+    "src": "pack",
+    "label": "Minimisation evidence",
+    "to": [
+     "doc"
+    ],
+    "dots": [
+     "green"
+    ]
+   },
+   {
+    "id": "DP21",
+    "src": "pack",
+    "label": "Empty space ratio",
+    "to": [
+     "doc"
+    ],
+    "dots": [
+     "green"
+    ]
+   },
+   {
+    "id": "DP39",
+    "src": "pack",
+    "label": "Harmonised material label",
+    "to": [
+     "label"
+    ],
+    "dots": [
+     "red"
+    ]
+   },
+   {
+    "id": "DP44",
+    "src": "pack",
+    "label": "Weight source and sampling",
+    "to": [
+     "audit"
+    ],
+    "dots": [
+     "muted"
+    ]
+   },
+   {
+    "id": "DP07",
+    "src": "vendor",
+    "label": "Polymer type",
+    "to": [
+     "fees",
+     "doc"
+    ],
+    "dots": [
+     "green",
+     "amber",
+     "red"
+    ]
+   },
+   {
+    "id": "DP08",
+    "src": "vendor",
+    "label": "Multi-material split",
+    "to": [
+     "fees",
+     "doc"
+    ],
+    "dots": [
+     "green",
+     "amber"
+    ]
+   },
+   {
+    "id": "DP10",
+    "src": "vendor",
+    "label": "Colour and opacity",
+    "to": [
+     "fees",
+     "label"
+    ],
+    "dots": [
+     "green",
+     "amber"
+    ]
+   },
+   {
+    "id": "DP11",
+    "src": "vendor",
+    "label": "Additives, inks and adhesives",
+    "to": [
+     "doc"
+    ],
+    "dots": [
+     "green",
+     "amber"
+    ]
+   },
+   {
+    "id": "DP12",
+    "src": "vendor",
+    "label": "Recyclability result",
+    "to": [
+     "fees",
+     "doc"
+    ],
+    "dots": [
+     "green",
+     "amber"
+    ]
+   },
+   {
+    "id": "DP13",
+    "src": "vendor",
+    "label": "Recycled content %",
+    "to": [
+     "fees",
+     "doc"
+    ],
+    "dots": [
+     "green",
+     "violet"
+    ],
+    "hero": true
+   },
+   {
+    "id": "DP14",
+    "src": "vendor",
+    "label": "Recycled content certificate",
+    "to": [
+     "doc",
+     "audit"
+    ],
+    "dots": [
+     "green",
+     "violet"
+    ]
+   },
+   {
+    "id": "DP17",
+    "src": "vendor",
+    "label": "PFAS declaration",
+    "to": [
+     "doc",
+     "label"
+    ],
+    "dots": [
+     "green"
+    ]
+   },
+   {
+    "id": "DP18",
+    "src": "vendor",
+    "label": "Heavy metals",
+    "to": [
+     "doc"
+    ],
+    "dots": [
+     "green"
+    ]
+   },
+   {
+    "id": "DP19",
+    "src": "vendor",
+    "label": "Substances of concern",
+    "to": [
+     "doc"
+    ],
+    "dots": [
+     "green",
+     "violet"
+    ]
+   },
+   {
+    "id": "DP42",
+    "src": "vendor",
+    "label": "Technical file references",
+    "to": [
+     "doc"
+    ],
+    "dots": [
+     "green"
+    ]
+   },
+   {
+    "id": "DP26",
+    "src": "heinz",
+    "label": "Deposit scheme status",
+    "to": [
+     "reports",
+     "fees"
+    ],
+    "dots": [
+     "green",
+     "amber"
+    ]
+   },
+   {
+    "id": "DP28",
+    "src": "heinz",
+    "label": "Producer role",
+    "to": [
+     "reports"
+    ],
+    "dots": [
+     "green",
+     "green"
+    ],
+    "hero": true
+   },
+   {
+    "id": "DP29",
+    "src": "heinz",
+    "label": "EPR registration number",
+    "to": [
+     "reports",
+     "label"
+    ],
+    "dots": [
+     "red"
+    ]
+   },
+   {
+    "id": "DP30",
+    "src": "heinz",
+    "label": "Compliance scheme membership",
+    "to": [
+     "reports"
+    ],
+    "dots": [
+     "green"
+    ]
+   },
+   {
+    "id": "DP31",
+    "src": "heinz",
+    "label": "Authorised representative",
+    "to": [
+     "reports"
+    ],
+    "dots": [
+     "green",
+     "green"
+    ]
+   },
+   {
+    "id": "DP32",
+    "src": "heinz",
+    "label": "Organisation size and thresholds",
+    "to": [
+     "reports"
+    ],
+    "dots": [
+     "green"
+    ]
+   },
+   {
+    "id": "DP41",
+    "src": "heinz",
+    "label": "DoC reference and version",
+    "to": [
+     "doc"
+    ],
+    "dots": [
+     "green"
+    ]
+   },
+   {
+    "id": "DP45",
+    "src": "heinz",
+    "label": "Sign-off owner",
+    "to": [
+     "doc",
+     "audit"
+    ],
+    "dots": [
+     "green",
+     "green"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "id": "sales",
+    "label": "Sales · Snowflake",
+    "short": "Snowflake",
+    "sub": "Sales & ERP",
+    "conn": "snowflake",
+    "kind": "system",
+    "color": "navy",
+    "mode": "Real-time API",
+    "cadence": "Automatic · synced every night"
+   },
+   {
+    "id": "pack",
+    "label": "Packaging · Trace One Devex",
+    "short": "Trace One Devex",
+    "sub": "Packaging specs",
+    "conn": "devex",
+    "kind": "system",
+    "color": "blue",
+    "mode": "Real-time API",
+    "cadence": "Automatic · synced every night"
+   },
+   {
+    "id": "vendor",
+    "label": "Vendor portal",
+    "short": "Vendor portal",
+    "sub": "Declarations & tests",
+    "conn": "vendor",
+    "kind": "manual",
+    "color": "violet",
+    "mode": "Manual · vendor portal",
+    "cadence": "Asked each cycle · portal or document upload"
+   },
+   {
+    "id": "other",
+    "label": "Other systems",
+    "short": "Other systems",
+    "sub": "Named by the client",
+    "conn": "other",
+    "kind": "system",
+    "color": "slate",
+    "mode": "Real-time API",
+    "cadence": "Automatic · synced every night"
+   },
+   {
+    "id": "heinz",
+    "label": "Manual",
+    "short": "Manual",
+    "sub": "Registrations, roles & sign-off",
+    "conn": "heinz",
+    "kind": "manual",
+    "color": "teal",
+    "mode": "Manual · entered once",
+    "cadence": "Set at setup · checked once a year"
+   }
+  ],
+  "outputs": [
+   {
+    "id": "reports",
+    "label": "EPR reporting",
+    "desc": "UK RPD file · Denmark producer register",
+    "tone": "navy"
+   },
+   {
+    "id": "fees",
+    "label": "EPR fee / modulation",
+    "desc": "UK RAM rating · Danish Green, Yellow, Red",
+    "tone": "amber"
+   },
+   {
+    "id": "doc",
+    "label": "PPWR DoC and technical files",
+    "desc": "EU Declaration of Conformity and proof",
+    "tone": "green"
+   },
+   {
+    "id": "label",
+    "label": "PPWR labelling",
+    "desc": "Harmonised material label, sorting info, QR",
+    "tone": "red"
+   },
+   {
+    "id": "audit",
+    "label": "Technical documentation",
+    "desc": "Evidence retained for regulator checks (5–10 years)",
+    "tone": "muted"
+   }
+  ],
+  "dpExamples": [
+   {
+    "id": "DP09",
+    "title": "Component weight (empty)",
+    "tag": "Sets the fee",
+    "from": "Devex spec · net weight",
+    "how": "Real-time API",
+    "goes": [
+     "UK RPD file",
+     "Denmark report",
+     "EPR fees",
+     "Technical file"
+    ],
+    "example": "The Salad Cream bottle is 24 g in Devex and 25.8 g on the vendor sheet. The 1.8 g gap moves the UK fee by about £7k a year."
+   },
+   {
+    "id": "DP13",
+    "title": "Recycled content %",
+    "tag": "PPWR 2030",
+    "from": "Vendors · declaration",
+    "how": "Manual · vendor portal",
+    "goes": [
+     "Denmark fee",
+     "DoC and technical file"
+    ],
+    "example": "The bottle vendor declares 0% recycled PET in the Ketchup 460 g bottle today. PPWR needs 30% by 2030, so it is tracked from now."
+   },
+   {
+    "id": "DP29",
+    "title": "EPR registration number",
+    "tag": "Set once",
+    "from": "Brand owner · registration",
+    "how": "Manual · entered once",
+    "goes": [
+     "UK RPD file",
+     "Labelling"
+    ],
+    "example": "Kraft Heinz Foods UK Ltd is registered once. The number goes on every RPD row and is checked once a year."
+   }
+  ],
+  "MANDATORY_OUTPUTS": [
+   "reports",
+   "fees",
+   "doc"
+  ],
+  "dpLabels": {
+   "units_per_pack": "Units per pack",
+   "gtin": "GTIN / barcode",
+   "weight_g": "Empty weight",
+   "recycled_content_cert": "Recycled content certificate",
+   "pfas_declaration_ref": "PFAS declaration",
+   "recyclability_result": "Recyclability result",
+   "material": "Material",
+   "epr_registration_number": "EPR registration number",
+   "uk_nation": "UK nation",
+   "units_placed": "Units placed on the market",
+   "material_split": "Material split",
+   "recycled_content_pct": "Recycled content %",
+   "units_exported": "Units exported",
+   "heavy_metals_mgkg": "Heavy metals",
+   "sales_channel": "Household or non-household",
+   "facility_id": "Facility identifier",
+   "pack_gtins": "GTINs on the pack record"
+  }
+ },
+ "horizon": {
+  "horizon": [
+   {
+    "id": "H1",
+    "regime": "UK",
+    "title": "RAM 2027 methodology",
+    "stage": "Published",
+    "date": "1 Jan 2027",
+    "needs": [
+     "vendor",
+     "checks",
+     "dry"
+    ],
+    "outlook": {
+     "ukRatings": "ram2027"
+    },
+    "fee": "Three Heinz packs rate worse from 2027 data",
+    "dps": [
+     "Barrier and EVOH share",
+     "Valve and seal material",
+     "Sleeve and label coverage"
+    ],
+    "affects": [
+     "A",
+     "B",
+     "E"
+    ],
+    "summary": "RAM 2027 replaces RAM v1.1 for 2027 data. It brings back a sleeve-coverage test for rigid plastics and turns several RAM v1.1 Amber criteria Red. Ratings feed the modulated fee.",
+    "source": "Defra / PackUK",
+    "ready": 78,
+    "means": [
+     "Tomato Ketchup 460 g moves Green → Amber: its PP sleeve covers 85% of the PET bottle, above the new 60% limit.",
+     "Salad Cream moves Amber → Red: EVOH above 5% in a PP bottle is Red under RAM 2027, not Amber.",
+     "Tomato Ketchup Top Down 700 g moves Green → Red: a silicone valve in a PP cap is Red under RAM 2027.",
+     "Two vendor answers are needed before the rule bites: colour and opacity, and inks and adhesives. Collection opened on 1 Oct, six months ahead."
+    ],
+    "worked": {
+     "kind": "fee",
+     "ram2027": true,
+     "comp": "A1",
+     "title": "Three packs rate worse under RAM 2027",
+     "before": "Salad Cream Amber · Ketchup 460 g Green · Top Down Green",
+     "after": "Salad Cream Red · Ketchup 460 g Amber · Top Down Red",
+     "fix": "A mono-PP Salad Cream bottle (R1), a PP-based valve in the Top Down cap, and a sleeve under 60% on the 460 g bottle."
+    }
+   },
+   {
+    "id": "H2",
+    "regime": "UK",
+    "title": "pEPR base fees 2027-28",
+    "stage": "Consultation",
+    "date": "1 Apr 2027",
+    "needs": [
+     "dry"
+    ],
+    "outlook": {
+     "ukUplift": 6
+    },
+    "fee": "Estimated +6% on all materials",
+    "dps": [],
+    "affects": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "H"
+    ],
+    "summary": "Illustrative base fees for the 2027-28 assessment year. Available in scenarios only until the rates are published.",
+    "source": "PackUK",
+    "ready": 100,
+    "means": [
+     "An illustrative +6% on every material from 1 Apr 2027.",
+     "No new data points — the same inputs, a different rate table.",
+     "Consultation stage, so it is available in scenarios and the forecast, never in the live fee."
+    ]
+   },
+   {
+    "id": "H3",
+    "regime": "PPWR",
+    "title": "PPWR general application",
+    "stage": "In force",
+    "date": "12 Aug 2026",
+    "fee": "No fee · DoC and technical file required",
+    "dps": [
+     "PFAS declaration",
+     "Heavy metals"
+    ],
+    "affects": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "H"
+    ],
+    "summary": "Substance limits and conformity documentation apply to packaging placed on the EU market.",
+    "source": "Regulation (EU) 2025/40",
+    "ready": 71,
+    "means": [
+     "Every packaging type placed on the Danish market needs a Declaration of Conformity and a technical file behind it.",
+     "PFAS and heavy-metal declarations are mandatory evidence, not optional.",
+     "This is live today: the Salad Cream DoC is blocked because the bottle vendor has not returned the PFAS declaration."
+    ]
+   },
+   {
+    "id": "H4",
+    "regime": "PPWR",
+    "title": "Harmonised labelling",
+    "stage": "Adopted",
+    "date": "12 Aug 2028",
+    "needs": [
+     "vendor",
+     "system",
+     "checks"
+    ],
+    "fee": "No fee · artwork change",
+    "dps": [
+     "Harmonised material label",
+     "QR code / data carrier"
+    ],
+    "affects": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "H"
+    ],
+    "summary": "Material composition labels on all packaging, with a data carrier for sorting information.",
+    "source": "Regulation (EU) 2025/40, Art. 12",
+    "ready": 33,
+    "means": [
+     "A harmonised material label and sorting information on every pack.",
+     "A data carrier (QR) on pack, which the Digital Product Passport can share.",
+     "Artwork, not material: plan it into the next artwork cycle rather than running a separate project."
+    ]
+   },
+   {
+    "id": "H5",
+    "regime": "PPWR",
+    "title": "Recyclability grades and recycled content",
+    "stage": "Adopted",
+    "date": "1 Jan 2030",
+    "needs": [
+     "tests",
+     "vendor",
+     "system",
+     "checks",
+     "dry"
+    ],
+    "fee": "Packaging below grade C cannot be placed on the market",
+    "dps": [
+     "Recyclability result",
+     "Recycled content %",
+     "Recycled content certificate"
+    ],
+    "affects": [
+     "A",
+     "B",
+     "D"
+    ],
+    "summary": "Packaging must reach recyclability grade C or better; contact-sensitive PET needs 30% recycled content.",
+    "source": "Regulation (EU) 2025/40, Art. 6 and 7",
+    "ready": 40,
+    "means": [
+     "Packaging must reach recyclability grade C or better. The Salad Cream bottle is grade D today.",
+     "Contact-sensitive PET needs 30% recycled content. The ketchup bottle is at 0% today.",
+     "This is not a fee: packaging below grade C cannot be placed on the EU market at all from 1 Jan 2030."
+    ],
+    "worked": {
+     "kind": "block",
+     "sku": "A",
+     "rec": "R1",
+     "title": "Salad Cream cannot be sold in the EU in this bottle",
+     "before": "Grade D · 3.4m bottles a year in Denmark",
+     "after": "Grade B in a mono-material PP bottle",
+     "fix": "Recommendation R1 already fixes this, and pays for itself in fee savings before 2030."
+    }
+   },
+   {
+    "id": "H6",
+    "regime": "DK",
+    "title": "Eco-modulation criteria update",
+    "stage": "Announced",
+    "date": "1 Jan 2028",
+    "needs": [],
+    "fee": "Wider gap between Green and Red expected",
+    "dps": [
+     "Multi-material split"
+    ],
+    "affects": [
+     "A"
+    ],
+    "summary": "The Danish PROs have announced a review of the Green / Yellow / Red criteria. Watch only.",
+    "source": "Danish EPA",
+    "ready": 60,
+    "means": [
+     "The gap between the Green discount and the Red surcharge is expected to widen.",
+     "Announced only, so it is watched — never in the live fee or the forecast.",
+     "If it lands, the Salad Cream bottle is the pack most exposed to it."
+    ]
+   }
+  ],
+  "horizonRules": [
+   {
+    "n": 1,
+    "t": "Scan",
+    "by": "Traces",
+    "who": "Weekly, automated",
+    "d": "Every source on the watch list is read each week. Anything new is classified by regime, stage and whether it touches a data point Heinz already reports."
+   },
+   {
+    "n": 2,
+    "t": "Confirm",
+    "by": "Specialists",
+    "who": "EPR specialist, within 10 working days",
+    "d": "A specialist reads the instrument itself, not a summary of it, and writes what it means for the three Heinz SKUs. Nothing reaches the Heinz dashboard before this step."
+   },
+   {
+    "n": 3,
+    "t": "Work out the collection date",
+    "by": "Traces",
+    "who": "Automatic, on confirmation",
+    "d": "The effective date minus the lead time for each class of data gives the date collection has to start. These dates appear in Brand owner actions the moment the change is confirmed."
+   },
+   {
+    "n": 4,
+    "t": "Open collection",
+    "by": "Traces",
+    "who": "On the start date",
+    "d": "New data points appear in the data point map as upcoming, vendor forms go out with only the new questions added, and the gap list grows by exactly those fields."
+   },
+   {
+    "n": 5,
+    "t": "Dry run",
+    "by": "Traces",
+    "who": "One month before the effective date",
+    "d": "The fee and the report are calculated under the new rule against real data, beside the current rule. Anything that fails is a gap, not a surprise."
+   },
+   {
+    "n": 6,
+    "t": "Go live",
+    "by": "Traces",
+    "who": "On the effective date",
+    "d": "The rule set version changes and live numbers move. Forecasts and scenarios already carried the new rule from the day it was published."
+   }
+  ],
+  "LEAD": [
+   {
+    "id": "tests",
+    "k": "Vendor tests and certificates",
+    "mo": 9,
+    "owner": "Heinz",
+    "heinz": "Book the recyclability, migration or barrier tests with the vendors and upload the certificates.",
+    "tool": "Lists which packs need a test and tracks the certificates as they arrive.",
+    "done": "Every pack on the list has a test booked, and each certificate is uploaded to the Evidence library.",
+    "c": "#7C3AED",
+    "why": "A recyclability, migration or barrier test takes 6 to 8 weeks once booked, and a vendor needs time to book it. Nine months is two attempts, not one."
+   },
+   {
+    "id": "vendor",
+    "k": "Vendor-held data",
+    "mo": 6,
+    "owner": "Traces",
+    "heinz": "Chase any vendor that has not answered its form.",
+    "tool": "Sends each vendor a form with only the new questions and checks the answers.",
+    "done": "Every vendor has answered its form and Traces has accepted the answers.",
+    "c": "#DB2777",
+    "why": "A vendor form takes about three weeks to come back, and roughly one in five needs a chase and a correction."
+   },
+   {
+    "id": "system",
+    "k": "System data",
+    "mo": 3,
+    "owner": "Specialists",
+    "heinz": "Confirm the new field in Devex or Snowflake when asked.",
+    "tool": "Maps the new field and runs one full sync before it is used.",
+    "done": "The new field shows in Devex or Snowflake and one full sync has run without errors.",
+    "c": "var(--navy-700)",
+    "why": "A new field in Devex or Snowflake needs a mapping change and one full sync cycle before it can be trusted."
+   },
+   {
+    "id": "checks",
+    "k": "Gap and validation checks",
+    "mo": 2,
+    "owner": "Traces",
+    "heinz": "Fix the gaps and flags Traces raises.",
+    "tool": "Runs the checks on the new fields and lists every gap and flag.",
+    "done": "No data gap or blocker is open on the new fields.",
+    "c": "var(--amber)",
+    "why": "Enough time to close the gaps the new fields open and clear the flags they raise."
+   },
+   {
+    "id": "dry",
+    "k": "Dry-run calculation and report preview",
+    "mo": 1,
+    "owner": "Traces and the specialists",
+    "heinz": "Review the dry-run fee and report preview.",
+    "tool": "Calculates the fee and the report under the new rule, beside the current one.",
+    "done": "Someone at Heinz has reviewed the dry-run fee and report preview and signed them off.",
+    "c": "var(--green)",
+    "why": "The new rule run against real data, beside the old one, with a month to fix what it shows."
+   }
+  ],
+  "STAGES": [
+   "Announced",
+   "Consultation",
+   "Adopted",
+   "Published",
+   "In force"
+  ],
+  "ppwrReqs": [
+   {
+    "id": "art5",
+    "label": "Substances and PFAS",
+    "art": "Art. 5",
+    "from": "In force"
+   },
+   {
+    "id": "art6",
+    "label": "Recyclability",
+    "art": "Art. 6",
+    "from": "From 2030"
+   },
+   {
+    "id": "art7",
+    "label": "Recycled content",
+    "art": "Art. 7",
+    "from": "From 2030"
+   },
+   {
+    "id": "art10",
+    "label": "Minimisation",
+    "art": "Art. 10",
+    "from": "In force"
+   },
+   {
+    "id": "art12",
+    "label": "Labelling",
+    "art": "Art. 12",
+    "from": "From Aug 2028"
+   }
+  ],
+  "REGIME_LABEL": {
+   "UK": "UK EPR",
+   "DK": "Denmark EPR",
+   "PPWR": "EU PPWR",
+   "ALL": "All regimes"
+  }
+ },
+ "materials": {
+  "switches": {
+   "body": {
+    "Plastic": [
+     {
+      "mat": "Glass",
+      "note": "Lower rate a tonne, but a glass pack weighs several times more, so the fee per pack usually rises.",
+      "w": 6
+     },
+     {
+      "mat": "Aluminium",
+      "note": "Lower rate than plastic and light. Suits bottles and cans; not a squeeze format.",
+      "w": 1.2
+     }
+    ],
+    "Glass": [
+     {
+      "mat": "Plastic",
+      "note": "Far lighter per pack, at a higher rate a tonne. Usually lowers the fee per pack.",
+      "w": 0.12
+     },
+     {
+      "mat": "Aluminium",
+      "note": "Light, with a rate close to glass. Changes the pack format.",
+      "w": 0.15
+     }
+    ],
+    "Steel": [
+     {
+      "mat": "Aluminium",
+      "note": "Lighter can at a slightly lower rate. Needs a retort-safe can line.",
+      "w": 0.45
+     }
+    ]
+   },
+   "cap": {
+    "Plastic": [
+     {
+      "mat": "Aluminium",
+      "note": "Lower rate, but a metal closure may not suit a squeeze or valve cap.",
+      "w": 0.8
+     },
+     {
+      "mat": "Steel",
+      "note": "Lower rate; a metal lid suits a jar, not a squeeze bottle.",
+      "w": 1.6
+     }
+    ]
+   },
+   "lid": {
+    "Steel": [
+     {
+      "mat": "Aluminium",
+      "note": "Lighter lid at a slightly lower rate.",
+      "w": 0.5
+     },
+     {
+      "mat": "Plastic",
+      "note": "Lighter, at a higher rate a tonne.",
+      "w": 0.6
+     }
+    ]
+   },
+   "label": {
+    "Plastic": [
+     {
+      "mat": "Paper and card",
+      "note": "Lower rate, and a paper label does not count against a plastic pack’s recyclability.",
+      "w": 1.5
+     }
+    ],
+    "Paper and card": []
+   },
+   "sleeve": {
+    "Plastic": [
+     {
+      "mat": "Paper and card",
+      "note": "A paper label in place of the sleeve: lower rate and no sleeve-coverage penalty.",
+      "w": 1.3
+     }
+    ]
+   }
+  }
+ },
+ "vendor_forms": {
+  "QUESTIONS": {
+   "facility_id": {
+    "q": "Facility identifier",
+    "d": "GLN of the site that makes this component",
+    "kind": "text",
+    "ph": "e.g. 4260195000025"
+   },
+   "material": {
+    "q": "Material",
+    "d": "Main material of the component",
+    "kind": "select",
+    "opts": [
+     "Paper/board",
+     "Plastic",
+     "Glass",
+     "Steel",
+     "Aluminium",
+     "Wood",
+     "Other"
+    ]
+   },
+   "polymer": {
+    "q": "Polymer",
+    "d": "Plastic components only",
+    "kind": "select",
+    "opts": [
+     "PET",
+     "HDPE",
+     "PP",
+     "LDPE",
+     "PS",
+     "Other",
+     "Not plastic"
+    ]
+   },
+   "material_split": {
+    "q": "Material split",
+    "d": "Each material and its share of the weight. The shares add up to 100%.",
+    "kind": "split",
+    "ph": "e.g. PP 80 · EVOH 10 · PE 10",
+    "opts": [
+     "PP",
+     "PET",
+     "HDPE",
+     "LDPE",
+     "PE",
+     "PS",
+     "EVOH",
+     "PA",
+     "Aluminium",
+     "Paper",
+     "Adhesive",
+     "Ink",
+     "Other"
+    ],
+    "file": "Specification"
+   },
+   "weight_g": {
+    "q": "Empty weight",
+    "d": "Grams, empty component, as supplied",
+    "kind": "number",
+    "unit": "g",
+    "ph": "e.g. 4.2",
+    "file": "Spec sheet or lab weighing"
+   },
+   "weight_source": {
+    "q": "Weight source",
+    "d": "How the weight was found",
+    "kind": "select",
+    "opts": [
+     "Measured",
+     "Specification",
+     "Estimated"
+    ]
+   },
+   "colour": {
+    "q": "Colour and opacity",
+    "kind": "text",
+    "ph": "e.g. Clear, natural"
+   },
+   "additives": {
+    "q": "Additives, inks and adhesives",
+    "kind": "text",
+    "ph": "e.g. Water-based inks, no carbon black"
+   },
+   "recyclability_result": {
+    "q": "Recyclability result",
+    "d": "Your recyclability assessment of this component",
+    "kind": "select",
+    "opts": [
+     "Green",
+     "Amber",
+     "Red"
+    ],
+    "file": "Test report",
+    "valid": "test"
+   },
+   "recycled_content_pct": {
+    "q": "Recycled content",
+    "d": "Share of recycled material, 0 to 100",
+    "kind": "number",
+    "unit": "%",
+    "ph": "e.g. 30"
+   },
+   "recycled_content_cert": {
+    "q": "Recycled content certificate",
+    "d": "Certificate for the recycled content claimed",
+    "kind": "text",
+    "ph": "Certificate reference, e.g. RC-PET-2291",
+    "file": "Certificate",
+    "valid": "cert"
+   },
+   "food_contact": {
+    "q": "Food contact",
+    "d": "Is the component in contact with the food?",
+    "kind": "select",
+    "opts": [
+     "Yes",
+     "No"
+    ]
+   },
+   "pfas_declaration_ref": {
+    "q": "PFAS declaration",
+    "d": "Food contact: no intentionally added PFAS",
+    "kind": "text",
+    "ph": "Declaration reference, e.g. PFAS-DEC-0412",
+    "file": "Signed declaration",
+    "valid": "decl"
+   },
+   "sales_channel": {
+    "q": "Sales channel",
+    "d": "Household or non-household packaging",
+    "kind": "select",
+    "opts": [
+     "Household",
+     "Non-household"
+    ]
+   },
+   "heavy_metals_mgkg": {
+    "q": "Heavy metals",
+    "d": "Lead, cadmium, mercury and hexavalent chromium combined",
+    "kind": "number",
+    "unit": "mg/kg",
+    "ph": "e.g. 12",
+    "file": "Test report",
+    "valid": "test"
+   },
+   "soc_declaration_ref": {
+    "q": "Substances of concern declaration",
+    "kind": "text",
+    "ph": "Declaration reference",
+    "file": "Signed declaration",
+    "valid": "decl"
+   }
+  },
+  "VENDOR_FORMS": {
+   "collect": "Packaging data collection form",
+   "missing": "Missing data form",
+   "confirm": "Data confirmation form"
+  },
+  "CYCLE": {
+   "form": "2026-11-16",
+   "answered": "2026-11-20",
+   "missing": "2026-11-24",
+   "reminder": "2026-11-27",
+   "next": "2026-12-01"
+  },
+  "REMIND_EVERY": 3,
+  "CHECK": {
+   "material": "Material",
+   "weight_g": "Empty weight"
+  },
+  "MARKET": {
+   "DK": "Denmark",
+   "UK": "the UK"
+  }
+ },
+ "organisation": {
+  "DEPTS": {
+   "reg": {
+    "name": "Compliance team",
+    "email": "compliance@khc.example",
+    "holds": "Registrations, scheme contracts and DoC records",
+    "how": "Enter the number or attach the certificate in Traces."
+   },
+   "sales": {
+    "name": "Sales team",
+    "email": "sales@khc.example",
+    "holds": "Units placed, exports and nations in the Snowflake sales ledger",
+    "how": "Correct it in the Snowflake sales ledger. The request closes on the next sync."
+   },
+   "master": {
+    "name": "Master data team",
+    "email": "master-data@khc.example",
+    "holds": "GTINs, product and supplier records in Snowflake",
+    "how": "Correct it in the Snowflake product master. The request closes on the next sync."
+   },
+   "pack": {
+    "name": "Packaging team",
+    "email": "packaging@khc.example",
+    "holds": "Component specifications in Trace One",
+    "how": "Correct it in the Trace One specification. The request closes on the next sync."
+   },
+   "finance": {
+    "name": "Finance team",
+    "email": "finance@khc.example",
+    "holds": "Turnover for the organisation size test",
+    "how": "Enter the figure in Traces."
+   }
+  },
+  "SOURCE_GROUPS": [
+   {
+    "id": "sales",
+    "t": "Product and sales data",
+    "d": "Product codes, units sold, channels and exports."
+   },
+   {
+    "id": "pack",
+    "t": "Packaging specifications",
+    "d": "Packaging level, material, empty weight, reuse, food contact, labels and evidence, as held in Trace One."
+   },
+   {
+    "id": "vendor",
+    "t": "Recyclability and declarations",
+    "d": "Polymer, material split, recyclability, recycled content and declarations on substances (PFAS, heavy metals), usually given by the vendor of each component."
+   },
+   {
+    "id": "heinz",
+    "t": "Company records",
+    "d": "Registrations, roles and sign-off."
+   }
+  ],
+  "SYSTEMS": [
+   "Snowflake",
+   "Trace One"
+  ],
+  "SOURCE_OF_COL": {
+   "sales": {
+    "by": "system",
+    "sys": "Snowflake"
+   },
+   "pack": {
+    "by": "system",
+    "sys": "Trace One"
+   },
+   "vendor": {
+    "by": "vendor"
+   },
+   "heinz": {
+    "by": "other",
+    "name": "Compliance team"
+   }
+  },
+  "BY": {
+   "system": "System",
+   "vendor": "Vendor",
+   "other": "Other",
+   "none": "Not available"
+  },
+  "COMPANY": "Compliance team",
+  "WB_SYSTEMS": [
+   {
+    "id": "Trace One",
+    "label": "Trace One Devex",
+    "sub": "Packaging specs"
+   },
+   {
+    "id": "Snowflake",
+    "label": "Snowflake",
+    "sub": "Sales & ERP"
+   }
+  ],
+  "SETUP_MARKETS": [
+   {
+    "id": "DK",
+    "label": "Denmark",
+    "cur": "DKK",
+    "regLabel": "DPA register no."
+   },
+   {
+    "id": "UK",
+    "label": "United Kingdom",
+    "cur": "£",
+    "regLabel": "RPD org ID"
+   },
+   {
+    "id": "AT",
+    "label": "Austria",
+    "soon": true
+   },
+   {
+    "id": "BE",
+    "label": "Belgium",
+    "soon": true
+   },
+   {
+    "id": "FR",
+    "label": "France",
+    "soon": true
+   },
+   {
+    "id": "DE",
+    "label": "Germany",
+    "soon": true
+   },
+   {
+    "id": "IT",
+    "label": "Italy",
+    "soon": true
+   },
+   {
+    "id": "NL",
+    "label": "Netherlands",
+    "soon": true
+   },
+   {
+    "id": "PL",
+    "label": "Poland",
+    "soon": true
+   },
+   {
+    "id": "ES",
+    "label": "Spain",
+    "soon": true
+   },
+   {
+    "id": "SE",
+    "label": "Sweden",
+    "soon": true
+   }
+  ],
+  "SETUP_REGIMES": [
+   {
+    "id": "uk-epr",
+    "market": "UK",
+    "name": "UK EPR",
+    "output": "Packaging data and fees",
+    "due": "1 Apr 2027"
+   },
+   {
+    "id": "dk-epr",
+    "market": "DK",
+    "name": "Denmark EPR",
+    "output": "Eco-modulated fee",
+    "due": "15 Nov 2026"
+   },
+   {
+    "id": "ppwr",
+    "market": "DK",
+    "name": "EU PPWR",
+    "output": "DoC and technical file",
+    "due": "30 Nov 2026"
+   }
+  ],
+  "PRODUCER_ROLES": [
+   "Brand owner",
+   "Importer",
+   "Packer or filler",
+   "Distributor",
+   "Online marketplace"
+  ],
+  "PRODUCER_ROLE_INFO": {
+   "Brand owner": "Sells goods under its own brand, so the packaging around them is its responsibility.",
+   "Importer": "Brings packed goods into the country from abroad and places them on the market there.",
+   "Packer or filler": "Puts goods into packaging, for its own brand or for someone else’s.",
+   "Distributor": "Supplies empty packaging to businesses that are not producers themselves.",
+   "Online marketplace": "Runs a website where other sellers sell packed goods to consumers."
+  },
+  "COMPANY_SIZES": [
+   "Small",
+   "Medium",
+   "Large"
+  ],
+  "ACCESS_LEVELS": [
+   "Super admin",
+   "Admin",
+   "Manager",
+   "Viewer"
+  ],
+  "ACCESS_INFO": {
+   "Super admin": [
+    "Everything an Admin can do",
+    "Settings and connections",
+    "Add or remove Admins",
+    "One per workspace"
+   ],
+   "Admin": [
+    "Everything a Manager can do",
+    "Approve the fee and lock the dataset",
+    "Submit filings and sign DoCs",
+    "Add Managers and Viewers"
+   ],
+   "Manager": [
+    "Use estimates and request data",
+    "Accept or dismiss corrections",
+    "Review vendor answers",
+    "Build scenarios"
+   ],
+   "Viewer": [
+    "See every screen",
+    "Download reports",
+    "Cannot change anything"
+   ]
+  },
+  "DATA_OWNERS": [
+   {
+    "id": "sales",
+    "name": "Sales",
+    "src": "sales",
+    "from": "Snowflake sales ledger"
+   },
+   {
+    "id": "master",
+    "name": "Master data",
+    "ids": [
+     "DP01",
+     "DP02",
+     "DP43"
+    ],
+    "from": "Snowflake product master"
+   },
+   {
+    "id": "pack",
+    "name": "Packaging",
+    "src": "pack",
+    "from": "Trace One"
+   },
+   {
+    "id": "vendor",
+    "name": "Vendors",
+    "src": "vendor",
+    "from": "Vendor forms"
+   },
+   {
+    "id": "reg",
+    "name": "Compliance",
+    "src": "heinz",
+    "from": "Company record in Setup"
+   },
+   {
+    "id": "finance",
+    "name": "Finance",
+    "ids": [
+     "DP32"
+    ],
+    "from": "Finance"
+   }
+  ]
+ },
+ "access": {
+  "ACCESS": [
+   {
+    "id": "home",
+    "group": "Overview",
+    "label": "Home",
+    "paths": [
+     "/home"
+    ],
+    "levels": [
+     "full",
+     "full",
+     "full",
+     "view"
+    ]
+   },
+   {
+    "id": "gaps",
+    "group": "Data",
+    "label": "Data gaps",
+    "paths": [
+     "/gaps"
+    ],
+    "levels": [
+     "full",
+     "full",
+     "full",
+     "view"
+    ]
+   },
+   {
+    "id": "validation",
+    "group": "Data",
+    "label": "Data validation",
+    "paths": [
+     "/validation"
+    ],
+    "levels": [
+     "full",
+     "full",
+     "full",
+     "view"
+    ]
+   },
+   {
+    "id": "sku",
+    "group": "Data",
+    "label": "Data library",
+    "paths": [
+     "/sku"
+    ],
+    "levels": [
+     "full",
+     "full",
+     "full",
+     "view"
+    ]
+   },
+   {
+    "id": "vendors",
+    "group": "Data",
+    "label": "Vendor library (Data library)",
+    "paths": [
+     "/data/vendors"
+    ],
+    "levels": [
+     "full",
+     "full",
+     "full",
+     "view"
+    ]
+   },
+   {
+    "id": "components",
+    "group": "Data",
+    "label": "Component library (Data library)",
+    "paths": [
+     "/data/components"
+    ],
+    "levels": [
+     "full",
+     "full",
+     "full",
+     "view"
+    ]
+   },
+   {
+    "id": "versioning",
+    "group": "Data",
+    "label": "Versioning",
+    "paths": [
+     "/versioning"
+    ],
+    "levels": [
+     "full",
+     "full",
+     "view",
+     "view"
+    ]
+   },
+   {
+    "id": "compliance",
+    "group": "Comply",
+    "label": "Compliance",
+    "paths": [
+     "/compliance"
+    ],
+    "levels": [
+     "full",
+     "full",
+     "full",
+     "view"
+    ],
+    "subs": [
+     {
+      "label": "Declarations of Conformity (sign and issue)",
+      "paths": [
+       "/compliance/doc"
+      ],
+      "levels": [
+       "full",
+       "full",
+       "none",
+       "none"
+      ]
+     },
+     {
+      "label": "Signature settings",
+      "paths": [
+       "/compliance/signature"
+      ],
+      "levels": [
+       "full",
+       "full",
+       "none",
+       "none"
+      ]
+     },
+     {
+      "label": "DoC and technical file library",
+      "paths": [
+       "/compliance/library"
+      ],
+      "levels": [
+       "full",
+       "full",
+       "view",
+       "view"
+      ]
+     },
+     {
+      "label": "DoC requests and sharing",
+      "paths": [
+       "/compliance/requests"
+      ],
+      "levels": [
+       "full",
+       "full",
+       "edit",
+       "view"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "passport",
+    "group": "Comply",
+    "label": "Product passport",
+    "paths": [
+     "/passport"
+    ],
+    "levels": [
+     "full",
+     "full",
+     "full",
+     "view"
+    ]
+   },
+   {
+    "id": "hs",
+    "group": "Insights",
+    "label": "Fee insights",
+    "paths": [
+     "/hotspots-scenarios"
+    ],
+    "levels": [
+     "full",
+     "full",
+     "full",
+     "view"
+    ],
+    "subs": [
+     {
+      "label": "Model a scenario",
+      "paths": [
+       "/hotspots-scenarios/model"
+      ],
+      "levels": [
+       "full",
+       "full",
+       "none",
+       "none"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "horizon",
+    "group": "Insights",
+    "label": "Horizon scanning",
+    "paths": [
+     "/horizon"
+    ],
+    "levels": [
+     "full",
+     "full",
+     "edit",
+     "view"
+    ],
+    "subs": []
+   },
+   {
+    "id": "risk",
+    "group": "Insights",
+    "label": "Compliance risk",
+    "paths": [
+     "/risk"
+    ],
+    "levels": [
+     "full",
+     "full",
+     "full",
+     "view"
+    ]
+   },
+   {
+    "id": "actions",
+    "group": "Insights",
+    "label": "Action tracker",
+    "paths": [
+     "/actions"
+    ],
+    "levels": [
+     "full",
+     "full",
+     "edit",
+     "none"
+    ]
+   },
+   {
+    "id": "setup",
+    "group": "Settings",
+    "label": "Setup",
+    "paths": [
+     "/setup"
+    ],
+    "levels": [
+     "full",
+     "edit",
+     "view",
+     "none"
+    ],
+    "subs": [
+     {
+      "label": "Data sources: the data map and its form (a Manager answers, an Admin applies)",
+      "paths": [
+       "/setup/sources"
+      ],
+      "levels": [
+       "full",
+       "full",
+       "edit",
+       "view"
+      ]
+     },
+     {
+      "label": "Vendor onboarding",
+      "paths": [
+       "/setup/vendors"
+      ],
+      "levels": [
+       "full",
+       "full",
+       "full",
+       "view"
+      ]
+     },
+     {
+      "label": "Rules and upcoming updates (set by the system operator)",
+      "paths": [
+       "/setup/rules"
+      ],
+      "levels": [
+       "view",
+       "view",
+       "view",
+       "view"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "changelog",
+    "group": "Settings",
+    "label": "Change log",
+    "paths": [
+     "/change-log"
+    ],
+    "levels": [
+     "view",
+     "view",
+     "view",
+     "none"
+    ]
+   }
+  ],
+  "POWERS": [
+   {
+    "key": "sign",
+    "label": "Sign and issue DoCs, send DoCs, publish passports",
+    "who": [
+     1,
+     1,
+     0,
+     0
+    ],
+    "note": "Admin only when named as the DoC signatory"
+   },
+   {
+    "key": "approve",
+    "label": "Lock the dataset and approve the fee",
+    "who": [
+     1,
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "key": "submit",
+    "label": "Submit filings",
+    "who": [
+     1,
+     1,
+     0,
+     0
+    ],
+    "note": "Managers may download the RPD file but not approve or submit it"
+   },
+   {
+    "key": "writeback",
+    "label": "Sync now and write corrections back to source systems",
+    "who": [
+     1,
+     1,
+     1,
+     0
+    ]
+   },
+   {
+    "key": "accept",
+    "label": "Accept estimates, approve or dismiss data pending approval",
+    "who": [
+     1,
+     1,
+     1,
+     0
+    ]
+   },
+   {
+    "key": "send",
+    "label": "Send vendor forms and data requests",
+    "who": [
+     1,
+     1,
+     1,
+     0
+    ]
+   },
+   {
+    "key": "model",
+    "label": "Build and save scenarios",
+    "who": [
+     1,
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "key": "download",
+    "label": "Download reports and exports (including the RPD file)",
+    "who": [
+     1,
+     1,
+     1,
+     0
+    ]
+   },
+   {
+    "key": "doc-download",
+    "label": "Download DoCs",
+    "who": [
+     1,
+     1,
+     0,
+     0
+    ],
+    "note": "Managers can view a DoC but not download it"
+   },
+   {
+    "key": "sources",
+    "label": "Send the data sources form and apply its answers",
+    "who": [
+     1,
+     1,
+     0,
+     0
+    ],
+    "note": "A Manager may answer it; an Admin applies the answers"
+   },
+   {
+    "key": "connections",
+    "label": "Manage connections (Snowflake, Trace One)",
+    "who": [
+     1,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "key": "add-admins",
+    "label": "Add or remove Admins",
+    "who": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "note": "Admins add Managers and Viewers"
+   }
+  ],
+  "LEVEL_LABEL": {
+   "full": "Full access",
+   "edit": "Full, limited",
+   "view": "View only",
+   "none": "Hidden"
+  },
+  "LEVELS": [
+   "Super admin",
+   "Admin",
+   "Manager",
+   "Viewer"
+  ]
+ },
+ "flows": {
+  "FLOWS": [
+   {
+    "id": "integrations",
+    "label": "Integrations",
+    "intro": "Two systems sync every night; vendors and departments log in to Traces to answer.",
+    "steps": [
+     {
+      "label": "Comes in",
+      "items": [
+       {
+        "t": "Snowflake",
+        "s": "Sales ledger and product master · daily",
+        "tone": "src"
+       },
+       {
+        "t": "Trace One",
+        "s": "Packaging specs · daily",
+        "tone": "src"
+       },
+       {
+        "t": "Vendor forms",
+        "s": "Answered in Traces",
+        "tone": "ask"
+       },
+       {
+        "t": "Tasks in Traces",
+        "s": "Sales, Packaging, Master data, Finance",
+        "tone": "ask"
+       }
+      ]
+     },
+     {
+      "label": "Traces",
+      "items": [
+       {
+        "t": "Checks every value",
+        "s": "42 data points across UK and DK",
+        "tone": "traces"
+       },
+       {
+        "t": "Finds gaps and wrong values",
+        "s": "Proposes an estimate or asks the owner",
+        "tone": "traces"
+       },
+       {
+        "t": "A person approves",
+        "s": "Manager or Admin for that country",
+        "tone": "person"
+       }
+      ]
+     },
+     {
+      "label": "Goes out",
+      "items": [
+       {
+        "t": "UK EPR: Packaging data and fees",
+        "s": "Due 1 Apr 2027",
+        "tone": "out"
+       },
+       {
+        "t": "Denmark EPR: Eco-modulated fee",
+        "s": "Due 15 Nov 2026",
+        "tone": "out"
+       },
+       {
+        "t": "EU PPWR: DoC and technical file",
+        "s": "Due 30 Nov 2026",
+        "tone": "out"
+       },
+       {
+        "t": "Accepted fixes sent by API",
+        "s": "The owner updates Snowflake or Trace One",
+        "tone": "ask"
+       }
+      ]
+     }
+    ],
+    "note": "A correction counts as closed only when the next sync shows it in the source system. Before a filing, an Admin can sync now."
+   },
+   {
+    "id": "fix",
+    "label": "Fixing a value",
+    "intro": "Traces finds the problem and proposes a value or asks the owner; a person with access to that country always makes the call.",
+    "steps": [
+     {
+      "label": "Find",
+      "items": [
+       {
+        "t": "Missing or wrong value",
+        "s": "Found by the checks after a sync",
+        "tone": "traces"
+       }
+      ]
+     },
+     {
+      "label": "Can Traces estimate it?",
+      "choice": true,
+      "items": [
+       {
+        "t": "Yes: propose an estimate",
+        "s": "From similar SKUs, with a confidence level",
+        "tone": "traces"
+       },
+       {
+        "t": "No: ask the owner",
+        "s": "A task for the department, or a vendor form",
+        "tone": "ask"
+       }
+      ]
+     },
+     {
+      "label": "Approve",
+      "items": [
+       {
+        "t": "Accept or dismiss",
+        "s": "Manager or Admin for that country. Viewers cannot.",
+        "tone": "person"
+       }
+      ]
+     },
+     {
+      "label": "Owner fixes",
+      "items": [
+       {
+        "t": "Fixed in the source",
+        "s": "The owner changes it in Snowflake or Trace One",
+        "tone": "src"
+       }
+      ]
+     },
+     {
+      "label": "Close",
+      "items": [
+       {
+        "t": "Closed and logged",
+        "s": "On the next sync; who, when and why are kept",
+        "tone": "out"
+       }
+      ]
+     }
+    ],
+    "note": "When Traces proposes a value, the Manager can still ask the owner for the real one."
+   },
+   {
+    "id": "sendback",
+    "label": "Sending fixes back",
+    "intro": "Traces sends accepted fixes and vendor answers to Snowflake or Trace One by API; Heinz’s own team updates the record there, and the next sync brings it back.",
+    "steps": [
+     {
+      "label": "Approved",
+      "items": [
+       {
+        "t": "Fix",
+        "s": "A gap or a wrong value, fixed and accepted in Traces",
+        "tone": "person"
+       },
+       {
+        "t": "Vendor answer",
+        "s": "Checked and accepted; not stored in Traces",
+        "tone": "ask"
+       }
+      ]
+     },
+     {
+      "label": "Traces sends",
+      "items": [
+       {
+        "t": "Sent by API",
+        "s": "Old value, new value, why · to the system set in Setup › Data sources",
+        "tone": "traces"
+       }
+      ]
+     },
+     {
+      "label": "Heinz updates",
+      "items": [
+       {
+        "t": "Owner updates the record",
+        "s": "Master data or Packaging, in their own system",
+        "tone": "src"
+       }
+      ]
+     },
+     {
+      "label": "Next sync",
+      "choice": true,
+      "items": [
+       {
+        "t": "New value comes back",
+        "s": "In sync: closed and logged",
+        "tone": "out"
+       },
+       {
+        "t": "Old value comes back",
+        "s": "Not updated: stays open and is checked again on the next sync",
+        "tone": "traces"
+       }
+      ]
+     }
+    ],
+    "note": "Traces never overwrites Snowflake or Trace One: the owner updates the record. Until the sync, the old value stays in use."
+   },
+   {
+    "id": "vendor",
+    "label": "Vendor journey",
+    "intro": "Vendors log in to Traces and see only their own requests and forms.",
+    "steps": [
+     {
+      "label": "Invite",
+      "items": [
+       {
+        "t": "Invite to Traces",
+        "s": "Who Heinz is, what is needed, why, by when",
+        "tone": "ask"
+       }
+      ]
+     },
+     {
+      "label": "Answer",
+      "items": [
+       {
+        "t": "Collection form",
+        "s": "14 questions for DK, 8 for UK",
+        "tone": "ask"
+       }
+      ]
+     },
+     {
+      "label": "Chase",
+      "items": [
+       {
+        "t": "Reminders",
+        "s": "Every week until answered",
+        "tone": "traces"
+       }
+      ]
+     },
+     {
+      "label": "Review",
+      "items": [
+       {
+        "t": "Manager reviews",
+        "s": "Accept, or send back with a question",
+        "tone": "person"
+       }
+      ]
+     },
+     {
+      "label": "Use",
+      "items": [
+       {
+        "t": "Used in Traces",
+        "s": "Sent by API to Snowflake or Trace One; shown after the next sync",
+        "tone": "out"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "onboarding",
+    "label": "New user",
+    "intro": "Everyone who works in Traces gets their own login.",
+    "steps": [
+     {
+      "label": "Invite",
+      "items": [
+       {
+        "t": "Admin invites",
+        "s": "Name, email, countries and access level",
+        "tone": "person"
+       }
+      ]
+     },
+     {
+      "label": "Join",
+      "items": [
+       {
+        "t": "Invite email",
+        "s": "The person sets a password and signs in",
+        "tone": "ask"
+       }
+      ]
+     },
+     {
+      "label": "Work",
+      "items": [
+       {
+        "t": "Sees their screens",
+        "s": "Locked actions stay visible, with who can do them",
+        "tone": "traces"
+       }
+      ]
+     },
+     {
+      "label": "Change",
+      "items": [
+       {
+        "t": "Access changes",
+        "s": "Admin changes level or countries; deactivate, never delete",
+        "tone": "person"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "documents": {
+  "PACK_TYPE": {
+   "A": "Top-down squeezy bottle with valve cap",
+   "B": "PET bottle with PP cap and sleeve",
+   "C": "Glass jar with steel lid",
+   "D": "PET bottle with PP cap and perforated sleeve",
+   "E": "PP squeeze bottle with valve cap",
+   "F": "Glass jar with steel lid and metallised label",
+   "G": "Steel can with paper label, sold in 4-packs",
+   "H": "Steel can with paper label"
+  },
+  "TF_REF": {
+   "A": "TF-PPWR-0412",
+   "B": "TF-PPWR-0398",
+   "C": "TF-PPWR-0401",
+   "D": "TF-PPWR-0415",
+   "E": "TF-PPWR-0416",
+   "F": "TF-PPWR-0417",
+   "G": "TF-PPWR-0418",
+   "H": "TF-PPWR-0419"
+  }
+ }
+}

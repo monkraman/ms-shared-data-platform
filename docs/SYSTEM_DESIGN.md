@@ -83,6 +83,7 @@ flowchart TB
 | `app/ingestion` | Import batches, column mapping, simulated ERP/PLM syncs, data sources, the import job |
 | `app/quality` | Gap rules, gap engine, estimates, validation |
 | `app/modules` | Compliance: EPR fees, PPWR declarations, hotspots and recommendations, scenarios, action items, horizon |
+| `app/client` | The Traces client frontend's data: reference sections, workspace records, saved stores, and what each screen reads ([TRACES_CLIENT_API.md](TRACES_CLIENT_API.md)) |
 | `app/api/v1` | HTTP endpoints, one file per screen or domain |
 
 Rule of thumb: endpoints are thin; logic lives in the package it belongs to, and shared helpers exist once (`catalog/fields.py`, `catalog/service.py`, `core/errors.py`).
@@ -98,13 +99,16 @@ Rule of thumb: endpoints are thin; logic lives in the package it belongs to, and
 - **Every request re-checks the user in the database**, so disabling a user, suspending a workspace or removing a membership takes effect on the next request; those actions also revoke refresh tokens.
 - **Permissions, not roles, guard every endpoint** (`require_permission(...)`, `app/core/permissions.py`):
 
-| Role | Where | Can |
+| Role (Traces user type) | Where | Can |
 | --- | --- | --- |
 | Platform admin | Monk Spaces | Every workspace, users, data points, gap rules; inside a workspace, what its org admin can |
-| Consultant | Assigned client workspaces only | The client's compliance work and settings; not its team |
-| Org admin | One client | Everything in the workspace, including its team and settings |
-| Analyst | One client | Data, imports, gaps, actions |
-| Viewer | One client | Read only |
+| Org admin (Super admin) | One client | Everything in the workspace, including connections and adding or removing admins |
+| Admin (Admin) | One client | Everything an org admin does except connections and admins: sign and issue DoCs, lock and approve, submit filings, scenarios, the data sources form; adds analysts and viewers |
+| Consultant (Admin) | Assigned client workspaces only | What an admin does, plus connections; not the team |
+| Analyst (Manager) | One client | Data, imports, gaps, actions; accept estimates, send requests, write back, download reports |
+| Viewer (Viewer) | One client | Read only |
+
+- **Powers** are the actions only some user types may take, as the client agreed them (Traces `access.js` POWERS): `docs.sign`, `dataset.approve`, `filings.submit`, `data.writeback`, `estimates.accept`, `requests.send`, `scenarios.model`, `reports.download`, `docs.download`, `sources.apply`, `connections.manage`, `admins.manage` (table per role in `app/core/permissions.py`, checked by `tests/test_powers.py`). Endpoints require them (connect a system, sync, apply estimates and corrections, request from a supplier, give or take an admin role, reset an admin's password). Traces stores are saved whole, so `app/client/powers.py` compares each save with what is stored and refuses a change to a part the user has no power over (the dataset lock, an issued DoC, a correction written back, saved scenarios, admins on the team, ...). `GET /client/access` tells Traces the user type and powers.
 
 - **Modules are plug-ins.** A workspace's modules (EPR, PPWR, DPP, LCA) become `module.<id>` permissions for its members. Module screens and endpoints require them, so switching a module off removes it for that client at once. A workspace with no modules set has all of them.
 
@@ -127,6 +131,8 @@ erDiagram
   TENANTS ||--o{ IMPORT_BATCHES : owns
   TENANTS ||--o{ GAP_STATES : "decisions on gaps"
   TENANTS ||--o{ ACTION_ITEMS : owns
+  TENANTS ||--o{ PARTNERS : "suppliers and factories"
+  TENANTS ||--o{ CLIENT_RECORDS : "Traces records"
   TENANTS ||--o{ AUDIT_EVENTS : logs
   GAP_RULES }o--|| DATA_POINTS : checks
 ```
@@ -145,6 +151,9 @@ erDiagram
 | `gap_rules` | Platform | The rule library (field, check, severity, modules, countries, estimate method) |
 | `gap_states` | Tenant (RLS) | What people decided about a gap (requested, resolved) |
 | `action_items` | Tenant (RLS) | Recommendations turned into tasks |
+| `partners` | Tenant (RLS) | The client's suppliers (`supplier`, V-* codes) and own factories (`plant`), with free-form details |
+| `regimes`, `regime_rate_sets`, `fx_rates` | Platform | The regime registry: each regime's kind (how its fee is worked out), rating and charges; its rates per material and rating with the dates they apply and their status (published, illustrative, indicative); FX rates. Seeded by `python -m app.seed regimes` |
+| `client_records` | Tenant (RLS) | One JSON document per Traces area (gaps, flags, obligations, recommendations, setup, ...) or saved store (`state:<key>`), with a version that guards against overwriting a newer save |
 | `audit_events` | Tenant (RLS) | Who changed what, before and after |
 | `jobs` | Tenant (RLS) | Background job status and result |
 
@@ -331,6 +340,8 @@ Platform-wide today: the gap rule library, EPR rates, the field catalogue and wo
 - A gap marked resolved by a person stays resolved even if a later value fails the rule again.
 - Gaps and results are computed on every read: fine for hundreds of products; storing computed gaps is planned for larger clients.
 - Invitation and password emails wait for the email service.
+- **Traces records are stored as the frontend shows them**, not yet computed by the platform's engines: gaps, flags, recommendations and obligations come from `client_records`, and the Traces frontend still works out fees and ratings in the browser. Moving each onto the gap, validation and EPR engines, so one number is shown everywhere, is the next step.
+- The Traces **vendor and client form links** (`/vendor/form/:token`, ...) still need a signed-in user; token links are not served yet.
 
 ---
 
@@ -338,6 +349,9 @@ Platform-wide today: the gap rule library, EPR rates, the field catalogue and wo
 
 | Date | Change |
 | --- | --- |
+| 30 Nov 2026 | Regime registry and one fee engine (migration 0015): dated rate sets, a calculator per regime kind, UK RAM and Danish Bilag 14 ratings ported from Traces; `/client/fees`, `/client/ratings`, `/client/regimes` give the same numbers as the Traces frontend (`tests/test_fees.py`). |
+| 30 Nov 2026 | Powers: an `admin` role (migration 0014), twelve power permissions enforced on endpoints and on Traces store saves, `GET /client/access`. |
+| 30 Nov 2026 | Traces client API (`/api/v1/client`): catalogue from products and partners (migration 0012), reference, workspace records and saved stores (`client_records`, migration 0013), one route per screen. |
 | 12 Nov 2026 | Home (`GET /home`). A CSV import no longer sets the weight source to "Imported" (not an allowed value); the value's lineage already records the file. |
 | 12 Nov 2026 | Per-SKU rules: RAM rating, PPWR grade, recycled content per packaging unit, markets from sales lines, fee per regime with rating modulation, status; the PPWR declaration uses the same rules. |
 | 12 Nov 2026 | Migration 0011 recreates the `compliance_rls` role on databases that lack it; readiness checks the role. |

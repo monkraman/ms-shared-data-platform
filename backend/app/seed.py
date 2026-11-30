@@ -1,6 +1,12 @@
-"""Load seed data through the repositories: ``python -m app.seed demo``.
+"""Load seed data through the repositories: ``python -m app.seed demo`` (then ``khc``).
 
-Fixtures live in ``seeds/<name>/``. Running it twice is safe (it updates in place).
+Fixtures live in ``seeds/<name>/``: ``platform.json`` (workspaces and users) and/or
+``catalogue.json`` (one workspace's products, components, sales lines and partners; the
+``khc`` catalogue is built from the Traces frontend by ``scripts/make_khc_seed.mjs``) and/or
+``records.json`` (that workspace's records for the Traces screens: gaps, flags, obligations, ...;
+built by ``scripts/make_traces_data.mjs``) and/or ``regimes.json`` (the regime registry: regimes, dated
+rates, FX; ``python -m app.seed regimes``).
+Running it twice is safe (it updates in place).
 Passwords: SEED_PASSWORD if set, otherwise one random password printed once.
 Never run the demo seed against production.
 """
@@ -12,18 +18,92 @@ import asyncio
 import json
 import os
 import secrets
+import sys
 from pathlib import Path
 
+from sqlalchemy import select
+
 import app.models  # noqa: F401
+from app.catalog import service as catalog
+from app.catalog.partners import Partner
+from app.client import service as client_records
 from app.core.audit import record_audit
 from app.core.config import get_settings
 from app.core.db import dispose_engine
 from app.core.tenancy import tenant_session
+from app.modules import registry
 from app.platform import repository as repo
 from app.platform.models import LegalEntity, TenantRole, TenantStatus
 from app.platform.passwords import hash_password
 
 SEEDS_DIR = Path(__file__).resolve().parent.parent / "seeds"
+
+
+async def load_catalogue(name: str) -> dict[str, int]:
+    """Products and partners of one workspace. Safe to run again: it updates in place."""
+    fixture = json.loads((SEEDS_DIR / name / "catalogue.json").read_text(encoding="utf-8"))
+    async with tenant_session(None, platform_access=True) as session:
+        tenant = await repo.get_tenant_by_slug(session, fixture["tenant"])
+        if tenant is None:
+            raise SystemExit(f"Workspace {fixture['tenant']!r} does not exist; run `python -m app.seed demo` first.")
+        tenant_id = tenant.id
+    async with tenant_session(tenant_id) as session:
+        for p in fixture["partners"]:
+            row = await session.scalar(select(Partner).where(Partner.kind == p["kind"], Partner.code == p["code"]))
+            if row is None:
+                row = Partner(tenant_id=tenant_id, kind=p["kind"], code=p["code"], name=p["name"])
+                session.add(row)
+            row.name, row.country, row.city, row.details = p["name"], p["country"], p["city"], p["details"]
+        for p in fixture["products"]:
+            await catalog.upsert(
+                session,
+                tenant_id,
+                p["sku"],
+                product_fields=p["product_fields"],
+                passport_fields=p["passport_fields"],
+                components=[dict(c) for c in p["components"]],
+                sales=[dict(s) for s in p["sales"]],
+                source="manual",
+            )
+        await record_audit(
+            session,
+            action="seed.catalogue_loaded",
+            entity_type="seed",
+            entity_id=name,
+            actor_email="seed-cli",
+            after={"products": len(fixture["products"]), "partners": len(fixture["partners"])},
+        )
+    return {"products": len(fixture["products"]), "partners": len(fixture["partners"])}
+
+
+async def load_records(name: str) -> dict[str, int]:
+    """A workspace's records for the Traces screens, one per area. Safe to run again: it replaces them."""
+    fixture = json.loads((SEEDS_DIR / name / "records.json").read_text(encoding="utf-8"))
+    async with tenant_session(None, platform_access=True) as session:
+        tenant = await repo.get_tenant_by_slug(session, fixture["tenant"])
+        if tenant is None:
+            raise SystemExit(f"Workspace {fixture['tenant']!r} does not exist; run `python -m app.seed demo` first.")
+        tenant_id = tenant.id
+    async with tenant_session(tenant_id) as session:
+        for area, data in fixture["records"].items():
+            await client_records.save(session, None, tenant_id, area, data, actor_email="seed-cli")
+    return {"records": len(fixture["records"])}
+
+
+async def load_regimes(name: str) -> dict[str, int]:
+    """The regime registry (platform data): regimes, dated rate sets, FX rates. Safe to run again."""
+    fixture = json.loads((SEEDS_DIR / name / "regimes.json").read_text(encoding="utf-8"))
+    async with tenant_session(None, platform_access=True) as session:
+        counts = await registry.store(session, fixture)
+        await record_audit(
+            session,
+            action="seed.regimes_loaded",
+            entity_type="seed",
+            entity_id=name,
+            actor_email="seed-cli",
+            after=counts,
+        )
+    return counts
 
 
 async def seed(name: str, password: str) -> dict[str, int]:
@@ -78,15 +158,28 @@ def main() -> None:
     generated = password is None
     password = password or secrets.token_urlsafe(12)
 
+    folder = SEEDS_DIR / args.name
+
     async def run() -> dict[str, int]:
+        counts: dict[str, int] = {}
         try:
-            return await seed(args.name, password)
+            if (folder / "platform.json").exists():
+                counts |= await seed(args.name, password)
+            if (folder / "regimes.json").exists():
+                counts |= await load_regimes(args.name)
+            if (folder / "catalogue.json").exists():
+                counts |= await load_catalogue(args.name)
+            if (folder / "records.json").exists():
+                counts |= await load_records(args.name)
+            return counts
         finally:
             await dispose_engine()
 
-    counts = asyncio.run(run())
-    print(f"Seed '{args.name}' loaded: {counts['tenants']} tenants, {counts['users']} users.")
-    if generated:
+    # psycopg's async mode cannot use Windows' default (Proactor) event loop.
+    loop_factory = asyncio.SelectorEventLoop if sys.platform == "win32" else None
+    counts = asyncio.run(run(), loop_factory=loop_factory)
+    print(f"Seed '{args.name}' loaded: " + ", ".join(f"{v} {k}" for k, v in counts.items()) + ".")
+    if generated and "users" in counts:
         print(f"Password for every seeded user (shown once): {password}")
 
 

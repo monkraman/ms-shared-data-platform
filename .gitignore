@@ -68,3 +68,7 @@ backend/app/data/
 *.sqlite3
 tmp/
 temp/
+
+# The Traces team's frontend, checked out here only so backend/scripts/make_*.mjs can read its
+# src/data files. It is their repository: never commit it here.
+EPR-PPWR-KHC-frontend-main/

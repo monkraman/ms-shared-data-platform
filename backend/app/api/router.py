@@ -4,6 +4,7 @@ from fastapi import APIRouter
 
 from app.api.v1 import (
     auth,
+    client,
     compliance,
     data_points,
     data_sources,
@@ -37,3 +38,4 @@ api_router.include_router(compliance.router)  # screens 12-13
 api_router.include_router(insights.router)  # screen 14
 api_router.include_router(horizon.router)  # horizon scanning
 api_router.include_router(jobs.router)  # background job status
+api_router.include_router(client.router)  # Traces client frontend

@@ -20,6 +20,8 @@ The platform is built **screen by screen** on a secure foundation (the old proto
 | Screens 12–13 (part): compliance | `backend/app/modules`, `api/v1/compliance.py`, `frontend/src/app/screens/compliance` | EPR UK / Denmark / SB 54 fees and PPWR Denmark Declarations of Conformity (Danish and English) on real data |
 | Screen 14 (part): hotspots, scenarios, actions | `backend/app/modules/insights.py`, `api/v1/insights.py`, `frontend/src/app/screens/{insights,actions}` | Fee hotspots with their why, rule-based recommendations, what-if scenarios, action items |
 | Horizon scanning | `backend/app/modules/horizon.py`, `api/v1/horizon.py`, `frontend/src/app/screens/horizon` | Upcoming requirements, collection lead time per workspace, readiness per milestone; gaps carry their phase |
+| Traces client frontend API | `backend/app/client`, `api/v1/client.py`, `app/catalog/{client_view,partners}.py`, `seeds/khc/` | Every Traces screen's data in that frontend's shapes, in Swagger under "Traces client": `GET /client/screens/<screen>` (one call per screen), `/client/catalogue` (products and partners, migration 0012), `/client/reference/<section>`, `/client/records/<area>` and `/client/state/<store>` (GET and PUT, `client_records`, migration 0013). Built from the frontend's data files by `scripts/make_traces_data.mjs`; `python -m app.seed khc` loads Kraft Heinz. See [docs/TRACES_CLIENT_API.md](docs/TRACES_CLIENT_API.md) |
+| Regime registry and fee engine | `backend/app/modules/{fees,registry}.py`, `app/modules/ratings/`, `seeds/regimes/` | Regimes with dated rate sets and FX in tables (migration 0015, `python -m app.seed regimes`); one calculator per regime kind; UK RAM and Danish Bilag 14 ratings ported from Traces. `GET`/`POST /client/fees` return Traces' `calc()` for any number of markets, `/client/ratings`, `/client/regimes`; `tests/test_fees.py` proves the numbers equal the Traces frontend's |
 | Screen 18 (part): data sources | `backend/app/api/v1/data_sources.py`, `frontend/src/app/screens/data-sources` | Connect ERP/PLM once, saved mapping, auto-approve, sync history (simulated systems) |
 
 ## Repository map
@@ -83,7 +85,8 @@ Per workspace, without code changes:
 
 - **Identity:** name, logo, brand colour (the app shell shows them), legal entities, countries.
 - **Modules (plug-ins):** EPR, PPWR, DPP, LCA. Each module the workspace has becomes a `module.<id>` permission for its members (`app/core/permissions.py`); module screens and endpoints require it, so switching a module off removes it for that client at once. A workspace with no modules set gets all of them.
-- **People:** members and roles (org admin, analyst, viewer; Monk Spaces consultants are assigned by platform admins and see only their assigned workspaces).
+- **People:** members and roles (org admin, admin, analyst, viewer; Monk Spaces consultants are assigned by platform admins and see only their assigned workspaces). Only org admins give or remove the admin roles.
+- **Powers** (what each user type may do, as agreed with the client in Traces `access.js`): permissions such as `docs.sign`, `dataset.approve`, `filings.submit`, `data.writeback`, enforced on endpoints and on Traces store saves (`app/client/powers.py`). A new action endpoint requires its power with `require_permission`.
 - **Data sources:** which systems are connected, their saved column mappings, auto-approve.
 - **Gap rules** apply by the workspace's modules and countries; the rule library itself is platform-wide.
 - **Horizon:** how many months ahead data collection starts.

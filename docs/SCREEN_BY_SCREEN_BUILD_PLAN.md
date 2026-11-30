@@ -54,6 +54,7 @@ Status values: Not started · Spec agreed · In build · In review · Done.
 | 19 | PPWR results | Org Admin | 12 | PPWR service | M | Not started |
 | 20 | DPP results and public passport | Org Admin | 19 | DPP service | M | Not started |
 | 21 | LCA results | Org Admin | 12 | ISO 14067 engine | M | Not started |
+| T | Traces client frontend API (every Traces screen's data, [TRACES_CLIENT_API.md](TRACES_CLIENT_API.md)) | Both | 1 | Traces `src/data/` | L | In build (one route per screen, reference, records and stores with saving; engines and token links next) |
 
 The dashboard comes late on purpose: it summarises the other screens, so building it early means rebuilding it. Until then, the current dashboard stays on the demo branch. Screen 22, support mode, follows the audit log once real clients are live.
 

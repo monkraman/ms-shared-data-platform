@@ -57,7 +57,7 @@ async def listissues(
 @router.post("/apply", response_model=ApplyResult, summary="Apply suggested corrections")
 async def apply_suggestions(
     payload: ApplyIn,
-    principal: Annotated[Principal, Depends(require_permission(Perm.PRODUCTS_MANAGE))],
+    principal: Annotated[Principal, Depends(require_permission(Perm.ESTIMATES_ACCEPT))],
     db: TenantDB,
 ) -> ApplyResult:
     products = await catalog.all_products(db)
