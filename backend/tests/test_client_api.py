@@ -511,3 +511,11 @@ def test_change_log_and_export(db_client: TestClient, ws: dict[str, uuid.UUID]) 
     # Tenant isolation: workspace B does not see workspace A's events
     other_entries = db_client.get("/api/v1/client/change-log", headers=other_h).json()
     assert all(e["action"] != "action.created" for e in other_entries)
+
+
+def test_horizon_and_risk(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    viewer_h = _auth(ws["viewer"], ws["a"])
+    h = db_client.get("/api/v1/client/horizon", headers=viewer_h)
+    assert h.status_code == 200 and "requirements" in h.json() and "lead_classes" in h.json()
+    r = db_client.get("/api/v1/client/risk", headers=viewer_h)
+    assert r.status_code == 200 and "groups" in r.json() and "rows" in r.json()

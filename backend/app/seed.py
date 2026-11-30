@@ -34,9 +34,10 @@ from app.core.db import dispose_engine
 from app.core.tenancy import tenant_session
 from app.modules import actions as actions_mod
 from app.modules import filings as filings_mod
+from app.modules import horizon as horizon_mod
 from app.modules import obligations as ob_mod
 from app.modules import registry
-from app.modules.models import ActionItem
+from app.modules.models import ActionItem, ComplianceRisk, HorizonLeadClass, HorizonRequirement
 from app.platform import repository as repo
 from app.platform.models import LegalEntity, TenantRole, TenantStatus
 from app.platform.passwords import hash_password
@@ -187,6 +188,71 @@ async def load_actions(name: str) -> dict[str, int]:
                 session.add(row)
             actions_mod.apply_seed_record(row, rec, recs_by_id.get(rec["id"]))
     return {"actions": len(start_actions)}
+
+
+async def load_horizon_lead(name: str) -> dict[str, int]:
+    """Load platform-wide horizon lead classes (idempotent by id)."""
+    raw = json.loads((SEEDS_DIR / name / "horizon_lead.json").read_text(encoding="utf-8"))
+    async with tenant_session(None, platform_access=True) as session:
+        for item in raw:
+            row = await session.get(HorizonLeadClass, item["id"])
+            if row is None:
+                row = HorizonLeadClass(id=item["id"], label=item["label"], months=item["months"])
+                session.add(row)
+            row.label = item["label"]
+            row.months = item["months"]
+            row.owner = item.get("owner", "")
+            row.client_action = item.get("client_action", "")
+            row.tool_action = item.get("tool_action", "")
+            row.done_when = item.get("done_when", "")
+            row.why = item.get("why", "")
+            row.color = item.get("color", "")
+            row.sort_order = item.get("sort_order", 0)
+    return {"horizon_lead_classes": len(raw)}
+
+
+async def load_horizon_risk(name: str) -> dict[str, int]:
+    """Load workspace horizon requirements and compliance risks (idempotent by code)."""
+    raw = json.loads((SEEDS_DIR / name / "horizon_risk.json").read_text(encoding="utf-8"))
+    async with tenant_session(None, platform_access=True) as session:
+        tenant = await repo.get_tenant_by_slug(session, raw["tenant"])
+        if tenant is None:
+            raise SystemExit(f"Workspace {raw['tenant']!r} does not exist; run `python -m app.seed demo` first.")
+        tenant_id = tenant.id
+    async with tenant_session(tenant_id) as session:
+        for h in raw.get("horizon", []):
+            row = await session.scalar(select(HorizonRequirement).where(HorizonRequirement.code == h["id"]))
+            if row is None:
+                row = HorizonRequirement(tenant_id=tenant_id, code=h["id"], regime=h["regime"], title=h["title"])
+                session.add(row)
+            row.regime = h["regime"]
+            row.title = h["title"]
+            row.stage = h.get("stage", "Published")
+            row.date_label = h.get("date", "")
+            row.applies_on = horizon_mod.parse_date(h.get("date"))
+            row.needs = list(h.get("needs") or [])
+            row.dps = list(h.get("dps") or [])
+            row.affects = list(h.get("affects") or [])
+            row.summary = h.get("summary", "")
+            row.source = h.get("source", "")
+            row.means = list(h.get("means") or [])
+            row.outlook = dict(h.get("outlook") or {})
+        for k in raw.get("risks", []):
+            rrow = await session.scalar(select(ComplianceRisk).where(ComplianceRisk.code == k["id"]))
+            if rrow is None:
+                rrow = ComplianceRisk(tenant_id=tenant_id, code=k["id"], obligation_code=k["ob"])
+                session.add(rrow)
+            rrow.obligation_code = k["ob"]
+            rrow.level = k.get("level", "soon")
+            rrow.certainty = k.get("certainty", "In force")
+            rrow.impact_if_ignored = k.get("if", "")
+            rrow.why = k.get("why", "")
+            rrow.packs = k.get("packs", "")
+            rrow.action_text = k.get("do", "")
+            rrow.owner = k.get("owner", "")
+            rrow.due_date = date.fromisoformat(k["due"]) if k.get("due") else None
+            rrow.link_to = k.get("to", "")
+    return {"horizon_requirements": len(raw.get("horizon", [])), "compliance_risks": len(raw.get("risks", []))}
 
 
 async def load_filings(name: str) -> dict[str, int]:
@@ -346,6 +412,10 @@ def main() -> None:
                 counts |= await load_obligations(args.name)
             if (folder / "filings.json").exists():
                 counts |= await load_filings(args.name)
+            if (folder / "horizon_lead.json").exists():
+                counts |= await load_horizon_lead(args.name)
+            if (folder / "horizon_risk.json").exists():
+                counts |= await load_horizon_risk(args.name)
             return counts
         finally:
             await dispose_engine()

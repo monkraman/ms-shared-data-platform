@@ -27,10 +27,11 @@ Last checked: 30 Nov 2026.
 | Action tracker (B9 T29): `action_items` extended (0026: steps history, assignee, nudges, shelved), `/client/actions` CRUD/step/nudge/shelve, `startActions` seeded | `app/modules/actions.py`, `app/modules/models.py`, `app/api/v1/client.py`, `app/seed.py` | `test_actions.py`, `test_client_api.py` (DB tests run in CI) |
 | Scenarios & hotspots (B9 T30): `scenarios` (0027), `GET`/`POST`/`DELETE /client/scenarios`, `GET /client/hotspots` (`hotspotRule.js` + `feeDrill.js` parity) | `app/modules/hotspots.py`, `app/modules/models.py`, `app/api/v1/client.py`, `scripts/make_expected_hotspots.mjs` | `test_hotspots.py`, `test_client_api.py` (DB tests run in CI) |
 | Change log (B9 T31): `GET /client/change-log`, `GET /client/change-log/export` (`reports.download`, mapped from `audit_events`) | `app/client/change_log.py`, `app/api/v1/client.py` | `test_change_log.py`, `test_client_api.py` (DB tests run in CI) |
+| Horizon & compliance risk (B9 T32): `horizon_lead_classes` (platform), `horizon_requirements` & `compliance_risks` (0028), `GET /client/horizon`, `GET /client/risk`, `seeds/{regimes/horizon_lead,khc/horizon_risk}.json` | `app/modules/horizon_risk.py`, `app/modules/models.py`, `app/api/v1/client.py`, `app/seed.py` | `test_horizon_risk.py`, `test_saas.py`, `test_client_api.py` (DB tests run in CI) |
 | SaaS hardening: no client in shared reference, markets only from the workspace | `scripts/make_traces_data.mjs`, `app/api/v1/client.py` | `test_saas.py`: a second client gets only its own fees, issues and name |
 | Docs | AGENTS.md, README, build plan, SYSTEM_DESIGN, TRACES_CLIENT_API | |
 
-Local run on 30 Nov: 71 tests passed, 72 DB tests skipped (no local PostgreSQL; CI runs them). Ruff clean. The Angular build and tests could not run here (Node 22.14; Angular needs 22.22.3 or later); TypeScript type-check passed, CI runs the rest.
+Local run on 30 Nov: 74 tests passed, 73 DB tests skipped (no local PostgreSQL; CI runs them). Ruff clean. The Angular build and tests could not run here (Node 22.14; Angular needs 22.22.3 or later); TypeScript type-check passed, CI runs the rest.
 
 ## What you need to do
 

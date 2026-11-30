@@ -1,0 +1,279 @@
+{
+  "tenant": "khc-europe",
+  "horizon": [
+    {
+      "id": "H1",
+      "regime": "UK",
+      "title": "RAM 2027 methodology",
+      "stage": "Published",
+      "date": "1 Jan 2027",
+      "needs": [
+        "vendor",
+        "checks",
+        "dry"
+      ],
+      "outlook": {
+        "ukRatings": "ram2027"
+      },
+      "fee": "Three Heinz packs rate worse from 2027 data",
+      "dps": [
+        "Barrier and EVOH share",
+        "Valve and seal material",
+        "Sleeve and label coverage"
+      ],
+      "affects": [
+        "A",
+        "B",
+        "E"
+      ],
+      "summary": "RAM 2027 replaces RAM v1.1 for 2027 data. It brings back a sleeve-coverage test for rigid plastics and turns several RAM v1.1 Amber criteria Red. Ratings feed the modulated fee.",
+      "source": "Defra / PackUK",
+      "ready": 78,
+      "means": [
+        "Tomato Ketchup 460 g moves Green \u2192 Amber: its PP sleeve covers 85% of the PET bottle, above the new 60% limit.",
+        "Salad Cream moves Amber \u2192 Red: EVOH above 5% in a PP bottle is Red under RAM 2027, not Amber.",
+        "Tomato Ketchup Top Down 700 g moves Green \u2192 Red: a silicone valve in a PP cap is Red under RAM 2027.",
+        "Two vendor answers are needed before the rule bites: colour and opacity, and inks and adhesives. Collection opened on 1 Oct, six months ahead."
+      ],
+      "worked": {
+        "kind": "fee",
+        "ram2027": true,
+        "comp": "A1",
+        "title": "Three packs rate worse under RAM 2027",
+        "before": "Salad Cream Amber \u00b7 Ketchup 460 g Green \u00b7 Top Down Green",
+        "after": "Salad Cream Red \u00b7 Ketchup 460 g Amber \u00b7 Top Down Red",
+        "fix": "A mono-PP Salad Cream bottle (R1), a PP-based valve in the Top Down cap, and a sleeve under 60% on the 460 g bottle."
+      }
+    },
+    {
+      "id": "H2",
+      "regime": "UK",
+      "title": "pEPR base fees 2027-28",
+      "stage": "Consultation",
+      "date": "1 Apr 2027",
+      "needs": [
+        "dry"
+      ],
+      "outlook": {
+        "ukUplift": 6
+      },
+      "fee": "Estimated +6% on all materials",
+      "dps": [],
+      "affects": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "summary": "Illustrative base fees for the 2027-28 assessment year. Available in scenarios only until the rates are published.",
+      "source": "PackUK",
+      "ready": 100,
+      "means": [
+        "An illustrative +6% on every material from 1 Apr 2027.",
+        "No new data points \u2014 the same inputs, a different rate table.",
+        "Consultation stage, so it is available in scenarios and the forecast, never in the live fee."
+      ]
+    },
+    {
+      "id": "H3",
+      "regime": "PPWR",
+      "title": "PPWR general application",
+      "stage": "In force",
+      "date": "12 Aug 2026",
+      "fee": "No fee \u00b7 DoC and technical file required",
+      "dps": [
+        "PFAS declaration",
+        "Heavy metals"
+      ],
+      "affects": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "summary": "Substance limits and conformity documentation apply to packaging placed on the EU market.",
+      "source": "Regulation (EU) 2025/40",
+      "ready": 71,
+      "means": [
+        "Every packaging type placed on the Danish market needs a Declaration of Conformity and a technical file behind it.",
+        "PFAS and heavy-metal declarations are mandatory evidence, not optional.",
+        "This is live today: the Salad Cream DoC is blocked because the bottle vendor has not returned the PFAS declaration."
+      ]
+    },
+    {
+      "id": "H4",
+      "regime": "PPWR",
+      "title": "Harmonised labelling",
+      "stage": "Adopted",
+      "date": "12 Aug 2028",
+      "needs": [
+        "vendor",
+        "system",
+        "checks"
+      ],
+      "fee": "No fee \u00b7 artwork change",
+      "dps": [
+        "Harmonised material label",
+        "QR code / data carrier"
+      ],
+      "affects": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "summary": "Material composition labels on all packaging, with a data carrier for sorting information.",
+      "source": "Regulation (EU) 2025/40, Art. 12",
+      "ready": 33,
+      "means": [
+        "A harmonised material label and sorting information on every pack.",
+        "A data carrier (QR) on pack, which the Digital Product Passport can share.",
+        "Artwork, not material: plan it into the next artwork cycle rather than running a separate project."
+      ]
+    },
+    {
+      "id": "H5",
+      "regime": "PPWR",
+      "title": "Recyclability grades and recycled content",
+      "stage": "Adopted",
+      "date": "1 Jan 2030",
+      "needs": [
+        "tests",
+        "vendor",
+        "system",
+        "checks",
+        "dry"
+      ],
+      "fee": "Packaging below grade C cannot be placed on the market",
+      "dps": [
+        "Recyclability result",
+        "Recycled content %",
+        "Recycled content certificate"
+      ],
+      "affects": [
+        "A",
+        "B",
+        "D"
+      ],
+      "summary": "Packaging must reach recyclability grade C or better; contact-sensitive PET needs 30% recycled content.",
+      "source": "Regulation (EU) 2025/40, Art. 6 and 7",
+      "ready": 40,
+      "means": [
+        "Packaging must reach recyclability grade C or better. The Salad Cream bottle is grade D today.",
+        "Contact-sensitive PET needs 30% recycled content. The ketchup bottle is at 0% today.",
+        "This is not a fee: packaging below grade C cannot be placed on the EU market at all from 1 Jan 2030."
+      ],
+      "worked": {
+        "kind": "block",
+        "sku": "A",
+        "rec": "R1",
+        "title": "Salad Cream cannot be sold in the EU in this bottle",
+        "before": "Grade D \u00b7 3.4m bottles a year in Denmark",
+        "after": "Grade B in a mono-material PP bottle",
+        "fix": "Recommendation R1 already fixes this, and pays for itself in fee savings before 2030."
+      }
+    },
+    {
+      "id": "H6",
+      "regime": "DK",
+      "title": "Eco-modulation criteria update",
+      "stage": "Announced",
+      "date": "1 Jan 2028",
+      "needs": [],
+      "fee": "Wider gap between Green and Red expected",
+      "dps": [
+        "Multi-material split"
+      ],
+      "affects": [
+        "A"
+      ],
+      "summary": "The Danish PROs have announced a review of the Green / Yellow / Red criteria. Watch only.",
+      "source": "Danish EPA",
+      "ready": 60,
+      "means": [
+        "The gap between the Green discount and the Red surcharge is expected to widen.",
+        "Announced only, so it is watched \u2014 never in the live fee or the forecast.",
+        "If it lands, the Salad Cream bottle is the pack most exposed to it."
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "id": "K1",
+      "ob": "O3",
+      "level": "now",
+      "certainty": "In force",
+      "if": "Salad Cream cannot be placed on the Danish market under PPWR until the declaration and technical file are complete.",
+      "why": "The bottle vendor has not returned the PFAS declaration, so the DoC is blocked.",
+      "packs": "Salad Cream 425 g",
+      "do": "Get the PFAS declaration from the bottle vendor and complete the Salad Cream DoC",
+      "owner": "Maria Lindqvist",
+      "due": "2026-11-30",
+      "to": "/compliance/ppwr"
+    },
+    {
+      "id": "K2",
+      "ob": "O2",
+      "level": "now",
+      "certainty": "In force",
+      "if": "The Denmark report cannot be filed, and every quarterly report in 2027 is held up behind it.",
+      "why": "Data gap G14 is open with the client.",
+      "packs": "All SKUs sold in Denmark",
+      "do": "Add the producer register number to the workspace",
+      "owner": "Maria Lindqvist",
+      "due": "2026-11-20",
+      "to": "/setup"
+    },
+    {
+      "id": "K3",
+      "ob": "O10",
+      "level": "soon",
+      "certainty": "In force",
+      "if": "The dataset cannot be locked while a blocker is open, so the April return would be late or rest on estimated weights.",
+      "why": "The ketchup bottle weight reads 0.038 g in Devex (kg entered as g), a blocker in validation.",
+      "packs": "Tomato Ketchup 460 g",
+      "do": "Correct the bottle weight in Devex to 38 g, then lock the 2026-H2 dataset",
+      "owner": "James Patel",
+      "due": "2027-02-15",
+      "to": "/validation"
+    },
+    {
+      "id": "K4",
+      "ob": "O12",
+      "level": "soon",
+      "certainty": "Published",
+      "if": "Salad Cream and Top Down move to Red and Ketchup 460 g to Amber in the UK, raising the 2027 fee on all three.",
+      "why": "RAM 2027 makes EVOH above 5% and silicone valves Red in PP packs, and makes a sleeve over 60% of a PET bottle Amber.",
+      "packs": "Salad Cream 425 g \u00b7 Tomato Ketchup Top Down 700 g \u00b7 Tomato Ketchup 460 g",
+      "do": "Confirm the EVOH share, valve material and sleeve coverage with the vendors, then model the fixes",
+      "owner": "Packaging team",
+      "due": "2027-03-31",
+      "to": "/horizon/H1"
+    },
+    {
+      "id": "K5",
+      "ob": "O13",
+      "level": "soon",
+      "certainty": "In force",
+      "if": "The ketchup DoC renewal in June and the August annual review fail on evidence that is no longer valid.",
+      "why": "The sleeve food-contact certificate expired on 30 Sep 2026; the steel lid PFAS and BPA declaration expires within 60 days.",
+      "packs": "Tomato Ketchup 460 g \u00b7 Tomato & Basil Margherita Pasta Sauce 490 g",
+      "do": "Ask the label and lid vendors for renewed certificates",
+      "owner": "Maria Lindqvist",
+      "due": "2027-01-31",
+      "to": "/compliance/evidence"
+    }
+  ]
+}

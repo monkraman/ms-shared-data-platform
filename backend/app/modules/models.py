@@ -6,7 +6,7 @@ import uuid
 from datetime import date
 from typing import Any
 
-from sqlalchemy import JSON, Date, Float, ForeignKey, String, Text, Uuid
+from sqlalchemy import JSON, Date, Float, ForeignKey, Integer, String, Text, UniqueConstraint, Uuid
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.db import Base, Timestamps, UUIDPrimaryKey
@@ -55,3 +55,66 @@ class Scenario(UUIDPrimaryKey, Timestamps, Base):
     uplift: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict, nullable=False)
     pack_cost: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict, nullable=False)
     created_by: Mapped[uuid.UUID | None] = mapped_column(Uuid, ForeignKey("users.id", ondelete="SET NULL"))
+
+
+class HorizonLeadClass(Base):
+    """Platform reference: standard lead-time classes for upcoming requirements."""
+
+    __tablename__ = "horizon_lead_classes"
+
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    label: Mapped[str] = mapped_column(String(120), nullable=False)
+    months: Mapped[int] = mapped_column(Integer, nullable=False)
+    owner: Mapped[str] = mapped_column(String(64), default="", nullable=False)
+    client_action: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    tool_action: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    done_when: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    why: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    color: Mapped[str] = mapped_column(String(32), default="", nullable=False)
+    sort_order: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+
+
+class HorizonRequirement(UUIDPrimaryKey, Timestamps, Base):
+    """Tenant-scoped tracked upcoming regulatory requirements."""
+
+    __tablename__ = "horizon_requirements"
+    __table_args__ = (UniqueConstraint("tenant_id", "code", name="uq_horizon_requirements_tenant_code"),)
+
+    tenant_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("tenants.id", ondelete="CASCADE"), index=True, nullable=False
+    )
+    code: Mapped[str] = mapped_column(String(32), nullable=False)
+    regime: Mapped[str] = mapped_column(String(32), nullable=False)
+    title: Mapped[str] = mapped_column(String(255), nullable=False)
+    stage: Mapped[str] = mapped_column(String(64), default="Published", nullable=False)
+    applies_on: Mapped[date | None] = mapped_column(Date)
+    date_label: Mapped[str] = mapped_column(String(64), default="", nullable=False)
+    needs: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    dps: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    affects: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    summary: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    source: Mapped[str] = mapped_column(String(160), default="", nullable=False)
+    means: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    outlook: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict, nullable=False)
+
+
+class ComplianceRisk(UUIDPrimaryKey, Timestamps, Base):
+    """Tenant-scoped compliance risks linked to obligations."""
+
+    __tablename__ = "compliance_risks"
+    __table_args__ = (UniqueConstraint("tenant_id", "code", name="uq_compliance_risks_tenant_code"),)
+
+    tenant_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("tenants.id", ondelete="CASCADE"), index=True, nullable=False
+    )
+    code: Mapped[str] = mapped_column(String(32), nullable=False)
+    obligation_code: Mapped[str] = mapped_column(String(32), nullable=False)
+    level: Mapped[str] = mapped_column(String(24), default="soon", nullable=False)
+    certainty: Mapped[str] = mapped_column(String(64), default="In force", nullable=False)
+    impact_if_ignored: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    why: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    packs: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    action_text: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    owner: Mapped[str] = mapped_column(String(160), default="", nullable=False)
+    due_date: Mapped[date | None] = mapped_column(Date)
+    link_to: Mapped[str] = mapped_column(String(160), default="", nullable=False)

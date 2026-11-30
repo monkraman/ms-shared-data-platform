@@ -29,7 +29,7 @@ cd ../frontend && npm run api:generate         # after any route change; commit 
 Never run tests against the Neon database in `backend/.env`. The Traces frontend checkout must be at
 `EPR-PPWR-KHC-frontend-main/` (git-ignored) with `npm ci` run in it for the `scripts/make_*.mjs` generators.
 
-Next migration number: **0028**, `down_revision = "0027_scenarios"`.
+Next migration number: **0029**, `down_revision = "0028_horizon_risk"`.
 
 Mark a task done here (✅ and the PR) in the same pull request.
 
@@ -240,7 +240,7 @@ Read: `screens/WriteBack.jsx`, `screens/DpValidation.jsx` (WriteBack), `screens/
 - `GET /client/change-log` from `audit_events` in the frontend's shape (`state/activity.js` KINDS), CSV export
   (`reports.download`).
 
-### T32. Horizon and compliance risk from data
+### T32. Horizon and compliance risk from data ✅ (`traces/t32-horizon-risk`)
 - The tracked requirements (`records.compliance.horizon`, `LEAD`) into tables with dates; readiness per
   requirement from the issues engine; compliance risk (`screens/RiskModule.jsx` keeps its risks inside the
   screen today) from obligations, filings and issues.

@@ -99,3 +99,9 @@ def test_a_second_client_gets_its_own_issues() -> None:
     assert [(f["rule"], f["rid"]) for f in got["DK"]["findings"]] == [("V33", "J1")]
     # a client with no markets set gets no rules run, not another client's
     assert standard.issues(NORDIC, []) == {}
+
+
+def test_shared_horizon_lead_classes_have_no_client_names() -> None:
+    text = (ROOT / "seeds" / "regimes" / "horizon_lead.json").read_text(encoding="utf-8").lower()
+    for bad in ("heinz", "kraft", "traces"):
+        assert bad not in text

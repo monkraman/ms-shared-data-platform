@@ -43,11 +43,11 @@ from app.ingestion import writeback as wb_mod
 from app.modules import actions as actions_mod
 from app.modules import datasets as ds_mod
 from app.modules import docs as docs_mod
-from app.modules import fees, registry
+from app.modules import fees, horizon_risk, registry
 from app.modules import filings as filings_mod
 from app.modules import hotspots as hotspots_mod
 from app.modules import obligations as ob_mod
-from app.modules.models import ActionItem, Scenario
+from app.modules.models import ActionItem, ComplianceRisk, HorizonLeadClass, HorizonRequirement, Scenario
 from app.modules.ratings import SOURCES as RATING_SOURCES
 from app.modules.ratings import prepare
 from app.modules.reports import dk_report, uk_rpd
@@ -1649,6 +1649,41 @@ async def export_client_change_log(
         media_type="text/csv; charset=utf-8",
         headers={"Content-Disposition": 'attachment; filename="change-log.csv"'},
     )
+
+
+# ── Horizon scanning & compliance risk from data (B9 T32) ───────────────────
+def _flat_issues(issues_by_market: dict[str, Any]) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for mk_data in issues_by_market.values():
+        out.extend(mk_data.get("gaps") or [])
+        out.extend(mk_data.get("flags") or [])
+    return out
+
+
+@router.get("/horizon", summary="Horizon requirements with lead-time steps and readiness from open issues")
+async def get_client_horizon(_: InsightsReader, db: TenantDB, on: date | None = None) -> dict[str, Any]:
+    tenant = await current_tenant(db)
+    markets = _markets(tenant)
+    states = {s.gap_id: s.status for s in (await db.scalars(select(GapState))).all()}
+    issues_by_market = standard.issues(await catalog.all_products(db), markets, states=states)
+    reqs = (await db.scalars(select(HorizonRequirement).order_by(HorizonRequirement.code))).all()
+    leads = (await db.scalars(select(HorizonLeadClass).order_by(HorizonLeadClass.sort_order))).all()
+    lead_months = tenant.horizon_lead_months if hasattr(tenant, "horizon_lead_months") else 3
+    return horizon_risk.compute_horizon(
+        list(reqs), list(leads), _flat_issues(issues_by_market), lead_months=lead_months, on=on
+    )
+
+
+@router.get("/risk", summary="Compliance risk computed from obligations, filings, open issues, and risks")
+async def get_client_risk(_: InsightsReader, db: TenantDB, on: date | None = None) -> dict[str, Any]:
+    tenant = await current_tenant(db)
+    markets = _markets(tenant)
+    states = {s.gap_id: s.status for s in (await db.scalars(select(GapState))).all()}
+    issues_by_market = standard.issues(await catalog.all_products(db), markets, states=states)
+    obs = await ob_mod.for_workspace(db, tenant)
+    filings = [filings_mod.serialize(f) for f in await filings_mod.list_filings(db)]
+    risks = (await db.scalars(select(ComplianceRisk).order_by(ComplianceRisk.code))).all()
+    return horizon_risk.compute_risk(obs, filings, _flat_issues(issues_by_market), list(risks), on=on)
 
 
 # ── One call per screen ─────────────────────────────────────────────────────
