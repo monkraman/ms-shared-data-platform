@@ -348,6 +348,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/client/evidence": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List evidence and stored files in the workspace */
+        get: operations["list_client_evidence_api_v1_client_evidence_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/client/fees": {
         parameters: {
             query?: never;
@@ -366,6 +383,43 @@ export interface paths {
          * @description What the frontend's `calc()` (utils/calc.js) returns, worked out by the backend for the workspace's markets: `lines` (one per component, with a part per market: `uk` {units, tonnes, rating, rate, fee}, `dk` {units, kg, rating, material, base, mod, rate, fee}, ...), the total per market in its currency (`uk` in GBP, `dk` in DKK), `bySku`, `totalGBP`, and `markets` (regime, currency, which rates and their status). Send the changes to try, as calc()'s options.
          */
         post: operations["post_fees_api_v1_client_fees_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/client/files": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Upload a file to S3/MinIO storage
+         * @description Validates size (≤ 10 MB) and content type, stores bytes in S3/MinIO, saves metadata in `files`, and records an audit event.
+         */
+        post: operations["upload_client_file_api_v1_client_files_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/client/files/{file_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get file metadata and a signed download URL */
+        get: operations["get_client_file_api_v1_client_files__file_id__get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -2767,6 +2821,25 @@ export interface components {
             /** Value */
             value: string;
         };
+        /** FileUploadBody */
+        FileUploadBody: {
+            /**
+             * Category
+             * @default evidence
+             * @enum {string}
+             */
+            category: "evidence" | "doc" | "report" | "technical_file";
+            /** Content Base64 */
+            content_base64: string;
+            /** Content Type */
+            content_type: string;
+            /** Linked Id */
+            linked_id?: string | null;
+            /** Linked Type */
+            linked_type?: string | null;
+            /** Name */
+            name: string;
+        };
         /** FillEstimates */
         FillEstimates: {
             /**
@@ -5093,6 +5166,44 @@ export interface operations {
             };
         };
     };
+    list_client_evidence_api_v1_client_evidence_get: {
+        parameters: {
+            query?: {
+                category?: string | null;
+                linked_type?: string | null;
+                linked_id?: string | null;
+            };
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    }[];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     get_fees_api_v1_client_fees_get: {
         parameters: {
             query?: {
@@ -5144,6 +5255,80 @@ export interface operations {
                 "application/json": components["schemas"]["FeeOptions"];
             };
         };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    upload_client_file_api_v1_client_files_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FileUploadBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_client_file_api_v1_client_files__file_id__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path: {
+                file_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
         responses: {
             /** @description Successful Response */
             200: {

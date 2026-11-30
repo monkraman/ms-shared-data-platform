@@ -313,3 +313,27 @@ def test_obligations_calendar_and_reminders_isolation(db_client: TestClient, ws:
     assert db_client.get("/api/v1/client/obligations", headers=other_h).json()["reminders"] == []
     assert db_client.delete(f"/api/v1/client/reminders/{rid}", headers=other_h).status_code == 404
     assert db_client.delete(f"/api/v1/client/reminders/{rid}", headers=viewer_h).status_code == 204
+
+
+def test_files_upload_evidence_and_isolation(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    import base64
+
+    viewer_h = _auth(ws["viewer"], ws["a"])
+    analyst_h = _auth(ws["analyst"], ws["a"])
+    other_h = _auth(ws["other"], ws["b"])
+    payload = {
+        "name": "spec-sheet.pdf",
+        "content_type": "application/pdf",
+        "content_base64": base64.b64encode(b"%PDF-1.4\ntest").decode(),
+        "category": "evidence",
+        "linked_type": "component",
+        "linked_id": "A1",
+    }
+    assert db_client.post("/api/v1/client/files", json=payload, headers=viewer_h).status_code == 403
+    up = db_client.post("/api/v1/client/files", json=payload, headers=analyst_h)
+    assert up.status_code == 201, up.text
+    fid = up.json()["id"]
+    assert db_client.get(f"/api/v1/client/files/{fid}", headers=viewer_h).status_code == 200
+    assert any(f["id"] == fid for f in db_client.get("/api/v1/client/evidence", headers=viewer_h).json())
+    assert db_client.get(f"/api/v1/client/files/{fid}", headers=other_h).status_code == 404
+    assert db_client.get("/api/v1/client/evidence", headers=other_h).json() == []

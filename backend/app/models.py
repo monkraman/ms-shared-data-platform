@@ -9,6 +9,7 @@ from app.client.models import ClientRecord
 from app.core.audit import AuditEvent
 from app.core.db import Base
 from app.core.jobs import Job
+from app.core.storage import StoredFile
 from app.ingestion.models import DataSource, ImportBatch
 from app.modules.models import ActionItem
 from app.modules.obligations import CalendarReminder, Obligation, WorkspaceObligation
@@ -45,6 +46,7 @@ __all__ = [
     "Product",
     "RefreshToken",
     "SalesLine",
+    "StoredFile",
     "Tenant",
     "User",
 ]

@@ -38,6 +38,7 @@ from app.core.audit import record_audit
 from app.core.auth import CurrentPrincipal, Principal, TenantDB, require_permission
 from app.core.errors import ProblemError, invalid_field
 from app.core.permissions import Perm
+from app.core.storage import StoredFile, list_evidence, save_file, serialize_file, validate_upload
 from app.modules import fees, registry
 from app.modules import obligations as ob_mod
 from app.modules.ratings import SOURCES as RATING_SOURCES
@@ -850,6 +851,76 @@ async def delete_reminder(reminder_id: uuid.UUID, principal: Reader, db: TenantD
         entity_id=reminder_id,
         before={"date": row.date.isoformat(), "title": row.title},
     )
+
+
+# ── Files and evidence library (B7 T25) ─────────────────────────────────────
+ProductManager = Annotated[Principal, Depends(require_permission(Perm.PRODUCTS_MANAGE))]
+
+
+class FileUploadBody(BaseModel):
+    name: str = Field(min_length=1, max_length=255)
+    content_type: str = Field(min_length=1, max_length=120)
+    content_base64: str = Field(min_length=1)
+    category: Literal["evidence", "doc", "report", "technical_file"] = "evidence"
+    linked_type: str | None = Field(default=None, max_length=32)
+    linked_id: str | None = Field(default=None, max_length=120)
+
+
+@router.post(
+    "/files",
+    status_code=201,
+    summary="Upload a file to S3/MinIO storage",
+    description="Validates size (≤ 10 MB) and content type, stores bytes in S3/MinIO, saves metadata in `files`, "
+    "and records an audit event.",
+)
+async def upload_client_file(body: FileUploadBody, principal: ProductManager, db: TenantDB) -> dict[str, Any]:
+    raw = validate_upload(body.name, body.content_type, body.content_base64)
+    row = await save_file(
+        db,
+        principal.tenant_id,
+        principal.user_id,
+        name=body.name,
+        content_type=body.content_type,
+        data=raw,
+        category=body.category,
+        linked_type=body.linked_type,
+        linked_id=body.linked_id,
+    )
+    await record_audit(
+        db,
+        principal,
+        action="file.uploaded",
+        entity_type="file",
+        entity_id=row.id,
+        after={"name": row.name, "size": row.size, "category": row.category, "linked_id": row.linked_id},
+    )
+    return serialize_file(row, include_url=True)
+
+
+@router.get(
+    "/files/{file_id}",
+    summary="Get file metadata and a signed download URL",
+)
+async def get_client_file(file_id: uuid.UUID, principal: Reader, db: TenantDB) -> dict[str, Any]:
+    row = await db.scalar(select(StoredFile).where(StoredFile.id == file_id))
+    if row is None:
+        raise ProblemError(404, "File not found")
+    return serialize_file(row, include_url=True)
+
+
+@router.get(
+    "/evidence",
+    summary="List evidence and stored files in the workspace",
+)
+async def list_client_evidence(
+    principal: Reader,
+    db: TenantDB,
+    category: str | None = None,
+    linked_type: str | None = None,
+    linked_id: str | None = None,
+) -> list[dict[str, Any]]:
+    rows = await list_evidence(db, category=category, linked_type=linked_type, linked_id=linked_id)
+    return [serialize_file(r) for r in rows]
 
 
 # ── One call per screen ─────────────────────────────────────────────────────

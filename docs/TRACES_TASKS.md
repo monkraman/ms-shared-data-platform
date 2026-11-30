@@ -29,7 +29,7 @@ cd ../frontend && npm run api:generate         # after any route change; commit 
 Never run tests against the Neon database in `backend/.env`. The Traces frontend checkout must be at
 `EPR-PPWR-KHC-frontend-main/` (git-ignored) with `npm ci` run in it for the `scripts/make_*.mjs` generators.
 
-Next migration number: **0020**, `down_revision = "0019_obligations"`.
+Next migration number: **0021**, `down_revision = "0020_files"`.
 
 Mark a task done here (✅ and the PR) in the same pull request.
 
@@ -197,7 +197,7 @@ Read: `screens/Setup.jsx`, `data/setupDefaults.js`, `screens/ComplianceModule.js
 Read: `screens/DocTools.jsx`, `data/docData.js`, `data/docI18n.jsx`, `utils/docPdf.js`, `utils/docx.js`,
 `screens/VendorDocUpload.jsx`, `docs/danish-doc-notes.md`.
 
-### T25. File storage
+### T25. File storage ✅ (`traces/t25-file-storage`)
 - S3-compatible storage (MinIO locally, as in `docker-compose.yml`); table `files` (tenant RLS: name, type,
   size, hash, uploaded by, linked record). `POST /client/files`, `GET /client/files/{id}` (signed URL). Size
   and type limits. Evidence library: `GET /client/evidence`.
