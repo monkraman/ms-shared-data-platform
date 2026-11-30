@@ -1,0 +1,12 @@
+{
+  "tenant": "khc-europe",
+  "filings": [
+    { "obligation_id": "O7", "period": "2025-Q4", "title": "Q4 2025 quantity report to the PRO", "due": "2026-01-15", "filed": "2026-01-19", "by": "Anna Morgan", "receipt": "VANA-Q4-2025-20931", "invoice": "VANA-INV-2026-0112", "status": "submitted", "note": "Went in 4 days late: the data work only started after the holiday close." },
+    { "obligation_id": "O9", "period": "2025", "title": "Annual report to the producer register (DPA), 2025", "due": "2026-04-30", "filed": "2026-04-27", "by": "Anna Morgan", "receipt": "DPA-2025-KHC-0771", "invoice": "", "status": "submitted", "note": "The deadline moves from 30 April to 31 March from the 2026 report." },
+    { "obligation_id": "O10", "period": "2025-H2", "title": "2025-H2 packaging data to RPD", "due": "2026-04-01", "filed": "2026-03-31", "by": "Anna Morgan", "receipt": "RPD-2025-H2-388104", "invoice": "", "status": "submitted", "note": "Submitted the day before the deadline, after three resubmissions on pack weights." },
+    { "obligation_id": "O11", "period": "2026-Q1", "title": "Q1 2026 quantity report to the PRO", "due": "2026-04-15", "filed": "2026-04-10", "by": "Anna Morgan", "receipt": "VANA-Q1-2026-21877", "invoice": "VANA-INV-2026-0498", "status": "submitted", "note": "On time. It ran alongside the RPD return, which used the same weights." },
+    { "obligation_id": "O14", "period": "2026-Q2", "title": "Q2 2026 quantity report to the PRO", "due": "2026-07-15", "filed": "2026-07-08", "by": "Anna Morgan", "receipt": "VANA-Q2-2026-22605", "invoice": "VANA-INV-2026-0861", "status": "submitted", "note": "On time." },
+    { "obligation_id": "O17", "period": "2026-H1", "title": "2026-H1 packaging data to RPD", "due": "2026-10-01", "filed": "2026-09-26", "by": "Anna Morgan", "receipt": "RPD-2026-H1-418273", "invoice": "", "status": "submitted", "note": "On time. Two vendors answered late, which took a week out of the margin." },
+    { "obligation_id": "O18", "period": "2026-Q3", "title": "Q3 2026 quantity report to the PRO", "due": "2026-11-15", "filed": "2026-11-14", "by": "Anna Morgan", "receipt": "VANA-Q3-2026-23388", "invoice": "", "status": "submitted", "note": "The PRO moves the Q3 deadline from 15 November to 15 October from 2027." }
+  ]
+}

@@ -2002,6 +2002,42 @@
         "title": "FileUploadBody",
         "type": "object"
       },
+      "FilingSubmitBody": {
+        "properties": {
+          "file_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File Id"
+          },
+          "invoice": {
+            "default": "",
+            "maxLength": 120,
+            "title": "Invoice",
+            "type": "string"
+          },
+          "note": {
+            "default": "",
+            "maxLength": 1000,
+            "title": "Note",
+            "type": "string"
+          },
+          "receipt": {
+            "default": "",
+            "maxLength": 120,
+            "title": "Receipt",
+            "type": "string"
+          }
+        },
+        "title": "FilingSubmitBody",
+        "type": "object"
+      },
       "FillEstimates": {
         "properties": {
           "gap_ids": {
@@ -8179,6 +8215,143 @@
         ]
       }
     },
+    "/api/v1/client/filings": {
+      "get": {
+        "operationId": "list_client_filings_api_v1_client_filings_get",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "title": "Response List Client Filings Api V1 Client Filings Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List compliance filings for the workspace",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/filings/{filing_id}/submit": {
+      "post": {
+        "description": "Marks the filing submitted with receipt/invoice and file reference (`filings.submit`), audited.",
+        "operationId": "submit_client_filing_api_v1_client_filings__filing_id__submit_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "filing_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Filing Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/FilingSubmitBody"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Submit Client Filing Api V1 Client Filings  Filing Id  Submit Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Submit a compliance filing",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
     "/api/v1/client/issues": {
       "get": {
         "description": "The validation standard (V codes) run on the workspace's stored values, in the shape of the frontend's `dpSample.js` `dpData`: per market `findings` (rule, record, field, value, message, severity), `suggestions` (the correction the stored evidence supports) and `gaps` (with estimates). A rule runs for a market when the market needs its data point and its scope covers the market.",
@@ -9364,6 +9537,61 @@
           }
         },
         "summary": "List exported reports",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/reports/dk-report": {
+      "get": {
+        "description": "Builds the Denmark PRO/DPA CSV from the active locked dataset version (`reports.download`), stores it in `files`, and audits the export.",
+        "operationId": "download_dk_report_api_v1_client_reports_dk_report_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "period",
+            "required": false,
+            "schema": {
+              "default": "2026-Q3",
+              "title": "Period",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Generate and download the Denmark EPR report CSV from the locked dataset",
         "tags": [
           "Traces client"
         ]

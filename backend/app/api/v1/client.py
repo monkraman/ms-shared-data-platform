@@ -41,10 +41,11 @@ from app.core.permissions import Perm
 from app.core.storage import StoredFile, list_evidence, save_file, serialize_file, validate_upload
 from app.modules import datasets as ds_mod
 from app.modules import fees, registry
+from app.modules import filings as filings_mod
 from app.modules import obligations as ob_mod
 from app.modules.ratings import SOURCES as RATING_SOURCES
 from app.modules.ratings import prepare
-from app.modules.reports import uk_rpd
+from app.modules.reports import dk_report, uk_rpd
 from app.platform.repository import current_tenant
 from app.quality import notifications as notifs
 from app.quality import requests as reqs
@@ -1071,6 +1072,101 @@ async def download_uk_rpd(
             "X-File-Id": str(stored.id),
         },
     )
+
+
+@router.get(
+    "/reports/dk-report",
+    summary="Generate and download the Denmark EPR report CSV from the locked dataset",
+    description="Builds the Denmark PRO/DPA CSV from the active locked dataset version (`reports.download`), "
+    "stores it in `files`, and audits the export.",
+    response_class=Response,
+)
+async def download_dk_report(principal: ReportDownloader, db: TenantDB, period: str = "2026-Q3") -> Response:
+    locked = await ds_mod.active_locked_dataset(db)
+    if locked is None:
+        raise ProblemError(409, "Dataset not locked", "Lock the dataset before exporting the Denmark report.")
+    csv_text, row_count = dk_report.to_csv(locked.snapshot)
+    stored = await save_file(
+        db,
+        principal.tenant_id,
+        principal.user_id,
+        name=f"dk-report-{period}-v{locked.version}.csv",
+        content_type="text/csv",
+        data=csv_text.encode("utf-8"),
+        category="report",
+        linked_type="dk_report",
+        linked_id=period,
+    )
+    await record_audit(
+        db,
+        principal,
+        action="report.dk_exported",
+        entity_type="file",
+        entity_id=stored.id,
+        after={"period": period, "dataset_version": locked.version, "rows": row_count},
+    )
+    return Response(
+        content=csv_text,
+        media_type="text/csv; charset=utf-8",
+        headers={
+            "Content-Disposition": f'attachment; filename="{stored.name}"',
+            "X-File-Id": str(stored.id),
+        },
+    )
+
+
+# ── Filings (B6 T24) ────────────────────────────────────────────────────────
+FilingSubmitter = Annotated[Principal, Depends(require_permission(Perm.FILINGS_SUBMIT))]
+
+
+class FilingSubmitBody(BaseModel):
+    receipt: str = Field(default="", max_length=120)
+    invoice: str = Field(default="", max_length=120)
+    file_id: uuid.UUID | None = None
+    note: str = Field(default="", max_length=1000)
+
+
+@router.get("/filings", summary="List compliance filings for the workspace")
+async def list_client_filings(principal: ComplianceReader, db: TenantDB) -> list[dict[str, Any]]:
+    return [filings_mod.serialize_filing(f) for f in await filings_mod.list_filings(db)]
+
+
+@router.post(
+    "/filings/{filing_id}/submit",
+    summary="Submit a compliance filing",
+    description="Marks the filing submitted with receipt/invoice and file reference (`filings.submit`), audited.",
+)
+async def submit_client_filing(
+    filing_id: uuid.UUID,
+    principal: FilingSubmitter,
+    db: TenantDB,
+    body: FilingSubmitBody | None = Body(default=None),
+) -> dict[str, Any]:
+    row = await db.scalar(select(filings_mod.Filing).where(filings_mod.Filing.id == filing_id))
+    if row is None:
+        raise ProblemError(404, "Filing not found")
+    before = filings_mod.serialize_filing(row)
+    await filings_mod.submit_filing(
+        db,
+        row,
+        principal.user_id,
+        principal.email,
+        receipt=body.receipt if body else "",
+        invoice=body.invoice if body else "",
+        file_id=body.file_id if body else None,
+        note=body.note if body else "",
+    )
+    after = filings_mod.serialize_filing(row)
+    await record_audit(
+        db,
+        principal,
+        action="filing.submitted",
+        entity_type="filing",
+        entity_id=row.id,
+        before=before,
+        after=after,
+    )
+    return after
 
 
 # ── One call per screen ─────────────────────────────────────────────────────

@@ -29,7 +29,7 @@ cd ../frontend && npm run api:generate         # after any route change; commit 
 Never run tests against the Neon database in `backend/.env`. The Traces frontend checkout must be at
 `EPR-PPWR-KHC-frontend-main/` (git-ignored) with `npm ci` run in it for the `scripts/make_*.mjs` generators.
 
-Next migration number: **0022**, `down_revision = "0021_dataset_versions"`.
+Next migration number: **0023**, `down_revision = "0022_filings"`.
 
 Mark a task done here (✅ and the PR) in the same pull request.
 
@@ -188,7 +188,7 @@ Read: `screens/Setup.jsx`, `data/setupDefaults.js`, `screens/ComplianceModule.js
 - Test: the backend's file equals the frontend's `rpdFile()` for Kraft Heinz (write the expected file with a
   script, as `make_expected_fees.mjs` does). The frontend has `scripts/check-rpd.mjs`.
 
-### T24. Denmark report and filings
+### T24. Denmark report and filings ✅ (`traces/t24-dk-filings`)
 - `GET /client/reports/dk-report`; table `filings` (obligation, period, file, submitted by, receipt, invoice,
   status); `POST /client/filings/{id}/submit` (`filings.submit`). Seed last year's from `filingHistory.js`.
 

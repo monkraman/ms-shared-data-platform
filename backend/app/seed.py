@@ -19,7 +19,7 @@ import json
 import os
 import secrets
 import sys
-from datetime import date
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 from sqlalchemy import select
@@ -32,6 +32,7 @@ from app.core.audit import record_audit
 from app.core.config import get_settings
 from app.core.db import dispose_engine
 from app.core.tenancy import tenant_session
+from app.modules import filings as filings_mod
 from app.modules import obligations as ob_mod
 from app.modules import registry
 from app.platform import repository as repo
@@ -163,6 +164,36 @@ async def load_setup(name: str) -> dict[str, int]:
     return {"setup_entities": len(fixture.get("entities") or {})}
 
 
+async def load_filings(name: str) -> dict[str, int]:
+    """Seed historical filings for a workspace (idempotent by title + period)."""
+    raw = json.loads((SEEDS_DIR / name / "filings.json").read_text(encoding="utf-8"))
+    async with tenant_session(None, platform_access=True) as session:
+        tenant = await repo.get_tenant_by_slug(session, raw["tenant"])
+        if tenant is None:
+            raise SystemExit(f"Workspace {raw['tenant']!r} does not exist; run `python -m app.seed demo` first.")
+        tenant_id = tenant.id
+    async with tenant_session(tenant_id) as session:
+        for item in raw["filings"]:
+            row = await session.scalar(
+                select(filings_mod.Filing).where(
+                    filings_mod.Filing.title == item["title"],
+                    filings_mod.Filing.period == item["period"],
+                )
+            )
+            if row is None:
+                row = filings_mod.Filing(tenant_id=tenant_id, title=item["title"], period=item["period"])
+                session.add(row)
+            row.obligation_id = item.get("obligation_id")
+            row.due_date = date.fromisoformat(item["due"]) if item.get("due") else None
+            row.submitted_by_name = item.get("by", "")
+            row.submitted_at = datetime.fromisoformat(item["filed"]).replace(tzinfo=UTC) if item.get("filed") else None
+            row.receipt = item.get("receipt", "")
+            row.invoice = item.get("invoice", "")
+            row.status = item.get("status", "submitted")
+            row.note = item.get("note", "")
+    return {"filings": len(raw["filings"])}
+
+
 async def load_obligations(name: str) -> dict[str, int]:
     """Load platform obligations (list) or workspace obligations (dict with tenant)."""
     raw = json.loads((SEEDS_DIR / name / "obligations.json").read_text(encoding="utf-8"))
@@ -287,6 +318,8 @@ def main() -> None:
                 counts |= await load_setup(args.name)
             if (folder / "obligations.json").exists():
                 counts |= await load_obligations(args.name)
+            if (folder / "filings.json").exists():
+                counts |= await load_filings(args.name)
             return counts
         finally:
             await dispose_engine()

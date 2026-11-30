@@ -480,6 +480,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/client/filings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List compliance filings for the workspace */
+        get: operations["list_client_filings_api_v1_client_filings_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/client/filings/{filing_id}/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Submit a compliance filing
+         * @description Marks the filing submitted with receipt/invoice and file reference (`filings.submit`), audited.
+         */
+        post: operations["submit_client_filing_api_v1_client_filings__filing_id__submit_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/client/issues": {
         parameters: {
             query?: never;
@@ -836,6 +873,26 @@ export interface paths {
         };
         /** List exported reports */
         get: operations["list_client_reports_api_v1_client_reports_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/client/reports/dk-report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Generate and download the Denmark EPR report CSV from the locked dataset
+         * @description Builds the Denmark PRO/DPA CSV from the active locked dataset version (`reports.download`), stores it in `files`, and audits the export.
+         */
+        get: operations["download_dk_report_api_v1_client_reports_dk_report_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2943,6 +3000,26 @@ export interface components {
             linked_type?: string | null;
             /** Name */
             name: string;
+        };
+        /** FilingSubmitBody */
+        FilingSubmitBody: {
+            /** File Id */
+            file_id?: string | null;
+            /**
+             * Invoice
+             * @default
+             */
+            invoice: string;
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+            /**
+             * Receipt
+             * @default
+             */
+            receipt: string;
         };
         /** FillEstimates */
         FillEstimates: {
@@ -5562,6 +5639,80 @@ export interface operations {
             };
         };
     };
+    list_client_filings_api_v1_client_filings_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    }[];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    submit_client_filing_api_v1_client_filings__filing_id__submit_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path: {
+                filing_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["FilingSubmitBody"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     get_issues_api_v1_client_issues_get: {
         parameters: {
             query?: never;
@@ -6226,6 +6377,38 @@ export interface operations {
                         [key: string]: unknown;
                     }[];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    download_dk_report_api_v1_client_reports_dk_report_get: {
+        parameters: {
+            query?: {
+                period?: string;
+            };
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {

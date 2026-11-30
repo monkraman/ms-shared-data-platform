@@ -373,3 +373,33 @@ def test_uk_rpd_requires_lock_and_stores_export(db_client: TestClient, ws: dict[
     r = db_client.get("/api/v1/client/reports/uk-rpd", headers=analyst_h)
     assert r.status_code == 200 and r.text.startswith("organisation_id,")
     assert len(db_client.get("/api/v1/client/reports", headers=analyst_h).json()) >= 1
+
+
+def test_dk_report_and_filings_submit_permissions(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    from app.modules.filings import Filing
+
+    async def seed_filing() -> uuid.UUID:
+        async with tenant_session(ws["a"]) as db:
+            f = Filing(tenant_id=ws["a"], period="2026-Q3", title="Q3 report", status="draft")
+            db.add(f)
+            await db.flush()
+            return f.id
+
+    fid = db_client.portal.call(seed_filing)
+    analyst_h = _auth(ws["analyst"], ws["a"])
+    admin_h = _auth(ws["admin"], ws["a"])
+    other_h = _auth(ws["other"], ws["b"])
+
+    assert db_client.get("/api/v1/client/reports/dk-report", headers=analyst_h).status_code == 409
+    assert db_client.post("/api/v1/client/dataset/lock", json={"period": "2026-Q3"}, headers=admin_h).status_code == 201
+    dk = db_client.get("/api/v1/client/reports/dk-report", headers=analyst_h)
+    assert dk.status_code == 200 and dk.text.startswith("sku,product_name,")
+
+    assert db_client.post(f"/api/v1/client/filings/{fid}/submit", headers=analyst_h).status_code == 403
+    assert db_client.post(f"/api/v1/client/filings/{fid}/submit", headers=other_h).status_code == 404
+    sub = db_client.post(
+        f"/api/v1/client/filings/{fid}/submit",
+        json={"receipt": "VANA-Q3-2026-1"},
+        headers=admin_h,
+    )
+    assert sub.status_code == 200 and sub.json()["status"] == "submitted" and sub.json()["receipt"] == "VANA-Q3-2026-1"
