@@ -53,18 +53,17 @@ Mark a task done here (✅ and the PR) in the same pull request.
 
 ## Group 2: issues and one engine (B3, B2 item 7)
 
-### T9. B3a: parameters for the remaining runnable rules
-- Where: `backend/app/quality/reference/standard_params.json` (12 rules have parameters today), checkers in
-  `backend/app/quality/standard.py` (`CHECKS`).
+### T9. B3a: parameters for the remaining runnable rules ✅ (`traces/t9-standard-params`)
+- Where: `backend/app/quality/reference/standard_params.json` (25 rules have parameters now: added V17, V18, V24, V25, V30, V32, V51, V52, V53, V56, V57, V96, V123), checkers in
+  `backend/app/quality/standard.py` (`CHECKS`: added `is_number`, `required_if`, `fraction`, and `min_exclusive` on `range`).
 - What: for each V code of rule type R2, R3, R4, R6, R7, R8, R12 in `app/client/reference/traces.json`
   (`rules.dpValidation`), add `{on, field, check, ...}`. Field names: `dpOfField` in the same file
   (`data_points`) and the field catalogue `backend/app/catalog/reference/`. Add a checker to `CHECKS` only if no
   existing one fits (e.g. `required_if` for R6, `unique` for R5 across records).
 - Skip a rule whose field the platform does not store yet; list it in the build plan under B3a.
 - Watch for names that differ between the standard and the data (as "Paper/board" vs "Paper and card" did):
-  packaging level "transit" vs "Tertiary". Do not change data to fit; ask Raman and note it.
-- Done when: `tests/test_standard.py` still passes (it fails on any new finding in the Kraft Heinz data; if a
-  new rule finds a real problem, add it to the test's documented differences with the reason) and
+  packaging level "transit" vs "Tertiary" (V12 skipped until confirmed with Raman). Do not change data to fit; ask Raman and note it.
+- Done when: `tests/test_standard.py` passes (V18 on B4 "PE", F3 "metallised PP", G3 "PE" documented in `ALSO_FLAGGED`) and
   `test_saas.py` passes.
 
 ### T10. B3b: gaps (missing values)

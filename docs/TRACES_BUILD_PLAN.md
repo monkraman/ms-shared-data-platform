@@ -187,12 +187,16 @@ So running an engine on today's data finds nothing, and the screens would go emp
    composite, Wood, Other); V16 checks against them.
 
 **B3a done (30 Nov 2026):** `app/quality/standard.py`, parameters in `app/quality/reference/standard_params.json`
-(12 rules so far: V05, V06, V13, V14, V16, V22, V31, V33, V58, V120, V121, V126), `GET /client/issues`,
-`GET /client/standard`. `tests/test_standard.py`: the engine finds the frontend's findings and suggestions from
-the data, with three differences on purpose: V16 on G2 (agreed name), V120 on H1 (4% is inside the rule's
-20%; tell the Traces team), V22 on F3 also in the UK (the UK needs the split too). Left in B3a: parameters
-for the other runnable rules. A value that fails V58 (exports above units placed) is not used in fees until
-corrected.
+(25 rules: V05, V06, V13, V14, V16, V17, V18, V22, V24, V25, V30, V31, V32, V33, V51, V52, V53, V56, V57, V58,
+V96, V120, V121, V123, V126; checkers include `is_number`, `required_if`, `fraction`, `min_exclusive`),
+`GET /client/issues`, `GET /client/standard`. `tests/test_standard.py`: the engine finds the frontend's findings
+and suggestions from the data, with documented differences: V16 on G2 (agreed name), V120 on H1 (4% is inside
+the rule's 20%; tell the Traces team), V22 on F3 also in the UK (the UK needs the split too), and V18 on B4/G3
+(`PE`) and F3 (`metallised PP`, not in the polymer list). Skipped rules (fields not stored yet or deferred):
+V12 (`Tertiary` vs `transit`, ask Raman), V19/V20 (text-split parsing), V26/V27 (`colour`), V29 (`additives`),
+V35 (`recycled_content_cert`), V38 (`reusable_or_single_use`), V39 (`food_contact`), V45 (`soc_declaration_ref`),
+V47–V49 (`empty_space_ratio`), V54/V55 (`uk_nation`), V59–V66, V74–V86, V91/V94/V100, V103–V119, V122, V124,
+V125, V128. A value that fails V58 (exports above units placed) is not used in fees until corrected.
 
 **Original outline:**
 - Traces' estimation rules (E1–E9) and validation standard (`dpRules.js`, V01–V119) into the rule library,

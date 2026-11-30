@@ -101,11 +101,21 @@ def _range(text: str, _: Any, p: dict[str, Any]) -> str | None:
     if n is None:
         return f"{text} is not a number."
     lo, hi = p.get("min"), p.get("max")
-    if lo is not None and n < lo or hi is not None and n > hi:
+    lo_excl = p.get("min_exclusive", False)
+    # lo_excl: n must be strictly above lo (n > lo); otherwise n >= lo
+    lo_fail = lo is not None and (n < lo if not lo_excl else n <= lo)
+    hi_fail = hi is not None and n > hi
+    if lo_fail or hi_fail:
         bounds = (
             f"{_plain(lo)}–{_plain(hi)}"
             if lo is not None and hi is not None
-            else (f"at least {_plain(lo)}" if lo is not None else f"at most {_plain(hi)}")
+            else (
+                f"above {_plain(lo)}"
+                if lo_excl and lo is not None
+                else f"at least {_plain(lo)}"
+                if lo is not None
+                else f"at most {_plain(hi)}"
+            )
         )
         return f"{_plain(n)} is outside {bounds}."
     return None
@@ -149,6 +159,46 @@ def _contains_all(text: str, fields: Any, p: dict[str, Any]) -> str | None:
     return f"{', '.join(missing)} {'is' if len(missing) == 1 else 'are'} on no pack record." if missing else None
 
 
+def _is_number(text: str, _: Any, __: dict[str, Any]) -> str | None:
+    """R2 format check: the value must be a valid number (units such as 'g' are not stripped here;
+    the seed stores plain numbers, so a unit suffix is itself the error)."""
+    return None if _num(text) is not None else f'"{text}" is not a number.'
+
+
+def _required_if(text: str, fields: Any, p: dict[str, Any]) -> str | None:
+    """R6 conditional: required when another field equals a given value.
+
+    If the condition is met and *this* field is blank, return a message.  The standard engine
+    calls this checker only when ``text`` is non-blank (a blank is a gap, not a finding), so
+    this checker is used in the *inverse* direction: when the field IS filled and the condition
+    field is NOT set to the trigger value, the value should be blank.  The more common direction
+    (required when condition is met) is a gap, handled in B3b.  For now we use this only for
+    the ``required_blank_unless`` pattern: if the condition is NOT met, the field should be
+    blank (flag when filled and condition not met).
+
+    Parameters in ``p``: ``when_field``, ``when_value``, ``blank_unless`` (bool, default False).
+    When ``blank_unless`` is True: flag if the field has a value but the condition is NOT met.
+    """
+    when_val = value(fields, p["when_field"])
+    condition_met = when_val == p["when_value"]
+    if p.get("blank_unless") and not condition_met:
+        return f'"{text}" should be blank when {p["when_field"].replace("_", " ")} is not {p["when_value"]}.'
+    return None
+
+
+def _fraction(text: str, _: Any, __: dict[str, Any]) -> str | None:
+    """V123: a recycled-content value above 0 and below 1 is probably a fraction (e.g. 0.3 for
+    30%), not a percentage.  Values of exactly 0 or ≥ 1 are fine."""
+    n = _num(text)
+    if n is None:
+        return None
+    return (
+        f"{text} looks like a fraction rather than a percentage (multiply by 100 to get {_plain(n * 100)}%)."
+        if 0 < n < 1
+        else None
+    )
+
+
 CHECKS: dict[str, Checker] = {
     "digits": _digits,
     "gtin": _gtin,
@@ -160,6 +210,9 @@ CHECKS: dict[str, Checker] = {
     "not_above": _not_above,
     "near_evidence": _near_evidence,
     "contains_all": _contains_all,
+    "is_number": _is_number,
+    "required_if": _required_if,
+    "fraction": _fraction,
 }
 
 

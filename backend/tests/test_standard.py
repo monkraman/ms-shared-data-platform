@@ -22,8 +22,14 @@ PRODUCTS, _ = _stored(json.loads(SEED.read_text(encoding="utf-8")))
 #   V120 on H1: 48 g against a 50 g spec sheet is 4%, inside the rule's 20%; the frontend flags it anyway.
 #   V22 on F3 in the UK: the UK needs the material split too (DP08) and F is sold there; the frontend lists
 #   it for Denmark only.
+#   V18 on B4 ("PE"), F3 ("metallised PP"), G3 ("PE"): real polymer values not in the standard's allowed list
+#   (PET, HDPE, PP, LDPE, PS, PVC, Other); the frontend's hand-written dpSample.js omits them.
 NOT_FLAGGED = {("V16", "G2"), ("V120", "H1")}
-ALSO_FLAGGED = {"UK": {("V22", "F3")}, "DK": set()}
+ALSO_FLAGGED = {
+    "UK": {("V22", "F3"), ("V18", "B4"), ("V18", "F3"), ("V18", "G3")},
+    "DK": {("V18", "B4"), ("V18", "F3")},
+}
+ALSO_SUGGESTED = {"UK": {"F3"}, "DK": set()}
 
 
 def _key(x: dict) -> tuple:
@@ -48,7 +54,7 @@ def test_suggestions_come_from_the_evidence() -> None:
             if (s["rule"], s["rid"]) not in NOT_FLAGGED
         }
         extra = {s["rid"] for s in got[mk]["suggestions"]} - {s["rid"] for s in e["suggestions"]}
-        assert extra == {rid for _, rid in ALSO_FLAGGED[mk]}, mk
+        assert extra == ALSO_SUGGESTED[mk], mk
         have = {(s["rid"], s["field"], s["from"], s["to"]) for s in got[mk]["suggestions"] if s["rid"] not in extra}
         assert have == want, mk
 
@@ -68,3 +74,24 @@ def test_every_rule_has_text_and_runnable_ones_have_a_checker() -> None:
         if r["run"]:
             assert r["run"]["check"] in standard.CHECKS, r["id"]
     assert set(standard.params()) <= {r["id"] for r in rules}
+
+
+def test_new_checkers() -> None:
+    # is_number (R2)
+    assert standard.CHECKS["is_number"]("24.5", {}, {}) is None
+    assert standard.CHECKS["is_number"]("12 g", {}, {}) is not None
+
+    # range with min_exclusive (V25: weight > 0)
+    assert standard.CHECKS["range"]("0.1", {}, {"min": 0, "min_exclusive": True}) is None
+    assert standard.CHECKS["range"]("0", {}, {"min": 0, "min_exclusive": True}) is not None
+    assert standard.CHECKS["range"]("0", {}, {"min": 0}) is None
+
+    # required_if with blank_unless (V17: polymer blank unless material is Plastic)
+    p = {"when_field": "material", "when_value": "Plastic", "blank_unless": True}
+    assert standard.CHECKS["required_if"]("PP", {"material": {"value": "Plastic"}}, p) is None
+    assert standard.CHECKS["required_if"]("PP", {"material": {"value": "Glass"}}, p) is not None
+
+    # fraction (V123: 0 < x < 1)
+    assert standard.CHECKS["fraction"]("0", {}, {}) is None
+    assert standard.CHECKS["fraction"]("30", {}, {}) is None
+    assert standard.CHECKS["fraction"]("0.3", {}, {}) is not None
