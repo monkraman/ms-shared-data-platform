@@ -30,6 +30,7 @@ whose token carries the workspace (`POST /api/v1/auth/sign-in`, then `switch-ten
 | `POST /api/v1/client/requests/{request_id}/withdraw` | Withdraw a data request (`requests.send`), audited |
 | `GET /api/v1/client/notifications` | List reminders and notifications for the signed-in user |
 | `POST /api/v1/client/notifications/{notification_id}/read` | Mark a notification as read |
+| `GET`/`PUT /api/v1/client/setup` | Workspace setup (company, markets, legal entities, team metadata) from real tables (`settings.manage` to save; admin roles require `admins.manage`) |
 | `GET /api/v1/client/standard` | The validation standard: every V code, and the parameters of those the backend runs |
 | `GET /api/v1/client/access` | The user's type (Super admin, Admin, Manager, Viewer) and each power by its `access.js` key |
 

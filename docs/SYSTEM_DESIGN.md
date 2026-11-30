@@ -140,8 +140,8 @@ erDiagram
 | Table | Scope | Holds |
 | --- | --- | --- |
 | `tenants` | Platform | Workspace: name, slug, status, branding (logo, colour), countries, modules, horizon lead time |
-| `users`, `memberships` | Platform | People, their role per workspace, status, last sign-in |
-| `legal_entities` | Tenant (RLS) | Companies inside a client |
+| `users`, `memberships` | Platform | People, their role per workspace, status, last sign-in, and team setup metadata (title, owns, data_owner, countries, focus, covers; migration 0018) |
+| `legal_entities` | Tenant (RLS) | Companies inside a client, with producer role, size, reporting year and turnover (migration 0018) |
 | `data_points` | Platform | The regulatory dictionary (DP01…), its source system, outputs and the date it applies from |
 | `products` | Tenant (RLS) | One row per SKU: `fields` and `passport` field maps |
 | `product_components` | Tenant (RLS) | Packaging components of a product: `fields` map, stable `code` |
@@ -213,7 +213,6 @@ From [TRACES_TASKS.md](TRACES_TASKS.md); each gets tenant RLS unless it says pla
 | --- | --- | --- |
 | T17 | `access_links` | Links to a form without signing in (hashed token, purpose, expiry) |
 | T18–T19 | `memberships` (role `vendor`, `department`) | Vendor and department logins; RLS by vendor |
-| T20 | `tenants`, `legal_entities` (new columns) | Setup: company, entities per country, reporting year, turnover |
 | T21 | `obligations` (platform), `workspace_obligations`, `calendar_reminders` | What is filed when and to whom, per client; personal reminders |
 | T22 | `dataset_versions` | The locked copy of the data a filing is made from |
 | T24 | `filings` | Filings submitted, receipt, invoice |
@@ -415,6 +414,7 @@ Platform-wide today: the gap rule library, EPR rates, the field catalogue and wo
 
 | Date | Change |
 | --- | --- |
+| 30 Nov 2026 | Workspace setup in real tables (T20, B6): added setup columns to `legal_entities` and `memberships` (migration 0018), `GET`/`PUT /client/setup` (`admins.manage` guard on admin roles, audited), and KHC seed (`seeds/khc/setup.json`). |
 | 30 Nov 2026 | Reminders and notifications (T16, B4): added `notifications` (migration 0017, tenant RLS), `GET /client/notifications`, `POST /client/notifications/{id}/read`, and the daily `requests.remind` job marking overdue requests and sending reminders every 3 days. |
 | 30 Nov 2026 | Data requests (T15, B4): added `data_requests` and `data_request_answers` (migration 0016, tenant RLS), `GET`/`POST /client/requests`, `POST /client/requests/{id}/withdraw`, `POST /client/issues/{key}/request` creating request rows, and KHC seed (`seeds/khc/requests.json`). |
 | 30 Nov 2026 | Platform EPR on the new fee engine (T13, B2 item 7): `app/modules/epr.py` and `GET /modules/epr/{regime}` now read the regime registry (`registry.py`) and `fees.calculate()`; added SB 54 to `seeds/regimes/regimes.json` and removed `app/modules/reference/regimes.json`. |

@@ -263,3 +263,31 @@ def test_notifications_and_read_isolation(db_client: TestClient, ws: dict[str, u
     assert db_client.post(f"/api/v1/client/notifications/{nid}/read", headers=other_h).status_code == 404
     read = db_client.post(f"/api/v1/client/notifications/{nid}/read", headers=viewer_h)
     assert read.status_code == 200 and read.json()["read_at"] is not None
+
+
+def test_setup_endpoints_and_admin_guard(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    viewer_h = _auth(ws["viewer"], ws["a"])
+    admin_h = _auth(ws["admin"], ws["a"])
+    org_h = _auth(ws["org_admin"], ws["a"])
+
+    got = db_client.get("/api/v1/client/setup", headers=viewer_h)
+    assert got.status_code == 200 and got.json()["company"]
+    assert db_client.put("/api/v1/client/setup", json={"company": "X"}, headers=viewer_h).status_code == 403
+
+    # Admin without admins.manage cannot promote a viewer to admin
+    r = db_client.put(
+        "/api/v1/client/setup",
+        json={"team": [{"id": str(ws["viewer"]), "access": "Admin"}]},
+        headers=admin_h,
+    )
+    assert r.status_code == 403
+
+    # Org admin can update legal entity & markets
+    ok = db_client.put(
+        "/api/v1/client/setup",
+        json={
+            "entities": {"UK": {"name": "Workspace A UK Ltd", "role": "Brand owner", "reg": "100482", "size": "Large"}}
+        },
+        headers=org_h,
+    )
+    assert ok.status_code == 200 and ok.json()["entities"]["UK"]["reg"] == "100482"

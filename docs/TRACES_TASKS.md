@@ -29,7 +29,7 @@ cd ../frontend && npm run api:generate         # after any route change; commit 
 Never run tests against the Neon database in `backend/.env`. The Traces frontend checkout must be at
 `EPR-PPWR-KHC-frontend-main/` (git-ignored) with `npm ci` run in it for the `scripts/make_*.mjs` generators.
 
-Next migration number: **0018**, `down_revision = "0017_notifications"`.
+Next migration number: **0019**, `down_revision = "0018_setup_tables"`.
 
 Mark a task done here (✅ and the PR) in the same pull request.
 
@@ -164,7 +164,7 @@ Read: `screens/DpVendorForm.jsx`, `screens/ClientSources.jsx`, `screens/VendorOn
 Read: `screens/Setup.jsx`, `data/setupDefaults.js`, `screens/ComplianceModule.jsx`, `screens/RiskModule.jsx`,
 `components/ObligationsCalendar.jsx`, `data/rpdRules.js`, `data/filingHistory.js`, `seed.js` (obligations).
 
-### T20. Setup into real tables
+### T20. Setup into real tables ✅ (`traces/t20-setup-tables`)
 - Company profile, legal entities per country (role, registration number, size, reporting year, turnover),
   markets and regimes, team data-owner groups and countries: into the platform's tables (`tenants`,
   `legal_entities`, `memberships`) or new tenant tables, not the `setup` JSON record.

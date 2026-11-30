@@ -29,6 +29,7 @@ from app.catalog import client_view
 from app.catalog import service as catalog
 from app.catalog.partners import Partner
 from app.client import service
+from app.client import setup as client_setup
 from app.client.areas import AREAS, REFERENCE, SCREEN_TITLES, STATE, STATE_WRITE, reference, screens
 from app.client.models import ClientRecord
 from app.client.powers import POWERS, access_level, check_save
@@ -731,6 +732,39 @@ async def mark_notification_read(notification_id: uuid.UUID, principal: Reader, 
         row.read_at = datetime.now(UTC)
         await db.flush()
     return notifs.serialize(row)
+
+
+# ── Workspace setup (B6 T20: real tables) ───────────────────────────────────
+SettingsManager = Annotated[Principal, Depends(require_permission(Perm.SETTINGS_MANAGE))]
+
+
+@router.get(
+    "/setup",
+    summary="Get workspace setup from real tables",
+    description="Company profile, markets, legal entities and team metadata from `tenants`, `legal_entities` "
+    "and `memberships`.",
+)
+async def get_workspace_setup(principal: Reader, db: TenantDB) -> dict[str, Any]:
+    tenant = await current_tenant(db)
+    if tenant is None:
+        raise ProblemError(404, "Workspace not found")
+    members = await client_setup.load_members(db, tenant.id)
+    return client_setup.serialize_setup(tenant, members)
+
+
+@router.put(
+    "/setup",
+    summary="Update workspace setup",
+    description="Updates company profile, markets, legal entities and team metadata (`settings.manage`). "
+    "Granting or removing admin roles requires `admins.manage`.",
+)
+async def put_workspace_setup(
+    principal: SettingsManager, db: TenantDB, body: dict[str, Any] = Body(...)
+) -> dict[str, Any]:
+    tenant = await current_tenant(db)
+    if tenant is None:
+        raise ProblemError(404, "Workspace not found")
+    return await client_setup.update_setup(db, principal, tenant, body)
 
 
 # ── One call per screen ─────────────────────────────────────────────────────

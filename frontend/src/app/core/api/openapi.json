@@ -9909,6 +9909,124 @@
         ]
       }
     },
+    "/api/v1/client/setup": {
+      "get": {
+        "description": "Company profile, markets, legal entities and team metadata from `tenants`, `legal_entities` and `memberships`.",
+        "operationId": "get_workspace_setup_api_v1_client_setup_get",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Workspace Setup Api V1 Client Setup Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get workspace setup from real tables",
+        "tags": [
+          "Traces client"
+        ]
+      },
+      "put": {
+        "description": "Updates company profile, markets, legal entities and team metadata (`settings.manage`). Granting or removing admin roles requires `admins.manage`.",
+        "operationId": "put_workspace_setup_api_v1_client_setup_put",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Body",
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Put Workspace Setup Api V1 Client Setup Put",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Update workspace setup",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
     "/api/v1/client/standard": {
       "get": {
         "description": "Every V code with its text and, for the ones the backend runs, its parameters (`run`).",

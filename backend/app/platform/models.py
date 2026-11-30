@@ -11,9 +11,10 @@ import enum
 import uuid
 from datetime import datetime
 
-from sqlalchemy import ARRAY, Boolean, DateTime, Enum, ForeignKey, Integer, String, Text, UniqueConstraint, Uuid
+from sqlalchemy import ARRAY, Boolean, DateTime, Enum, Float, ForeignKey, Integer, String, Text, UniqueConstraint, Uuid
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
+from app.core.audit import JSONType
 from app.core.db import Base, Timestamps, UUIDPrimaryKey, utcnow
 
 
@@ -79,6 +80,10 @@ class LegalEntity(UUIDPrimaryKey, Timestamps, Base):
     name: Mapped[str] = mapped_column(String(255), nullable=False)
     country: Mapped[str] = mapped_column(String(2), nullable=False)
     registration_number: Mapped[str] = mapped_column(String(64), default="", nullable=False)
+    producer_role: Mapped[str] = mapped_column(String(64), default="", nullable=False)
+    company_size: Mapped[str] = mapped_column(String(24), default="", nullable=False)
+    reporting_year: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    turnover_gbp: Mapped[float | None] = mapped_column(Float, nullable=True)
 
 
 class User(UUIDPrimaryKey, Timestamps, Base):
@@ -110,6 +115,12 @@ class Membership(UUIDPrimaryKey, Timestamps, Base):
         Uuid, ForeignKey("users.id", ondelete="CASCADE"), index=True, nullable=False
     )
     role: Mapped[TenantRole] = mapped_column(_enum(TenantRole, "tenant_role"), nullable=False)
+    title: Mapped[str] = mapped_column(String(120), default="", nullable=False)
+    owns: Mapped[str] = mapped_column(String(255), default="", nullable=False)
+    data_owner: Mapped[list[str]] = mapped_column(JSONType, default=list, nullable=False)
+    countries: Mapped[list[str]] = mapped_column(ARRAY(String(2)), default=list, nullable=False)
+    focus: Mapped[str] = mapped_column(String(24), default="country", nullable=False)
+    covers: Mapped[list[str]] = mapped_column(JSONType, default=list, nullable=False)
 
     user: Mapped[User] = relationship(back_populates="memberships")
     tenant: Mapped[Tenant] = relationship(lazy="joined")

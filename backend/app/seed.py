@@ -122,6 +122,45 @@ async def load_requests(name: str) -> dict[str, int]:
     return {"requests": len(fixture["requests"])}
 
 
+async def load_setup(name: str) -> dict[str, int]:
+    """Apply setup defaults (entities, markets, team metadata) onto real tables."""
+    fixture = json.loads((SEEDS_DIR / name / "setup.json").read_text(encoding="utf-8"))
+    async with tenant_session(None, platform_access=True) as session:
+        tenant = await repo.get_tenant_by_slug(session, fixture["tenant"])
+        if tenant is None:
+            raise SystemExit(f"Workspace {fixture['tenant']!r} does not exist; run `python -m app.seed demo` first.")
+        if fixture.get("company"):
+            tenant.name = fixture["company"]
+        if fixture.get("markets"):
+            tenant.countries = list(fixture["markets"])
+        by_country = {e.country: e for e in tenant.legal_entities}
+        for cc, ent in (fixture.get("entities") or {}).items():
+            row = by_country.get(cc)
+            if row is None:
+                row = LegalEntity(tenant_id=tenant.id, country=cc, name=ent["name"])
+                session.add(row)
+                tenant.legal_entities.append(row)
+            row.name = ent.get("name", row.name)
+            row.producer_role = ent.get("role", row.producer_role)
+            row.registration_number = ent.get("reg", row.registration_number)
+            row.company_size = ent.get("size", row.company_size)
+        from app.client.setup import load_members
+
+        members = await load_members(session, tenant.id)
+        by_email = {u.email.lower(): m for m, u in members}
+        for person in fixture.get("team") or []:
+            m = by_email.get(person["email"].lower())
+            if m is None:
+                continue
+            m.title = person.get("title", m.title)
+            m.owns = person.get("owns", m.owns)
+            m.data_owner = list(person.get("data_owner") or [])
+            m.countries = list(person.get("countries") or [])
+            m.focus = person.get("focus", m.focus)
+            m.covers = list(person.get("covers") or [])
+    return {"setup_entities": len(fixture.get("entities") or {})}
+
+
 async def load_regimes(name: str) -> dict[str, int]:
     """The regime registry (platform data): regimes, dated rate sets, FX rates. Safe to run again."""
     fixture = json.loads((SEEDS_DIR / name / "regimes.json").read_text(encoding="utf-8"))
@@ -205,6 +244,8 @@ def main() -> None:
                 counts |= await load_records(args.name)
             if (folder / "requests.json").exists():
                 counts |= await load_requests(args.name)
+            if (folder / "setup.json").exists():
+                counts |= await load_setup(args.name)
             return counts
         finally:
             await dispose_engine()
