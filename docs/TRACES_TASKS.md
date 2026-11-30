@@ -80,7 +80,7 @@ Mark a task done here (✅ and the PR) in the same pull request.
   (record, field), with any difference documented as for findings. Keep `test_fees.py` passing (a missing
   weight must not silently become 0 in fees: skip the component and count it, as `epr.py` does).
 
-### T11. B3b: estimates
+### T11. B3b: estimates ✅ (`traces/t11-estimates`)
 - What: the estimation rules (`rules.dpEstimation` in `traces.json`, E01–E11) as methods next to the
   platform's `similar_average` and `fixed` (`backend/app/quality/estimates.py`): same component on a sibling SKU
   (same vendor and spec), average of similar parts, material from the part kind, channel → household,

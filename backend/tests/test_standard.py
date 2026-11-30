@@ -131,3 +131,42 @@ def test_gaps_come_out_of_the_data() -> None:
     assert standard._is_missing({"material": {"value": "N/A"}}, "material")
     assert standard._is_missing({"material": {"value": "-"}}, "material")
     assert standard._is_missing({"material": {"value": "TBD"}}, "material")
+
+
+def test_estimates_for_khc_gaps_and_rules() -> None:
+    from types import SimpleNamespace
+
+    from app.quality.estimates import estimate_gap
+
+    got = standard.issues(PRODUCTS, ["UK", "DK"])
+    uk_gaps = {(g["rid"], g["field"]): g["est"] for g in got["UK"]["gaps"]}
+    assert uk_gaps[("A2", "material")] == {"value": "Plastic", "rule": "E05"}
+    assert uk_gaps[("KHC-SALAD-425-UK-2026", "channel")] == {"value": "Household", "rule": "E11"}
+    # Parity note vs dpSample.js:
+    #   B2 weight_g: E01 gives 4.2 g (from sibling PP cap D2, V-CLOS); dpSample.js hand-wrote 3 g.
+    #   B4 weight_g: E02 returns None (no other Tertiary component in catalogue.json); dpSample.js hand-wrote 350 g.
+    assert uk_gaps[("B2", "weight_g")] == {"value": 4.2, "rule": "E01"}
+    assert uk_gaps[("B4", "weight_g")] is None
+
+    # Unit tests for E03, E04, E06, E07, E08
+    est_rules = standard._config()["estimates"]
+    carton = SimpleNamespace(
+        fields={"component_name": {"value": "6-pack carton"}, "packaging_level": {"value": "Secondary"}}
+    )
+    assert estimate_gap(est_rules["units_per_pack"], "units_per_pack", "component", carton, None, PRODUCTS)["est"] == {
+        "value": 6,
+        "rule": "E03",
+    }
+    assert estimate_gap(est_rules["material"], "material", "component", carton, None, PRODUCTS)["est"] == {
+        "value": "Paper and card",
+        "rule": "E06",
+    }
+    primary = SimpleNamespace(fields={"component_name": {"value": "Cap"}, "packaging_level": {"value": "Primary"}})
+    assert estimate_gap(est_rules["units_per_pack"], "units_per_pack", "component", primary, None, PRODUCTS)["est"] == {
+        "value": 1,
+        "rule": "E04",
+    }
+    b3 = next(c for p in PRODUCTS for c in p.components if c.code == "B3")
+    assert estimate_gap(est_rules["recyclability_result"], "recyclability_result", "component", b3, None, PRODUCTS)[
+        "est"
+    ] == {"value": "Amber", "rule": "E08"}

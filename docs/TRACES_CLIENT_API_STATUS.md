@@ -16,11 +16,11 @@ Last checked: 30 Nov 2026.
 | Typed client | `frontend/src/app/core/api/{openapi.json,schema.ts}` | `npm run api:generate`: no change |
 | Powers: `admin` role (migration 0014), twelve powers on endpoints and store saves, `GET /client/access` | `app/core/permissions.py`, `app/client/powers.py` | `test_powers.py`; DB tests in `test_client_api.py` run in CI |
 | Fee engine (B2): regime registry (migration 0015), ratings, `/client/fees`, `/client/ratings`, `/client/regimes` | `app/modules/{fees,registry}.py`, `app/modules/ratings/`, `seeds/regimes/regimes.json` | `test_fees.py`: same numbers as Traces' `calc()` in 6 cases, same 24 ratings |
-| Validation standard (B3a + B3b gaps): `/client/issues`, `/client/standard` (25 runnable V codes, missing-value gaps); seed with source defects & gaps | `app/quality/standard.py`, `app/quality/reference/standard_params.json`, `scripts/make_khc_seed.mjs` | `test_standard.py`: findings and gaps come out of the data |
+| Validation standard (B3a + B3b gaps & estimates): `/client/issues`, `/client/standard` (25 runnable V codes, missing-value gaps, E01–E15 estimates); seed with source defects & gaps | `app/quality/{standard,estimates}.py`, `app/quality/reference/standard_params.json`, `scripts/make_khc_seed.mjs` | `test_standard.py`: findings, gaps and estimates come out of the data |
 | SaaS hardening: no client in shared reference, markets only from the workspace | `scripts/make_traces_data.mjs`, `app/api/v1/client.py` | `test_saas.py`: a second client gets only its own fees, issues and name |
 | Docs | AGENTS.md, README, build plan, SYSTEM_DESIGN, TRACES_CLIENT_API | |
 
-Local run on 30 Nov: 48 tests passed, 57 DB tests skipped (no local PostgreSQL; CI runs them). Ruff clean. The Angular build and tests could not run here (Node 22.14; Angular needs 22.22.3 or later); TypeScript type-check passed, CI runs the rest.
+Local run on 30 Nov: 49 tests passed, 57 DB tests skipped (no local PostgreSQL; CI runs them). Ruff clean. The Angular build and tests could not run here (Node 22.14; Angular needs 22.22.3 or later); TypeScript type-check passed, CI runs the rest.
 
 ## What you need to do
 

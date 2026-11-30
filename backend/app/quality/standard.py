@@ -18,10 +18,12 @@ import re
 from collections.abc import Callable
 from functools import cache
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 from app.catalog.fields import number, value
 from app.client.areas import reference
+from app.quality.estimates import estimate_gap
 
 _PARAMS = Path(__file__).resolve().parent / "reference" / "standard_params.json"
 EU_SIX = {"DE", "DK", "ES", "FR", "IT", "NL"}
@@ -260,6 +262,7 @@ def issues(products: list[Any], markets: list[str]) -> dict[str, dict[str, list[
     cfg = _config()
     gap_rules = cfg.get("gaps", [])
     source_map = cfg.get("source_map", {})
+    est_rules = cfg.get("estimates", {})
     out: dict[str, dict[str, list[dict[str, Any]]]] = {}
     for mk in markets:
         findings: list[dict[str, Any]] = []
@@ -279,6 +282,14 @@ def issues(products: list[Any], markets: list[str]) -> dict[str, dict[str, list[
                     if g.get("when_field") and value(fields, g["when_field"]) != g.get("when_value"):
                         continue
                     if _is_missing(fields, g["field"]):
+                        est_out = estimate_gap(
+                            est_rules.get(g["field"], []),
+                            g["field"],
+                            g["on"],
+                            SimpleNamespace(fields=fields),
+                            p,
+                            products,
+                        )
                         gaps.append(
                             {
                                 "sku": p.sku,
@@ -286,8 +297,8 @@ def issues(products: list[Any], markets: list[str]) -> dict[str, dict[str, list[
                                 "field": g["field"],
                                 "owner": src["owner"],
                                 "sys": src["sys"],
-                                "est": None,
-                                "basis": f"{dp['label']} missing",
+                                "est": est_out["est"] if est_out else None,
+                                "basis": est_out["basis"] if est_out else f"{dp['label']} missing",
                             }
                         )
             for r in runnable:
