@@ -40,7 +40,7 @@ whose token carries the workspace (`POST /api/v1/auth/sign-in`, then `switch-ten
 | `GET /api/v1/client/dataset`, `POST /dataset/lock`, `/unlock` | Dataset lock status and frozen versions (`dataset.approve`) |
 | `GET /api/v1/client/reports`, `GET /reports/uk-rpd`, `GET /reports/dk-report` | List exported reports; generate & download UK RPD or Denmark CSV from locked dataset (`reports.download`) |
 | `GET /api/v1/client/filings`, `POST /filings/{id}/submit` | List filings; submit a filing with receipt/invoice (`filings.submit`) |
-| `GET /api/v1/client/docs`, `POST /docs/{sku}/sign`, `GET /docs/{id}/file` | DoC status per SKU; sign & freeze DoC (`docs.sign`); get issued file URL (`docs.download`) |
+| `GET /api/v1/client/docs`, `POST /docs/{sku}/sign`, `GET /docs/{id}/file`, `POST /docs/{id}/share`, `GET /docs/shares` | DoC status per SKU; sign & freeze DoC (`docs.sign`); get issued file URL (`docs.download`); record sharing (`docs.sign`) |
 | `GET /api/v1/client/standard` | The validation standard: every V code, and the parameters of those the backend runs |
 | `GET /api/v1/client/access` | The user's type (Super admin, Admin, Manager, Viewer) and each power by its `access.js` key |
 

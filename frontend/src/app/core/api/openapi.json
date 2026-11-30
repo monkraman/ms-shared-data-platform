@@ -1555,6 +1555,36 @@
         "title": "DocComponent",
         "type": "object"
       },
+      "DocShareBody": {
+        "properties": {
+          "lang": {
+            "default": "en",
+            "enum": [
+              "en",
+              "da"
+            ],
+            "title": "Lang",
+            "type": "string"
+          },
+          "note": {
+            "default": "",
+            "maxLength": 500,
+            "title": "Note",
+            "type": "string"
+          },
+          "sent_to": {
+            "maxLength": 320,
+            "minLength": 1,
+            "title": "Sent To",
+            "type": "string"
+          }
+        },
+        "required": [
+          "sent_to"
+        ],
+        "title": "DocShareBody",
+        "type": "object"
+      },
       "DocSignBody": {
         "properties": {
           "lang": {
@@ -7934,6 +7964,62 @@
         ]
       }
     },
+    "/api/v1/client/docs/shares": {
+      "get": {
+        "operationId": "list_client_doc_shares_api_v1_client_docs_shares_get",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "title": "Response List Client Doc Shares Api V1 Client Docs Shares Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List DoC sharing history",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
     "/api/v1/client/docs/{doc_id}/file": {
       "get": {
         "operationId": "get_client_doc_file_api_v1_client_docs__doc_id__file_get",
@@ -7992,6 +8078,80 @@
           }
         },
         "summary": "Get the frozen issued DoC file and signed URL",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/docs/{doc_id}/share": {
+      "post": {
+        "description": "Records the share in `doc_shares` (`docs.sign`), audited. Email sending waits for an email service.",
+        "operationId": "share_client_doc_api_v1_client_docs__doc_id__share_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "doc_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Doc Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DocShareBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Share Client Doc Api V1 Client Docs  Doc Id  Share Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Record sharing an issued DoC (no email sent yet)",
         "tags": [
           "Traces client"
         ]

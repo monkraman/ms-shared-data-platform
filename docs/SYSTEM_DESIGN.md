@@ -156,6 +156,7 @@ erDiagram
 | `dataset_versions` | Tenant (RLS) | Frozen dataset snapshots (version, who, when, catalogue + fees) for filings and reports (migration 0021) |
 | `filings` | Tenant (RLS) | Submitted and draft compliance filings with receipts, invoices and file links (migration 0022) |
 | `docs` | Tenant (RLS) | EU Declarations of Conformity per SKU: draft/ready/issued, signatory, frozen file link (migration 0023) |
+| `doc_shares` | Tenant (RLS) | History of issued DoCs shared with customers or regulators (migration 0024; no email sent yet) |
 | `action_items` | Tenant (RLS) | Recommendations turned into tasks |
 | `partners` | Tenant (RLS) | The client's suppliers (`supplier`, V-* codes) and own factories (`plant`), with free-form details |
 | `regimes`, `regime_rate_sets`, `fx_rates` | Platform | The regime registry: each regime's kind (how its fee is worked out), rating and charges; its rates per material and rating with the dates they apply and their status (published, illustrative, indicative); FX rates. Seeded by `python -m app.seed regimes` |
@@ -219,7 +220,6 @@ From [TRACES_TASKS.md](TRACES_TASKS.md); each gets tenant RLS unless it says pla
 | --- | --- | --- |
 | T17 | `access_links` | Links to a form without signing in (hashed token, purpose, expiry) |
 | T18–T19 | `memberships` (role `vendor`, `department`) | Vendor and department logins; RLS by vendor |
-| T27 | `doc_shares` | DoCs shared with customers/regulators |
 | T28 | `writeback_items` | Corrections going back to SAP or Trace One, and whether the next sync confirmed them |
 | T29 | `action_items` (new columns) | Steps, nudges, shelving |
 | T30 | `scenarios` | Saved what-if scenarios |
@@ -416,6 +416,7 @@ Platform-wide today: the gap rule library, EPR rates, the field catalogue and wo
 
 | Date | Change |
 | --- | --- |
+| 30 Nov 2026 | DoC sharing (T27, B7): added `doc_shares` (migration 0024, tenant RLS), `POST /client/docs/{id}/share` and `GET /client/docs/shares` (records share without sending email). |
 | 30 Nov 2026 | Declarations of Conformity (T26, B7): added `docs` (migration 0023, tenant RLS) and `tenants.doc_signatory`, `GET /client/docs`, `POST /client/docs/{sku}/sign` (`docs.sign`, freezes DoC in `files`), `GET /client/docs/{id}/file` (`docs.download`). |
 | 30 Nov 2026 | Denmark report and filings (T24, B6): added `filings` (migration 0022, tenant RLS), `app/modules/reports/dk_report.py`, `GET /client/reports/dk-report`, `GET /client/filings`, `POST /client/filings/{id}/submit`, and KHC seed (`seeds/khc/filings.json`). |
 | 30 Nov 2026 | UK RPD export (T23, B6): ported `rpdRules.js` to `app/modules/reports/uk_rpd.py`, added `GET /client/reports/uk-rpd` and `GET /client/reports` (from locked dataset, stored in `files`), with Node parity test (`tests/test_uk_rpd.py`). |

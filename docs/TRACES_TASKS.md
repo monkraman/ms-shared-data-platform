@@ -29,7 +29,7 @@ cd ../frontend && npm run api:generate         # after any route change; commit 
 Never run tests against the Neon database in `backend/.env`. The Traces frontend checkout must be at
 `EPR-PPWR-KHC-frontend-main/` (git-ignored) with `npm ci` run in it for the `scripts/make_*.mjs` generators.
 
-Next migration number: **0024**, `down_revision = "0023_docs"`.
+Next migration number: **0025**, `down_revision = "0024_doc_shares"`.
 
 Mark a task done here (✅ and the PR) in the same pull request.
 
@@ -208,7 +208,7 @@ Read: `screens/DocTools.jsx`, `data/docData.js`, `data/docI18n.jsx`, `utils/docP
   the named signer); the issued PDF is stored (T25) and frozen; `GET /client/docs/{id}/file` (`docs.download`).
 - Signature settings per workspace.
 
-### T27. DoC requests and sharing
+### T27. DoC requests and sharing ✅ (`traces/t27-doc-shares`)
 - Table `doc_shares` (who asked, sent to, language, file, when); `POST /client/docs/{id}/share`. Email waits for
   an email service decision: record the share, send nothing.
 

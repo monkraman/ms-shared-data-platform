@@ -411,3 +411,17 @@ def test_docs_list_and_sign_permissions(db_client: TestClient, ws: dict[str, uui
     assert db_client.get("/api/v1/client/docs", headers=viewer_h).status_code == 200
     assert db_client.post("/api/v1/client/docs/SKU-1/sign", headers=viewer_h).status_code == 403
     assert db_client.post("/api/v1/client/docs/SKU-1/sign", headers=analyst_h).status_code == 403
+
+
+def test_doc_shares_permissions(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    viewer_h = _auth(ws["viewer"], ws["a"])
+    analyst_h = _auth(ws["analyst"], ws["a"])
+    assert db_client.get("/api/v1/client/docs/shares", headers=viewer_h).status_code == 200
+    assert (
+        db_client.post(
+            f"/api/v1/client/docs/{uuid.uuid4()}/share",
+            json={"sent_to": "buyer@example.com"},
+            headers=analyst_h,
+        ).status_code
+        == 403
+    )

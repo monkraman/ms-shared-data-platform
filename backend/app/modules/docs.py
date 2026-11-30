@@ -7,7 +7,7 @@ import uuid
 from datetime import UTC, datetime
 from typing import Any
 
-from sqlalchemy import DateTime, ForeignKey, Integer, String, UniqueConstraint, Uuid, select
+from sqlalchemy import DateTime, ForeignKey, Integer, String, Text, UniqueConstraint, Uuid, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -112,3 +112,66 @@ async def sign_doc(
     rec.snapshot = decl
     await db.flush()
     return rec
+
+
+class DocShare(UUIDPrimaryKey, Timestamps, Base):
+    """Record of an issued DoC shared with a customer or regulator (tenant RLS; no email sent yet)."""
+
+    __tablename__ = "doc_shares"
+
+    tenant_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("tenants.id", ondelete="CASCADE"), index=True, nullable=False
+    )
+    doc_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("docs.id", ondelete="CASCADE"), index=True, nullable=False
+    )
+    requested_by: Mapped[uuid.UUID | None] = mapped_column(Uuid, ForeignKey("users.id", ondelete="SET NULL"))
+    sent_to: Mapped[str] = mapped_column(String(320), nullable=False)
+    lang: Mapped[str] = mapped_column(String(4), default="en", nullable=False)
+    file_id: Mapped[uuid.UUID | None] = mapped_column(Uuid, ForeignKey("files.id", ondelete="SET NULL"))
+    sent_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    note: Mapped[str] = mapped_column(Text, default="", nullable=False)
+
+
+def serialize_share(s: DocShare) -> dict[str, Any]:
+    return {
+        "id": str(s.id),
+        "doc_id": str(s.doc_id),
+        "requested_by": str(s.requested_by) if s.requested_by else None,
+        "sent_to": s.sent_to,
+        "lang": s.lang,
+        "file_id": str(s.file_id) if s.file_id else None,
+        "sent_at": s.sent_at.isoformat(),
+        "note": s.note,
+    }
+
+
+async def share_doc(
+    db: AsyncSession,
+    tenant_id: uuid.UUID,
+    user_id: uuid.UUID,
+    doc: DocRecord,
+    *,
+    sent_to: str,
+    lang: str = "en",
+    note: str = "",
+) -> DocShare:
+    if doc.status != "issued":
+        raise ProblemError(409, "DoC not issued", "Sign and issue the DoC before sharing it.")
+    row = DocShare(
+        tenant_id=tenant_id,
+        doc_id=doc.id,
+        requested_by=user_id,
+        sent_to=sent_to.strip(),
+        lang=lang,
+        file_id=doc.file_id,
+        sent_at=datetime.now(UTC),
+        note=note.strip(),
+    )
+    db.add(row)
+    await db.flush()
+    return row
+
+
+async def list_shares(db: AsyncSession) -> list[DocShare]:
+    return list((await db.scalars(select(DocShare).order_by(DocShare.sent_at.desc()))).all())

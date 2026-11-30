@@ -419,6 +419,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/client/docs/shares": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List DoC sharing history */
+        get: operations["list_client_doc_shares_api_v1_client_docs_shares_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/client/docs/{doc_id}/file": {
         parameters: {
             query?: never;
@@ -430,6 +447,26 @@ export interface paths {
         get: operations["get_client_doc_file_api_v1_client_docs__doc_id__file_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/client/docs/{doc_id}/share": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Record sharing an issued DoC (no email sent yet)
+         * @description Records the share in `doc_shares` (`docs.sign`), audited. Email sending waits for an email service.
+         */
+        post: operations["share_client_doc_api_v1_client_docs__doc_id__share_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2891,6 +2928,22 @@ export interface components {
             recycled_content_pct: string;
             /** Weight G */
             weight_g: string;
+        };
+        /** DocShareBody */
+        DocShareBody: {
+            /**
+             * Lang
+             * @default en
+             * @enum {string}
+             */
+            lang: "en" | "da";
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+            /** Sent To */
+            sent_to: string;
         };
         /** DocSignBody */
         DocSignBody: {
@@ -5552,6 +5605,40 @@ export interface operations {
             };
         };
     };
+    list_client_doc_shares_api_v1_client_docs_shares_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    }[];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     get_client_doc_file_api_v1_client_docs__doc_id__file_get: {
         parameters: {
             query?: never;
@@ -5568,6 +5655,46 @@ export interface operations {
         responses: {
             /** @description Successful Response */
             200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    share_client_doc_api_v1_client_docs__doc_id__share_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path: {
+                doc_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DocShareBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };

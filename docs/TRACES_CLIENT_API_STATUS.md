@@ -13,7 +13,7 @@ Last checked: 30 Nov 2026.
 | Permissions per area; tenant RLS on `partners` and `client_records` | `app/client/areas.py`, migrations | DB tests |
 | Generated data: reference, screen map, KHC catalogue and records | `scripts/make_*.mjs`, `seeds/khc/`, `app/client/reference/` | Regenerated 30 Nov: no change |
 | Seed: `python -m app.seed khc` | `app/seed.py` | Runs on Windows too (selector event loop) |
-| Typed client | `frontend/src/app/core/api/{openapi.json,schema.ts}` | `npm run api:generate`: updated for `/client/docs` |
+| Typed client | `frontend/src/app/core/api/{openapi.json,schema.ts}` | `npm run api:generate`: updated for `/client/docs/shares`, `/share` |
 | Powers: `admin` role (migration 0014), twelve powers on endpoints and store saves, `GET /client/access` | `app/core/permissions.py`, `app/client/powers.py` | `test_powers.py`; DB tests in `test_client_api.py` run in CI |
 | Fee engine (B2): regime registry (migration 0015), ratings, `/client/fees`, `/client/ratings`, `/client/regimes`, platform `/modules/epr/{regime}` | `app/modules/{fees,registry,epr}.py`, `app/modules/ratings/`, `seeds/regimes/regimes.json` | `test_fees.py`: same numbers as Traces' `calc()` in 6 cases, same 24 ratings, platform EPR matches `/client/fees` |
 | Validation standard (B3a + B3b + B3c): `/client/issues`, `/client/issues/{key}/{accept,request,approve,dismiss,value}`, `/client/standard`; seed with source defects & gaps | `app/quality/{standard,estimates}.py`, `app/quality/reference/standard_params.json`, `scripts/make_khc_seed.mjs` | `test_standard.py`, `test_client_api.py`: findings, gaps, estimates and actions |
@@ -22,11 +22,11 @@ Last checked: 30 Nov 2026.
 | Obligations & calendar (B6 T21): `obligations` (platform), `workspace_obligations`, `calendar_reminders` (0019), `/client/obligations`, `/client/calendar.ics`, `/client/reminders` | `app/modules/obligations.py`, `seeds/{regimes,khc}/obligations.json`, `app/api/v1/client.py`, `app/seed.py` | `test_obligations.py`, `test_saas.py`, `test_client_api.py` (DB tests run in CI) |
 | File storage (B7 T25): `files` (0020), S3/MinIO SigV4 presigned URLs, `POST`/`GET /client/files`, `GET /client/evidence` | `app/core/storage.py`, `app/core/config.py`, `app/api/v1/client.py` | `test_storage.py`, `test_client_api.py` (DB tests run in CI) |
 | Dataset lock, UK RPD, DK report & filings (B6 T22–T24): `dataset_versions` (0021), `filings` (0022), `/client/dataset/{lock,unlock}`, `/client/reports/{uk-rpd,dk-report}`, `/client/filings/{id}/submit`, `seeds/khc/filings.json` | `app/modules/{datasets,filings,reports/{uk_rpd,dk_report}}.py`, `app/api/v1/client.py`, `app/seed.py` | `test_datasets.py`, `test_uk_rpd.py`, `test_filings.py`, `test_client_api.py` (DB tests run in CI) |
-| Declarations of Conformity (B7 T26): `docs` (0023), `tenants.doc_signatory`, `GET /client/docs`, `POST /client/docs/{sku}/sign`, `GET /client/docs/{id}/file` | `app/modules/{docs,ppwr_doc}.py`, `app/api/v1/client.py` | `test_docs.py`, `test_client_api.py` (DB tests run in CI) |
+| Declarations of Conformity (B7 T26–T27): `docs` (0023), `doc_shares` (0024), `tenants.doc_signatory`, `/client/docs/{sku}/sign`, `/docs/{id}/{file,share}`, `/docs/shares` | `app/modules/{docs,ppwr_doc}.py`, `app/api/v1/client.py` | `test_docs.py`, `test_client_api.py` (DB tests run in CI) |
 | SaaS hardening: no client in shared reference, markets only from the workspace | `scripts/make_traces_data.mjs`, `app/api/v1/client.py` | `test_saas.py`: a second client gets only its own fees, issues and name |
 | Docs | AGENTS.md, README, build plan, SYSTEM_DESIGN, TRACES_CLIENT_API | |
 
-Local run on 30 Nov: 66 tests passed, 67 DB tests skipped (no local PostgreSQL; CI runs them). Ruff clean. The Angular build and tests could not run here (Node 22.14; Angular needs 22.22.3 or later); TypeScript type-check passed, CI runs the rest.
+Local run on 30 Nov: 67 tests passed, 68 DB tests skipped (no local PostgreSQL; CI runs them). Ruff clean. The Angular build and tests could not run here (Node 22.14; Angular needs 22.22.3 or later); TypeScript type-check passed, CI runs the rest.
 
 ## What you need to do
 

@@ -1242,6 +1242,46 @@ async def get_client_doc_file(doc_id: uuid.UUID, principal: DocDownloader, db: T
     return serialize_file(f, include_url=True)
 
 
+class DocShareBody(BaseModel):
+    sent_to: str = Field(min_length=1, max_length=320)
+    lang: Literal["en", "da"] = "en"
+    note: str = Field(default="", max_length=500)
+
+
+@router.get("/docs/shares", summary="List DoC sharing history")
+async def list_client_doc_shares(principal: ComplianceReader, db: TenantDB) -> list[dict[str, Any]]:
+    return [docs_mod.serialize_share(s) for s in await docs_mod.list_shares(db)]
+
+
+@router.post(
+    "/docs/{doc_id}/share",
+    status_code=201,
+    summary="Record sharing an issued DoC (no email sent yet)",
+    description="Records the share in `doc_shares` (`docs.sign`), audited. Email sending waits for an email service.",
+)
+async def share_client_doc(
+    doc_id: uuid.UUID,
+    body: DocShareBody,
+    principal: DocSigner,
+    db: TenantDB,
+) -> dict[str, Any]:
+    doc = await db.scalar(select(docs_mod.DocRecord).where(docs_mod.DocRecord.id == doc_id))
+    if doc is None:
+        raise ProblemError(404, "DoC not found")
+    row = await docs_mod.share_doc(
+        db, principal.tenant_id, principal.user_id, doc, sent_to=body.sent_to, lang=body.lang, note=body.note
+    )
+    await record_audit(
+        db,
+        principal,
+        action="doc.shared",
+        entity_type="doc_share",
+        entity_id=row.id,
+        after={"doc_id": str(doc_id), "sent_to": row.sent_to, "lang": row.lang},
+    )
+    return docs_mod.serialize_share(row)
+
+
 # ── One call per screen ─────────────────────────────────────────────────────
 async def screen_data(screen_id: str, principal: Principal, db: AsyncSession) -> dict[str, Any]:
     need = screens()[screen_id]
