@@ -3089,6 +3089,70 @@
         "title": "Issue",
         "type": "object"
       },
+      "IssueActionOut": {
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value"
+          }
+        },
+        "required": [
+          "key",
+          "status"
+        ],
+        "title": "IssueActionOut",
+        "type": "object"
+      },
+      "IssueNoteBody": {
+        "properties": {
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "title": "IssueNoteBody",
+        "type": "object"
+      },
+      "IssueValueBody": {
+        "properties": {
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "value": {
+            "description": "The value to write into the record; validated against the standard first.",
+            "title": "Value"
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "title": "IssueValueBody",
+        "type": "object"
+      },
       "JobOut": {
         "properties": {
           "created_at": {
@@ -7497,7 +7561,7 @@
     },
     "/api/v1/client/issues": {
       "get": {
-        "description": "The validation standard (V codes) run on the workspace's stored values, in the shape of the frontend's `dpSample.js` `dpData`: per market `findings` (rule, record, field, value, message, severity), `suggestions` (the correction the stored evidence supports) and `gaps` (empty until step B3b). A rule runs for a market when the market needs its data point and its scope covers the market.",
+        "description": "The validation standard (V codes) run on the workspace's stored values, in the shape of the frontend's `dpSample.js` `dpData`: per market `findings` (rule, record, field, value, message, severity), `suggestions` (the correction the stored evidence supports) and `gaps` (with estimates). A rule runs for a market when the market needs its data point and its scope covers the market.",
         "operationId": "get_issues_api_v1_client_issues_get",
         "parameters": [
           {
@@ -7544,6 +7608,389 @@
           }
         },
         "summary": "Findings and suggested corrections per market (dpData)",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/issues/{key}/accept": {
+      "post": {
+        "description": "Writes the proposed estimate into the record with source `estimate`, marks the gap resolved in `gap_states`, and records an audit event.",
+        "operationId": "accept_issue_estimate_api_v1_client_issues__key__accept_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/IssueNoteBody"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IssueActionOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Accept an estimated value for a gap",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/issues/{key}/approve": {
+      "post": {
+        "description": "Writes the evidence-backed correction into the record with source `correction`, marks the issue resolved in `gap_states`, and records an audit event.",
+        "operationId": "approve_issue_correction_api_v1_client_issues__key__approve_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/IssueNoteBody"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IssueActionOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Approve a suggested correction",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/issues/{key}/dismiss": {
+      "post": {
+        "description": "Marks the issue `dismissed` in `gap_states` so it no longer appears as open, and records an audit event.",
+        "operationId": "dismiss_issue_api_v1_client_issues__key__dismiss_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/IssueNoteBody"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IssueActionOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Dismiss an issue",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/issues/{key}/request": {
+      "post": {
+        "description": "Marks the issue `requested` in `gap_states` and records an audit event.",
+        "operationId": "request_issue_data_api_v1_client_issues__key__request_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/IssueNoteBody"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IssueActionOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Request primary data for an issue",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/issues/{key}/value": {
+      "post": {
+        "description": "Validates the value against the validation standard first; if valid, writes it into the record with source `manual`, marks the issue resolved in `gap_states`, and records an audit event.",
+        "operationId": "set_issue_value_api_v1_client_issues__key__value_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IssueValueBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IssueActionOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Fix an issue with a typed value",
         "tags": [
           "Traces client"
         ]

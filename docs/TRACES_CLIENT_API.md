@@ -20,6 +20,11 @@ whose token carries the workspace (`POST /api/v1/auth/sign-in`, then `switch-ten
 | `GET /api/v1/client/ratings` | UK RAM 2026 and 2027 and Danish ratings per component with their reasons (what `prepare()` adds) |
 | `GET /api/v1/client/regimes` | Regimes, their rates by period with status, FX |
 | `GET /api/v1/client/issues` | Findings, gaps (with estimates) and suggested corrections per market, worked out by the validation standard from the stored data (`dpSample.js` `dpData` shape) |
+| `POST /api/v1/client/issues/{key}/accept` | Accept an estimated value for a gap (`estimates.accept`); writes with `source: estimate`, resolves `gap_states`, audited |
+| `POST /api/v1/client/issues/{key}/request` | Request primary data for an issue (`requests.send`); marks `requested` in `gap_states`, audited |
+| `POST /api/v1/client/issues/{key}/approve` | Approve an evidence-backed correction (`estimates.accept`); writes with `source: correction`, resolves `gap_states`, audited |
+| `POST /api/v1/client/issues/{key}/dismiss` | Dismiss an issue (`estimates.accept`); marks `dismissed` in `gap_states`, audited |
+| `POST /api/v1/client/issues/{key}/value` | Fix an issue with a typed value (`gaps.resolve`); validated by the standard first, writes with `source: manual`, audited |
 | `GET /api/v1/client/standard` | The validation standard: every V code, and the parameters of those the backend runs |
 | `GET /api/v1/client/access` | The user's type (Super admin, Admin, Manager, Viewer) and each power by its `access.js` key |
 

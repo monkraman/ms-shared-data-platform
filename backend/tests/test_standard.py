@@ -170,3 +170,30 @@ def test_estimates_for_khc_gaps_and_rules() -> None:
     assert estimate_gap(est_rules["recyclability_result"], "recyclability_result", "component", b3, None, PRODUCTS)[
         "est"
     ] == {"value": "Amber", "rule": "E08"}
+
+
+def test_issue_actions_update_values_and_validate() -> None:
+    import copy
+
+    products = copy.deepcopy(PRODUCTS)
+    # 1. Approve H1 correction (48 -> 50 g) with source="correction"
+    applied = standard.approve_suggestion(products, ["UK", "DK"], "H1|weight_g")
+    assert applied == "50"
+    h1 = next(c for p in products for c in p.components if c.code == "H1")
+    assert h1.fields["weight_g"]["value"] == "50"
+    assert h1.fields["weight_g"]["source"] == "correction"
+
+    # 2. Accept estimate on B2 weight_g sets source="estimate" and weight_source="Estimated"
+    standard.apply_value(products, "B2", "weight_g", 4.2, source="estimate")
+    b2 = next(c for p in products for c in p.components if c.code == "B2")
+    assert b2.fields["weight_g"]["value"] == "4.2"
+    assert b2.fields["weight_g"]["source"] == "estimate"
+    assert b2.fields["weight_source"]["value"] == "Estimated"
+
+    # 3. Validate before setting a value manually
+    assert standard.validate_field("component", "recycled_content_pct", "250", {}) is not None
+    assert standard.validate_field("component", "recycled_content_pct", "25", {}) is None
+
+    # 4. Dismissed state hides the finding
+    after = standard.issues(products, ["UK", "DK"], states={"D1|recycled_content_pct": "dismissed"})
+    assert all(f["key"] != "D1|recycled_content_pct" for f in after["DK"]["findings"])

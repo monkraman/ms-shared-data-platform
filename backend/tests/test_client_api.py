@@ -206,3 +206,12 @@ def test_issues_and_standard(db_client: TestClient, ws: dict[str, uuid.UUID]) ->
     assert set(got.json()) >= {"UK", "DK"} and got.json()["UK"]["findings"] == []
     rules = db_client.get("/api/v1/client/standard", headers=h).json()
     assert any(r["id"] == "V14" and r["run"] for r in rules)
+
+
+def test_issue_actions_permissions(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    viewer_h = _auth(ws["viewer"], ws["a"])
+    for path in ("accept", "request", "approve", "dismiss"):
+        r = db_client.post(f"/api/v1/client/issues/A1|weight_g/{path}", headers=viewer_h)
+        assert r.status_code == 403, (path, r.status_code)
+    r = db_client.post("/api/v1/client/issues/A1|weight_g/value", json={"value": "25"}, headers=viewer_h)
+    assert r.status_code == 403

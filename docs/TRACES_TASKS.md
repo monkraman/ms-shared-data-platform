@@ -88,7 +88,7 @@ Mark a task done here (✅ and the PR) in the same pull request.
 - Test: the estimates for the Kraft Heinz gaps equal `dpSample.js` (A2 Plastic E05, B2 3 g E01, B4 350 g E02,
   B3 Yellow E08, sales channel Household E11).
 
-### T12. B3c: actions on issues
+### T12. B3c: actions on issues ✅ (`traces/t12-issue-actions`)
 - Endpoints in `backend/app/api/v1/client.py`, each with `require_permission`:
   `POST /client/issues/{key}/accept` (`estimates.accept`), `/request` (`requests.send`), `/approve` and
   `/dismiss` (`estimates.accept`), `/value` (fix with a value; validate it with the standard first).

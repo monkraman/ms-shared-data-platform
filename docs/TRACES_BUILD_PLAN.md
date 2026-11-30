@@ -172,9 +172,7 @@ So running an engine on today's data finds nothing, and the screens would go emp
   `{UK: {findings, gaps, suggestions}, DK: {...}}` in `dpData`'s shape. Test: on the Kraft Heinz data the
   engine finds exactly the findings in `dpSample.js`.
 - **B3b done (30 Nov 2026):** Gaps (R1 present, R6 conditional) with their owner and system from `dpMap` (`standard.issues()` computes `gaps` per market, `make_khc_seed.mjs` clears gap fields, `fees.py` skips and counts missing weights — T10); estimation methods E01–E15 (`app/quality/estimates.py`, rules as data in `standard_params.json`, wired into `standard.issues()` — T11); tested in `tests/test_standard.py`.
-- **B3c** Actions: `POST /client/issues/{key}/accept` (estimate, `estimates.accept`), `/request`
-  (`requests.send`), `/approve` and `/dismiss` (`estimates.accept`), `/value`; decisions stored per workspace
-  (`gap_states`); the fee engine uses accepted values.
+- **B3c done (30 Nov 2026):** Actions in `app/api/v1/client.py`: `POST /client/issues/{key}/accept` (`estimates.accept`), `/request` (`requests.send`), `/approve` and `/dismiss` (`estimates.accept`), `/value` (`gaps.resolve`, validated by the standard first); decisions stored per workspace in `gap_states` (`tenant_id`, RLS), values written with `source` `estimate`, `correction` or `manual` and audited; `test_fees.py` uses `standard.approve_suggestion`.
 - **B3d** The main demo's `gaps`/`flags` (`seed.js`, `issues.js`) and the data points module's findings join
   into one list (the Traces team's planned merge), so Home, SKU library and Data gaps count the same issues.
 

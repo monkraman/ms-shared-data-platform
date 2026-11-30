@@ -31,14 +31,16 @@ from app.client import service
 from app.client.areas import AREAS, REFERENCE, SCREEN_TITLES, STATE, STATE_WRITE, reference, screens
 from app.client.models import ClientRecord
 from app.client.powers import POWERS, access_level, check_save
+from app.core.audit import record_audit
 from app.core.auth import CurrentPrincipal, Principal, TenantDB, require_permission
-from app.core.errors import ProblemError
+from app.core.errors import ProblemError, invalid_field
 from app.core.permissions import Perm
 from app.modules import fees, registry
 from app.modules.ratings import SOURCES as RATING_SOURCES
 from app.modules.ratings import prepare
 from app.platform.repository import current_tenant
 from app.quality import standard
+from app.quality.models import GapState
 
 router = APIRouter(prefix="/client", tags=["Traces client"])
 Reader = Annotated[Principal, Depends(require_permission(Perm.WORKSPACE_READ))]
@@ -387,6 +389,46 @@ async def get_regimes(principal: FeeReader, db: TenantDB) -> dict[str, Any]:
 
 # ── Data validation (the standard run on the stored data; replaces dpSample.js) ──
 IssueReader = Annotated[Principal, Depends(require_permission(Perm.GAPS_READ))]
+IssueResolver = Annotated[Principal, Depends(require_permission(Perm.GAPS_RESOLVE))]
+EstimateAccepter = Annotated[Principal, Depends(require_permission(Perm.ESTIMATES_ACCEPT))]
+RequestSender = Annotated[Principal, Depends(require_permission(Perm.REQUESTS_SEND))]
+
+
+class IssueNoteBody(BaseModel):
+    note: str | None = Field(default=None, max_length=500)
+
+
+class IssueValueBody(BaseModel):
+    value: Any = Field(description="The value to write into the record; validated against the standard first.")
+    note: str | None = Field(default=None, max_length=500)
+
+
+class IssueActionOut(BaseModel):
+    key: str
+    status: str
+    value: Any = None
+
+
+async def _upsert_gap_state(
+    db: AsyncSession, principal: Principal, key: str, status_val: str, note: str | None
+) -> None:
+    row = await db.scalar(select(GapState).where(GapState.gap_id == key))
+    if row is None:
+        row = GapState(
+            tenant_id=principal.tenant_id, gap_id=key, status=status_val, note=note, updated_by=principal.user_id
+        )
+        db.add(row)
+    else:
+        row.status = status_val
+        row.note = note
+        row.updated_by = principal.user_id
+
+
+def _split_key(key: str) -> tuple[str, str]:
+    if "|" not in key:
+        raise ProblemError(422, "Invalid issue key", "Issue key must have the form `<rid>|<field>`.")
+    rid, field = key.split("|", 1)
+    return rid, field
 
 
 @router.get(
@@ -394,13 +436,14 @@ IssueReader = Annotated[Principal, Depends(require_permission(Perm.GAPS_READ))]
     summary="Findings and suggested corrections per market (dpData)",
     description="The validation standard (V codes) run on the workspace's stored values, in the shape of the "
     "frontend's `dpSample.js` `dpData`: per market `findings` (rule, record, field, value, message, severity), "
-    "`suggestions` (the correction the stored evidence supports) and `gaps` (empty until step B3b). A rule runs "
+    "`suggestions` (the correction the stored evidence supports) and `gaps` (with estimates). A rule runs "
     "for a market when the market needs its data point and its scope covers the market.",
 )
 async def get_issues(principal: IssueReader, db: TenantDB) -> dict[str, Any]:
     tenant = await current_tenant(db)
     markets = _markets(tenant)
-    return standard.issues(await catalog.all_products(db), markets)
+    states = {s.gap_id: s.status for s in (await db.scalars(select(GapState))).all()}
+    return standard.issues(await catalog.all_products(db), markets, states=states)
 
 
 @router.get(
@@ -410,6 +453,172 @@ async def get_issues(principal: IssueReader, db: TenantDB) -> dict[str, Any]:
 )
 async def get_standard(principal: IssueReader) -> list[dict[str, Any]]:
     return standard.rules()
+
+
+@router.post(
+    "/issues/{key}/accept",
+    response_model=IssueActionOut,
+    summary="Accept an estimated value for a gap",
+    description="Writes the proposed estimate into the record with source `estimate`, marks the gap resolved in "
+    "`gap_states`, and records an audit event.",
+)
+async def accept_issue_estimate(
+    key: str,
+    principal: EstimateAccepter,
+    db: TenantDB,
+    body: IssueNoteBody | None = Body(default=None),
+) -> IssueActionOut:
+    tenant = await current_tenant(db)
+    products = await catalog.all_products(db)
+    all_issues = standard.issues(products, _markets(tenant))
+    gap = next((g for mk in all_issues.values() for g in mk["gaps"] if g["key"] == key), None)
+    if gap is None:
+        raise ProblemError(404, "Gap not found", f"No open gap with key {key}.")
+    if not gap.get("est"):
+        raise ProblemError(422, "Gap is not estimable", f"Gap {key} has no estimated value.")
+    val = gap["est"]["value"]
+    _, product, old_val = standard.apply_value(products, gap["rid"], gap["field"], val, source="estimate")
+    await _upsert_gap_state(db, principal, key, "resolved", body.note if body else None)
+    await record_audit(
+        db,
+        principal,
+        action="issue.estimate_accepted",
+        entity_type="product",
+        entity_id=product.id,
+        before={"rid": gap["rid"], "field": gap["field"], "value": old_val},
+        after={"rid": gap["rid"], "field": gap["field"], "value": str(val), "rule": gap["est"]["rule"]},
+    )
+    return IssueActionOut(key=key, status="resolved", value=val)
+
+
+@router.post(
+    "/issues/{key}/request",
+    response_model=IssueActionOut,
+    summary="Request primary data for an issue",
+    description="Marks the issue `requested` in `gap_states` and records an audit event.",
+)
+async def request_issue_data(
+    key: str,
+    principal: RequestSender,
+    db: TenantDB,
+    body: IssueNoteBody | None = Body(default=None),
+) -> IssueActionOut:
+    rid, field = _split_key(key)
+    products = await catalog.all_products(db)
+    found = standard.find_record(products, rid)
+    if found is None:
+        raise ProblemError(404, "Record not found", f"No record {rid} in this workspace.")
+    _, product, _ = found
+    await _upsert_gap_state(db, principal, key, "requested", body.note if body else None)
+    await record_audit(
+        db,
+        principal,
+        action="issue.requested",
+        entity_type="product",
+        entity_id=product.id,
+        after={"key": key, "field": field, "note": body.note if body else None},
+    )
+    return IssueActionOut(key=key, status="requested")
+
+
+@router.post(
+    "/issues/{key}/approve",
+    response_model=IssueActionOut,
+    summary="Approve a suggested correction",
+    description="Writes the evidence-backed correction into the record with source `correction`, marks the issue "
+    "resolved in `gap_states`, and records an audit event.",
+)
+async def approve_issue_correction(
+    key: str,
+    principal: EstimateAccepter,
+    db: TenantDB,
+    body: IssueNoteBody | None = Body(default=None),
+) -> IssueActionOut:
+    tenant = await current_tenant(db)
+    products = await catalog.all_products(db)
+    all_issues = standard.issues(products, _markets(tenant))
+    sug = next((s for mk in all_issues.values() for s in mk["suggestions"] if s["key"] == key), None)
+    if sug is None:
+        raise ProblemError(404, "Suggestion not found", f"No suggested correction for {key}.")
+    _, product, old_val = standard.apply_value(products, sug["rid"], sug["field"], sug["to"], source="correction")
+    await _upsert_gap_state(db, principal, key, "resolved", body.note if body else None)
+    await record_audit(
+        db,
+        principal,
+        action="issue.correction_approved",
+        entity_type="product",
+        entity_id=product.id,
+        before={"rid": sug["rid"], "field": sug["field"], "value": old_val},
+        after={"rid": sug["rid"], "field": sug["field"], "value": sug["to"], "rule": sug["rule"]},
+    )
+    return IssueActionOut(key=key, status="resolved", value=sug["to"])
+
+
+@router.post(
+    "/issues/{key}/dismiss",
+    response_model=IssueActionOut,
+    summary="Dismiss an issue",
+    description="Marks the issue `dismissed` in `gap_states` so it no longer appears as open, and records an audit "
+    "event.",
+)
+async def dismiss_issue(
+    key: str,
+    principal: EstimateAccepter,
+    db: TenantDB,
+    body: IssueNoteBody | None = Body(default=None),
+) -> IssueActionOut:
+    rid, field = _split_key(key)
+    products = await catalog.all_products(db)
+    found = standard.find_record(products, rid)
+    if found is None:
+        raise ProblemError(404, "Record not found", f"No record {rid} in this workspace.")
+    _, product, _ = found
+    await _upsert_gap_state(db, principal, key, "dismissed", body.note if body else None)
+    await record_audit(
+        db,
+        principal,
+        action="issue.dismissed",
+        entity_type="product",
+        entity_id=product.id,
+        after={"key": key, "field": field, "note": body.note if body else None},
+    )
+    return IssueActionOut(key=key, status="dismissed")
+
+
+@router.post(
+    "/issues/{key}/value",
+    response_model=IssueActionOut,
+    summary="Fix an issue with a typed value",
+    description="Validates the value against the validation standard first; if valid, writes it into the record "
+    "with source `manual`, marks the issue resolved in `gap_states`, and records an audit event.",
+)
+async def set_issue_value(
+    key: str,
+    body: IssueValueBody,
+    principal: IssueResolver,
+    db: TenantDB,
+) -> IssueActionOut:
+    rid, field = _split_key(key)
+    products = await catalog.all_products(db)
+    found = standard.find_record(products, rid)
+    if found is None:
+        raise ProblemError(404, "Record not found", f"No record {rid} in this workspace.")
+    on, product, target = found
+    err = standard.validate_field(on, field, str(body.value), target.fields)
+    if err is not None:
+        raise invalid_field(field, err)
+    _, _, old_val = standard.apply_value(products, rid, field, body.value, source="manual")
+    await _upsert_gap_state(db, principal, key, "resolved", body.note)
+    await record_audit(
+        db,
+        principal,
+        action="issue.value_set",
+        entity_type="product",
+        entity_id=product.id,
+        before={"rid": rid, "field": field, "value": old_val},
+        after={"rid": rid, "field": field, "value": str(body.value)},
+    )
+    return IssueActionOut(key=key, status="resolved", value=body.value)
 
 
 # ── One call per screen ─────────────────────────────────────────────────────

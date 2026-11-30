@@ -22,6 +22,7 @@ from types import SimpleNamespace
 from typing import Any
 
 from app.catalog.fields import number, value
+from app.catalog.service import set_values
 from app.client.areas import reference
 from app.quality.estimates import estimate_gap
 
@@ -258,11 +259,14 @@ def _is_missing(fields: Any, field: str) -> bool:
     return text == "" or text.upper() in {"N/A", "TBD", "-"}
 
 
-def issues(products: list[Any], markets: list[str]) -> dict[str, dict[str, list[dict[str, Any]]]]:
+def issues(
+    products: list[Any], markets: list[str], *, states: dict[str, str] | None = None
+) -> dict[str, dict[str, list[dict[str, Any]]]]:
     cfg = _config()
     gap_rules = cfg.get("gaps", [])
     source_map = cfg.get("source_map", {})
     est_rules = cfg.get("estimates", {})
+    states = states or {}
     out: dict[str, dict[str, list[dict[str, Any]]]] = {}
     for mk in markets:
         findings: list[dict[str, Any]] = []
@@ -281,6 +285,9 @@ def issues(products: list[Any], markets: list[str]) -> dict[str, dict[str, list[
                 for rid, fields in recs[g["on"]]:
                     if g.get("when_field") and value(fields, g["when_field"]) != g.get("when_value"):
                         continue
+                    key = f"{rid}|{g['field']}"
+                    if states.get(key) == "dismissed":
+                        continue
                     if _is_missing(fields, g["field"]):
                         est_out = estimate_gap(
                             est_rules.get(g["field"], []),
@@ -292,6 +299,7 @@ def issues(products: list[Any], markets: list[str]) -> dict[str, dict[str, list[
                         )
                         gaps.append(
                             {
+                                "key": key,
                                 "sku": p.sku,
                                 "rid": rid,
                                 "field": g["field"],
@@ -299,11 +307,15 @@ def issues(products: list[Any], markets: list[str]) -> dict[str, dict[str, list[
                                 "sys": src["sys"],
                                 "est": est_out["est"] if est_out else None,
                                 "basis": est_out["basis"] if est_out else f"{dp['label']} missing",
+                                "status": states.get(key, "open"),
                             }
                         )
             for r in runnable:
                 run = r["run"]
                 for rid, fields in recs[run["on"]]:
+                    key = f"{rid}|{run['field']}"
+                    if states.get(key) == "dismissed":
+                        continue
                     text = value(fields, run["field"])
                     if text is None or str(text).strip() == "":
                         continue  # a missing value is a gap, not a finding
@@ -312,6 +324,7 @@ def issues(products: list[Any], markets: list[str]) -> dict[str, dict[str, list[
                         continue
                     findings.append(
                         {
+                            "key": key,
                             "sev": r.get("sev", "error"),
                             "rule": r["id"],
                             "sku": p.sku,
@@ -327,7 +340,7 @@ def issues(products: list[Any], markets: list[str]) -> dict[str, dict[str, list[
                     if ev:
                         suggestions.append(
                             {
-                                "key": f"{rid}|{run['field']}",
+                                "key": key,
                                 "sku": p.sku,
                                 "rid": rid,
                                 "field": run["field"],
@@ -340,3 +353,69 @@ def issues(products: list[Any], markets: list[str]) -> dict[str, dict[str, list[
                         )
         out[mk] = {"findings": findings, "gaps": gaps, "suggestions": suggestions}
     return out
+
+
+def validate_field(on: str, field: str, raw_value: str, fields: Any) -> str | None:
+    """Run every runnable rule in the standard for (on, field); return the first error message or None."""
+    text = str(raw_value).strip()
+    if not text or text.upper() in {"N/A", "TBD", "-"}:
+        return "Value cannot be blank or a placeholder."
+    for r in rules():
+        run = r["run"]
+        if not run or run["on"] != on or run["field"] != field or run["check"] not in CHECKS:
+            continue
+        if r.get("fail") == "Warn":
+            continue
+        msg = CHECKS[run["check"]](text, fields, run)
+        if msg is not None:
+            return msg
+    return None
+
+
+def find_record(products: list[Any], rid: str) -> tuple[str, Any, Any] | None:
+    """Locate a product, component, or sales line by its issue ``rid``."""
+    for p in products:
+        if p.sku == rid:
+            return "product", p, p
+        for c in p.components:
+            if c.code == rid:
+                return "component", p, c
+        for s in p.sales:
+            mk = (value(s.fields, "market") or "").upper()
+            yr = (value(s.fields, "period") or "")[:4]
+            if rid == f"{p.sku}-{mk}-{yr}":
+                return "sales", p, s
+    return None
+
+
+def apply_value(products: list[Any], rid: str, field: str, raw_value: Any, *, source: str) -> tuple[str, Any, str]:
+    """Write ``raw_value`` onto the matching record with ``source``; returns ``(on, product, old_value)``."""
+    found = find_record(products, rid)
+    if found is None:
+        raise KeyError(rid)
+    on, product, target = found
+    old_val = value(target.fields, field)
+    updates: dict[str, Any] = {field: raw_value}
+    target.fields = set_values(target.fields, updates, source=source)
+    if on == "component" and field == "weight_g" and source == "estimate":
+        target.fields = set_values(target.fields, {"weight_source": "Estimated"}, source="estimate")
+    return on, product, old_val
+
+
+def approve_suggestion(products: list[Any], markets: list[str], key: str) -> str:
+    """Apply a suggested correction from ``x_evidence`` by ``rid|field`` key; returns the applied value."""
+    all_issues = issues(products, markets)
+    for mk_data in all_issues.values():
+        for sug in mk_data["suggestions"]:
+            if sug["key"] == key:
+                apply_value(products, sug["rid"], sug["field"], sug["to"], source="correction")
+                return str(sug["to"])
+    if "|" in key:
+        rid, field = key.split("|", 1)
+        found = find_record(products, rid)
+        if found is not None:
+            ev = _evidence(found[2].fields).get(field)
+            if ev and "value" in ev:
+                apply_value(products, rid, field, ev["value"], source="correction")
+                return str(ev["value"])
+    raise KeyError(key)

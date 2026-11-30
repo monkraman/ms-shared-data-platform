@@ -16,6 +16,7 @@ import pytest
 from app.catalog import client_view
 from app.modules import fees
 from app.modules.ratings import prepare
+from app.quality import standard
 from tests.test_client_view import SEED, _stored
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -27,16 +28,11 @@ ON = date(2026, 11, 30)  # Traces shows the 2026-27 UK fees
 
 
 def _skus() -> list[dict]:
-    """The catalogue with the corrections its evidence supports and gap estimates applied: the frontend's fees
-    use the corrected weights (H1 50 g, not 48 g) and estimated values (B2 3 g, B4 350 g, A2 Plastic), which
-    the backend uses once a person approves/accepts them (B3c)."""
+    """The catalogue after approving H1's correction (via standard.approve_suggestion) and applying the
+    frontend's gap estimates (B2 3 g, B4 350 g, A2 Plastic)."""
     fixture = json.loads(SEED.read_text(encoding="utf-8"))
-    corrected = {
-        c["component_id"]: float(json.loads(c["x_evidence"])["weight_g"]["value"])
-        for p in fixture["products"]
-        for c in p["components"]
-        if "weight_g" in json.loads(c.get("x_evidence") or "{}")
-    }
+    products, partners = _stored(fixture)
+    standard.approve_suggestion(products, ["UK", "DK"], "H1|weight_g")
     issues = json.loads((ROOT / "seeds" / "khc" / "expected_issues.json").read_text(encoding="utf-8"))
     est_weight: dict[str, float] = {}
     est_material: dict[str, str] = {}
@@ -47,12 +43,9 @@ def _skus() -> list[dict]:
                     est_weight[g["rid"]] = g["est"]["value"]
                 elif g["field"] == "material":
                     est_material[g["rid"]] = g["est"]["value"]
-    products, partners = _stored(fixture)
     skus = client_view.catalogue(products, partners, ["UK", "DK"])["skus"]
     for s in skus:
         for c in s["components"]:
-            if c["id"] in corrected:
-                c["weight"] = int(corrected[c["id"]]) if corrected[c["id"]].is_integer() else corrected[c["id"]]
             if c["id"] in est_weight:
                 w = est_weight[c["id"]]
                 if c.get("piece"):
