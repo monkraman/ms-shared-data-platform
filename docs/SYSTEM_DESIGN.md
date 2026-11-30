@@ -152,6 +152,7 @@ erDiagram
 | `gap_states` | Tenant (RLS) | What people decided about a gap (requested, resolved) |
 | `action_items` | Tenant (RLS) | Recommendations turned into tasks |
 | `partners` | Tenant (RLS) | The client's suppliers (`supplier`, V-* codes) and own factories (`plant`), with free-form details |
+| `regimes`, `regime_rate_sets`, `fx_rates` | Platform | The regime registry: each regime's kind (how its fee is worked out), rating and charges; its rates per material and rating with the dates they apply and their status (published, illustrative, indicative); FX rates. Seeded by `python -m app.seed regimes` |
 | `client_records` | Tenant (RLS) | One JSON document per Traces area (gaps, flags, obligations, recommendations, setup, ...) or saved store (`state:<key>`), with a version that guards against overwriting a newer save |
 | `audit_events` | Tenant (RLS) | Who changed what, before and after |
 | `jobs` | Tenant (RLS) | Background job status and result |
@@ -348,6 +349,7 @@ Platform-wide today: the gap rule library, EPR rates, the field catalogue and wo
 
 | Date | Change |
 | --- | --- |
+| 30 Nov 2026 | Regime registry and one fee engine (migration 0015): dated rate sets, a calculator per regime kind, UK RAM and Danish Bilag 14 ratings ported from Traces; `/client/fees`, `/client/ratings`, `/client/regimes` give the same numbers as the Traces frontend (`tests/test_fees.py`). |
 | 30 Nov 2026 | Powers: an `admin` role (migration 0014), twelve power permissions enforced on endpoints and on Traces store saves, `GET /client/access`. |
 | 30 Nov 2026 | Traces client API (`/api/v1/client`): catalogue from products and partners (migration 0012), reference, workspace records and saved stores (`client_records`, migration 0013), one route per screen. |
 | 12 Nov 2026 | Home (`GET /home`). A CSV import no longer sets the weight source to "Imported" (not an allowed value); the value's lineage already records the file. |

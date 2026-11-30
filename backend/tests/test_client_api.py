@@ -175,3 +175,25 @@ def test_only_org_admins_manage_admins(db_client: TestClient, ws: dict[str, uuid
     manager = {"email": f"cl-nm-{s}@x.test", "full_name": "New manager", "role": "analyst"}
     assert db_client.post("/api/v1/team", json=manager, headers=admin).status_code == 201
     assert db_client.post("/api/v1/team", json=new_admin, headers=org).status_code == 201
+
+
+def test_fees_ratings_and_regimes(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    from app.modules import registry
+
+    seed_file = Path(__file__).resolve().parent.parent / "seeds" / "regimes" / "regimes.json"
+    data = json.loads(seed_file.read_text("utf-8"))
+
+    async def seed() -> None:
+        async with tenant_session(None, platform_access=True) as db:
+            await registry.store(db, data)
+
+    db_client.portal.call(seed)
+    h = _auth(ws["viewer"], ws["a"])
+    regimes = db_client.get("/api/v1/client/regimes", headers=h)
+    assert regimes.status_code == 200, regimes.text
+    assert {r["id"] for r in regimes.json()["regimes"]} >= {"epr-uk", "epr-dk"}
+    got = db_client.get("/api/v1/client/fees", headers=h).json()
+    assert got["lines"] == [] and {m["key"] for m in got["markets"]} == {"uk", "dk"}
+    scenario = db_client.post("/api/v1/client/fees", json={"growth": {"A": 10}}, headers=h)
+    assert scenario.status_code == 200, scenario.text
+    assert db_client.get("/api/v1/client/ratings", headers=h).json()["components"] == {}

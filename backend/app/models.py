@@ -11,11 +11,15 @@ from app.core.db import Base
 from app.core.jobs import Job
 from app.ingestion.models import DataSource, ImportBatch
 from app.modules.models import ActionItem
+from app.modules.registry import FxRate, RegimeRateSet, RegimeRow
 from app.platform.models import LegalEntity, Membership, RefreshToken, Tenant, User
 from app.quality.models import GapRule, GapState
 
 __all__ = [
     "ActionItem",
+    "FxRate",
+    "RegimeRateSet",
+    "RegimeRow",
     "AuditEvent",
     "ClientRecord",
     "Base",

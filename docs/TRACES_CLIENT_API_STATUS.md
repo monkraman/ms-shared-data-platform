@@ -15,17 +15,19 @@ Last checked: 30 Nov 2026.
 | Seed: `python -m app.seed khc` | `app/seed.py` | Runs on Windows too (selector event loop) |
 | Typed client | `frontend/src/app/core/api/{openapi.json,schema.ts}` | `npm run api:generate`: no change |
 | Powers: `admin` role (migration 0014), twelve powers on endpoints and store saves, `GET /client/access` | `app/core/permissions.py`, `app/client/powers.py` | `test_powers.py`; DB tests in `test_client_api.py` run in CI |
+| Fee engine (B2): regime registry (migration 0015), ratings, `/client/fees`, `/client/ratings`, `/client/regimes` | `app/modules/{fees,registry}.py`, `app/modules/ratings/`, `seeds/regimes/regimes.json` | `test_fees.py`: same numbers as Traces' `calc()` in 6 cases, same 24 ratings |
 | Docs | AGENTS.md, README, build plan, SYSTEM_DESIGN, TRACES_CLIENT_API | |
 
-Local run on 30 Nov: 27 tests passed, 55 DB tests skipped (no local PostgreSQL; CI runs them). Ruff clean. The Angular build and tests could not run here (Node 22.14; Angular needs 22.22.3 or later); TypeScript type-check passed, CI runs the rest.
+Local run on 30 Nov: 36 tests passed, 56 DB tests skipped (no local PostgreSQL; CI runs them). Ruff clean. The Angular build and tests could not run here (Node 22.14; Angular needs 22.22.3 or later); TypeScript type-check passed, CI runs the rest.
 
 ## What you need to do
 
 1. **Commit and open a PR** from `traces/client-api` to `main`. Wait for CI (it runs the DB tests).
-2. **Merge.** Render runs `alembic upgrade head` (migrations 0012, 0013 and 0014) before the API starts.
+2. **Merge.** Render runs `alembic upgrade head` (migrations 0012 to 0015) before the API starts.
 3. **Load Kraft Heinz** once on the deployed database, from `backend/` with `DATABASE_URL` pointing at it:
    `python -m app.seed khc`. It needs the `khc-europe` workspace (from `python -m app.seed demo`). Safe to run
-   again; it replaces the records.
+   again; it replaces the records. Then `python -m app.seed regimes` once (fee rates and FX; also safe to run
+   again).
 4. **Tell the Traces team** the routes are live: Swagger `/docs`, group "Traces client", and send them
    [TRACES_CLIENT_API.md](TRACES_CLIENT_API.md) ("Wiring a screen").
 5. Remove the temporary Cloudflare tunnel origin from `backend/app/main.py` when their testing ends.
@@ -46,8 +48,8 @@ Every feature the client was shown, with its backend status and the build order:
 - Keep to separate files: this work lives in `backend/app/client`, `api/v1/client.py`,
   `app/catalog/{client_view,partners}.py`, `seeds/khc/`, `scripts/make_*.mjs`. Shared files that both may
   touch: `app/models.py`, `app/api/router.py`, `app/seed.py`, the docs, and the generated client.
-- Migrations: the next one is `0015`, and its `down_revision` must be `0014_admin_role`. Two branches that
-  both add a 0015 must be put in one line before merging.
+- Migrations: the next one is `0016`, and its `down_revision` must be `0015_regime_registry`. Two branches that
+  both add a 0016 must be put in one line before merging.
 - After any backend route change, run `npm run api:generate` in `frontend/` and commit both generated files;
   CI fails otherwise.
 - `EPR-PPWR-KHC-frontend-main/` is the Traces team's repository, ignored by git. Change it in their repository,

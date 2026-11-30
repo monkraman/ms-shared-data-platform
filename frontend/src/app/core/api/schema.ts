@@ -331,6 +331,50 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/client/fees": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Fees for the workspace (calc())
+         * @description What the frontend's `calc()` (utils/calc.js) returns, worked out by the backend for the workspace's markets: `lines` (one per component, with a part per market: `uk` {units, tonnes, rating, rate, fee}, `dk` {units, kg, rating, material, base, mod, rate, fee}, ...), the total per market in its currency (`uk` in GBP, `dk` in DKK), `bySku`, `totalGBP`, and `markets` (regime, currency, which rates and their status).
+         */
+        get: operations["get_fees_api_v1_client_fees_get"];
+        put?: never;
+        /**
+         * Fees with changes (a scenario; nothing is saved)
+         * @description What the frontend's `calc()` (utils/calc.js) returns, worked out by the backend for the workspace's markets: `lines` (one per component, with a part per market: `uk` {units, tonnes, rating, rate, fee}, `dk` {units, kg, rating, material, base, mod, rate, fee}, ...), the total per market in its currency (`uk` in GBP, `dk` in DKK), `bySku`, `totalGBP`, and `markets` (regime, currency, which rates and their status). Send the changes to try, as calc()'s options.
+         */
+        post: operations["post_fees_api_v1_client_fees_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/client/ratings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Recyclability ratings per component (prepare())
+         * @description UK RAM v1.1 (2026 data) and 2027, and the Danish Bilag 14 rating, with the rules that set each, as the frontend's `prepare()` adds them to seed.js components.
+         */
+        get: operations["get_ratings_api_v1_client_ratings_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/client/records": {
         parameters: {
             query?: never;
@@ -416,6 +460,26 @@ export interface paths {
         };
         /** One reference section */
         get: operations["get_reference_section_api_v1_client_reference__section__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/client/regimes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Regimes, their rates by period and FX
+         * @description The regime registry: each regime's kind, rating and dated rate sets (with their status: published, illustrative, indicative), and the FX rates used for totals.
+         */
+        get: operations["get_regimes_api_v1_client_regimes_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2301,6 +2365,37 @@ export interface components {
             total_fee: number;
             /** Year */
             year: string | null;
+        };
+        /** FeeOptions */
+        FeeOptions: {
+            /**
+             * Growth
+             * @description SKU id → percent change in units.
+             */
+            growth?: {
+                [key: string]: number;
+            };
+            /**
+             * On
+             * @description Rates in force on this day; today when left out.
+             */
+            on?: string | null;
+            /**
+             * Overrides
+             * @description Component id → changes: weight, material, ram, dk, recycled, household, facts. A change to recycled content or facts re-rates the pack. Calc()'s `f1` is `{"A1": {"weight": 25.8}}`.
+             */
+            overrides?: {
+                [key: string]: {
+                    [key: string]: unknown;
+                };
+            };
+            /**
+             * Uplift
+             * @description Market key (uk, dk) or regime id → percent on its rates (calc()'s ukUplift).
+             */
+            uplift?: {
+                [key: string]: number;
+            };
         };
         /** FieldInfo */
         FieldInfo: {
@@ -4581,6 +4676,114 @@ export interface operations {
             };
         };
     };
+    get_fees_api_v1_client_fees_get: {
+        parameters: {
+            query?: {
+                on?: string | null;
+            };
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_fees_api_v1_client_fees_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FeeOptions"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_ratings_api_v1_client_ratings_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     get_records_api_v1_client_records_get: {
         parameters: {
             query?: never;
@@ -4731,6 +4934,40 @@ export interface operations {
             path: {
                 section: components["schemas"]["ReferenceSection"];
             };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_regimes_api_v1_client_regimes_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
             cookie?: never;
         };
         requestBody?: never;

@@ -16,6 +16,9 @@ whose token carries the workspace (`POST /api/v1/auth/sign-in`, then `switch-ten
 | `GET /api/v1/client/reference`, `/reference/<section>` | Platform-wide reference, the same for every workspace |
 | `GET /api/v1/client/records`, `GET`/`PUT /records/<area>` | The workspace's own records |
 | `GET`/`PUT /api/v1/client/state/<store>` | What the frontend kept in local storage, now kept per workspace |
+| `GET`/`POST /api/v1/client/fees` | Traces' `calc()` worked out by the backend for the workspace's markets; POST takes changes (overrides, growth, uplift) for a scenario, nothing saved |
+| `GET /api/v1/client/ratings` | UK RAM 2026 and 2027 and Danish ratings per component with their reasons (what `prepare()` adds) |
+| `GET /api/v1/client/regimes` | Regimes, their rates by period with status, FX |
 | `GET /api/v1/client/access` | The user's type (Super admin, Admin, Manager, Viewer) and each power by its `access.js` key |
 
 A record or store that was never saved comes back as `{"stored": false, "data": null}`: the screen keeps its

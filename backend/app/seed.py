@@ -4,7 +4,8 @@ Fixtures live in ``seeds/<name>/``: ``platform.json`` (workspaces and users) and
 ``catalogue.json`` (one workspace's products, components, sales lines and partners; the
 ``khc`` catalogue is built from the Traces frontend by ``scripts/make_khc_seed.mjs``) and/or
 ``records.json`` (that workspace's records for the Traces screens: gaps, flags, obligations, ...;
-built by ``scripts/make_traces_data.mjs``).
+built by ``scripts/make_traces_data.mjs``) and/or ``regimes.json`` (the regime registry: regimes, dated
+rates, FX; ``python -m app.seed regimes``).
 Running it twice is safe (it updates in place).
 Passwords: SEED_PASSWORD if set, otherwise one random password printed once.
 Never run the demo seed against production.
@@ -30,6 +31,7 @@ from app.core.audit import record_audit
 from app.core.config import get_settings
 from app.core.db import dispose_engine
 from app.core.tenancy import tenant_session
+from app.modules import registry
 from app.platform import repository as repo
 from app.platform.models import LegalEntity, TenantRole, TenantStatus
 from app.platform.passwords import hash_password
@@ -86,6 +88,22 @@ async def load_records(name: str) -> dict[str, int]:
         for area, data in fixture["records"].items():
             await client_records.save(session, None, tenant_id, area, data, actor_email="seed-cli")
     return {"records": len(fixture["records"])}
+
+
+async def load_regimes(name: str) -> dict[str, int]:
+    """The regime registry (platform data): regimes, dated rate sets, FX rates. Safe to run again."""
+    fixture = json.loads((SEEDS_DIR / name / "regimes.json").read_text(encoding="utf-8"))
+    async with tenant_session(None, platform_access=True) as session:
+        counts = await registry.store(session, fixture)
+        await record_audit(
+            session,
+            action="seed.regimes_loaded",
+            entity_type="seed",
+            entity_id=name,
+            actor_email="seed-cli",
+            after=counts,
+        )
+    return counts
 
 
 async def seed(name: str, password: str) -> dict[str, int]:
@@ -147,6 +165,8 @@ def main() -> None:
         try:
             if (folder / "platform.json").exists():
                 counts |= await seed(args.name, password)
+            if (folder / "regimes.json").exists():
+                counts |= await load_regimes(args.name)
             if (folder / "catalogue.json").exists():
                 counts |= await load_catalogue(args.name)
             if (folder / "records.json").exists():

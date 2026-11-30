@@ -55,8 +55,8 @@ Sources: the frontend's screens, `src/state`, `src/utils`, `src/data/access.js` 
 
 | Feature | Status | What is left |
 | --- | --- | --- |
-| UK EPR fee, base fees YEAR1 and YEAR2, household only, RAM modulation | ◐ | Platform engine has UK 2025/26. Traces uses `fees.js` and `ratingRules.js`; check both give the same number |
-| Denmark EPR fee with Green/Yellow/Red modulation | ◐ | Platform rates for DK are placeholders; Traces has `DK_RATE` and `DK_MOD`. Copy the Traces rates after checking the source |
+| UK EPR fee, base fees YEAR1 and YEAR2, household only, RAM modulation | ✅ | `/client/fees` and `/client/ratings` give Traces' numbers (tested). Traces still calls `calc()`; the platform's own EPR screen still uses its older engine |
+| Denmark EPR fee with Green/Yellow/Red modulation | ✅ | In the registry with Traces' rates, status *indicative*: check against the official tariff before filing |
 | Readiness matrix per SKU and regime (Compliance) | 🗄 | Stored `ppwrMatrix`; derive from gaps and findings |
 | Obligations, deadlines, calendar, own reminders, .ics download (Compliance, Calendar) | 🗄 | Stored; reminders in a store. Obligations need a table with dates per workspace |
 | UK RPD file (Defra columns and checks), export CSV, kept in evidence (Compliance › UK EPR) | ❌ | Port `rpdRules.js` to the backend; store each export |
@@ -105,6 +105,7 @@ point is data, added without code; new code is needed only for a new kind of cal
 Each step makes a screen real without changing how it looks.
 
 1. **Powers and roles** in the backend (one list, enforced on every write). Done 30 Nov 2026.
+   Step 2's backend (registry, ratings, `/client/fees`) done 30 Nov 2026; Traces still has to call it.
 2. **Regime registry and one fee engine**: regimes and dated rates in tables, a calculator per kind, UK and DK
    rates and ratings from Traces checked against their sources; `GET /client/fees` returns what `calc()` returns
    for any number of markets. Then Home, SKU library, Hotspots and Scenarios read it.

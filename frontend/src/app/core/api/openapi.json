@@ -1736,6 +1736,50 @@
         "title": "FeeCard",
         "type": "object"
       },
+      "FeeOptions": {
+        "properties": {
+          "growth": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "description": "SKU id \u2192 percent change in units.",
+            "title": "Growth",
+            "type": "object"
+          },
+          "on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Rates in force on this day; today when left out.",
+            "title": "On"
+          },
+          "overrides": {
+            "additionalProperties": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "description": "Component id \u2192 changes: weight, material, ram, dk, recycled, household, facts. A change to recycled content or facts re-rates the pack. Calc()'s `f1` is `{\"A1\": {\"weight\": 25.8}}`.",
+            "title": "Overrides",
+            "type": "object"
+          },
+          "uplift": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "description": "Market key (uk, dk) or regime id \u2192 percent on its rates (calc()'s ukUplift).",
+            "title": "Uplift",
+            "type": "object"
+          }
+        },
+        "title": "FeeOptions",
+        "type": "object"
+      },
       "FieldInfo": {
         "properties": {
           "allowed": {
@@ -7318,6 +7362,193 @@
         ]
       }
     },
+    "/api/v1/client/fees": {
+      "get": {
+        "description": "What the frontend's `calc()` (utils/calc.js) returns, worked out by the backend for the workspace's markets: `lines` (one per component, with a part per market: `uk` {units, tonnes, rating, rate, fee}, `dk` {units, kg, rating, material, base, mod, rate, fee}, ...), the total per market in its currency (`uk` in GBP, `dk` in DKK), `bySku`, `totalGBP`, and `markets` (regime, currency, which rates and their status).",
+        "operationId": "get_fees_api_v1_client_fees_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "on",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "On"
+            }
+          },
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Fees Api V1 Client Fees Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Fees for the workspace (calc())",
+        "tags": [
+          "Traces client"
+        ]
+      },
+      "post": {
+        "description": "What the frontend's `calc()` (utils/calc.js) returns, worked out by the backend for the workspace's markets: `lines` (one per component, with a part per market: `uk` {units, tonnes, rating, rate, fee}, `dk` {units, kg, rating, material, base, mod, rate, fee}, ...), the total per market in its currency (`uk` in GBP, `dk` in DKK), `bySku`, `totalGBP`, and `markets` (regime, currency, which rates and their status). Send the changes to try, as calc()'s options.",
+        "operationId": "post_fees_api_v1_client_fees_post",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FeeOptions"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Post Fees Api V1 Client Fees Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Fees with changes (a scenario; nothing is saved)",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/ratings": {
+      "get": {
+        "description": "UK RAM v1.1 (2026 data) and 2027, and the Danish Bilag 14 rating, with the rules that set each, as the frontend's `prepare()` adds them to seed.js components.",
+        "operationId": "get_ratings_api_v1_client_ratings_get",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Ratings Api V1 Client Ratings Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Recyclability ratings per component (prepare())",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
     "/api/v1/client/records": {
       "get": {
         "description": "- **workspace**: Reporting period, dataset version, legal entities, brand and labels, and the people named on screen (seed.js PERIOD, DATASET_VERSION, entities; tenant.js). Saved with `settings.manage`.\n- **setup**: Company, markets, regimes and team as Setup starts them (setupDefaults.js); edits made in Setup are saved in the khc-demo-state-v3 store. Saved with `settings.manage`.\n- **issues**: Data gaps and validation flags of the main screens (seed.js gaps, flags). Saved with `gaps.resolve`.\n- **compliance**: Obligations, evidence, change history, the PPWR readiness matrix and last year's filings (seed.js obligations, evidence, history, ppwrMatrix; filingHistory.js). Saved with `actions.manage`.\n- **insights**: Recommendations with their evidence, the starting action items and the packaging changes already made (seed.js recs, recEvidence, startActions; feeHistory.js). Saved with `actions.manage`.\n- **supply_chain**: How each SKU is made (components \u2192 vendors \u2192 markets) and where each value came from (seed.js skuFlow, provenance). Saved with `products.manage`.\n- **data_collection**: Findings, gaps and suggested corrections of the data points pages, and the source system connections (dpSample.js dpData; dpConnections.js). Saved with `products.manage`.",
@@ -7610,6 +7841,60 @@
           }
         },
         "summary": "One reference section",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/regimes": {
+      "get": {
+        "description": "The regime registry: each regime's kind, rating and dated rate sets (with their status: published, illustrative, indicative), and the FX rates used for totals.",
+        "operationId": "get_regimes_api_v1_client_regimes_get",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Regimes Api V1 Client Regimes Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Regimes, their rates by period and FX",
         "tags": [
           "Traces client"
         ]

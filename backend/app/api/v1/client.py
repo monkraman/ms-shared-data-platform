@@ -15,7 +15,7 @@ someone else is refused with 409 instead of being overwritten.
 from __future__ import annotations
 
 import json
-from datetime import datetime
+from datetime import date, datetime
 from enum import Enum
 from typing import Annotated, Any
 
@@ -34,6 +34,9 @@ from app.client.powers import POWERS, access_level, check_save
 from app.core.auth import CurrentPrincipal, Principal, TenantDB, require_permission
 from app.core.errors import ProblemError
 from app.core.permissions import Perm
+from app.modules import fees, registry
+from app.modules.ratings import SOURCES as RATING_SOURCES
+from app.modules.ratings import prepare
 from app.platform.repository import current_tenant
 
 router = APIRouter(prefix="/client", tags=["Traces client"])
@@ -71,6 +74,19 @@ class Access(BaseModel):
     access_level: str = Field(description="The Traces user type: Super admin, Admin, Manager or Viewer.")
     powers: dict[str, bool] = Field(description="Each power in Traces' access.js POWERS, by key: may this user?")
     permissions: list[str] = Field(description="The backend permissions behind them.")
+
+
+class FeeOptions(BaseModel):
+    on: date | None = Field(None, description="Rates in force on this day; today when left out.")
+    overrides: dict[str, dict[str, Any]] = Field(
+        default_factory=dict,
+        description="Component id → changes: weight, material, ram, dk, recycled, household, facts. A change to "
+        'recycled content or facts re-rates the pack. Calc()\'s `f1` is `{"A1": {"weight": 25.8}}`.',
+    )
+    growth: dict[str, float] = Field(default_factory=dict, description="SKU id → percent change in units.")
+    uplift: dict[str, float] = Field(
+        default_factory=dict, description="Market key (uk, dk) or regime id → percent on its rates (calc()'s ukUplift)."
+    )
 
 
 class ScreenData(BaseModel):
@@ -217,6 +233,123 @@ async def get_access(principal: Reader) -> dict[str, Any]:
         "access_level": access_level(principal),
         "powers": {k: principal.has(p) for k, (p, _) in POWERS.items()},
         "permissions": sorted(principal.permissions),
+    }
+
+
+# ── Fees and ratings (the backend's engine; replaces calc() and ratePack() in the browser) ──
+FeeReader = Annotated[Principal, Depends(require_permission(Perm.COMPLIANCE_READ))]
+
+
+async def _rated(db: AsyncSession) -> tuple[list[dict[str, Any]], list[str]]:
+    cat = await _catalogue(db)
+    return prepare(cat["skus"]), cat["markets"]
+
+
+async def _registry(db: AsyncSession) -> fees.Registry:
+    reg = await registry.load(db)
+    if not reg.regimes or not reg.fx:
+        raise ProblemError(503, "Fee rates are not loaded yet: run `python -m app.seed regimes`.")
+    return reg
+
+
+async def _fees(db: AsyncSession, opts: FeeOptions) -> dict[str, Any]:
+    skus, markets = await _rated(db)
+    return fees.calculate(
+        skus,
+        await _registry(db),
+        markets,
+        on=opts.on,
+        overrides=opts.overrides,
+        growth=opts.growth,
+        uplift=opts.uplift,
+    )
+
+
+_FEES_DOC = (
+    "What the frontend's `calc()` (utils/calc.js) returns, worked out by the backend for the workspace's markets: "
+    "`lines` (one per component, with a part per market: `uk` {units, tonnes, rating, rate, fee}, `dk` {units, kg, "
+    "rating, material, base, mod, rate, fee}, ...), the total per market in its currency (`uk` in GBP, `dk` in "
+    "DKK), `bySku`, `totalGBP`, and `markets` (regime, currency, which rates and their status)."
+)
+
+
+@router.get("/fees", summary="Fees for the workspace (calc())", description=_FEES_DOC)
+async def get_fees(principal: FeeReader, db: TenantDB, on: date | None = None) -> dict[str, Any]:
+    return await _fees(db, FeeOptions(on=on))
+
+
+@router.post(
+    "/fees",
+    summary="Fees with changes (a scenario; nothing is saved)",
+    description=_FEES_DOC + " Send the changes to try, as calc()'s options.",
+)
+async def post_fees(principal: FeeReader, db: TenantDB, body: Annotated[FeeOptions, Body()]) -> dict[str, Any]:
+    return await _fees(db, body)
+
+
+@router.get(
+    "/ratings",
+    summary="Recyclability ratings per component (prepare())",
+    description="UK RAM v1.1 (2026 data) and 2027, and the Danish Bilag 14 rating, with the rules that set each, "
+    "as the frontend's `prepare()` adds them to seed.js components.",
+)
+async def get_ratings(principal: FeeReader, db: TenantDB) -> dict[str, Any]:
+    skus, _ = await _rated(db)
+    components = {
+        c["id"]: {
+            "sku": s["id"],
+            "weight": c.get("weight"),
+            "ram": c["ram"],
+            "ram2027": c["ram2027"],
+            "dk": c["dk"],
+            "dkMaterial": c["dkMaterial"],
+            "ratedBy": c["ratedBy"],
+        }
+        for s in skus
+        for c in s["components"]
+    }
+    packs = {s["id"]: {"ram": s["ram"], "ram2027": s["ram2027"], "dk": s["dk"]} for s in skus}
+    return {"components": components, "skus": packs, "sources": RATING_SOURCES}
+
+
+@router.get(
+    "/regimes",
+    summary="Regimes, their rates by period and FX",
+    description="The regime registry: each regime's kind, rating and dated rate sets (with their status: published, "
+    "illustrative, indicative), and the FX rates used for totals.",
+)
+async def get_regimes(principal: FeeReader, db: TenantDB) -> dict[str, Any]:
+    reg = await _registry(db)
+    return {
+        "regimes": [
+            {
+                "id": r.id,
+                "name": r.name,
+                "country": r.country,
+                "key": r.key,
+                "module": r.module,
+                "currency": r.currency,
+                "kind": r.kind,
+                "unit": r.unit,
+                "rating": r.rating,
+                "charges": r.charges,
+                "source": r.source,
+                "rate_sets": [
+                    {
+                        "valid_from": s.valid_from,
+                        "valid_to": s.valid_to,
+                        "status": s.status,
+                        "note": s.note,
+                        "rates": s.rates,
+                        "modulation": s.modulation,
+                        "rating": s.rating,
+                    }
+                    for s in r.rate_sets
+                ],
+            }
+            for r in reg.regimes
+        ],
+        "fx": {"date": reg.fx_date, "per_eur": reg.fx},
     }
 
 
