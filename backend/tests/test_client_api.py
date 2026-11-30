@@ -468,3 +468,26 @@ def test_client_actions_flow_and_permissions(db_client: TestClient, ws: dict[str
         db_client.post(f"/api/v1/client/actions/{aid}/step", json={"status": "Verified"}, headers=other_h).status_code
         == 404
     )
+
+
+def test_scenarios_and_hotspots(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    viewer_h = _auth(ws["viewer"], ws["a"])
+    analyst_h = _auth(ws["analyst"], ws["a"])
+    other_h = _auth(ws["other"], ws["b"])
+
+    assert db_client.get("/api/v1/client/scenarios", headers=viewer_h).status_code == 200
+    assert db_client.post("/api/v1/client/scenarios", json={"name": "Try PET"}, headers=viewer_h).status_code == 403
+
+    created = db_client.post(
+        "/api/v1/client/scenarios",
+        json={"name": "Mono-PP bottle", "changes": {"A1": {"weight": 22.0}}, "growth": {"A": 5}},
+        headers=analyst_h,
+    )
+    assert created.status_code == 201
+    sid = created.json()["id"]
+
+    # Tenant isolation: another workspace cannot see or delete this scenario.
+    assert all(s["id"] != sid for s in db_client.get("/api/v1/client/scenarios", headers=other_h).json())
+    assert db_client.delete(f"/api/v1/client/scenarios/{sid}", headers=other_h).status_code == 404
+    assert db_client.delete(f"/api/v1/client/scenarios/{sid}", headers=analyst_h).status_code == 204
+    assert db_client.get("/api/v1/client/hotspots", headers=viewer_h).status_code == 200

@@ -40,3 +40,18 @@ class ActionItem(UUIDPrimaryKey, Timestamps, Base):
     shelved_by: Mapped[str | None] = mapped_column(String(255))
     shelved_on: Mapped[date | None] = mapped_column(Date)
     created_by: Mapped[uuid.UUID | None] = mapped_column(Uuid, ForeignKey("users.id", ondelete="SET NULL"))
+
+
+class Scenario(UUIDPrimaryKey, Timestamps, Base):
+    __tablename__ = "scenarios"
+
+    tenant_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("tenants.id", ondelete="CASCADE"), index=True, nullable=False
+    )
+    name: Mapped[str] = mapped_column(String(200), nullable=False)
+    owner: Mapped[str] = mapped_column(String(255), default="", nullable=False)
+    changes: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict, nullable=False)
+    growth: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict, nullable=False)
+    uplift: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict, nullable=False)
+    pack_cost: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict, nullable=False)
+    created_by: Mapped[uuid.UUID | None] = mapped_column(Uuid, ForeignKey("users.id", ondelete="SET NULL"))

@@ -29,7 +29,7 @@ cd ../frontend && npm run api:generate         # after any route change; commit 
 Never run tests against the Neon database in `backend/.env`. The Traces frontend checkout must be at
 `EPR-PPWR-KHC-frontend-main/` (git-ignored) with `npm ci` run in it for the `scripts/make_*.mjs` generators.
 
-Next migration number: **0027**, `down_revision = "0026_action_tracker_fields"`.
+Next migration number: **0028**, `down_revision = "0027_scenarios"`.
 
 Mark a task done here (✅ and the PR) in the same pull request.
 
@@ -231,7 +231,7 @@ Read: `screens/WriteBack.jsx`, `screens/DpValidation.jsx` (WriteBack), `screens/
 - `action_items` gains steps history, assignee, nudges and shelving (`state/DemoContext.jsx` `actionMeta`,
   `screens/ActionTracker.jsx`, `components/ActionFlow.jsx`). Seed `startActions`.
 
-### T30. Saved scenarios and hotspots
+### T30. Saved scenarios and hotspots ✅ (`traces/t30-scenarios-hotspots`)
 - Table `scenarios` (tenant: name, owner, changes, growth, uplift, pack cost); `GET`/`POST`/`DELETE
   /client/scenarios` (`scenarios.model`). Port `utils/hotspotRule.js` (75% of the fee, 1.5× intensity) and the
   `utils/feeDrill.js` records onto the `/client/fees` lines: `GET /client/hotspots`, with a parity test.

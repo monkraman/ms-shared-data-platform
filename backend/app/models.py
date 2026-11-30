@@ -15,7 +15,7 @@ from app.ingestion.writeback import WritebackItem
 from app.modules.datasets import DatasetVersion
 from app.modules.docs import DocRecord, DocShare
 from app.modules.filings import Filing
-from app.modules.models import ActionItem
+from app.modules.models import ActionItem, Scenario
 from app.modules.obligations import CalendarReminder, Obligation, WorkspaceObligation
 from app.modules.registry import FxRate, RegimeRateSet, RegimeRow
 from app.platform.models import LegalEntity, Membership, RefreshToken, Tenant, User
@@ -25,6 +25,7 @@ from app.quality.requests import DataRequest, DataRequestAnswer
 
 __all__ = [
     "ActionItem",
+    "Scenario",
     "CalendarReminder",
     "DataRequest",
     "DataRequestAnswer",

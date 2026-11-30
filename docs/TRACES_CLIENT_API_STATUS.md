@@ -25,10 +25,11 @@ Last checked: 30 Nov 2026.
 | Declarations of Conformity (B7 T26–T27): `docs` (0023), `doc_shares` (0024), `tenants.doc_signatory`, `/client/docs/{sku}/sign`, `/docs/{id}/{file,share}`, `/docs/shares` | `app/modules/{docs,ppwr_doc}.py`, `app/api/v1/client.py` | `test_docs.py`, `test_client_api.py` (DB tests run in CI) |
 | Write-back (B8 T28): `writeback_items` (0025), `GET /client/writeback`, `POST /client/writeback/{system}/export` (SAP & Trace One; Snowflake read-only) | `app/ingestion/writeback.py`, `app/api/v1/client.py` | `test_writeback.py`, `test_client_api.py` (DB tests run in CI) |
 | Action tracker (B9 T29): `action_items` extended (0026: steps history, assignee, nudges, shelved), `/client/actions` CRUD/step/nudge/shelve, `startActions` seeded | `app/modules/actions.py`, `app/modules/models.py`, `app/api/v1/client.py`, `app/seed.py` | `test_actions.py`, `test_client_api.py` (DB tests run in CI) |
+| Scenarios & hotspots (B9 T30): `scenarios` (0027), `GET`/`POST`/`DELETE /client/scenarios`, `GET /client/hotspots` (`hotspotRule.js` + `feeDrill.js` parity) | `app/modules/hotspots.py`, `app/modules/models.py`, `app/api/v1/client.py`, `scripts/make_expected_hotspots.mjs` | `test_hotspots.py`, `test_client_api.py` (DB tests run in CI) |
 | SaaS hardening: no client in shared reference, markets only from the workspace | `scripts/make_traces_data.mjs`, `app/api/v1/client.py` | `test_saas.py`: a second client gets only its own fees, issues and name |
 | Docs | AGENTS.md, README, build plan, SYSTEM_DESIGN, TRACES_CLIENT_API | |
 
-Local run on 30 Nov: 69 tests passed, 70 DB tests skipped (no local PostgreSQL; CI runs them). Ruff clean. The Angular build and tests could not run here (Node 22.14; Angular needs 22.22.3 or later); TypeScript type-check passed, CI runs the rest.
+Local run on 30 Nov: 70 tests passed, 71 DB tests skipped (no local PostgreSQL; CI runs them). Ruff clean. The Angular build and tests could not run here (Node 22.14; Angular needs 22.22.3 or later); TypeScript type-check passed, CI runs the rest.
 
 ## What you need to do
 

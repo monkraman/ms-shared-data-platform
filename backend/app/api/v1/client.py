@@ -45,8 +45,9 @@ from app.modules import datasets as ds_mod
 from app.modules import docs as docs_mod
 from app.modules import fees, registry
 from app.modules import filings as filings_mod
+from app.modules import hotspots as hotspots_mod
 from app.modules import obligations as ob_mod
-from app.modules.models import ActionItem
+from app.modules.models import ActionItem, Scenario
 from app.modules.ratings import SOURCES as RATING_SOURCES
 from app.modules.ratings import prepare
 from app.modules.reports import dk_report, uk_rpd
@@ -1533,6 +1534,90 @@ async def shelve_client_action(
         after=diff["after"],
     )
     return actions_mod.action_out(item)
+
+
+# ── Saved scenarios and hotspots (B9 T30) ───────────────────────────────────
+ScenarioActor = Annotated[Principal, Depends(require_permission(Perm.SCENARIOS_MODEL))]
+
+
+class ClientScenarioIn(BaseModel):
+    name: str = Field(..., min_length=1, max_length=200)
+    owner: str = Field(default="", max_length=255)
+    changes: dict[str, Any] = Field(default_factory=dict)
+    growth: dict[str, Any] = Field(default_factory=dict)
+    uplift: dict[str, Any] = Field(default_factory=dict)
+    pack_cost: dict[str, Any] = Field(default_factory=dict)
+
+
+def _scenario_out(s: Scenario) -> dict[str, Any]:
+    return {
+        "id": str(s.id),
+        "name": s.name,
+        "owner": s.owner,
+        "changes": dict(s.changes or {}),
+        "growth": dict(s.growth or {}),
+        "uplift": dict(s.uplift or {}),
+        "pack_cost": dict(s.pack_cost or {}),
+        "created_at": s.created_at.isoformat() if s.created_at else None,
+    }
+
+
+@router.get("/scenarios", summary="List saved scenarios")
+async def list_client_scenarios(_: InsightsReader, db: TenantDB) -> list[dict[str, Any]]:
+    rows = await db.scalars(select(Scenario).order_by(Scenario.created_at.desc()))
+    return [_scenario_out(s) for s in rows]
+
+
+@router.post("/scenarios", status_code=201, summary="Save a scenario")
+async def create_client_scenario(payload: ClientScenarioIn, principal: ScenarioActor, db: TenantDB) -> dict[str, Any]:
+    assert principal.tenant_id is not None
+    row = Scenario(
+        tenant_id=principal.tenant_id,
+        created_by=principal.user_id,
+        name=payload.name,
+        owner=payload.owner or principal.email,
+        changes=payload.changes,
+        growth=payload.growth,
+        uplift=payload.uplift,
+        pack_cost=payload.pack_cost,
+    )
+    db.add(row)
+    await db.flush()
+    await db.refresh(row)
+    await record_audit(
+        db,
+        principal,
+        action="scenario.created",
+        entity_type="scenario",
+        entity_id=row.id,
+        after={"name": row.name},
+    )
+    return _scenario_out(row)
+
+
+@router.delete("/scenarios/{scenario_id}", status_code=204, summary="Delete a saved scenario")
+async def delete_client_scenario(scenario_id: uuid.UUID, principal: ScenarioActor, db: TenantDB) -> None:
+    row = await db.get(Scenario, scenario_id)
+    if row is None:
+        raise ProblemError(404, "Scenario not found.")
+    before = {"name": row.name}
+    await db.delete(row)
+    await record_audit(
+        db,
+        principal,
+        action="scenario.deleted",
+        entity_type="scenario",
+        entity_id=scenario_id,
+        before=before,
+    )
+
+
+@router.get("/hotspots", summary="Hotspots and fee-drill records computed from /client/fees")
+async def get_client_hotspots(_: FeeReader, db: TenantDB, on: date | None = None) -> dict[str, Any]:
+    skus, markets = await _rated(db)
+    reg = await _registry(db)
+    fees_out = fees.calculate(skus, reg, markets, on=on)
+    return hotspots_mod.compute_hotspots(fees_out, skus, reg.fx)
 
 
 # ── One call per screen ─────────────────────────────────────────────────────
