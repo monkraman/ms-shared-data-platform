@@ -355,6 +355,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/client/issues": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Findings and suggested corrections per market (dpData)
+         * @description The validation standard (V codes) run on the workspace's stored values, in the shape of the frontend's `dpSample.js` `dpData`: per market `findings` (rule, record, field, value, message, severity), `suggestions` (the correction the stored evidence supports) and `gaps` (empty until step B3b). A rule runs for a market when the market needs its data point and its scope covers the market.
+         */
+        get: operations["get_issues_api_v1_client_issues_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/client/ratings": {
         parameters: {
             query?: never;
@@ -1042,6 +1062,26 @@ export interface paths {
          *     Opened from a link without signing in in the frontend; until token links are served, this needs a signed-in user of the workspace.
          */
         get: operations["client_screen_vendor_portal_demo"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/client/standard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The validation standard
+         * @description Every V code with its text and, for the ones the backend runs, its parameters (`run`).
+         */
+        get: operations["get_standard_api_v1_client_standard_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4750,6 +4790,40 @@ export interface operations {
             };
         };
     };
+    get_issues_api_v1_client_issues_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     get_ratings_api_v1_client_ratings_get: {
         parameters: {
             query?: never;
@@ -5685,6 +5759,40 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ScreenData"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_standard_api_v1_client_standard_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    }[];
                 };
             };
             /** @description Validation Error */

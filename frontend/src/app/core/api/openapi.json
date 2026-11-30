@@ -7495,6 +7495,60 @@
         ]
       }
     },
+    "/api/v1/client/issues": {
+      "get": {
+        "description": "The validation standard (V codes) run on the workspace's stored values, in the shape of the frontend's `dpSample.js` `dpData`: per market `findings` (rule, record, field, value, message, severity), `suggestions` (the correction the stored evidence supports) and `gaps` (empty until step B3b). A rule runs for a market when the market needs its data point and its scope covers the market.",
+        "operationId": "get_issues_api_v1_client_issues_get",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Issues Api V1 Client Issues Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Findings and suggested corrections per market (dpData)",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
     "/api/v1/client/ratings": {
       "get": {
         "description": "UK RAM v1.1 (2026 data) and 2027, and the Danish Bilag 14 rating, with the rules that set each, as the frontend's `prepare()` adds them to seed.js components.",
@@ -9039,6 +9093,63 @@
           }
         },
         "summary": "Screen: Vendor portal (demo) (/vendor/portal)",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/standard": {
+      "get": {
+        "description": "Every V code with its text and, for the ones the backend runs, its parameters (`run`).",
+        "operationId": "get_standard_api_v1_client_standard_get",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "title": "Response Get Standard Api V1 Client Standard Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "The validation standard",
         "tags": [
           "Traces client"
         ]

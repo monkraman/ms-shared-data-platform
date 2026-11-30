@@ -27,8 +27,23 @@ ON = date(2026, 11, 30)  # Traces shows the 2026-27 UK fees
 
 
 def _skus() -> list[dict]:
-    products, partners = _stored(json.loads(SEED.read_text(encoding="utf-8")))
-    return prepare(client_view.catalogue(products, partners, ["UK", "DK"])["skus"])
+    """The catalogue with the corrections its evidence supports applied: the frontend's fees use the corrected
+    weights (H1 50 g, not the 48 g the source system holds; see `x_evidence`), which the backend uses once a
+    person approves the correction (B3c)."""
+    fixture = json.loads(SEED.read_text(encoding="utf-8"))
+    corrected = {
+        c["component_id"]: float(json.loads(c["x_evidence"])["weight_g"]["value"])
+        for p in fixture["products"]
+        for c in p["components"]
+        if "weight_g" in json.loads(c.get("x_evidence") or "{}")
+    }
+    products, partners = _stored(fixture)
+    skus = client_view.catalogue(products, partners, ["UK", "DK"])["skus"]
+    for s in skus:
+        for c in s["components"]:
+            if c["id"] in corrected:
+                c["weight"] = int(corrected[c["id"]]) if corrected[c["id"]].is_integer() else corrected[c["id"]]
+    return prepare(skus)
 
 
 SKUS = _skus()

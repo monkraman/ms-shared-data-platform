@@ -349,6 +349,7 @@ Platform-wide today: the gap rule library, EPR rates, the field catalogue and wo
 
 | Date | Change |
 | --- | --- |
+| 30 Nov 2026 | Validation standard (B3a): Traces' V codes as data with a checker per check type, `/client/issues`; the Kraft Heinz seed holds the source defects and their evidence; exports above units placed are not used in fees. |
 | 30 Nov 2026 | Regime registry and one fee engine (migration 0015): dated rate sets, a calculator per regime kind, UK RAM and Danish Bilag 14 ratings ported from Traces; `/client/fees`, `/client/ratings`, `/client/regimes` give the same numbers as the Traces frontend (`tests/test_fees.py`). |
 | 30 Nov 2026 | Powers: an `admin` role (migration 0014), twelve power permissions enforced on endpoints and on Traces store saves, `GET /client/access`. |
 | 30 Nov 2026 | Traces client API (`/api/v1/client`): catalogue from products and partners (migration 0012), reference, workspace records and saved stores (`client_records`, migration 0013), one route per screen. |

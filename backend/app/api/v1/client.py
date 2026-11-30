@@ -38,6 +38,7 @@ from app.modules import fees, registry
 from app.modules.ratings import SOURCES as RATING_SOURCES
 from app.modules.ratings import prepare
 from app.platform.repository import current_tenant
+from app.quality import standard
 
 router = APIRouter(prefix="/client", tags=["Traces client"])
 Reader = Annotated[Principal, Depends(require_permission(Perm.WORKSPACE_READ))]
@@ -351,6 +352,33 @@ async def get_regimes(principal: FeeReader, db: TenantDB) -> dict[str, Any]:
         ],
         "fx": {"date": reg.fx_date, "per_eur": reg.fx},
     }
+
+
+# ── Data validation (the standard run on the stored data; replaces dpSample.js) ──
+IssueReader = Annotated[Principal, Depends(require_permission(Perm.GAPS_READ))]
+
+
+@router.get(
+    "/issues",
+    summary="Findings and suggested corrections per market (dpData)",
+    description="The validation standard (V codes) run on the workspace's stored values, in the shape of the "
+    "frontend's `dpSample.js` `dpData`: per market `findings` (rule, record, field, value, message, severity), "
+    "`suggestions` (the correction the stored evidence supports) and `gaps` (empty until step B3b). A rule runs "
+    "for a market when the market needs its data point and its scope covers the market.",
+)
+async def get_issues(principal: IssueReader, db: TenantDB) -> dict[str, Any]:
+    tenant = await current_tenant(db)
+    markets = list(tenant.countries) if tenant and tenant.countries else ["UK", "DK"]
+    return standard.issues(await catalog.all_products(db), markets)
+
+
+@router.get(
+    "/standard",
+    summary="The validation standard",
+    description="Every V code with its text and, for the ones the backend runs, its parameters (`run`).",
+)
+async def get_standard(principal: IssueReader) -> list[dict[str, Any]]:
+    return standard.rules()
 
 
 # ── One call per screen ─────────────────────────────────────────────────────

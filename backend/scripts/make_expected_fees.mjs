@@ -39,6 +39,15 @@ for (const [name, opts] of Object.entries(cases)) {
   fees[name] = { options: opts, uk: r.uk, dk: r.dk, totalGBP: r.totalGBP, bySku: r.bySku, lines: r.lines };
 }
 
+// The issues the data points pages show (dpSample.js): tests/test_standard.py checks the backend's validation
+// finds them in the stored data.
+const { dpData } = await traces('dpSample');
+const issues = Object.fromEntries(Object.entries(dpData).map(([mk, d]) => [mk, {
+  findings: d.findings.map(({ rule, rid, field, value, sev }) => ({ rule, rid, field, value: String(value), sev })),
+  suggestions: d.suggestions.map(({ rid, field, from, to, rule }) => ({ rid, field, from: String(from), to: String(to), rule })),
+}]));
+writeFileSync(resolve(here, '../seeds/khc/expected_issues.json'), JSON.stringify(issues, null, 1) + '\n');
+
 const out = resolve(here, '../seeds/khc/expected_fees.json');
 writeFileSync(out, JSON.stringify({ ratings, fees }, null, 1) + '\n');
 console.log(`Wrote ${out}: ${Object.keys(ratings).length} components, ${Object.keys(fees).length} cases.`);

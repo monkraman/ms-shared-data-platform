@@ -133,6 +133,59 @@ Frontend then: `calc()` becomes a call to `GET /client/fees` (cached per options
 `prepare()` takes ratings from `GET /client/ratings`; rates come from `GET /client/regimes`. Screens unchanged.
 
 ### B3. Gaps and validation from the engines
+
+**What Traces does today.** The gaps, findings and suggested corrections on Data gaps and Data validation
+(`data/dpSample.js`, and `gaps`/`flags` in `seed.js`) are written by hand as demo scenarios. They are not
+worked out from the catalogue, which is clean and complete. The validation standard (`dpRules.js`, 123 V
+codes of 14 rule types R1–R14) is shown as text; its `setting` is prose, not something a program can run.
+So running an engine on today's data finds nothing, and the screens would go empty.
+
+**Design.**
+- **The data as it arrives.** Each stored value keeps its source (already true: `source` on every value).
+  The Kraft Heinz seed is changed to hold the values as the source systems give them, defects included: the
+  missing values behind each gap (A1 material split, A1 PFAS declaration, C1 heavy metals, ...) and the wrong
+  ones behind each finding (D1 recycled 250%, F1 heavy metals 42,000, F3 split adding to 110%, G1 units per
+  pack 0, F's UK exports above units placed, ...). Evidence that a correction cites (a vendor spec sheet
+  giving 25%) is stored as a second source for the same field, so a correction comes from data too.
+- **The standard as data.** Each V code gets machine-readable parameters next to its text: the field it
+  checks, and for its rule type the list, range, pattern, condition, parts or comparison. Rule types run by
+  code (one checker per type); a rule is data. 97 of the 123 rules can run on stored values (R1–R8, R12).
+  R9 (calculated), R10 (dates), R11 (document attached), R13 (applies from a year) and R14 (person confirms)
+  need dates, files (B7) and approvals; they stay shown, not run, until then.
+- **One rule library.** The platform's gap rules (`gap_rules`) and field-catalogue validation are replaced by
+  this standard, scoped by market (`scopeOf`) and by the data points each market needs (`dpMap`).
+- **Estimates.** The estimation rules (`dpEstimation`, E01–E11) become methods next to the platform's
+  `similar_average` and `fixed`: same component on a sibling SKU, average of similar parts, material from the
+  part kind, channel → household, provisional rating.
+
+**Sub-steps** (one PR each):
+- **B3a** Standard as data with parameters; one checker per rule type; `GET /client/issues` returns
+  `{UK: {findings, gaps, suggestions}, DK: {...}}` in `dpData`'s shape. Test: on the Kraft Heinz data the
+  engine finds exactly the findings in `dpSample.js`.
+- **B3b** Gaps (R1 present, R6 conditional) with their owner and system from `dpMap` and the data sources
+  form; estimation methods E01–E11; test against `dpSample.js` gaps and estimates.
+- **B3c** Actions: `POST /client/issues/{key}/accept` (estimate, `estimates.accept`), `/request`
+  (`requests.send`), `/approve` and `/dismiss` (`estimates.accept`), `/value`; decisions stored per workspace
+  (`gap_states`); the fee engine uses accepted values.
+- **B3d** The main demo's `gaps`/`flags` (`seed.js`, `issues.js`) and the data points module's findings join
+  into one list (the Traces team's planned merge), so Home, SKU library and Data gaps count the same issues.
+
+**Decisions (30 Nov 2026):**
+1. Kraft Heinz is seeded with the defects as the source systems give them: `make_khc_seed.mjs` writes the
+   frontend's own list of what is wrong (`dpSample.js` findings) into the records and keeps the evidence each
+   correction cites (`x_evidence`).
+2. Materials use the fee tables' names (Plastic, Glass, Steel, Aluminium, Paper and card, Fibre-based
+   composite, Wood, Other); V16 checks against them.
+
+**B3a done (30 Nov 2026):** `app/quality/standard.py`, parameters in `app/quality/reference/standard_params.json`
+(12 rules so far: V05, V06, V13, V14, V16, V22, V31, V33, V58, V120, V121, V126), `GET /client/issues`,
+`GET /client/standard`. `tests/test_standard.py`: the engine finds the frontend's findings and suggestions from
+the data, with three differences on purpose: V16 on G2 (agreed name), V120 on H1 (4% is inside the rule's
+20%; tell the Traces team), V22 on F3 also in the UK (the UK needs the split too). Left in B3a: parameters
+for the other runnable rules. A value that fails V58 (exports above units placed) is not used in fees until
+corrected.
+
+**Original outline:**
 - Traces' estimation rules (E1–E9) and validation standard (`dpRules.js`, V01–V119) into the rule library,
   with regime, country and dates.
 - `GET /client/issues` → gaps and findings computed (replaces `records.issues` and `dpSample.js` findings).

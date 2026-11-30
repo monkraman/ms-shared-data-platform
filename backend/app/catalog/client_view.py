@@ -66,8 +66,10 @@ def sku(p: Product, markets: list[str]) -> dict[str, Any]:
     for s in p.sales:
         mk = value(s.fields, "market")
         if mk:
-            placed = (number(value(s.fields, "units_placed")) or 0) - (number(value(s.fields, "units_exported")) or 0)
-            units[mk] = int(units.get(mk, 0) + placed)
+            placed = number(value(s.fields, "units_placed")) or 0
+            exported = number(value(s.fields, "units_exported")) or 0
+            # Exports above units placed cannot be right (rule V58): not used until corrected.
+            units[mk] = int(units.get(mk, 0) + placed - (exported if exported <= placed else 0))
     return {
         "id": value(f, "x_ref") or p.sku,
         "code": p.sku,

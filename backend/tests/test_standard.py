@@ -1,0 +1,70 @@
+"""The validation standard, run on the stored Kraft Heinz data, finds what the Traces frontend shows (no database).
+
+``seeds/khc/expected_issues.json`` is the frontend's own list (``dpSample.js``, by
+``scripts/make_expected_fees.mjs``); the seed holds the values as the source systems give them
+(``scripts/make_khc_seed.mjs``), so these issues must come out of the data, not out of a list.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from app.quality import standard
+from tests.test_client_view import SEED, _stored
+
+ROOT = Path(__file__).resolve().parent.parent
+EXPECTED = json.loads((ROOT / "seeds" / "khc" / "expected_issues.json").read_text(encoding="utf-8"))
+PRODUCTS, _ = _stored(json.loads(SEED.read_text(encoding="utf-8")))
+
+# Where the backend differs from the frontend's list, on purpose:
+#   V16 on G2: "Paper and card" is the agreed material name (30 Nov 2026), not a wrong value.
+#   V120 on H1: 48 g against a 50 g spec sheet is 4%, inside the rule's 20%; the frontend flags it anyway.
+#   V22 on F3 in the UK: the UK needs the material split too (DP08) and F is sold there; the frontend lists
+#   it for Denmark only.
+NOT_FLAGGED = {("V16", "G2"), ("V120", "H1")}
+ALSO_FLAGGED = {"UK": {("V22", "F3")}, "DK": set()}
+
+
+def _key(x: dict) -> tuple:
+    return (x["rule"], x["rid"], x["field"], x["value"])
+
+
+def test_findings_come_out_of_the_data() -> None:
+    got = standard.issues(PRODUCTS, ["UK", "DK"])
+    for mk, e in EXPECTED.items():
+        want = {_key(f) for f in e["findings"] if (f["rule"], f["rid"]) not in NOT_FLAGGED}
+        extra = {(f["rule"], f["rid"]) for f in got[mk]["findings"]} - {(f["rule"], f["rid"]) for f in e["findings"]}
+        assert extra == ALSO_FLAGGED[mk], mk
+        assert {_key(f) for f in got[mk]["findings"] if (f["rule"], f["rid"]) not in extra} == want, mk
+
+
+def test_suggestions_come_from_the_evidence() -> None:
+    got = standard.issues(PRODUCTS, ["UK", "DK"])
+    for mk, e in EXPECTED.items():
+        want = {
+            (s["rid"], s["field"], s["from"], s["to"])
+            for s in e["suggestions"]
+            if (s["rule"], s["rid"]) not in NOT_FLAGGED
+        }
+        extra = {s["rid"] for s in got[mk]["suggestions"]} - {s["rid"] for s in e["suggestions"]}
+        assert extra == {rid for _, rid in ALSO_FLAGGED[mk]}, mk
+        have = {(s["rid"], s["field"], s["from"], s["to"]) for s in got[mk]["suggestions"] if s["rid"] not in extra}
+        assert have == want, mk
+
+
+def test_rules_follow_markets_and_scope() -> None:
+    got = standard.issues(PRODUCTS, ["UK", "DK"])
+    # recycled content (V33) and heavy metals (V126) are EU rules: Denmark only
+    assert not [f for f in got["UK"]["findings"] if f["rule"] in ("V33", "V126")]
+    # Beanz (G) is sold in the UK only, so its findings are not Denmark's
+    assert not [f for f in got["DK"]["findings"] if f["rid"].startswith("G")]
+
+
+def test_every_rule_has_text_and_runnable_ones_have_a_checker() -> None:
+    rules = standard.rules()
+    assert len(rules) >= 119
+    for r in rules:
+        if r["run"]:
+            assert r["run"]["check"] in standard.CHECKS, r["id"]
+    assert set(standard.params()) <= {r["id"] for r in rules}
