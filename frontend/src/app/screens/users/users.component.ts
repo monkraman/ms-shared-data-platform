@@ -252,8 +252,8 @@ export class UsersComponent {
   protected readonly list = load(() => this.api.users());
   protected readonly workspaces = load(() => this.api.workspaces());
   protected readonly me = computed(() => this.session.me()?.user.id ?? '');
-  protected readonly clientRoles: WorkspaceRole[] = ['org_admin', 'analyst', 'viewer'];
-  protected readonly allRoles: WorkspaceRole[] = ['org_admin', 'consultant', 'analyst', 'viewer'];
+  protected readonly clientRoles: WorkspaceRole[] = ['org_admin', 'admin', 'analyst', 'viewer'];
+  protected readonly allRoles: WorkspaceRole[] = ['org_admin', 'admin', 'consultant', 'analyst', 'viewer'];
   protected readonly initials = initialsOf;
 
   protected readonly q = signal('');

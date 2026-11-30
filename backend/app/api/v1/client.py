@@ -1,0 +1,271 @@
+"""Traces client frontend: every screen's data, in the shapes that frontend reads.
+
+The Traces frontend signs in with this API. Each screen can load everything it reads in one call
+(``GET /client/screens/<screen>``), or piece by piece:
+
+- ``/client/catalogue``: SKUs, components, vendors and factories (stored as products and partners).
+- ``/client/reference/<section>``: platform-wide reference (fee tables, rules, data point map, ...).
+- ``/client/records/<area>``: the workspace's own records (gaps, flags, obligations, recommendations, ...).
+- ``/client/state/<store>``: what the frontend saved in the browser until now, saved here instead.
+
+Records and stores are saved whole with PUT; send back the ``version`` you read and a newer save by
+someone else is refused with 409 instead of being overwritten.
+"""
+
+from __future__ import annotations
+
+import json
+from datetime import datetime
+from enum import Enum
+from typing import Annotated, Any
+
+from fastapi import APIRouter, Body, Depends
+from pydantic import BaseModel, Field
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.catalog import client_view
+from app.catalog import service as catalog
+from app.catalog.partners import Partner
+from app.client import service
+from app.client.areas import AREAS, REFERENCE, SCREEN_TITLES, STATE, STATE_WRITE, reference, screens
+from app.client.models import ClientRecord
+from app.client.powers import POWERS, access_level, check_save
+from app.core.auth import CurrentPrincipal, Principal, TenantDB, require_permission
+from app.core.errors import ProblemError
+from app.core.permissions import Perm
+from app.platform.repository import current_tenant
+
+router = APIRouter(prefix="/client", tags=["Traces client"])
+Reader = Annotated[Principal, Depends(require_permission(Perm.WORKSPACE_READ))]
+CatalogueReader = Annotated[Principal, Depends(require_permission(Perm.PRODUCTS_READ))]
+
+MAX_SAVE_BYTES = 2_000_000
+
+ReferenceSection = Enum("ReferenceSection", {k: k for k in REFERENCE}, type=str)  # type: ignore[misc]
+RecordArea = Enum("RecordArea", {k: k for k in AREAS}, type=str)  # type: ignore[misc]
+StateStore = Enum("StateStore", {k.replace("-", "_"): k for k in STATE}, type=str)  # type: ignore[misc]
+
+
+class ClientCatalogue(BaseModel):
+    workspace: str = Field(description="The workspace's name.")
+    markets: list[str] = Field(description="The workspace's countries (UK, DK, ...).")
+    skus: list[dict[str, Any]] = Field(description="SKUs with their components, as seed.js `skus`.")
+    vendors: list[dict[str, Any]] = Field(description="Suppliers, as seed.js `vendors` (V-* ids).")
+    plants: list[dict[str, Any]] = Field(description="The client's own factories, as seed.js `plants`.")
+
+
+class StoredRecord(BaseModel):
+    stored: bool = Field(description="False when the workspace has nothing saved yet: keep the built-in data.")
+    version: int | None = Field(None, description="Send it back on PUT to avoid overwriting a newer save.")
+    updated_at: datetime | None = None
+    data: Any = Field(None, description="The record as the frontend's data file holds it.")
+
+
+class SaveRecord(BaseModel):
+    data: Any = Field(description="The whole record; it replaces what is stored.")
+    version: int | None = Field(None, description="The version you read; omit to save regardless.")
+
+
+class Access(BaseModel):
+    access_level: str = Field(description="The Traces user type: Super admin, Admin, Manager or Viewer.")
+    powers: dict[str, bool] = Field(description="Each power in Traces' access.js POWERS, by key: may this user?")
+    permissions: list[str] = Field(description="The backend permissions behind them.")
+
+
+class ScreenData(BaseModel):
+    screen: str
+    title: str
+    path: str = Field(description="The screen's address in the Traces frontend.")
+    public: bool = Field(description="Opened from a link without signing in (vendor and client forms).")
+    catalogue: ClientCatalogue | None = Field(None, description="Present when the screen reads the catalogue.")
+    reference: dict[str, Any] = Field(description="Reference sections the screen reads, by name.")
+    records: dict[str, StoredRecord] = Field(description="Workspace areas the screen reads, by name.")
+    state: dict[str, StoredRecord] = Field(description="Saved stores the screen reads and writes, by name.")
+
+
+def _out(row: ClientRecord | None) -> dict[str, Any]:
+    if row is None:
+        return {"stored": False, "version": None, "updated_at": None, "data": None}
+    return {"stored": True, "version": row.version, "updated_at": row.updated_at, "data": row.data}
+
+
+def _check_size(data: Any) -> None:
+    if len(json.dumps(data, separators=(",", ":"))) > MAX_SAVE_BYTES:
+        raise ProblemError(413, f"Too large to save: keep a record under {MAX_SAVE_BYTES // 1_000_000} MB.")
+
+
+async def _catalogue(db: AsyncSession) -> dict[str, Any]:
+    tenant = await current_tenant(db)
+    markets = list(tenant.countries) if tenant and tenant.countries else ["UK", "DK"]
+    products = await catalog.all_products(db)
+    partners = list((await db.scalars(select(Partner).order_by(Partner.kind, Partner.code))).all())
+    return {
+        "workspace": tenant.name if tenant else "",
+        "markets": markets,
+        **client_view.catalogue(products, partners, markets),
+    }
+
+
+async def _store_default(db: AsyncSession, store: str) -> Any:
+    """The store as the frontend starts it, where the workspace has a record for it (its seeded setup)."""
+    if store != "khc-demo-state-v3":
+        return None
+    setup = (await service.load(db, ["setup"])).get("setup")
+    if setup is None or not isinstance(setup.data, dict) or "setupDefaults" not in setup.data:
+        return None
+    return {"setup": setup.data["setupDefaults"]}
+
+
+async def _save(
+    db: AsyncSession, principal: Principal, key: str, permission: str, body: SaveRecord, store: str | None = None
+) -> dict:
+    if not principal.has(permission):
+        raise ProblemError(403, f"You need the {permission} permission to save this.")
+    if principal.tenant_id is None:
+        raise ProblemError(400, "Open a workspace first.")
+    _check_size(body.data)
+    if store is not None:
+        stored = (await service.load(db, [key])).get(key)
+        check_save(principal, store, stored.data if stored else None, body.data, await _store_default(db, store))
+    row = await service.save(db, principal, principal.tenant_id, key, body.data, version=body.version)
+    return _out(row)
+
+
+# ── Catalogue ───────────────────────────────────────────────────────────────
+@router.get("/catalogue", response_model=ClientCatalogue, summary="SKUs, components, vendors and factories")
+async def get_catalogue(principal: CatalogueReader, db: TenantDB) -> dict[str, Any]:
+    return await _catalogue(db)
+
+
+# ── Reference ───────────────────────────────────────────────────────────────
+@router.get(
+    "/reference",
+    summary="All reference sections",
+    description="Platform-wide reference, the same for every workspace:\n\n"
+    + "\n".join(f"- **{k}**: {v}" for k, v in REFERENCE.items()),
+)
+async def get_reference(principal: Reader) -> dict[str, Any]:
+    return reference()
+
+
+@router.get("/reference/{section}", summary="One reference section")
+async def get_reference_section(section: ReferenceSection, principal: Reader) -> dict[str, Any]:  # type: ignore[valid-type]
+    return reference()[section.value]
+
+
+# ── Workspace records ───────────────────────────────────────────────────────
+@router.get(
+    "/records",
+    response_model=dict[str, StoredRecord],
+    summary="All of the workspace's records",
+    description="\n".join(f"- **{k}**: {a.description} Saved with `{a.write}`." for k, a in AREAS.items()),
+)
+async def get_records(principal: Reader, db: TenantDB) -> dict[str, Any]:
+    rows = await service.load(db, list(AREAS))
+    return {k: _out(rows.get(k)) for k in AREAS}
+
+
+@router.get("/records/{area}", response_model=StoredRecord, summary="One of the workspace's records")
+async def get_record(area: RecordArea, principal: Reader, db: TenantDB) -> dict[str, Any]:  # type: ignore[valid-type]
+    rows = await service.load(db, [area.value])
+    return _out(rows.get(area.value))
+
+
+@router.put("/records/{area}", response_model=StoredRecord, summary="Save one of the workspace's records")
+async def put_record(
+    area: RecordArea,  # type: ignore[valid-type]
+    principal: CurrentPrincipal,
+    db: TenantDB,
+    body: Annotated[SaveRecord, Body()],
+) -> dict[str, Any]:
+    return await _save(db, principal, area.value, AREAS[area.value].write, body)
+
+
+# ── Saved stores (what the browser kept until now) ──────────────────────────
+@router.get(
+    "/state/{store}",
+    response_model=StoredRecord,
+    summary="One saved store",
+    description="\n".join(f"- **{k}**: {v}" for k, v in STATE.items()),
+)
+async def get_state(store: StateStore, principal: Reader, db: TenantDB) -> dict[str, Any]:  # type: ignore[valid-type]
+    rows = await service.load(db, [service.state_key(store.value)])
+    return _out(rows.get(service.state_key(store.value)))
+
+
+@router.put("/state/{store}", response_model=StoredRecord, summary="Save one store")
+async def put_state(
+    store: StateStore,  # type: ignore[valid-type]
+    principal: CurrentPrincipal,
+    db: TenantDB,
+    body: Annotated[SaveRecord, Body()],
+) -> dict[str, Any]:
+    return await _save(db, principal, service.state_key(store.value), STATE_WRITE, body, store=store.value)
+
+
+# ── Who may do what ─────────────────────────────────────────────────────────
+@router.get(
+    "/access",
+    response_model=Access,
+    summary="The signed-in user's user type and powers",
+    description="Read this instead of working the user type out from the role: the backend enforces the same "
+    "powers on every save.\n\n" + "\n".join(f"- **{k}** (`{p}`): {label}" for k, (p, label) in POWERS.items()),
+)
+async def get_access(principal: Reader) -> dict[str, Any]:
+    return {
+        "access_level": access_level(principal),
+        "powers": {k: principal.has(p) for k, (p, _) in POWERS.items()},
+        "permissions": sorted(principal.permissions),
+    }
+
+
+# ── One call per screen ─────────────────────────────────────────────────────
+async def screen_data(screen_id: str, principal: Principal, db: AsyncSession) -> dict[str, Any]:
+    need = screens()[screen_id]
+    keys = list(need["records"]) + [service.state_key(s) for s in need["state"]]
+    rows = await service.load(db, keys)
+    ref = reference()
+    return {
+        "screen": screen_id,
+        "title": SCREEN_TITLES[screen_id],
+        "path": need["path"],
+        "public": need["public"],
+        "catalogue": await _catalogue(db) if need["catalogue"] and principal.has(Perm.PRODUCTS_READ) else None,
+        "reference": {k: ref[k] for k in need["reference"]},
+        "records": {k: _out(rows.get(k)) for k in need["records"]},
+        "state": {s: _out(rows.get(service.state_key(s))) for s in need["state"]},
+    }
+
+
+def _screen_route(screen_id: str) -> None:
+    need = screens()[screen_id]
+    parts = (["catalogue"] if need["catalogue"] else []) + [
+        f"reference: {', '.join(need['reference']) or 'none'}",
+        f"records: {', '.join(need['records']) or 'none'}",
+        f"stores: {', '.join(need['state']) or 'none'}",
+    ]
+    note = (
+        "\n\nOpened from a link without signing in in the frontend; until token links are served, "
+        "this needs a signed-in user of the workspace."
+        if need["public"]
+        else ""
+    )
+
+    async def endpoint(principal: Reader, db: TenantDB) -> dict[str, Any]:
+        return await screen_data(screen_id, principal, db)
+
+    router.add_api_route(
+        f"/screens/{screen_id}",
+        endpoint,
+        methods=["GET"],
+        response_model=ScreenData,
+        summary=f"Screen: {SCREEN_TITLES[screen_id]} ({need['path']})",
+        description=f"Everything `{need['file']}` reads, in one call.\n\n" + "\n".join(f"- {p}" for p in parts) + note,
+        name=f"client_screen_{screen_id.replace('-', '_')}",
+        operation_id=f"client_screen_{screen_id.replace('-', '_')}",
+    )
+
+
+for _sid in screens():
+    _screen_route(_sid)

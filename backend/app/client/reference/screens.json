@@ -1,0 +1,485 @@
+{
+ "shell": {
+  "path": "(every signed-in page)",
+  "file": "src/components/AppShell.jsx",
+  "public": false,
+  "catalogue": true,
+  "reference": [
+   "data_points",
+   "fees",
+   "horizon",
+   "materials",
+   "organisation",
+   "vendor_forms"
+  ],
+  "records": [
+   "compliance",
+   "data_collection",
+   "insights",
+   "issues",
+   "setup",
+   "supply_chain",
+   "workspace"
+  ],
+  "state": [
+   "dp-pages-v2",
+   "khc-demo-state-v3",
+   "khc-vendor-portal-v1"
+  ]
+ },
+ "home": {
+  "path": "/home",
+  "file": "src/screens/Home.jsx",
+  "public": false,
+  "catalogue": true,
+  "reference": [
+   "data_points",
+   "fees",
+   "horizon",
+   "materials",
+   "organisation",
+   "vendor_forms"
+  ],
+  "records": [
+   "compliance",
+   "data_collection",
+   "insights",
+   "issues",
+   "setup",
+   "supply_chain",
+   "workspace"
+  ],
+  "state": [
+   "dp-pages-v2",
+   "khc-demo-state-v3"
+  ]
+ },
+ "setup": {
+  "path": "/setup",
+  "file": "src/screens/Setup.jsx",
+  "public": false,
+  "catalogue": true,
+  "reference": [
+   "access",
+   "data_points",
+   "fees",
+   "flows",
+   "horizon",
+   "organisation",
+   "rules",
+   "vendor_forms"
+  ],
+  "records": [
+   "compliance",
+   "data_collection",
+   "insights",
+   "issues",
+   "setup",
+   "workspace"
+  ],
+  "state": [
+   "dp-pages-v2",
+   "khc-demo-state-v3"
+  ]
+ },
+ "change-log": {
+  "path": "/change-log",
+  "file": "src/screens/ChangeLog.jsx",
+  "public": false,
+  "catalogue": true,
+  "reference": [],
+  "records": [
+   "issues"
+  ],
+  "state": []
+ },
+ "component-library": {
+  "path": "/data/components",
+  "file": "src/screens/ComponentLibrary.jsx",
+  "public": false,
+  "catalogue": true,
+  "reference": [
+   "fees",
+   "organisation"
+  ],
+  "records": [
+   "insights",
+   "issues",
+   "setup",
+   "workspace"
+  ],
+  "state": [
+   "khc-demo-state-v3"
+  ]
+ },
+ "data-collection": {
+  "path": "/data",
+  "file": "src/screens/DpCollection.jsx",
+  "public": false,
+  "catalogue": true,
+  "reference": [
+   "data_points",
+   "fees",
+   "organisation",
+   "vendor_forms"
+  ],
+  "records": [
+   "data_collection",
+   "insights",
+   "issues",
+   "setup",
+   "workspace"
+  ],
+  "state": [
+   "dp-pages-v2",
+   "khc-demo-state-v3"
+  ]
+ },
+ "data-gaps": {
+  "path": "/gaps",
+  "file": "src/screens/DpGaps.jsx",
+  "public": false,
+  "catalogue": true,
+  "reference": [
+   "data_points",
+   "fees",
+   "flows",
+   "organisation",
+   "rules",
+   "vendor_forms"
+  ],
+  "records": [
+   "data_collection",
+   "insights",
+   "issues",
+   "setup",
+   "workspace"
+  ],
+  "state": [
+   "dp-pages-v2",
+   "khc-demo-state-v3"
+  ]
+ },
+ "data-validation": {
+  "path": "/validation",
+  "file": "src/screens/DpValidation.jsx",
+  "public": false,
+  "catalogue": true,
+  "reference": [
+   "data_points",
+   "fees",
+   "organisation",
+   "rules",
+   "vendor_forms"
+  ],
+  "records": [
+   "data_collection",
+   "insights",
+   "issues",
+   "setup",
+   "workspace"
+  ],
+  "state": [
+   "dp-pages-v2",
+   "khc-demo-state-v3"
+  ]
+ },
+ "sku-library": {
+  "path": "/sku",
+  "file": "src/screens/SkuLibrary.jsx",
+  "public": false,
+  "catalogue": true,
+  "reference": [
+   "documents",
+   "fees",
+   "materials",
+   "organisation"
+  ],
+  "records": [
+   "compliance",
+   "data_collection",
+   "insights",
+   "issues",
+   "setup",
+   "supply_chain",
+   "workspace"
+  ],
+  "state": [
+   "khc-demo-state-v3"
+  ]
+ },
+ "product-passport": {
+  "path": "/passport",
+  "file": "src/screens/ProductPassport.jsx",
+  "public": false,
+  "catalogue": true,
+  "reference": [
+   "fees",
+   "organisation"
+  ],
+  "records": [
+   "compliance",
+   "insights",
+   "issues",
+   "setup",
+   "workspace"
+  ],
+  "state": [
+   "khc-demo-state-v3"
+  ]
+ },
+ "compliance": {
+  "path": "/compliance",
+  "file": "src/screens/ComplianceModule.jsx",
+  "public": false,
+  "catalogue": true,
+  "reference": [
+   "data_points",
+   "documents",
+   "fees",
+   "horizon",
+   "organisation",
+   "rules",
+   "vendor_forms"
+  ],
+  "records": [
+   "compliance",
+   "data_collection",
+   "insights",
+   "issues",
+   "setup",
+   "workspace"
+  ],
+  "state": [
+   "dp-pages-v2",
+   "khc-demo-state-v3"
+  ]
+ },
+ "hotspots-scenarios": {
+  "path": "/hotspots-scenarios",
+  "file": "src/screens/HotspotsScenarios.jsx",
+  "public": false,
+  "catalogue": true,
+  "reference": [
+   "fees",
+   "materials",
+   "organisation"
+  ],
+  "records": [
+   "compliance",
+   "insights",
+   "issues",
+   "setup",
+   "supply_chain",
+   "workspace"
+  ],
+  "state": [
+   "khc-demo-state-v3"
+  ]
+ },
+ "horizon": {
+  "path": "/horizon",
+  "file": "src/screens/HorizonModule.jsx",
+  "public": false,
+  "catalogue": true,
+  "reference": [
+   "fees",
+   "horizon",
+   "organisation"
+  ],
+  "records": [
+   "compliance",
+   "insights",
+   "issues",
+   "setup",
+   "workspace"
+  ],
+  "state": [
+   "khc-demo-state-v3"
+  ]
+ },
+ "compliance-risk": {
+  "path": "/risk",
+  "file": "src/screens/RiskModule.jsx",
+  "public": false,
+  "catalogue": true,
+  "reference": [
+   "fees",
+   "horizon",
+   "organisation"
+  ],
+  "records": [
+   "compliance",
+   "insights",
+   "issues",
+   "setup",
+   "workspace"
+  ],
+  "state": [
+   "khc-demo-state-v3"
+  ]
+ },
+ "actions": {
+  "path": "/actions",
+  "file": "src/screens/ActionTracker.jsx",
+  "public": false,
+  "catalogue": true,
+  "reference": [
+   "fees",
+   "materials",
+   "organisation"
+  ],
+  "records": [
+   "compliance",
+   "insights",
+   "issues",
+   "setup",
+   "supply_chain",
+   "workspace"
+  ],
+  "state": [
+   "khc-demo-state-v3"
+  ]
+ },
+ "vendor-portal-app": {
+  "path": "/portal",
+  "file": "src/screens/vendor/VendorPortalApp.jsx",
+  "public": false,
+  "catalogue": true,
+  "reference": [
+   "data_points",
+   "fees",
+   "organisation",
+   "vendor_forms"
+  ],
+  "records": [
+   "compliance",
+   "data_collection",
+   "insights",
+   "issues",
+   "setup",
+   "workspace"
+  ],
+  "state": [
+   "dp-pages-v2",
+   "khc-demo-state-v3",
+   "khc-vendor-portal-v1"
+  ]
+ },
+ "vendor-form": {
+  "path": "/vendor/form/:token",
+  "file": "src/screens/DpVendorForm.jsx",
+  "public": true,
+  "catalogue": true,
+  "reference": [
+   "data_points",
+   "vendor_forms"
+  ],
+  "records": [
+   "data_collection",
+   "workspace"
+  ],
+  "state": [
+   "dp-pages-v2"
+  ]
+ },
+ "client-sources-form": {
+  "path": "/client/sources/:token",
+  "file": "src/screens/ClientSources.jsx",
+  "public": true,
+  "catalogue": true,
+  "reference": [
+   "data_points",
+   "fees",
+   "organisation",
+   "vendor_forms"
+  ],
+  "records": [
+   "data_collection",
+   "insights",
+   "issues",
+   "setup",
+   "workspace"
+  ],
+  "state": [
+   "dp-pages-v2",
+   "khc-demo-state-v3"
+  ]
+ },
+ "vendor-onboarding": {
+  "path": "/vendor/onboard/:token",
+  "file": "src/screens/VendorOnboarding.jsx",
+  "public": true,
+  "catalogue": true,
+  "reference": [
+   "data_points",
+   "fees",
+   "vendor_forms"
+  ],
+  "records": [
+   "data_collection",
+   "insights",
+   "issues",
+   "setup",
+   "workspace"
+  ],
+  "state": [
+   "dp-pages-v2",
+   "khc-demo-state-v3"
+  ]
+ },
+ "vendor-portal-demo": {
+  "path": "/vendor/portal",
+  "file": "src/screens/VendorPortal.jsx",
+  "public": true,
+  "catalogue": true,
+  "reference": [
+   "fees"
+  ],
+  "records": [
+   "insights",
+   "issues",
+   "setup",
+   "workspace"
+  ],
+  "state": [
+   "khc-demo-state-v3"
+  ]
+ },
+ "vendor-document-upload": {
+  "path": "/vendor/upload",
+  "file": "src/screens/VendorDocUpload.jsx",
+  "public": true,
+  "catalogue": true,
+  "reference": [
+   "fees"
+  ],
+  "records": [
+   "insights",
+   "issues",
+   "setup",
+   "workspace"
+  ],
+  "state": [
+   "khc-demo-state-v3"
+  ]
+ },
+ "vendor-correction": {
+  "path": "/vendor/correction",
+  "file": "src/screens/VendorCorrection.jsx",
+  "public": true,
+  "catalogue": true,
+  "reference": [
+   "fees"
+  ],
+  "records": [
+   "insights",
+   "issues",
+   "setup",
+   "workspace"
+  ],
+  "state": [
+   "khc-demo-state-v3"
+  ]
+ }
+}

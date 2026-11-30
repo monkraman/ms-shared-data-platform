@@ -4,6 +4,8 @@ Add each new domain's models module here when a screen introduces tables.
 """
 
 from app.catalog.models import Component, DataPoint, Product, SalesLine
+from app.catalog.partners import Partner
+from app.client.models import ClientRecord
 from app.core.audit import AuditEvent
 from app.core.db import Base
 from app.core.jobs import Job
@@ -15,6 +17,7 @@ from app.quality.models import GapRule, GapState
 __all__ = [
     "ActionItem",
     "AuditEvent",
+    "ClientRecord",
     "Base",
     "Component",
     "DataPoint",
@@ -25,6 +28,7 @@ __all__ = [
     "Job",
     "LegalEntity",
     "Membership",
+    "Partner",
     "Product",
     "RefreshToken",
     "SalesLine",

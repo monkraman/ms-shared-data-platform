@@ -6,6 +6,7 @@ import { DataSource, ImportHistoryRow, SyncSystem } from '../../core/api/contrac
 import { PlatformApi } from '../../core/api/platform-api';
 import { toProblem } from '../../core/api/problem';
 import { load } from '../../core/api/resource';
+import { SessionService } from '../../core/session/session.service';
 import { ToastService } from '../../core/services/toast.service';
 import { ChipTone, Column, DataTableComponent, ErrorStateComponent, PageHeaderComponent, StatusChipComponent } from '../../shared/ui';
 import { ImportHandoff } from '../import/import-handoff';
@@ -54,19 +55,19 @@ const SYSTEMS: SystemCard[] = [
               </dl>
               <div class="foot">
                 <label class="switch">
-                  <input type="checkbox" role="switch" [checked]="s.auto_approve" [disabled]="!s.mapped_columns"
+                  <input type="checkbox" role="switch" [checked]="s.auto_approve" [disabled]="!s.mapped_columns || !canConnect()"
                          (change)="toggle(s, $any($event.target).checked)" />
                   <span class="track" aria-hidden="true"></span>
                   Auto-approve
                 </label>
-                <button type="button" class="btn btn-primary" [disabled]="busy() === card.system" (click)="sync(s)">
+                <button type="button" class="btn btn-primary" [disabled]="busy() === card.system || !canSync()" (click)="sync(s)">
                   {{ busy() === card.system ? 'Syncing…' : 'Sync now' }}
                 </button>
               </div>
             } @else {
               <div class="foot">
                 <span></span>
-                <button type="button" class="btn btn-secondary" [disabled]="busy() === card.system" (click)="connect(card.system)">Connect</button>
+                <button type="button" class="btn btn-secondary" [disabled]="busy() === card.system || !canConnect()" (click)="connect(card.system)">Connect</button>
               </div>
             }
           </section>
@@ -159,7 +160,11 @@ export class DataSourcesComponent {
   private readonly router = inject(Router);
   private readonly handoff = inject(ImportHandoff);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly session = inject(SessionService);
   private poll?: Subscription;
+
+  protected readonly canConnect = computed(() => this.session.can('connections.manage'));
+  protected readonly canSync = computed(() => this.session.can('data.writeback'));
 
   protected readonly sources = load(() => this.api.dataSources());
   protected readonly history = load(() => this.api.importHistory());

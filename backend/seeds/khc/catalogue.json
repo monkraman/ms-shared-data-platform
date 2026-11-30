@@ -1,0 +1,1296 @@
+{
+  "tenant": "khc-europe",
+  "period": "2026-H2",
+  "entities": [
+    {
+      "market": "UK",
+      "name": "Kraft Heinz Foods UK Ltd",
+      "role": "Brand owner",
+      "size": "Large producer",
+      "test": "Turnover over £2m and over 50 t placed",
+      "reg": "RPD · 100482",
+      "regLabel": "UK RPD registration",
+      "scheme": "PackUK (scheme administrator)"
+    },
+    {
+      "market": "DK",
+      "name": "Kraft Heinz Denmark ApS",
+      "role": "Importer",
+      "size": "Obligated",
+      "test": "Over 8 t placed a year",
+      "reg": null,
+      "regLabel": "Danish producer register (DPA)",
+      "scheme": "PRO membership · VANA"
+    }
+  ],
+  "partners": [
+    {
+      "kind": "supplier",
+      "code": "V-FILM",
+      "name": "Vistula Barrier Pack",
+      "country": "PL",
+      "city": "Łódź",
+      "details": {
+        "country_name": "Poland",
+        "ll": [
+          19.46,
+          51.76
+        ],
+        "x": 76,
+        "y": 30,
+        "supplies": "Barrier squeezy bottles",
+        "contact": "quality@barrierbottle.example",
+        "grade": "B",
+        "response": "6 days",
+        "pass": 82,
+        "status": "Answered · 1 mismatch",
+        "person": "Marta Kowalska",
+        "role": "Quality manager",
+        "phone": "+48 42 000 1001",
+        "sites": [
+          {
+            "city": "Łódź",
+            "country": "Poland",
+            "gln": "5907301000010"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "supplier",
+      "code": "V-CLOS",
+      "name": "Weser Closures",
+      "country": "DE",
+      "city": "Bremen",
+      "details": {
+        "country_name": "Germany",
+        "ll": [
+          8.8,
+          53.08
+        ],
+        "x": 56,
+        "y": 34,
+        "supplies": "Spouts, caps",
+        "contact": "compliance@closurevendor.example",
+        "grade": "A",
+        "response": "3 days",
+        "pass": 96,
+        "status": "Answered",
+        "person": "Lena Vogt",
+        "role": "Product compliance manager",
+        "phone": "+49 421 000 1002",
+        "sites": [
+          {
+            "city": "Bremen",
+            "country": "Germany",
+            "gln": "4005122000019"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "supplier",
+      "code": "V-BOT",
+      "name": "Dee Valley Bottles",
+      "country": "UK",
+      "city": "Wrexham",
+      "details": {
+        "country_name": "United Kingdom",
+        "ll": [
+          -2.99,
+          53.05
+        ],
+        "x": 18,
+        "y": 32,
+        "supplies": "PET bottles",
+        "contact": "specs@bottlevendor.example",
+        "grade": "B",
+        "response": "8 days",
+        "pass": 85,
+        "status": "Form sent · 1 answer missing",
+        "person": "James Carter",
+        "role": "Technical account manager",
+        "phone": "+44 1978 000 1003",
+        "sites": [
+          {
+            "city": "Wrexham",
+            "country": "United Kingdom",
+            "gln": "5016045000016"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "supplier",
+      "code": "V-LAB",
+      "name": "Tilburg Label Works",
+      "country": "NL",
+      "city": "Tilburg",
+      "details": {
+        "country_name": "Netherlands",
+        "ll": [
+          5.09,
+          51.56
+        ],
+        "x": 38,
+        "y": 40,
+        "supplies": "Sleeves, paper labels",
+        "contact": "docs@labelvendor.example",
+        "grade": "C",
+        "response": "15 days",
+        "pass": 71,
+        "status": "Answered · certificate expired",
+        "person": "Daan de Vries",
+        "role": "Customer service lead",
+        "phone": "+31 13 000 1004",
+        "sites": [
+          {
+            "city": "Tilburg",
+            "country": "Netherlands",
+            "gln": "8712213000013"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "supplier",
+      "code": "V-GLASS",
+      "name": "Sydsjælland Glass",
+      "country": "DK",
+      "city": "Holmegaard",
+      "details": {
+        "country_name": "Denmark",
+        "ll": [
+          11.83,
+          55.3
+        ],
+        "x": 52,
+        "y": 12,
+        "supplies": "Glass jars",
+        "contact": "kvalitet@glassvendor.example",
+        "grade": "A",
+        "response": "2 days",
+        "pass": 98,
+        "status": "Answered",
+        "person": "Mette Holm",
+        "role": "Quality engineer",
+        "phone": "+45 55 00 10 05",
+        "sites": [
+          {
+            "city": "Holmegaard",
+            "country": "Denmark",
+            "gln": "5709888000014"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "supplier",
+      "code": "V-LID",
+      "name": "Emilia Lids",
+      "country": "IT",
+      "city": "Parma",
+      "details": {
+        "country_name": "Italy",
+        "ll": [
+          10.33,
+          44.8
+        ],
+        "x": 54,
+        "y": 58,
+        "supplies": "Steel lids",
+        "contact": "qualita@lidvendor.example",
+        "grade": "B",
+        "response": "7 days",
+        "pass": 88,
+        "status": "Answered",
+        "person": "Marco Bellini",
+        "role": "Quality manager",
+        "phone": "+39 0521 000 1006",
+        "sites": [
+          {
+            "city": "Parma",
+            "country": "Italy",
+            "gln": "8034412000015"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "supplier",
+      "code": "V-BOT2",
+      "name": "Vejle Squeeze Packaging",
+      "country": "DK",
+      "city": "Vejle",
+      "details": {
+        "country_name": "Denmark",
+        "ll": [
+          9.53,
+          55.71
+        ],
+        "x": 47,
+        "y": 17,
+        "supplies": "PP squeeze bottles",
+        "contact": "specs@bottlevendorb.example",
+        "grade": "A",
+        "response": "4 days",
+        "pass": 94,
+        "status": "Answered",
+        "person": "Søren Lund",
+        "role": "Packaging data lead",
+        "phone": "+45 75 00 10 07",
+        "sites": [
+          {
+            "city": "Vejle",
+            "country": "Denmark",
+            "gln": "5701334000012"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "supplier",
+      "code": "V-GLASS2",
+      "name": "Doncaster Glassworks",
+      "country": "UK",
+      "city": "Doncaster",
+      "details": {
+        "country_name": "United Kingdom",
+        "ll": [
+          -1.13,
+          53.52
+        ],
+        "x": 23,
+        "y": 29,
+        "supplies": "Glass jars",
+        "contact": "quality@glassvendorb.example",
+        "grade": "B",
+        "response": "6 days",
+        "pass": 89,
+        "status": "Answered",
+        "person": "Oliver Hughes",
+        "role": "Account manager",
+        "phone": "+44 1302 000 1008",
+        "sites": [
+          {
+            "city": "Doncaster",
+            "country": "United Kingdom",
+            "gln": "5018776000013"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "supplier",
+      "code": "V-CAN",
+      "name": "Flandre Canning",
+      "country": "FR",
+      "city": "Lille",
+      "details": {
+        "country_name": "France",
+        "ll": [
+          3.06,
+          50.63
+        ],
+        "x": 32,
+        "y": 47,
+        "supplies": "Steel cans",
+        "contact": "conformite@canvendor.example",
+        "grade": "A",
+        "response": "3 days",
+        "pass": 95,
+        "status": "Answered",
+        "person": "Claire Martin",
+        "role": "Regulatory affairs",
+        "phone": "+33 3 20 00 10 09",
+        "sites": [
+          {
+            "city": "Lille",
+            "country": "France",
+            "gln": "3760221000018"
+          },
+          {
+            "city": "Esbjerg",
+            "country": "Denmark",
+            "gln": "3760221000025"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "supplier",
+      "code": "V-FILM2",
+      "name": "Aire Barrier Bottles",
+      "country": "UK",
+      "city": "Leeds",
+      "details": {
+        "country_name": "United Kingdom",
+        "ll": [
+          -1.55,
+          53.8
+        ],
+        "x": 21,
+        "y": 26,
+        "supplies": "Squeezy bottles, own spec",
+        "contact": "quality@barrierbottleb.example",
+        "grade": "B",
+        "response": "5 days",
+        "pass": 90,
+        "status": "Own spec",
+        "person": "Priya Shah",
+        "role": "Technical sales",
+        "phone": "+44 113 000 1010",
+        "sites": [
+          {
+            "city": "Leeds",
+            "country": "United Kingdom",
+            "gln": "5033119000017"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "supplier",
+      "code": "V-BOARD",
+      "name": "Mersey Corrugated",
+      "country": "UK",
+      "city": "Warrington",
+      "details": {
+        "country_name": "United Kingdom",
+        "ll": [
+          -2.59,
+          53.39
+        ],
+        "x": 19,
+        "y": 30,
+        "supplies": "Shipper cases, shelf-ready trays",
+        "contact": "technical@boardvendor.example",
+        "grade": "B",
+        "response": "5 days",
+        "pass": 87,
+        "status": "Answered · 1 mismatch",
+        "person": "Hannah Price",
+        "role": "Technical manager",
+        "phone": "+44 1925 000 1011",
+        "sites": [
+          {
+            "city": "Warrington",
+            "country": "United Kingdom",
+            "gln": "5050827000016"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "supplier",
+      "code": "V-WRAP",
+      "name": "Emscher Films",
+      "country": "DE",
+      "city": "Gelsenkirchen",
+      "details": {
+        "country_name": "Germany",
+        "ll": [
+          7.09,
+          51.51
+        ],
+        "x": 44,
+        "y": 40,
+        "supplies": "Shrink and stretch film",
+        "contact": "qs@filmvendor.example",
+        "grade": "C",
+        "response": "11 days",
+        "pass": 76,
+        "status": "Form sent · 2 answers missing",
+        "person": "Jonas Becker",
+        "role": "Quality assurance lead",
+        "phone": "+49 209 000 1012",
+        "sites": [
+          {
+            "city": "Gelsenkirchen",
+            "country": "Germany",
+            "gln": null
+          },
+          {
+            "city": "Telford",
+            "country": "United Kingdom",
+            "gln": "4260195000025"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "plant",
+      "code": "KG",
+      "name": "Kitt Green",
+      "country": "",
+      "city": "Wigan",
+      "details": {
+        "country_name": "United Kingdom",
+        "ll": [
+          -2.66,
+          53.53
+        ]
+      }
+    },
+    {
+      "kind": "plant",
+      "code": "ELS",
+      "name": "Elst",
+      "country": "",
+      "city": "Elst",
+      "details": {
+        "country_name": "Netherlands",
+        "ll": [
+          5.85,
+          51.92
+        ]
+      }
+    },
+    {
+      "kind": "plant",
+      "code": "TEL",
+      "name": "Telford",
+      "country": "",
+      "city": "Telford",
+      "details": {
+        "country_name": "United Kingdom",
+        "ll": [
+          -2.45,
+          52.68
+        ]
+      }
+    },
+    {
+      "kind": "plant",
+      "code": "PUD",
+      "name": "Pudliszki",
+      "country": "",
+      "city": "Pudliszki",
+      "details": {
+        "country_name": "Poland",
+        "ll": [
+          17.03,
+          51.8
+        ]
+      }
+    }
+  ],
+  "products": [
+    {
+      "sku": "KHC-SALAD-425",
+      "product_fields": {
+        "product_name": "Salad Cream 425 g",
+        "brand": "Heinz",
+        "gtin": "5000157140227",
+        "x_ref": "A",
+        "x_format": "Squeezy bottle",
+        "x_pack_type": "Top-down squeezy bottle with valve cap",
+        "x_plant": "ELS",
+        "x_plants": "{\"UK\":\"ELS\",\"DK\":\"ELS\"}",
+        "x_ram": "Amber",
+        "x_dk": "Red",
+        "x_ppwr_grade": "D",
+        "x_prev_units": "{\"UK\":8500000,\"DK\":3300000}"
+      },
+      "passport_fields": {},
+      "components": [
+        {
+          "component_id": "A1",
+          "component_name": "Squeezy bottle",
+          "packaging_level": "Primary",
+          "units_per_pack": 1,
+          "material": "Plastic",
+          "polymer": "PP",
+          "weight_g": 24,
+          "weight_source": "Measured",
+          "recycled_content_pct": 0,
+          "supplier_id": "V-FILM",
+          "x_position": 1,
+          "x_spec": "PP / EVOH / PP barrier bottle",
+          "x_site": "Łódź, Poland",
+          "x_plastic": "Rigid",
+          "x_ram": "Amber",
+          "x_dk": "Red",
+          "x_household": "Yes",
+          "x_piece": "",
+          "x_devex_spec": "41-2207",
+          "x_rate": "{\"role\":\"main\",\"kind\":\"body\",\"f\":{\"polymer\":\"PP\",\"share\":99,\"form\":\"rigid\",\"density\":0.92,\"colour\":\"natural\",\"evoh\":6,\"binder\":\"non-compatible\",\"pcr\":0,\"foodContact\":true}}"
+        },
+        {
+          "component_id": "A2",
+          "component_name": "Valve cap",
+          "packaging_level": "Primary",
+          "units_per_pack": 1,
+          "material": "Plastic",
+          "polymer": "PP",
+          "weight_g": 4.4,
+          "weight_source": "Measured",
+          "recycled_content_pct": 0,
+          "supplier_id": "V-CLOS",
+          "x_position": 2,
+          "x_spec": "PP, flip-top with valve",
+          "x_site": "Bremen, Germany",
+          "x_plastic": "Rigid",
+          "x_ram": "Amber",
+          "x_dk": "Red",
+          "x_household": "Yes",
+          "x_piece": "",
+          "x_devex_spec": "41-2208",
+          "x_rate": "{\"role\":\"integrated\",\"kind\":\"cap\",\"f\":{\"polymer\":\"PP\",\"valve\":\"PP\",\"density\":0.9}}"
+        }
+      ],
+      "sales": [
+        {
+          "id": "KHC-SALAD-425-UK",
+          "period": "2026-H2",
+          "market": "UK",
+          "channel": "Household",
+          "units_placed": 8800000,
+          "units_exported": 0
+        },
+        {
+          "id": "KHC-SALAD-425-DK",
+          "period": "2026-H2",
+          "market": "DK",
+          "channel": "Household",
+          "units_placed": 3400000,
+          "units_exported": 0
+        }
+      ]
+    },
+    {
+      "sku": "KHC-KET-460",
+      "product_fields": {
+        "product_name": "Tomato Ketchup 460 g",
+        "brand": "Heinz",
+        "gtin": "5000157024671",
+        "x_ref": "B",
+        "x_format": "PET bottle",
+        "x_pack_type": "PET bottle with PP cap and sleeve",
+        "x_plant": "KG",
+        "x_plants": "{\"UK\":\"KG\",\"DK\":\"PUD\"}",
+        "x_ram": "Green",
+        "x_dk": "Yellow",
+        "x_ppwr_grade": "C",
+        "x_prev_units": "{\"UK\":27400000,\"DK\":2000000}"
+      },
+      "passport_fields": {},
+      "components": [
+        {
+          "component_id": "B1",
+          "component_name": "PET bottle",
+          "packaging_level": "Primary",
+          "units_per_pack": 1,
+          "material": "Plastic",
+          "polymer": "PET",
+          "weight_g": 38,
+          "weight_source": "Measured",
+          "recycled_content_pct": 0,
+          "supplier_id": "V-BOT",
+          "x_position": 1,
+          "x_spec": "PET, clear",
+          "x_site": "Wrexham, UK",
+          "x_plastic": "Rigid",
+          "x_ram": "Green",
+          "x_dk": "Yellow",
+          "x_household": "Yes",
+          "x_piece": "",
+          "x_devex_spec": "38-1102",
+          "x_rate": "{\"role\":\"main\",\"kind\":\"body\",\"f\":{\"polymer\":\"PET\",\"share\":100,\"form\":\"rigid\",\"colour\":\"clear\",\"pcr\":0,\"foodContact\":true}}"
+        },
+        {
+          "component_id": "B2",
+          "component_name": "PP cap",
+          "packaging_level": "Primary",
+          "units_per_pack": 1,
+          "material": "Plastic",
+          "polymer": "PP",
+          "weight_g": 3,
+          "weight_source": "Measured",
+          "recycled_content_pct": 0,
+          "supplier_id": "V-CLOS",
+          "x_position": 2,
+          "x_spec": "PP, flip-top",
+          "x_site": "Bremen, Germany",
+          "x_plastic": "Rigid",
+          "x_ram": "Green",
+          "x_dk": "Yellow",
+          "x_household": "Yes",
+          "x_piece": "",
+          "x_devex_spec": "38-1103",
+          "x_rate": "{\"role\":\"integrated\",\"kind\":\"cap\",\"f\":{\"polymer\":\"PP\",\"density\":0.9}}"
+        },
+        {
+          "component_id": "B3",
+          "component_name": "Sleeve label",
+          "packaging_level": "Primary",
+          "units_per_pack": 1,
+          "material": "Plastic",
+          "polymer": "PP",
+          "weight_g": 1.4,
+          "weight_source": "Measured",
+          "recycled_content_pct": 0,
+          "supplier_id": "V-LAB",
+          "x_position": 3,
+          "x_spec": "PP shrink film, printed",
+          "x_site": "Tilburg, Netherlands",
+          "x_plastic": "Flexible",
+          "x_ram": "Green",
+          "x_dk": "Yellow",
+          "x_household": "Yes",
+          "x_piece": "",
+          "x_devex_spec": "38-1104",
+          "x_rate": "{\"role\":\"integrated\",\"kind\":\"sleeve\",\"f\":{\"polymer\":\"PP\",\"cover\":85}}"
+        },
+        {
+          "component_id": "B4",
+          "component_name": "Pallet stretch wrap",
+          "packaging_level": "Tertiary",
+          "units_per_pack": 1440,
+          "material": "Plastic",
+          "polymer": "PE",
+          "weight_g": 350,
+          "weight_source": "Measured",
+          "recycled_content_pct": 0,
+          "supplier_id": "V-WRAP",
+          "x_position": 4,
+          "x_spec": "LLDPE stretch film, 23 µm",
+          "x_site": "Gelsenkirchen, Germany",
+          "x_plastic": "Flexible",
+          "x_ram": "Red",
+          "x_dk": "Green",
+          "x_household": "No",
+          "x_piece": "{\"weight\":350,\"units\":1440,\"per\":\"pallet\"}",
+          "x_devex_spec": "38-1105",
+          "x_rate": "{\"role\":\"separate\",\"kind\":\"film\",\"f\":{\"polymer\":\"PE\",\"share\":100,\"form\":\"flexible\"}}"
+        }
+      ],
+      "sales": [
+        {
+          "id": "KHC-KET-460-UK",
+          "period": "2026-H2",
+          "market": "UK",
+          "channel": "Household",
+          "units_placed": 28000000,
+          "units_exported": 0
+        },
+        {
+          "id": "KHC-KET-460-DK",
+          "period": "2026-H2",
+          "market": "DK",
+          "channel": "Household",
+          "units_placed": 2100000,
+          "units_exported": 0
+        }
+      ]
+    },
+    {
+      "sku": "KHC-PASTA-490",
+      "product_fields": {
+        "product_name": "Tomato & Basil Margherita Pasta Sauce 490 g",
+        "brand": "Heinz",
+        "gtin": "5000157063502",
+        "x_ref": "C",
+        "x_format": "Glass jar",
+        "x_pack_type": "Glass jar with steel lid",
+        "x_plant": "KG",
+        "x_plants": "{\"UK\":\"KG\",\"DK\":\"KG\"}",
+        "x_ram": "Green",
+        "x_dk": "Green",
+        "x_ppwr_grade": "A",
+        "x_prev_units": "{\"UK\":6050000,\"DK\":1380000}"
+      },
+      "passport_fields": {},
+      "components": [
+        {
+          "component_id": "C1",
+          "component_name": "Glass jar",
+          "packaging_level": "Primary",
+          "units_per_pack": 1,
+          "material": "Glass",
+          "polymer": "",
+          "weight_g": 290,
+          "weight_source": "Measured",
+          "recycled_content_pct": 52,
+          "supplier_id": "V-GLASS",
+          "x_position": 1,
+          "x_spec": "Flint glass",
+          "x_site": "Holmegaard, Denmark",
+          "x_plastic": "",
+          "x_ram": "Green",
+          "x_dk": "Green",
+          "x_household": "Yes",
+          "x_piece": "",
+          "x_devex_spec": "52-3301",
+          "x_rate": "{\"role\":\"main\",\"kind\":\"body\",\"f\":{\"glass\":\"soda-lime\",\"colour\":\"flint\",\"glue\":\"water-washable\"}}"
+        },
+        {
+          "component_id": "C2",
+          "component_name": "Steel lid",
+          "packaging_level": "Primary",
+          "units_per_pack": 1,
+          "material": "Steel",
+          "polymer": "",
+          "weight_g": 8,
+          "weight_source": "Measured",
+          "recycled_content_pct": 0,
+          "supplier_id": "V-LID",
+          "x_position": 2,
+          "x_spec": "Tinplate twist-off",
+          "x_site": "Parma, Italy",
+          "x_plastic": "",
+          "x_ram": "Green",
+          "x_dk": "Green",
+          "x_household": "Yes",
+          "x_piece": "",
+          "x_devex_spec": "52-3302",
+          "x_rate": "{\"role\":\"separate\",\"kind\":\"lid\",\"f\":{}}"
+        },
+        {
+          "component_id": "C3",
+          "component_name": "Paper label",
+          "packaging_level": "Primary",
+          "units_per_pack": 1,
+          "material": "Paper and card",
+          "polymer": "",
+          "weight_g": 1.2,
+          "weight_source": "Measured",
+          "recycled_content_pct": 0,
+          "supplier_id": "V-LAB",
+          "x_position": 3,
+          "x_spec": "Wet-glue paper",
+          "x_site": "Tilburg, Netherlands",
+          "x_plastic": "",
+          "x_ram": "Green",
+          "x_dk": "Green",
+          "x_household": "Yes",
+          "x_piece": "",
+          "x_devex_spec": "52-3303",
+          "x_rate": "{\"role\":\"integrated\",\"kind\":\"label\",\"f\":{\"polymer\":\"paper\",\"cover\":35,\"glue\":\"water-washable\"}}"
+        },
+        {
+          "component_id": "C4",
+          "component_name": "Shipper case",
+          "packaging_level": "Secondary",
+          "units_per_pack": 6,
+          "material": "Paper and card",
+          "polymer": "",
+          "weight_g": 180,
+          "weight_source": "Measured",
+          "recycled_content_pct": 85,
+          "supplier_id": "V-BOARD",
+          "x_position": 4,
+          "x_spec": "Corrugated B-flute, 6 jars, shelf-ready",
+          "x_site": "Warrington, UK",
+          "x_plastic": "",
+          "x_ram": "Green",
+          "x_dk": "Green",
+          "x_household": "No",
+          "x_piece": "{\"weight\":180,\"units\":6,\"per\":\"case\"}",
+          "x_devex_spec": "52-3304",
+          "x_rate": "{\"role\":\"separate\",\"kind\":\"case\",\"f\":{}}"
+        }
+      ],
+      "sales": [
+        {
+          "id": "KHC-PASTA-490-UK",
+          "period": "2026-H2",
+          "market": "UK",
+          "channel": "Household",
+          "units_placed": 6200000,
+          "units_exported": 0
+        },
+        {
+          "id": "KHC-PASTA-490-DK",
+          "period": "2026-H2",
+          "market": "DK",
+          "channel": "Household",
+          "units_placed": 1900000,
+          "units_exported": 0
+        }
+      ]
+    },
+    {
+      "sku": "KHC-KET-910",
+      "product_fields": {
+        "product_name": "Tomato Ketchup 910 g",
+        "brand": "Heinz",
+        "gtin": "5000157024688",
+        "x_ref": "D",
+        "x_format": "PET bottle",
+        "x_pack_type": "PET bottle with PP cap and perforated sleeve",
+        "x_plant": "KG",
+        "x_plants": "{\"UK\":\"KG\",\"DK\":\"KG\"}",
+        "x_ram": "Green",
+        "x_dk": "Green",
+        "x_ppwr_grade": "B",
+        "x_prev_units": "{\"UK\":6000000,\"DK\":550000}"
+      },
+      "passport_fields": {},
+      "components": [
+        {
+          "component_id": "D1",
+          "component_name": "PET bottle",
+          "packaging_level": "Primary",
+          "units_per_pack": 1,
+          "material": "Plastic",
+          "polymer": "PET",
+          "weight_g": 52,
+          "weight_source": "Measured",
+          "recycled_content_pct": 25,
+          "supplier_id": "V-BOT",
+          "x_position": 1,
+          "x_spec": "PET, clear",
+          "x_site": "Wrexham, UK",
+          "x_plastic": "Rigid",
+          "x_ram": "Green",
+          "x_dk": "Green",
+          "x_household": "Yes",
+          "x_piece": "",
+          "x_devex_spec": "38-1202",
+          "x_rate": "{\"role\":\"main\",\"kind\":\"body\",\"f\":{\"polymer\":\"PET\",\"share\":100,\"form\":\"rigid\",\"colour\":\"clear\",\"pcr\":25,\"foodContact\":true}}"
+        },
+        {
+          "component_id": "D2",
+          "component_name": "PP cap",
+          "packaging_level": "Primary",
+          "units_per_pack": 1,
+          "material": "Plastic",
+          "polymer": "PP",
+          "weight_g": 4.2,
+          "weight_source": "Measured",
+          "recycled_content_pct": 0,
+          "supplier_id": "V-CLOS",
+          "x_position": 2,
+          "x_spec": "PP, flip-top",
+          "x_site": "Bremen, Germany",
+          "x_plastic": "Rigid",
+          "x_ram": "Green",
+          "x_dk": "Green",
+          "x_household": "Yes",
+          "x_piece": "",
+          "x_devex_spec": "38-1203",
+          "x_rate": "{\"role\":\"integrated\",\"kind\":\"cap\",\"f\":{\"polymer\":\"PP\",\"density\":0.9}}"
+        },
+        {
+          "component_id": "D3",
+          "component_name": "Sleeve label",
+          "packaging_level": "Primary",
+          "units_per_pack": 1,
+          "material": "Plastic",
+          "polymer": "PP",
+          "weight_g": 1.1,
+          "weight_source": "Measured",
+          "recycled_content_pct": 0,
+          "supplier_id": "V-LAB",
+          "x_position": 3,
+          "x_spec": "PP sleeve, partial and perforated",
+          "x_site": "Tilburg, Netherlands",
+          "x_plastic": "Flexible",
+          "x_ram": "Green",
+          "x_dk": "Green",
+          "x_household": "Yes",
+          "x_piece": "",
+          "x_devex_spec": "38-1204",
+          "x_rate": "{\"role\":\"integrated\",\"kind\":\"sleeve\",\"f\":{\"polymer\":\"PP\",\"cover\":40}}"
+        }
+      ],
+      "sales": [
+        {
+          "id": "KHC-KET-910-UK",
+          "period": "2026-H2",
+          "market": "UK",
+          "channel": "Household",
+          "units_placed": 6400000,
+          "units_exported": 0
+        },
+        {
+          "id": "KHC-KET-910-DK",
+          "period": "2026-H2",
+          "market": "DK",
+          "channel": "Household",
+          "units_placed": 600000,
+          "units_exported": 0
+        }
+      ]
+    },
+    {
+      "sku": "KHC-KET-TD700",
+      "product_fields": {
+        "product_name": "Tomato Ketchup Top Down 700 g",
+        "brand": "Heinz",
+        "gtin": "5000157077196",
+        "x_ref": "E",
+        "x_format": "PP squeeze bottle",
+        "x_pack_type": "PP squeeze bottle with valve cap",
+        "x_plant": "KG",
+        "x_plants": "{\"UK\":\"KG\",\"DK\":\"PUD\"}",
+        "x_ram": "Green",
+        "x_dk": "Yellow",
+        "x_ppwr_grade": "C",
+        "x_prev_units": "{\"UK\":13600000,\"DK\":1100000}"
+      },
+      "passport_fields": {},
+      "components": [
+        {
+          "component_id": "E1",
+          "component_name": "PP squeeze bottle",
+          "packaging_level": "Primary",
+          "units_per_pack": 1,
+          "material": "Plastic",
+          "polymer": "PP",
+          "weight_g": 30,
+          "weight_source": "Measured",
+          "recycled_content_pct": 0,
+          "supplier_id": "V-BOT2",
+          "x_position": 1,
+          "x_spec": "PP, squeeze",
+          "x_site": "Vejle, Denmark",
+          "x_plastic": "Rigid",
+          "x_ram": "Green",
+          "x_dk": "Yellow",
+          "x_household": "Yes",
+          "x_piece": "",
+          "x_devex_spec": "38-1302",
+          "x_rate": "{\"role\":\"main\",\"kind\":\"body\",\"f\":{\"polymer\":\"PP\",\"share\":98,\"form\":\"rigid\",\"density\":0.91,\"colour\":\"natural\",\"pcr\":0,\"foodContact\":true}}"
+        },
+        {
+          "component_id": "E2",
+          "component_name": "Valve cap",
+          "packaging_level": "Primary",
+          "units_per_pack": 1,
+          "material": "Plastic",
+          "polymer": "PP",
+          "weight_g": 4.5,
+          "weight_source": "Measured",
+          "recycled_content_pct": 0,
+          "supplier_id": "V-CLOS",
+          "x_position": 2,
+          "x_spec": "PP valve cap, silicone valve",
+          "x_site": "Bremen, Germany",
+          "x_plastic": "Rigid",
+          "x_ram": "Green",
+          "x_dk": "Yellow",
+          "x_household": "Yes",
+          "x_piece": "",
+          "x_devex_spec": "38-1303",
+          "x_rate": "{\"role\":\"integrated\",\"kind\":\"cap\",\"f\":{\"polymer\":\"PP\",\"valve\":\"silicone\",\"density\":0.9}}"
+        },
+        {
+          "component_id": "E3",
+          "component_name": "Wrap label",
+          "packaging_level": "Primary",
+          "units_per_pack": 1,
+          "material": "Plastic",
+          "polymer": "PP",
+          "weight_g": 0.9,
+          "weight_source": "Measured",
+          "recycled_content_pct": 0,
+          "supplier_id": "V-LAB",
+          "x_position": 3,
+          "x_spec": "PP sleeve, partial and perforated",
+          "x_site": "Tilburg, Netherlands",
+          "x_plastic": "Flexible",
+          "x_ram": "Green",
+          "x_dk": "Yellow",
+          "x_household": "Yes",
+          "x_piece": "",
+          "x_devex_spec": "38-1304",
+          "x_rate": "{\"role\":\"integrated\",\"kind\":\"label\",\"f\":{\"polymer\":\"PP\",\"cover\":70}}"
+        }
+      ],
+      "sales": [
+        {
+          "id": "KHC-KET-TD700-UK",
+          "period": "2026-H2",
+          "market": "UK",
+          "channel": "Household",
+          "units_placed": 14500000,
+          "units_exported": 0
+        },
+        {
+          "id": "KHC-KET-TD700-DK",
+          "period": "2026-H2",
+          "market": "DK",
+          "channel": "Household",
+          "units_placed": 1200000,
+          "units_exported": 0
+        }
+      ]
+    },
+    {
+      "sku": "KHC-MAYO-460",
+      "product_fields": {
+        "product_name": "Seriously Good Mayonnaise 460 g jar",
+        "brand": "Heinz",
+        "gtin": "5000157031143",
+        "x_ref": "F",
+        "x_format": "Glass jar",
+        "x_pack_type": "Glass jar with steel lid and metallised label",
+        "x_plant": "TEL",
+        "x_plants": "{\"UK\":\"TEL\",\"DK\":\"ELS\"}",
+        "x_ram": "Green",
+        "x_dk": "Red",
+        "x_ppwr_grade": "C",
+        "x_prev_units": "{\"UK\":9400000,\"DK\":1300000}"
+      },
+      "passport_fields": {},
+      "components": [
+        {
+          "component_id": "F1",
+          "component_name": "Glass jar",
+          "packaging_level": "Primary",
+          "units_per_pack": 1,
+          "material": "Glass",
+          "polymer": "",
+          "weight_g": 210,
+          "weight_source": "Measured",
+          "recycled_content_pct": 40,
+          "supplier_id": "V-GLASS2",
+          "x_position": 1,
+          "x_spec": "Flint glass",
+          "x_site": "Doncaster, UK",
+          "x_plastic": "",
+          "x_ram": "Green",
+          "x_dk": "Red",
+          "x_household": "Yes",
+          "x_piece": "",
+          "x_devex_spec": "52-3401",
+          "x_rate": "{\"role\":\"main\",\"kind\":\"body\",\"f\":{\"glass\":\"soda-lime\",\"colour\":\"flint\",\"glue\":\"water-washable\"}}"
+        },
+        {
+          "component_id": "F2",
+          "component_name": "Steel lid",
+          "packaging_level": "Primary",
+          "units_per_pack": 1,
+          "material": "Steel",
+          "polymer": "",
+          "weight_g": 7,
+          "weight_source": "Measured",
+          "recycled_content_pct": 0,
+          "supplier_id": "V-LID",
+          "x_position": 2,
+          "x_spec": "Tinplate twist-off",
+          "x_site": "Parma, Italy",
+          "x_plastic": "",
+          "x_ram": "Green",
+          "x_dk": "Green",
+          "x_household": "Yes",
+          "x_piece": "",
+          "x_devex_spec": "52-3402",
+          "x_rate": "{\"role\":\"separate\",\"kind\":\"lid\",\"f\":{}}"
+        },
+        {
+          "component_id": "F3",
+          "component_name": "Metallised label",
+          "packaging_level": "Primary",
+          "units_per_pack": 1,
+          "material": "Plastic",
+          "polymer": "metallised PP",
+          "weight_g": 0.8,
+          "weight_source": "Measured",
+          "recycled_content_pct": 0,
+          "supplier_id": "V-LAB",
+          "x_position": 3,
+          "x_spec": "Metallised film label",
+          "x_site": "Tilburg, Netherlands",
+          "x_plastic": "Flexible",
+          "x_ram": "Green",
+          "x_dk": "Red",
+          "x_household": "Yes",
+          "x_piece": "",
+          "x_devex_spec": "52-3403",
+          "x_rate": "{\"role\":\"integrated\",\"kind\":\"label\",\"f\":{\"polymer\":\"metallised PP\",\"metallised\":true,\"cover\":60,\"glue\":\"water-washable\"}}"
+        }
+      ],
+      "sales": [
+        {
+          "id": "KHC-MAYO-460-UK",
+          "period": "2026-H2",
+          "market": "UK",
+          "channel": "Household",
+          "units_placed": 9600000,
+          "units_exported": 0
+        },
+        {
+          "id": "KHC-MAYO-460-DK",
+          "period": "2026-H2",
+          "market": "DK",
+          "channel": "Household",
+          "units_placed": 1500000,
+          "units_exported": 0
+        }
+      ]
+    },
+    {
+      "sku": "KHC-BEAN-415",
+      "product_fields": {
+        "product_name": "Beanz 415 g can",
+        "brand": "Heinz",
+        "gtin": "5000157000101",
+        "x_ref": "G",
+        "x_format": "Steel can",
+        "x_pack_type": "Steel can with paper label, sold in 4-packs",
+        "x_plant": "TEL",
+        "x_plants": "{\"UK\":\"TEL\"}",
+        "x_ram": "Red",
+        "x_dk": "Green",
+        "x_ppwr_grade": "A",
+        "x_prev_units": "{\"UK\":31200000,\"DK\":0}"
+      },
+      "passport_fields": {},
+      "components": [
+        {
+          "component_id": "G1",
+          "component_name": "Steel can",
+          "packaging_level": "Primary",
+          "units_per_pack": 1,
+          "material": "Steel",
+          "polymer": "",
+          "weight_g": 48,
+          "weight_source": "Measured",
+          "recycled_content_pct": 30,
+          "supplier_id": "V-CAN",
+          "x_position": 1,
+          "x_spec": "Tinplate, easy-open end",
+          "x_site": "Lille, France",
+          "x_plastic": "",
+          "x_ram": "Green",
+          "x_dk": "Green",
+          "x_household": "Yes",
+          "x_piece": "",
+          "x_devex_spec": "61-4101",
+          "x_rate": "{\"role\":\"main\",\"kind\":\"body\",\"f\":{\"maxDimMm\":110}}"
+        },
+        {
+          "component_id": "G2",
+          "component_name": "Paper label",
+          "packaging_level": "Primary",
+          "units_per_pack": 1,
+          "material": "Paper and card",
+          "polymer": "",
+          "weight_g": 1.6,
+          "weight_source": "Measured",
+          "recycled_content_pct": 0,
+          "supplier_id": "V-LAB",
+          "x_position": 2,
+          "x_spec": "Wrap-around paper",
+          "x_site": "Tilburg, Netherlands",
+          "x_plastic": "",
+          "x_ram": "Green",
+          "x_dk": "Green",
+          "x_household": "Yes",
+          "x_piece": "",
+          "x_devex_spec": "61-4102",
+          "x_rate": "{\"role\":\"integrated\",\"kind\":\"label\",\"f\":{\"polymer\":\"paper\",\"cover\":90}}"
+        },
+        {
+          "component_id": "G3",
+          "component_name": "4-pack shrink film",
+          "packaging_level": "Secondary",
+          "units_per_pack": 4,
+          "material": "Plastic",
+          "polymer": "PE",
+          "weight_g": 6.4,
+          "weight_source": "Measured",
+          "recycled_content_pct": 0,
+          "supplier_id": "V-WRAP",
+          "x_position": 3,
+          "x_spec": "LDPE shrink film, printed",
+          "x_site": "Telford, UK",
+          "x_plastic": "Flexible",
+          "x_ram": "Red",
+          "x_dk": "Green",
+          "x_household": "Yes",
+          "x_piece": "{\"weight\":6.4,\"units\":4,\"per\":\"multipack\"}",
+          "x_devex_spec": "61-4103",
+          "x_rate": "{\"role\":\"separate\",\"kind\":\"film\",\"f\":{\"polymer\":\"PE\",\"share\":100,\"form\":\"flexible\"}}"
+        }
+      ],
+      "sales": [
+        {
+          "id": "KHC-BEAN-415-UK",
+          "period": "2026-H2",
+          "market": "UK",
+          "channel": "Household",
+          "units_placed": 32000000,
+          "units_exported": 0
+        }
+      ]
+    },
+    {
+      "sku": "KHC-SOUP-400",
+      "product_fields": {
+        "product_name": "Cream of Tomato Soup 400 g",
+        "brand": "Heinz",
+        "gtin": "5000157062673",
+        "x_ref": "H",
+        "x_format": "Steel can",
+        "x_pack_type": "Steel can with paper label",
+        "x_plant": "KG",
+        "x_plants": "{\"DK\":\"KG\"}",
+        "x_ram": "Green",
+        "x_dk": "Green",
+        "x_ppwr_grade": "A",
+        "x_prev_units": "{\"UK\":0,\"DK\":1400000}"
+      },
+      "passport_fields": {},
+      "components": [
+        {
+          "component_id": "H1",
+          "component_name": "Steel can",
+          "packaging_level": "Primary",
+          "units_per_pack": 1,
+          "material": "Steel",
+          "polymer": "",
+          "weight_g": 50,
+          "weight_source": "Measured",
+          "recycled_content_pct": 30,
+          "supplier_id": "V-CAN",
+          "x_position": 1,
+          "x_spec": "Tinplate, easy-open end",
+          "x_site": "Esbjerg, Denmark",
+          "x_plastic": "",
+          "x_ram": "Green",
+          "x_dk": "Green",
+          "x_household": "Yes",
+          "x_piece": "",
+          "x_devex_spec": "61-4201",
+          "x_rate": "{\"role\":\"main\",\"kind\":\"body\",\"f\":{\"maxDimMm\":110}}"
+        },
+        {
+          "component_id": "H2",
+          "component_name": "Paper label",
+          "packaging_level": "Primary",
+          "units_per_pack": 1,
+          "material": "Paper and card",
+          "polymer": "",
+          "weight_g": 1.4,
+          "weight_source": "Measured",
+          "recycled_content_pct": 0,
+          "supplier_id": "V-LAB",
+          "x_position": 2,
+          "x_spec": "Wrap-around paper",
+          "x_site": "Tilburg, Netherlands",
+          "x_plastic": "",
+          "x_ram": "Green",
+          "x_dk": "Green",
+          "x_household": "Yes",
+          "x_piece": "",
+          "x_devex_spec": "61-4202",
+          "x_rate": "{\"role\":\"integrated\",\"kind\":\"label\",\"f\":{\"polymer\":\"paper\",\"cover\":90}}"
+        }
+      ],
+      "sales": [
+        {
+          "id": "KHC-SOUP-400-DK",
+          "period": "2026-H2",
+          "market": "DK",
+          "channel": "Household",
+          "units_placed": 1800000,
+          "units_exported": 0
+        }
+      ]
+    }
+  ]
+}

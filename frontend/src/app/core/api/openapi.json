@@ -1,6 +1,38 @@
 {
   "components": {
     "schemas": {
+      "Access": {
+        "properties": {
+          "access_level": {
+            "description": "The Traces user type: Super admin, Admin, Manager or Viewer.",
+            "title": "Access Level",
+            "type": "string"
+          },
+          "permissions": {
+            "description": "The backend permissions behind them.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Permissions",
+            "type": "array"
+          },
+          "powers": {
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "description": "Each power in Traces' access.js POWERS, by key: may this user?",
+            "title": "Powers",
+            "type": "object"
+          }
+        },
+        "required": [
+          "access_level",
+          "powers",
+          "permissions"
+        ],
+        "title": "Access",
+        "type": "object"
+      },
       "ActionCreate": {
         "properties": {
           "currency": {
@@ -441,6 +473,59 @@
           "after"
         ],
         "title": "Change",
+        "type": "object"
+      },
+      "ClientCatalogue": {
+        "properties": {
+          "markets": {
+            "description": "The workspace's countries (UK, DK, ...).",
+            "items": {
+              "type": "string"
+            },
+            "title": "Markets",
+            "type": "array"
+          },
+          "plants": {
+            "description": "The client's own factories, as seed.js `plants`.",
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Plants",
+            "type": "array"
+          },
+          "skus": {
+            "description": "SKUs with their components, as seed.js `skus`.",
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Skus",
+            "type": "array"
+          },
+          "vendors": {
+            "description": "Suppliers, as seed.js `vendors` (V-* ids).",
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Vendors",
+            "type": "array"
+          },
+          "workspace": {
+            "description": "The workspace's name.",
+            "title": "Workspace",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace",
+          "markets",
+          "skus",
+          "vendors",
+          "plants"
+        ],
+        "title": "ClientCatalogue",
         "type": "object"
       },
       "ComponentAssessment": {
@@ -3406,6 +3491,7 @@
           "role": {
             "enum": [
               "org_admin",
+              "admin",
               "analyst",
               "viewer"
             ],
@@ -3455,6 +3541,7 @@
           "role": {
             "enum": [
               "org_admin",
+              "admin",
               "consultant",
               "analyst",
               "viewer"
@@ -3489,6 +3576,7 @@
           "role": {
             "enum": [
               "org_admin",
+              "admin",
               "analyst",
               "viewer"
             ],
@@ -3507,6 +3595,7 @@
           "role": {
             "enum": [
               "org_admin",
+              "admin",
               "consultant",
               "analyst",
               "viewer"
@@ -3532,6 +3621,7 @@
           "role": {
             "enum": [
               "org_admin",
+              "admin",
               "consultant",
               "analyst",
               "viewer"
@@ -4401,6 +4491,19 @@
         "title": "Recommendation",
         "type": "object"
       },
+      "RecordArea": {
+        "enum": [
+          "workspace",
+          "setup",
+          "issues",
+          "compliance",
+          "insights",
+          "supply_chain",
+          "data_collection"
+        ],
+        "title": "RecordArea",
+        "type": "string"
+      },
       "RecycledUnit": {
         "properties": {
           "basis": {
@@ -4457,6 +4560,23 @@
         ],
         "title": "RecycledUnit",
         "type": "object"
+      },
+      "ReferenceSection": {
+        "enum": [
+          "fees",
+          "rpd",
+          "rules",
+          "data_points",
+          "horizon",
+          "materials",
+          "vendor_forms",
+          "organisation",
+          "access",
+          "flows",
+          "documents"
+        ],
+        "title": "ReferenceSection",
+        "type": "string"
       },
       "Regime": {
         "properties": {
@@ -4620,6 +4740,31 @@
           "units_exported"
         ],
         "title": "SalesLineOut",
+        "type": "object"
+      },
+      "SaveRecord": {
+        "properties": {
+          "data": {
+            "description": "The whole record; it replaces what is stored.",
+            "title": "Data"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The version you read; omit to save regardless.",
+            "title": "Version"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "title": "SaveRecord",
         "type": "object"
       },
       "Saving": {
@@ -4807,6 +4952,72 @@
         "title": "ScenarioResult",
         "type": "object"
       },
+      "ScreenData": {
+        "properties": {
+          "catalogue": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ClientCatalogue"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Present when the screen reads the catalogue."
+          },
+          "path": {
+            "description": "The screen's address in the Traces frontend.",
+            "title": "Path",
+            "type": "string"
+          },
+          "public": {
+            "description": "Opened from a link without signing in (vendor and client forms).",
+            "title": "Public",
+            "type": "boolean"
+          },
+          "records": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/StoredRecord"
+            },
+            "description": "Workspace areas the screen reads, by name.",
+            "title": "Records",
+            "type": "object"
+          },
+          "reference": {
+            "additionalProperties": true,
+            "description": "Reference sections the screen reads, by name.",
+            "title": "Reference",
+            "type": "object"
+          },
+          "screen": {
+            "title": "Screen",
+            "type": "string"
+          },
+          "state": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/StoredRecord"
+            },
+            "description": "Saved stores the screen reads and writes, by name.",
+            "title": "State",
+            "type": "object"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "screen",
+          "title",
+          "path",
+          "public",
+          "reference",
+          "records",
+          "state"
+        ],
+        "title": "ScreenData",
+        "type": "object"
+      },
       "SkuFee": {
         "properties": {
           "currency": {
@@ -4881,6 +5092,59 @@
         "title": "SourceCoverage",
         "type": "object"
       },
+      "StateStore": {
+        "enum": [
+          "khc-demo-state-v3",
+          "dp-pages-v2",
+          "khc-vendor-portal-v1",
+          "kh-scenario-modelling-v7",
+          "kh-scenario-assumptions-v1"
+        ],
+        "title": "StateStore",
+        "type": "string"
+      },
+      "StoredRecord": {
+        "properties": {
+          "data": {
+            "description": "The record as the frontend's data file holds it.",
+            "title": "Data"
+          },
+          "stored": {
+            "description": "False when the workspace has nothing saved yet: keep the built-in data.",
+            "title": "Stored",
+            "type": "boolean"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated At"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Send it back on PUT to avoid overwriting a newer save.",
+            "title": "Version"
+          }
+        },
+        "required": [
+          "stored"
+        ],
+        "title": "StoredRecord",
+        "type": "object"
+      },
       "SwitchTenantRequest": {
         "properties": {
           "tenant_id": {
@@ -4942,6 +5206,7 @@
         "description": "Roles inside one client workspace.",
         "enum": [
           "org_admin",
+          "admin",
           "consultant",
           "analyst",
           "viewer"
@@ -6947,6 +7212,1677 @@
         "summary": "Switch to another workspace",
         "tags": [
           "Authentication & Identity"
+        ]
+      }
+    },
+    "/api/v1/client/access": {
+      "get": {
+        "description": "Read this instead of working the user type out from the role: the backend enforces the same powers on every save.\n\n- **sign** (`docs.sign`): Sign and issue DoCs, send DoCs, publish passports\n- **approve** (`dataset.approve`): Lock the dataset and approve the fee\n- **submit** (`filings.submit`): Submit filings\n- **writeback** (`data.writeback`): Sync now and write corrections back to source systems\n- **accept** (`estimates.accept`): Accept estimates, approve or dismiss data pending approval\n- **send** (`requests.send`): Send vendor forms and data requests\n- **model** (`scenarios.model`): Build and save scenarios\n- **download** (`reports.download`): Download reports and exports (including the RPD file)\n- **doc-download** (`docs.download`): Download DoCs\n- **sources** (`sources.apply`): Send the data sources form and apply its answers\n- **connections** (`connections.manage`): Manage connections (Snowflake, Trace One)\n- **add-admins** (`admins.manage`): Add or remove Admins",
+        "operationId": "get_access_api_v1_client_access_get",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Access"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "The signed-in user's user type and powers",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/catalogue": {
+      "get": {
+        "operationId": "get_catalogue_api_v1_client_catalogue_get",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientCatalogue"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "SKUs, components, vendors and factories",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/records": {
+      "get": {
+        "description": "- **workspace**: Reporting period, dataset version, legal entities, brand and labels, and the people named on screen (seed.js PERIOD, DATASET_VERSION, entities; tenant.js). Saved with `settings.manage`.\n- **setup**: Company, markets, regimes and team as Setup starts them (setupDefaults.js); edits made in Setup are saved in the khc-demo-state-v3 store. Saved with `settings.manage`.\n- **issues**: Data gaps and validation flags of the main screens (seed.js gaps, flags). Saved with `gaps.resolve`.\n- **compliance**: Obligations, evidence, change history, the PPWR readiness matrix and last year's filings (seed.js obligations, evidence, history, ppwrMatrix; filingHistory.js). Saved with `actions.manage`.\n- **insights**: Recommendations with their evidence, the starting action items and the packaging changes already made (seed.js recs, recEvidence, startActions; feeHistory.js). Saved with `actions.manage`.\n- **supply_chain**: How each SKU is made (components \u2192 vendors \u2192 markets) and where each value came from (seed.js skuFlow, provenance). Saved with `products.manage`.\n- **data_collection**: Findings, gaps and suggested corrections of the data points pages, and the source system connections (dpSample.js dpData; dpConnections.js). Saved with `products.manage`.",
+        "operationId": "get_records_api_v1_client_records_get",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "$ref": "#/components/schemas/StoredRecord"
+                  },
+                  "title": "Response Get Records Api V1 Client Records Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "All of the workspace's records",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/records/{area}": {
+      "get": {
+        "operationId": "get_record_api_v1_client_records__area__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "area",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/RecordArea"
+            }
+          },
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StoredRecord"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "One of the workspace's records",
+        "tags": [
+          "Traces client"
+        ]
+      },
+      "put": {
+        "operationId": "put_record_api_v1_client_records__area__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "area",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/RecordArea"
+            }
+          },
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveRecord"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StoredRecord"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Save one of the workspace's records",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/reference": {
+      "get": {
+        "description": "Platform-wide reference, the same for every workspace:\n\n- **fees**: UK and Denmark fee tables, the rate table names and the fee years for the outlook (fees.js, feeOutlook.js, seed.js RATE_TABLE).\n- **rpd**: Defra's codes and columns for the UK RPD packaging data file (rpdRules.js).\n- **rules**: Validation standard (V codes on DP01\u2013DP56 with their rule types), estimation, correction and fill steps (dpRules.js), and the main demo's estimation, validation and correction rules (seed.js).\n- **data_points**: Data points per market with their sources and outputs, the questions vendors are asked, the data point explorer map and field labels (dpCollect.js, dataPoints.js, dpSample.js dpLabels).\n- **horizon**: Upcoming requirements with their stages and fee outlook, the rules tracked, brand-owner lead times and PPWR requirements (seed.js horizon, horizonRules, LEAD, STAGES, ppwrReqs).\n- **materials**: Materials a packaging part can switch to, by part kind and current material, with the typical weight ratio (materialSwitch.js).\n- **vendor_forms**: The vendor questions, form kinds, request cycle and reminders (dpRequests.js).\n- **organisation**: Departments, data source groups and systems, where vendor answers are written back, and the setup lists: markets, regimes, producer roles, company sizes, access levels, data owners (dpOwners.js, dpSources.js, writeBack.js, setupDefaults.js).\n- **access**: Which screens each user type sees, view or edit, and what each power allows (access.js).\n- **flows**: The 'How it works' flowcharts shown from Setup (flows.js).\n- **documents**: Pack types and the technical file reference used in the Declaration of Conformity (docData.js).",
+        "operationId": "get_reference_api_v1_client_reference_get",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Reference Api V1 Client Reference Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "All reference sections",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/reference/{section}": {
+      "get": {
+        "operationId": "get_reference_section_api_v1_client_reference__section__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "section",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ReferenceSection"
+            }
+          },
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Reference Section Api V1 Client Reference  Section  Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "One reference section",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/screens/actions": {
+      "get": {
+        "description": "Everything `src/screens/ActionTracker.jsx` reads, in one call.\n\n- catalogue\n- reference: fees, materials, organisation\n- records: compliance, insights, issues, setup, supply_chain, workspace\n- stores: khc-demo-state-v3",
+        "operationId": "client_screen_actions",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScreenData"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Screen: Actions (/actions)",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/screens/change-log": {
+      "get": {
+        "description": "Everything `src/screens/ChangeLog.jsx` reads, in one call.\n\n- catalogue\n- reference: none\n- records: issues\n- stores: none",
+        "operationId": "client_screen_change_log",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScreenData"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Screen: Change log (/change-log)",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/screens/client-sources-form": {
+      "get": {
+        "description": "Everything `src/screens/ClientSources.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, fees, organisation, vendor_forms\n- records: data_collection, insights, issues, setup, workspace\n- stores: dp-pages-v2, khc-demo-state-v3\n\nOpened from a link without signing in in the frontend; until token links are served, this needs a signed-in user of the workspace.",
+        "operationId": "client_screen_client_sources_form",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScreenData"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Screen: Client data sources form (link) (/client/sources/:token)",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/screens/compliance": {
+      "get": {
+        "description": "Everything `src/screens/ComplianceModule.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, documents, fees, horizon, organisation, rules, vendor_forms\n- records: compliance, data_collection, insights, issues, setup, workspace\n- stores: dp-pages-v2, khc-demo-state-v3",
+        "operationId": "client_screen_compliance",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScreenData"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Screen: Compliance (/compliance)",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/screens/compliance-risk": {
+      "get": {
+        "description": "Everything `src/screens/RiskModule.jsx` reads, in one call.\n\n- catalogue\n- reference: fees, horizon, organisation\n- records: compliance, insights, issues, setup, workspace\n- stores: khc-demo-state-v3",
+        "operationId": "client_screen_compliance_risk",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScreenData"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Screen: Compliance risk (/risk)",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/screens/component-library": {
+      "get": {
+        "description": "Everything `src/screens/ComponentLibrary.jsx` reads, in one call.\n\n- catalogue\n- reference: fees, organisation\n- records: insights, issues, setup, workspace\n- stores: khc-demo-state-v3",
+        "operationId": "client_screen_component_library",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScreenData"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Screen: Component library (/data/components)",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/screens/data-collection": {
+      "get": {
+        "description": "Everything `src/screens/DpCollection.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, fees, organisation, vendor_forms\n- records: data_collection, insights, issues, setup, workspace\n- stores: dp-pages-v2, khc-demo-state-v3",
+        "operationId": "client_screen_data_collection",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScreenData"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Screen: Data collection (/data)",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/screens/data-gaps": {
+      "get": {
+        "description": "Everything `src/screens/DpGaps.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, fees, flows, organisation, rules, vendor_forms\n- records: data_collection, insights, issues, setup, workspace\n- stores: dp-pages-v2, khc-demo-state-v3",
+        "operationId": "client_screen_data_gaps",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScreenData"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Screen: Data gaps (/gaps)",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/screens/data-validation": {
+      "get": {
+        "description": "Everything `src/screens/DpValidation.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, fees, organisation, rules, vendor_forms\n- records: data_collection, insights, issues, setup, workspace\n- stores: dp-pages-v2, khc-demo-state-v3",
+        "operationId": "client_screen_data_validation",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScreenData"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Screen: Data validation (/validation)",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/screens/home": {
+      "get": {
+        "description": "Everything `src/screens/Home.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, fees, horizon, materials, organisation, vendor_forms\n- records: compliance, data_collection, insights, issues, setup, supply_chain, workspace\n- stores: dp-pages-v2, khc-demo-state-v3",
+        "operationId": "client_screen_home",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScreenData"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Screen: Home (/home)",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/screens/horizon": {
+      "get": {
+        "description": "Everything `src/screens/HorizonModule.jsx` reads, in one call.\n\n- catalogue\n- reference: fees, horizon, organisation\n- records: compliance, insights, issues, setup, workspace\n- stores: khc-demo-state-v3",
+        "operationId": "client_screen_horizon",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScreenData"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Screen: Horizon scanning (/horizon)",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/screens/hotspots-scenarios": {
+      "get": {
+        "description": "Everything `src/screens/HotspotsScenarios.jsx` reads, in one call.\n\n- catalogue\n- reference: fees, materials, organisation\n- records: compliance, insights, issues, setup, supply_chain, workspace\n- stores: khc-demo-state-v3",
+        "operationId": "client_screen_hotspots_scenarios",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScreenData"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Screen: Hotspots & scenarios (/hotspots-scenarios)",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/screens/product-passport": {
+      "get": {
+        "description": "Everything `src/screens/ProductPassport.jsx` reads, in one call.\n\n- catalogue\n- reference: fees, organisation\n- records: compliance, insights, issues, setup, workspace\n- stores: khc-demo-state-v3",
+        "operationId": "client_screen_product_passport",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScreenData"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Screen: Product passport (/passport)",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/screens/setup": {
+      "get": {
+        "description": "Everything `src/screens/Setup.jsx` reads, in one call.\n\n- catalogue\n- reference: access, data_points, fees, flows, horizon, organisation, rules, vendor_forms\n- records: compliance, data_collection, insights, issues, setup, workspace\n- stores: dp-pages-v2, khc-demo-state-v3",
+        "operationId": "client_screen_setup",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScreenData"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Screen: Setup (/setup)",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/screens/shell": {
+      "get": {
+        "description": "Everything `src/components/AppShell.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, fees, horizon, materials, organisation, vendor_forms\n- records: compliance, data_collection, insights, issues, setup, supply_chain, workspace\n- stores: dp-pages-v2, khc-demo-state-v3, khc-vendor-portal-v1",
+        "operationId": "client_screen_shell",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScreenData"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Screen: App shell (menu, top bar, notifications) ((every signed-in page))",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/screens/sku-library": {
+      "get": {
+        "description": "Everything `src/screens/SkuLibrary.jsx` reads, in one call.\n\n- catalogue\n- reference: documents, fees, materials, organisation\n- records: compliance, data_collection, insights, issues, setup, supply_chain, workspace\n- stores: khc-demo-state-v3",
+        "operationId": "client_screen_sku_library",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScreenData"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Screen: SKU library (/sku)",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/screens/vendor-correction": {
+      "get": {
+        "description": "Everything `src/screens/VendorCorrection.jsx` reads, in one call.\n\n- catalogue\n- reference: fees\n- records: insights, issues, setup, workspace\n- stores: khc-demo-state-v3\n\nOpened from a link without signing in in the frontend; until token links are served, this needs a signed-in user of the workspace.",
+        "operationId": "client_screen_vendor_correction",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScreenData"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Screen: Vendor correction (demo) (/vendor/correction)",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/screens/vendor-document-upload": {
+      "get": {
+        "description": "Everything `src/screens/VendorDocUpload.jsx` reads, in one call.\n\n- catalogue\n- reference: fees\n- records: insights, issues, setup, workspace\n- stores: khc-demo-state-v3\n\nOpened from a link without signing in in the frontend; until token links are served, this needs a signed-in user of the workspace.",
+        "operationId": "client_screen_vendor_document_upload",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScreenData"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Screen: Vendor document upload (demo) (/vendor/upload)",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/screens/vendor-form": {
+      "get": {
+        "description": "Everything `src/screens/DpVendorForm.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, vendor_forms\n- records: data_collection, workspace\n- stores: dp-pages-v2\n\nOpened from a link without signing in in the frontend; until token links are served, this needs a signed-in user of the workspace.",
+        "operationId": "client_screen_vendor_form",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScreenData"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Screen: Vendor form (link) (/vendor/form/:token)",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/screens/vendor-onboarding": {
+      "get": {
+        "description": "Everything `src/screens/VendorOnboarding.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, fees, vendor_forms\n- records: data_collection, insights, issues, setup, workspace\n- stores: dp-pages-v2, khc-demo-state-v3\n\nOpened from a link without signing in in the frontend; until token links are served, this needs a signed-in user of the workspace.",
+        "operationId": "client_screen_vendor_onboarding",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScreenData"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Screen: Vendor onboarding (link) (/vendor/onboard/:token)",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/screens/vendor-portal-app": {
+      "get": {
+        "description": "Everything `src/screens/vendor/VendorPortalApp.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, fees, organisation, vendor_forms\n- records: compliance, data_collection, insights, issues, setup, workspace\n- stores: dp-pages-v2, khc-demo-state-v3, khc-vendor-portal-v1",
+        "operationId": "client_screen_vendor_portal_app",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScreenData"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Screen: Supplier portal (/portal)",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/screens/vendor-portal-demo": {
+      "get": {
+        "description": "Everything `src/screens/VendorPortal.jsx` reads, in one call.\n\n- catalogue\n- reference: fees\n- records: insights, issues, setup, workspace\n- stores: khc-demo-state-v3\n\nOpened from a link without signing in in the frontend; until token links are served, this needs a signed-in user of the workspace.",
+        "operationId": "client_screen_vendor_portal_demo",
+        "parameters": [
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScreenData"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Screen: Vendor portal (demo) (/vendor/portal)",
+        "tags": [
+          "Traces client"
+        ]
+      }
+    },
+    "/api/v1/client/state/{store}": {
+      "get": {
+        "description": "- **khc-demo-state-v3**: Main screens: markets, currency, setup, gaps, flags, lock, DoCs, actions (state/DemoContext.jsx).\n- **dp-pages-v2**: Data points pages: estimates used, vendor requests and answers, confirmations, sync log, data source answers (state/dpState.js).\n- **khc-vendor-portal-v1**: Supplier portal: which vendor it is shown as, which vendors registered (state/vendorPortal.js).\n- **kh-scenario-modelling-v7**: Saved scenarios (scenarios/scenarioApp.js).\n- **kh-scenario-assumptions-v1**: Scenario assumptions (scenarios/scenarioApp.js).",
+        "operationId": "get_state_api_v1_client_state__store__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "store",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/StateStore"
+            }
+          },
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StoredRecord"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "One saved store",
+        "tags": [
+          "Traces client"
+        ]
+      },
+      "put": {
+        "operationId": "put_state_api_v1_client_state__store__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "store",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/StateStore"
+            }
+          },
+          {
+            "description": "Bearer <access token>",
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bearer <access token>",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveRecord"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StoredRecord"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Save one store",
+        "tags": [
+          "Traces client"
         ]
       }
     },

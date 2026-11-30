@@ -242,6 +242,9 @@ async def resolve_gap(
     principal: Annotated[Principal, Depends(require_permission(Perm.GAPS_RESOLVE))],
     db: TenantDB,
 ) -> dict[str, object]:
+    need = {"request_supplier": Perm.REQUESTS_SEND, "accept_estimate": Perm.ESTIMATES_ACCEPT}.get(payload.action)
+    if need and not principal.has(need):
+        raise ProblemError(403, "You do not have permission to do this.", extra={"permission": need})
     gap = next((g for g in await quality.gaps(db) if g["id"] == gap_id), None)
     if gap is None:
         raise ProblemError(404, "Gap not found.")
@@ -292,7 +295,7 @@ class FillResult(BaseModel):
 @router.post("/gaps/estimate", response_model=FillResult, summary="Fill estimable gaps with their proposed values")
 async def fill_estimates(
     payload: FillEstimates,
-    principal: Annotated[Principal, Depends(require_permission(Perm.GAPS_RESOLVE))],
+    principal: Annotated[Principal, Depends(require_permission(Perm.ESTIMATES_ACCEPT))],
     db: TenantDB,
 ) -> FillResult:
     products = await catalog.all_products(db)

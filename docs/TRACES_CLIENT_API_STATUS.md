@@ -1,0 +1,55 @@
+# Traces client API: status and next steps
+
+Branch `traces/client-api`. How the API works: [TRACES_CLIENT_API.md](TRACES_CLIENT_API.md).
+Last checked: 30 Nov 2026.
+
+## Done
+
+| Piece | Where | Checked |
+| --- | --- | --- |
+| Routes: one per screen (22), catalogue, reference, records, stores | `app/api/v1/client.py` | Swagger lists every route |
+| Catalogue from products and partners | `app/catalog/{client_view,partners}.py`, migration 0012 | `test_client_view.py` |
+| Records and stores, saved whole with a version (409 on a stale save), audited | `app/client/`, migration 0013 | `test_client_api.py` (DB tests run in CI) |
+| Permissions per area; tenant RLS on `partners` and `client_records` | `app/client/areas.py`, migrations | DB tests |
+| Generated data: reference, screen map, KHC catalogue and records | `scripts/make_*.mjs`, `seeds/khc/`, `app/client/reference/` | Regenerated 30 Nov: no change |
+| Seed: `python -m app.seed khc` | `app/seed.py` | Runs on Windows too (selector event loop) |
+| Typed client | `frontend/src/app/core/api/{openapi.json,schema.ts}` | `npm run api:generate`: no change |
+| Powers: `admin` role (migration 0014), twelve powers on endpoints and store saves, `GET /client/access` | `app/core/permissions.py`, `app/client/powers.py` | `test_powers.py`; DB tests in `test_client_api.py` run in CI |
+| Docs | AGENTS.md, README, build plan, SYSTEM_DESIGN, TRACES_CLIENT_API | |
+
+Local run on 30 Nov: 27 tests passed, 55 DB tests skipped (no local PostgreSQL; CI runs them). Ruff clean. The Angular build and tests could not run here (Node 22.14; Angular needs 22.22.3 or later); TypeScript type-check passed, CI runs the rest.
+
+## What you need to do
+
+1. **Commit and open a PR** from `traces/client-api` to `main`. Wait for CI (it runs the DB tests).
+2. **Merge.** Render runs `alembic upgrade head` (migrations 0012, 0013 and 0014) before the API starts.
+3. **Load Kraft Heinz** once on the deployed database, from `backend/` with `DATABASE_URL` pointing at it:
+   `python -m app.seed khc`. It needs the `khc-europe` workspace (from `python -m app.seed demo`). Safe to run
+   again; it replaces the records.
+4. **Tell the Traces team** the routes are live: Swagger `/docs`, group "Traces client", and send them
+   [TRACES_CLIENT_API.md](TRACES_CLIENT_API.md) ("Wiring a screen").
+5. Remove the temporary Cloudflare tunnel origin from `backend/app/main.py` when their testing ends.
+
+## Next (not started)
+
+Every feature the client was shown, with its backend status and the build order:
+[TRACES_FEATURE_COVERAGE.md](TRACES_FEATURE_COVERAGE.md).
+
+- Compute gaps, flags, recommendations and obligations with the platform's gap, validation and EPR engines
+  instead of serving the stored records, so Traces and the platform show the same numbers.
+- Token links for the vendor and client forms (`/vendor/form/:token`, `/client/sources/:token`,
+  `/vendor/onboard/:token`): today they need a signed-in user.
+- Emails, real Snowflake and Trace One connections, reading values from uploaded documents.
+
+## Working in parallel (Antigravity or another agent)
+
+- Keep to separate files: this work lives in `backend/app/client`, `api/v1/client.py`,
+  `app/catalog/{client_view,partners}.py`, `seeds/khc/`, `scripts/make_*.mjs`. Shared files that both may
+  touch: `app/models.py`, `app/api/router.py`, `app/seed.py`, the docs, and the generated client.
+- Migrations: the next one is `0015`, and its `down_revision` must be `0014_admin_role`. Two branches that
+  both add a 0015 must be put in one line before merging.
+- After any backend route change, run `npm run api:generate` in `frontend/` and commit both generated files;
+  CI fails otherwise.
+- `EPR-PPWR-KHC-frontend-main/` is the Traces team's repository, ignored by git. Change it in their repository,
+  not here.
+- Update this file when a step above is done.

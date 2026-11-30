@@ -38,6 +38,8 @@ class TenantRole(enum.StrEnum):
     """Roles inside one client workspace."""
 
     ORG_ADMIN = "org_admin"
+    # The client's own admins: everything an org admin does except connections and adding admins.
+    ADMIN = "admin"
     # Monk Spaces staff working in the client workspaces they are assigned to.
     CONSULTANT = "consultant"
     ANALYST = "analyst"

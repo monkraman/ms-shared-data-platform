@@ -26,6 +26,8 @@ from app.ingestion.models import DataSource, ImportBatch
 router = APIRouter(prefix="/data-sources", tags=["Data sources"])
 
 Importer = Annotated[Principal, Depends(require_permission(Perm.IMPORTS_MANAGE))]
+Connector = Annotated[Principal, Depends(require_permission(Perm.CONNECTIONS_MANAGE))]
+Syncer = Annotated[Principal, Depends(require_permission(Perm.DATA_WRITEBACK))]
 
 
 class DataSourceOut(BaseModel):
@@ -84,7 +86,7 @@ async def list_sources(_: Importer, db: TenantDB) -> list[DataSourceOut]:
 
 
 @router.post("", response_model=DataSourceOut, status_code=status.HTTP_201_CREATED, summary="Connect a system")
-async def connect(payload: ConnectRequest, principal: Importer, db: TenantDB) -> DataSourceOut:
+async def connect(payload: ConnectRequest, principal: Connector, db: TenantDB) -> DataSourceOut:
     assert principal.tenant_id is not None
     existing = await db.scalar(select(DataSource).where(DataSource.system == payload.system))
     source = existing or await sources.get_or_connect(db, principal.tenant_id, payload.system)
@@ -102,7 +104,7 @@ async def connect(payload: ConnectRequest, principal: Importer, db: TenantDB) ->
 
 @router.patch("/{source_id}", response_model=DataSourceOut, summary="Turn auto-approve on or off")
 async def update_source(
-    source_id: uuid.UUID, payload: DataSourcePatch, principal: Importer, db: TenantDB
+    source_id: uuid.UUID, payload: DataSourcePatch, principal: Connector, db: TenantDB
 ) -> DataSourceOut:
     source = await _get(db, source_id)
     before = source.auto_approve
@@ -121,7 +123,7 @@ async def update_source(
 
 
 @router.post("/{source_id}/sync", response_model=SyncStarted, status_code=status.HTTP_201_CREATED, summary="Sync now")
-async def sync_now(source_id: uuid.UUID, principal: Importer, db: TenantDB) -> SyncStarted:
+async def sync_now(source_id: uuid.UUID, principal: Syncer, db: TenantDB) -> SyncStarted:
     source = await _get(db, source_id)
     batch = await sources.sync_batch(db, source, principal.user_id)
     draft = await _draft(db, principal, batch)
