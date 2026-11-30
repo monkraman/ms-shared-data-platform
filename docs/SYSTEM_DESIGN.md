@@ -157,6 +157,72 @@ erDiagram
 | `audit_events` | Tenant (RLS) | Who changed what, before and after |
 | `jobs` | Tenant (RLS) | Background job status and result |
 
+### 4.1a Modules and shared engines
+
+Modules stay separate: a workspace has EPR, PPWR, DPP and LCA switched on or off, and each becomes a
+`module.<id>` permission, so a module that is off has no screens or endpoints for that client. What is shared is
+the machinery under the modules, written once and used by every module that needs it:
+
+```text
+               A client's workspace (modules on or off)
+   ┌──────────┬──────────┬──────────┬──────────┐
+   │   EPR    │   PPWR   │   DPP    │   LCA    │   modules: separate
+   └────┬─────┴────┬─────┴────┬─────┴────┬─────┘
+   ┌────▼──────────▼──────────▼──────────▼─────┐
+   │ Shared engines: fees (regime registry),    │   written once; a new country or
+   │ ratings, validation standard, gaps,        │   rule is data, not code
+   │ estimates                                  │
+   └────────────────────┬───────────────────────┘
+   ┌────────────────────▼───────────────────────┐
+   │ One copy of the data: products, components, │   collected once, used by all
+   │ sales lines, partners                       │
+   └────────────────────────────────────────────┘
+```
+
+EPR uses the fee engine (every country's regime); PPWR uses the ratings, recycled content and the Declaration of
+Conformity; DPP and LCA (not built yet) will read the same product data. Two engines doing the same sum is a
+bug to remove, not a module boundary: the platform's older `epr.py` moves onto `fees.py` (task T13 in
+[TRACES_TASKS.md](TRACES_TASKS.md)).
+
+### 4.1b How data moves through the tables
+
+```text
+SAP / Snowflake / Trace One / CSV / vendor form
+        │  data_sources, import_batches, access_links (planned)
+        ▼
+products · product_components · product_sales · partners      one copy of the client's data
+        │
+        ├─► validation standard + gaps (gap_states) ─► data_requests, notifications (planned)
+        ├─► fee engine (regimes, regime_rate_sets, fx_rates) ─► EPR fees, hotspots, scenarios
+        ├─► ratings ─► PPWR, Declarations of Conformity (docs, files: planned)
+        └─► dataset lock (dataset_versions, planned) ─► filings, UK RPD file, Denmark report
+                                                              │
+        audit_events: every change, who and when  ◄───────────┘
+```
+
+`client_records` holds what the Traces frontend still keeps as whole JSON documents (setup, obligations,
+filings, recommendations, saved stores). It is a staging place: tasks T15–T32 move each part into its own table.
+
+### 4.1c Tables to come
+
+From [TRACES_TASKS.md](TRACES_TASKS.md); each gets tenant RLS unless it says platform.
+
+| Task | Table | Holds |
+| --- | --- | --- |
+| T15 | `data_requests`, `data_request_answers` | Requests to a vendor or department for data, and their answers |
+| T16 | `notifications` | The bell: reminders, requests answered, values to review |
+| T17 | `access_links` | Links to a form without signing in (hashed token, purpose, expiry) |
+| T18–T19 | `memberships` (role `vendor`, `department`) | Vendor and department logins; RLS by vendor |
+| T20 | `tenants`, `legal_entities` (new columns) | Setup: company, entities per country, reporting year, turnover |
+| T21 | `obligations` (platform), `workspace_obligations`, `calendar_reminders` | What is filed when and to whom, per client; personal reminders |
+| T22 | `dataset_versions` | The locked copy of the data a filing is made from |
+| T24 | `filings` | Filings submitted, receipt, invoice |
+| T25 | `files` | Uploaded documents, evidence, issued DoC files |
+| T26–T27 | `docs`, `doc_shares` | Declarations of Conformity signed and issued; who they were sent to |
+| T28 | `writeback_items` | Corrections going back to SAP or Trace One, and whether the next sync confirmed them |
+| T29 | `action_items` (new columns) | Steps, nudges, shelving |
+| T30 | `scenarios` | Saved what-if scenarios |
+
 ### 4.2 Field maps and lineage
 
 Product, passport, component and sales values are stored as **field maps** (JSONB), keyed by the field catalogue:
