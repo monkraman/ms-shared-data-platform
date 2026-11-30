@@ -91,6 +91,7 @@ const recordOf = (rid) => {
   return null;
 };
 let defects = 0;
+let gaps = 0;
 for (const mk of Object.keys(dpData)) {
   for (const f of dpData[mk].findings) {
     const rec = recordOf(f.rid);
@@ -101,6 +102,15 @@ for (const mk of Object.keys(dpData)) {
     }
     rec[f.field] = f.value;
     defects += 1;
+  }
+  for (const g of dpData[mk].gaps) {
+    const rec = recordOf(g.rid);
+    if (!rec) continue;
+    const fld = g.field === 'sales_channel' ? 'channel' : g.field;
+    if (fld in rec && rec[fld] !== '') {
+      rec[fld] = '';
+      gaps += 1;
+    }
   }
   for (const x of dpData[mk].suggestions) {
     const rec = recordOf(x.rid);
@@ -123,4 +133,4 @@ const partners = [
 const out = resolve(here, '../seeds/khc/catalogue.json');
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, JSON.stringify({ tenant: 'khc-europe', period: PERIOD, entities, partners, products }, null, 2) + '\n');
-console.log(`Wrote ${out}: ${products.length} products, ${partners.length} partners, ${defects} source defects.`);
+console.log(`Wrote ${out}: ${products.length} products, ${partners.length} partners, ${defects} source defects, ${gaps} gaps.`);

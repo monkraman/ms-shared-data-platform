@@ -19,6 +19,7 @@ import json
 import os
 import secrets
 import sys
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 from sqlalchemy import select
@@ -31,10 +32,16 @@ from app.core.audit import record_audit
 from app.core.config import get_settings
 from app.core.db import dispose_engine
 from app.core.tenancy import tenant_session
+from app.modules import actions as actions_mod
+from app.modules import filings as filings_mod
+from app.modules import horizon as horizon_mod
+from app.modules import obligations as ob_mod
 from app.modules import registry
+from app.modules.models import ActionItem, ComplianceRisk, HorizonLeadClass, HorizonRequirement
 from app.platform import repository as repo
 from app.platform.models import LegalEntity, TenantRole, TenantStatus
 from app.platform.passwords import hash_password
+from app.quality.requests import DataRequest, create_request
 
 SEEDS_DIR = Path(__file__).resolve().parent.parent / "seeds"
 
@@ -88,6 +95,231 @@ async def load_records(name: str) -> dict[str, int]:
         for area, data in fixture["records"].items():
             await client_records.save(session, None, tenant_id, area, data, actor_email="seed-cli")
     return {"records": len(fixture["records"])}
+
+
+async def load_requests(name: str) -> dict[str, int]:
+    """Seed data requests for a workspace (idempotent by target_type, target, kind)."""
+    fixture = json.loads((SEEDS_DIR / name / "requests.json").read_text(encoding="utf-8"))
+    async with tenant_session(None, platform_access=True) as session:
+        tenant = await repo.get_tenant_by_slug(session, fixture["tenant"])
+        if tenant is None:
+            raise SystemExit(f"Workspace {fixture['tenant']!r} does not exist; run `python -m app.seed demo` first.")
+        tenant_id = tenant.id
+    async with tenant_session(tenant_id) as session:
+        for item in fixture["requests"]:
+            row = await session.scalar(
+                select(DataRequest).where(
+                    DataRequest.target_type == item["target_type"],
+                    DataRequest.target == item["target"],
+                    DataRequest.kind == item["kind"],
+                )
+            )
+            if row is None:
+                await create_request(
+                    session,
+                    tenant_id,
+                    target_type=item["target_type"],
+                    target=item["target"],
+                    kind=item["kind"],
+                    items=item["items"],
+                )
+            else:
+                row.items = item["items"]
+    return {"requests": len(fixture["requests"])}
+
+
+async def load_setup(name: str) -> dict[str, int]:
+    """Apply setup defaults (entities, markets, team metadata) onto real tables."""
+    fixture = json.loads((SEEDS_DIR / name / "setup.json").read_text(encoding="utf-8"))
+    async with tenant_session(None, platform_access=True) as session:
+        tenant = await repo.get_tenant_by_slug(session, fixture["tenant"])
+        if tenant is None:
+            raise SystemExit(f"Workspace {fixture['tenant']!r} does not exist; run `python -m app.seed demo` first.")
+        if fixture.get("company"):
+            tenant.name = fixture["company"]
+        if fixture.get("markets"):
+            tenant.countries = list(fixture["markets"])
+        by_country = {e.country: e for e in tenant.legal_entities}
+        for cc, ent in (fixture.get("entities") or {}).items():
+            row = by_country.get(cc)
+            if row is None:
+                row = LegalEntity(tenant_id=tenant.id, country=cc, name=ent["name"])
+                session.add(row)
+                tenant.legal_entities.append(row)
+            row.name = ent.get("name", row.name)
+            row.producer_role = ent.get("role", row.producer_role)
+            row.registration_number = ent.get("reg", row.registration_number)
+            row.company_size = ent.get("size", row.company_size)
+        from app.client.setup import load_members
+
+        members = await load_members(session, tenant.id)
+        by_email = {u.email.lower(): m for m, u in members}
+        for person in fixture.get("team") or []:
+            m = by_email.get(person["email"].lower())
+            if m is None:
+                continue
+            m.title = person.get("title", m.title)
+            m.owns = person.get("owns", m.owns)
+            m.data_owner = list(person.get("data_owner") or [])
+            m.countries = list(person.get("countries") or [])
+            m.focus = person.get("focus", m.focus)
+            m.covers = list(person.get("covers") or [])
+    return {"setup_entities": len(fixture.get("entities") or {})}
+
+
+async def load_actions(name: str) -> dict[str, int]:
+    """Seed starting action tracker items from ``records.json`` (idempotent by recommendation_id)."""
+    raw = json.loads((SEEDS_DIR / name / "records.json").read_text(encoding="utf-8"))
+    insights_data = raw.get("insights") or {}
+    start_actions = insights_data.get("startActions") or []
+    if not start_actions:
+        return {}
+    recs_by_id = {r["id"]: r for r in insights_data.get("recs") or [] if r.get("id")}
+    async with tenant_session(None, platform_access=True) as session:
+        tenant = await repo.get_tenant_by_slug(session, raw["tenant"])
+        if tenant is None:
+            raise SystemExit(f"Workspace {raw['tenant']!r} does not exist; run `python -m app.seed demo` first.")
+        tenant_id = tenant.id
+    async with tenant_session(tenant_id) as session:
+        for rec in start_actions:
+            row = await session.scalar(select(ActionItem).where(ActionItem.recommendation_id == rec["id"]))
+            if row is None:
+                row = ActionItem(tenant_id=tenant_id, title="", detail="")
+                session.add(row)
+            actions_mod.apply_seed_record(row, rec, recs_by_id.get(rec["id"]))
+    return {"actions": len(start_actions)}
+
+
+async def load_horizon_lead(name: str) -> dict[str, int]:
+    """Load platform-wide horizon lead classes (idempotent by id)."""
+    raw = json.loads((SEEDS_DIR / name / "horizon_lead.json").read_text(encoding="utf-8"))
+    async with tenant_session(None, platform_access=True) as session:
+        for item in raw:
+            row = await session.get(HorizonLeadClass, item["id"])
+            if row is None:
+                row = HorizonLeadClass(id=item["id"], label=item["label"], months=item["months"])
+                session.add(row)
+            row.label = item["label"]
+            row.months = item["months"]
+            row.owner = item.get("owner", "")
+            row.client_action = item.get("client_action", "")
+            row.tool_action = item.get("tool_action", "")
+            row.done_when = item.get("done_when", "")
+            row.why = item.get("why", "")
+            row.color = item.get("color", "")
+            row.sort_order = item.get("sort_order", 0)
+    return {"horizon_lead_classes": len(raw)}
+
+
+async def load_horizon_risk(name: str) -> dict[str, int]:
+    """Load workspace horizon requirements and compliance risks (idempotent by code)."""
+    raw = json.loads((SEEDS_DIR / name / "horizon_risk.json").read_text(encoding="utf-8"))
+    async with tenant_session(None, platform_access=True) as session:
+        tenant = await repo.get_tenant_by_slug(session, raw["tenant"])
+        if tenant is None:
+            raise SystemExit(f"Workspace {raw['tenant']!r} does not exist; run `python -m app.seed demo` first.")
+        tenant_id = tenant.id
+    async with tenant_session(tenant_id) as session:
+        for h in raw.get("horizon", []):
+            row = await session.scalar(select(HorizonRequirement).where(HorizonRequirement.code == h["id"]))
+            if row is None:
+                row = HorizonRequirement(tenant_id=tenant_id, code=h["id"], regime=h["regime"], title=h["title"])
+                session.add(row)
+            row.regime = h["regime"]
+            row.title = h["title"]
+            row.stage = h.get("stage", "Published")
+            row.date_label = h.get("date", "")
+            row.applies_on = horizon_mod.parse_date(h.get("date"))
+            row.needs = list(h.get("needs") or [])
+            row.dps = list(h.get("dps") or [])
+            row.affects = list(h.get("affects") or [])
+            row.summary = h.get("summary", "")
+            row.source = h.get("source", "")
+            row.means = list(h.get("means") or [])
+            row.outlook = dict(h.get("outlook") or {})
+        for k in raw.get("risks", []):
+            rrow = await session.scalar(select(ComplianceRisk).where(ComplianceRisk.code == k["id"]))
+            if rrow is None:
+                rrow = ComplianceRisk(tenant_id=tenant_id, code=k["id"], obligation_code=k["ob"])
+                session.add(rrow)
+            rrow.obligation_code = k["ob"]
+            rrow.level = k.get("level", "soon")
+            rrow.certainty = k.get("certainty", "In force")
+            rrow.impact_if_ignored = k.get("if", "")
+            rrow.why = k.get("why", "")
+            rrow.packs = k.get("packs", "")
+            rrow.action_text = k.get("do", "")
+            rrow.owner = k.get("owner", "")
+            rrow.due_date = date.fromisoformat(k["due"]) if k.get("due") else None
+            rrow.link_to = k.get("to", "")
+    return {"horizon_requirements": len(raw.get("horizon", [])), "compliance_risks": len(raw.get("risks", []))}
+
+
+async def load_filings(name: str) -> dict[str, int]:
+    """Seed historical filings for a workspace (idempotent by title + period)."""
+    raw = json.loads((SEEDS_DIR / name / "filings.json").read_text(encoding="utf-8"))
+    async with tenant_session(None, platform_access=True) as session:
+        tenant = await repo.get_tenant_by_slug(session, raw["tenant"])
+        if tenant is None:
+            raise SystemExit(f"Workspace {raw['tenant']!r} does not exist; run `python -m app.seed demo` first.")
+        tenant_id = tenant.id
+    async with tenant_session(tenant_id) as session:
+        for item in raw["filings"]:
+            row = await session.scalar(
+                select(filings_mod.Filing).where(
+                    filings_mod.Filing.title == item["title"],
+                    filings_mod.Filing.period == item["period"],
+                )
+            )
+            if row is None:
+                row = filings_mod.Filing(tenant_id=tenant_id, title=item["title"], period=item["period"])
+                session.add(row)
+            row.obligation_id = item.get("obligation_id")
+            row.due_date = date.fromisoformat(item["due"]) if item.get("due") else None
+            row.submitted_by_name = item.get("by", "")
+            row.submitted_at = datetime.fromisoformat(item["filed"]).replace(tzinfo=UTC) if item.get("filed") else None
+            row.receipt = item.get("receipt", "")
+            row.invoice = item.get("invoice", "")
+            row.status = item.get("status", "submitted")
+            row.note = item.get("note", "")
+    return {"filings": len(raw["filings"])}
+
+
+async def load_obligations(name: str) -> dict[str, int]:
+    """Load platform obligations (list) or workspace obligations (dict with tenant)."""
+    raw = json.loads((SEEDS_DIR / name / "obligations.json").read_text(encoding="utf-8"))
+    if isinstance(raw, list):
+        async with tenant_session(None, platform_access=True) as session:
+            n = await ob_mod.store_platform(session, raw)
+        return {"obligations": n}
+    async with tenant_session(None, platform_access=True) as session:
+        tenant = await repo.get_tenant_by_slug(session, raw["tenant"])
+        if tenant is None:
+            raise SystemExit(f"Workspace {raw['tenant']!r} does not exist; run `python -m app.seed demo` first.")
+        tenant_id = tenant.id
+    async with tenant_session(tenant_id) as session:
+        for item in raw["obligations"]:
+            due = date.fromisoformat(item["date"])
+            row = await session.scalar(
+                select(ob_mod.WorkspaceObligation).where(
+                    ob_mod.WorkspaceObligation.obligation_id == item["id"],
+                    ob_mod.WorkspaceObligation.due_date == due,
+                )
+            )
+            if row is None:
+                row = ob_mod.WorkspaceObligation(
+                    tenant_id=tenant_id,
+                    obligation_id=item["id"],
+                    due_date=due,
+                )
+                session.add(row)
+            row.owner = item.get("owner", "")
+            row.status = item.get("status", "Scheduled")
+            row.tone = item.get("tone", "grey")
+            row.pct = int(item.get("pct", 0))
+            row.title_override = item.get("title_override")
+            row.last_filed = item.get("last")
+    return {"workspace_obligations": len(raw["obligations"])}
 
 
 async def load_regimes(name: str) -> dict[str, int]:
@@ -171,6 +403,19 @@ def main() -> None:
                 counts |= await load_catalogue(args.name)
             if (folder / "records.json").exists():
                 counts |= await load_records(args.name)
+                counts |= await load_actions(args.name)
+            if (folder / "requests.json").exists():
+                counts |= await load_requests(args.name)
+            if (folder / "setup.json").exists():
+                counts |= await load_setup(args.name)
+            if (folder / "obligations.json").exists():
+                counts |= await load_obligations(args.name)
+            if (folder / "filings.json").exists():
+                counts |= await load_filings(args.name)
+            if (folder / "horizon_lead.json").exists():
+                counts |= await load_horizon_lead(args.name)
+            if (folder / "horizon_risk.json").exists():
+                counts |= await load_horizon_risk(args.name)
             return counts
         finally:
             await dispose_engine()

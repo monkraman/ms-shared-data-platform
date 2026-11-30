@@ -16,6 +16,7 @@ import pytest
 from app.catalog import client_view
 from app.modules import fees
 from app.modules.ratings import prepare
+from app.quality import standard
 from tests.test_client_view import SEED, _stored
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -27,22 +28,32 @@ ON = date(2026, 11, 30)  # Traces shows the 2026-27 UK fees
 
 
 def _skus() -> list[dict]:
-    """The catalogue with the corrections its evidence supports applied: the frontend's fees use the corrected
-    weights (H1 50 g, not the 48 g the source system holds; see `x_evidence`), which the backend uses once a
-    person approves the correction (B3c)."""
+    """The catalogue after approving H1's correction (via standard.approve_suggestion) and applying the
+    frontend's gap estimates (B2 3 g, B4 350 g, A2 Plastic)."""
     fixture = json.loads(SEED.read_text(encoding="utf-8"))
-    corrected = {
-        c["component_id"]: float(json.loads(c["x_evidence"])["weight_g"]["value"])
-        for p in fixture["products"]
-        for c in p["components"]
-        if "weight_g" in json.loads(c.get("x_evidence") or "{}")
-    }
     products, partners = _stored(fixture)
+    standard.approve_suggestion(products, ["UK", "DK"], "H1|weight_g")
+    issues = json.loads((ROOT / "seeds" / "khc" / "expected_issues.json").read_text(encoding="utf-8"))
+    est_weight: dict[str, float] = {}
+    est_material: dict[str, str] = {}
+    for mk_data in issues.values():
+        for g in mk_data["gaps"]:
+            if g.get("est"):
+                if g["field"] == "weight_g":
+                    est_weight[g["rid"]] = g["est"]["value"]
+                elif g["field"] == "material":
+                    est_material[g["rid"]] = g["est"]["value"]
     skus = client_view.catalogue(products, partners, ["UK", "DK"])["skus"]
     for s in skus:
         for c in s["components"]:
-            if c["id"] in corrected:
-                c["weight"] = int(corrected[c["id"]]) if corrected[c["id"]].is_integer() else corrected[c["id"]]
+            if c["id"] in est_weight:
+                w = est_weight[c["id"]]
+                if c.get("piece"):
+                    c["piece"]["weight"] = w
+                else:
+                    c["weight"] = w
+            if c["id"] in est_material:
+                c["material"] = est_material[c["id"]]
     return prepare(skus)
 
 
@@ -115,3 +126,28 @@ def test_a_new_country_is_data_only() -> None:
     got = fees.calculate(skus, registry, ["UK", "DK", "SE"], on=ON)
     assert got["se"] == pytest.approx(got["dk"])
     assert [m["key"] for m in got["markets"]] == ["uk", "dk", "se"]
+
+
+def test_missing_weight_is_skipped_and_counted() -> None:
+    raw_products, partners = _stored(json.loads(SEED.read_text(encoding="utf-8")))
+    raw_skus = prepare(client_view.catalogue(raw_products, partners, ["UK", "DK"])["skus"])
+    got = fees.calculate(raw_skus, REGISTRY, ["UK", "DK"], on=ON)
+    # A2 (missing material), B2 (missing weight), B4 (missing weight) are skipped, not treated as 0
+    assert got["missing_weight"] == 3
+    assert {line["id"] for line in got["lines"]}.isdisjoint({"A2", "B2", "B4"})
+
+
+def test_epr_screen_matches_client_fees() -> None:
+    from app.modules import epr
+
+    raw_products, _ = _stored(json.loads(SEED.read_text(encoding="utf-8")))
+    client_skus = prepare(client_view.catalogue(raw_products, [], ["UK", "DK"])["skus"])
+    client_out = fees.calculate(client_skus, REGISTRY, ["UK", "DK"], on=ON)
+    assert epr.calculate("epr_uk", raw_products, "2026-H2", reg=REGISTRY)["total_fee"] == pytest.approx(
+        client_out["uk"], rel=1e-6
+    )
+    assert epr.calculate("epr_dk", raw_products, "2026-H2", reg=REGISTRY)["total_fee"] == pytest.approx(
+        client_out["dk"], rel=1e-6
+    )
+    assert "sb54_ca" in epr.regimes(REGISTRY)
+    assert not (ROOT / "app" / "modules" / "reference" / "regimes.json").exists()

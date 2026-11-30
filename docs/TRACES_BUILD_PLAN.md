@@ -98,12 +98,13 @@ unless noted.
 ### B1. Powers and user types ✅ (30 Nov 2026)
 `GET /client/access`; twelve powers enforced. Frontend: A3.
 
-### B2. Regime registry, ratings and one fee engine ✅ backend (30 Nov 2026)
+### B2. Regime registry, ratings and one fee engine ✅ (30 Nov 2026)
 
-Done: items 1–6 below (`app/modules/fees.py`, `registry.py`, `ratings/`, migration 0015, `seeds/regimes/`,
-`tests/test_fees.py`: same totals, lines and ratings as Traces in six cases; a new country is data only).
-Left: item 7 (the platform's EPR screens onto the registry) and the frontend change below. Rates for the same
-period live as one rate set per regime (rates by material and rating in JSON) rather than one row per rate.
+Done: items 1–7 below (`app/modules/{fees,registry,epr}.py`, `app/modules/ratings/`, `api/v1/compliance.py`,
+migration 0015, `seeds/regimes/regimes.json` including SB 54, `tests/test_fees.py`: same totals, lines and
+ratings as Traces in six cases; `GET /modules/epr/{regime}` matches `GET /client/fees`; `app/modules/reference/regimes.json`
+removed). Left: the frontend change below. Rates for the same period live as one rate set per regime (rates by
+material and rating in JSON) rather than one row per rate.
 
 What the browser does today: `utils/calc.js` `calc()` (used by 22 screens and components) and
 `utils/ratingRules.js` `ratePack()` (UK RAM v1.1 and 2027, Denmark Bilag 14), with rates in `data/fees.js`
@@ -171,11 +172,8 @@ So running an engine on today's data finds nothing, and the screens would go emp
 - **B3a** Standard as data with parameters; one checker per rule type; `GET /client/issues` returns
   `{UK: {findings, gaps, suggestions}, DK: {...}}` in `dpData`'s shape. Test: on the Kraft Heinz data the
   engine finds exactly the findings in `dpSample.js`.
-- **B3b** Gaps (R1 present, R6 conditional) with their owner and system from `dpMap` and the data sources
-  form; estimation methods E01–E11; test against `dpSample.js` gaps and estimates.
-- **B3c** Actions: `POST /client/issues/{key}/accept` (estimate, `estimates.accept`), `/request`
-  (`requests.send`), `/approve` and `/dismiss` (`estimates.accept`), `/value`; decisions stored per workspace
-  (`gap_states`); the fee engine uses accepted values.
+- **B3b done (30 Nov 2026):** Gaps (R1 present, R6 conditional) with their owner and system from `dpMap` (`standard.issues()` computes `gaps` per market, `make_khc_seed.mjs` clears gap fields, `fees.py` skips and counts missing weights — T10); estimation methods E01–E15 (`app/quality/estimates.py`, rules as data in `standard_params.json`, wired into `standard.issues()` — T11); tested in `tests/test_standard.py`.
+- **B3c done (30 Nov 2026):** Actions in `app/api/v1/client.py`: `POST /client/issues/{key}/accept` (`estimates.accept`), `/request` (`requests.send`), `/approve` and `/dismiss` (`estimates.accept`), `/value` (`gaps.resolve`, validated by the standard first); decisions stored per workspace in `gap_states` (`tenant_id`, RLS), values written with `source` `estimate`, `correction` or `manual` and audited; `test_fees.py` uses `standard.approve_suggestion`.
 - **B3d** The main demo's `gaps`/`flags` (`seed.js`, `issues.js`) and the data points module's findings join
   into one list (the Traces team's planned merge), so Home, SKU library and Data gaps count the same issues.
 
@@ -187,12 +185,16 @@ So running an engine on today's data finds nothing, and the screens would go emp
    composite, Wood, Other); V16 checks against them.
 
 **B3a done (30 Nov 2026):** `app/quality/standard.py`, parameters in `app/quality/reference/standard_params.json`
-(12 rules so far: V05, V06, V13, V14, V16, V22, V31, V33, V58, V120, V121, V126), `GET /client/issues`,
-`GET /client/standard`. `tests/test_standard.py`: the engine finds the frontend's findings and suggestions from
-the data, with three differences on purpose: V16 on G2 (agreed name), V120 on H1 (4% is inside the rule's
-20%; tell the Traces team), V22 on F3 also in the UK (the UK needs the split too). Left in B3a: parameters
-for the other runnable rules. A value that fails V58 (exports above units placed) is not used in fees until
-corrected.
+(25 rules: V05, V06, V13, V14, V16, V17, V18, V22, V24, V25, V30, V31, V32, V33, V51, V52, V53, V56, V57, V58,
+V96, V120, V121, V123, V126; checkers include `is_number`, `required_if`, `fraction`, `min_exclusive`),
+`GET /client/issues`, `GET /client/standard`. `tests/test_standard.py`: the engine finds the frontend's findings
+and suggestions from the data, with documented differences: V16 on G2 (agreed name), V120 on H1 (4% is inside
+the rule's 20%; tell the Traces team), V22 on F3 also in the UK (the UK needs the split too), and V18 on B4/G3
+(`PE`) and F3 (`metallised PP`, not in the polymer list). Skipped rules (fields not stored yet or deferred):
+V12 (`Tertiary` vs `transit`, ask Raman), V19/V20 (text-split parsing), V26/V27 (`colour`), V29 (`additives`),
+V35 (`recycled_content_cert`), V38 (`reusable_or_single_use`), V39 (`food_contact`), V45 (`soc_declaration_ref`),
+V47–V49 (`empty_space_ratio`), V54/V55 (`uk_nation`), V59–V66, V74–V86, V91/V94/V100, V103–V119, V122, V124,
+V125, V128. A value that fails V58 (exports above units placed) is not used in fees until corrected.
 
 **Original outline:**
 - Traces' estimation rules (E1–E9) and validation standard (`dpRules.js`, V01–V119) into the rule library,

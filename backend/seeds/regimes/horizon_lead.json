@@ -1,0 +1,62 @@
+[
+  {
+    "id": "tests",
+    "label": "Vendor tests and certificates",
+    "months": 9,
+    "owner": "Client",
+    "client_action": "Book the recyclability, migration or barrier tests with the vendors and upload the certificates.",
+    "tool_action": "Lists which packs need a test and tracks the certificates as they arrive.",
+    "done_when": "Every pack on the list has a test booked, and each certificate is uploaded to the Evidence library.",
+    "why": "A recyclability, migration or barrier test takes 6 to 8 weeks once booked, and a vendor needs time to book it. Nine months is two attempts, not one.",
+    "color": "#7C3AED",
+    "sort_order": 1
+  },
+  {
+    "id": "vendor",
+    "label": "Vendor-held data",
+    "months": 6,
+    "owner": "Platform",
+    "client_action": "Chase any vendor that has not answered its form.",
+    "tool_action": "Sends each vendor a form with only the new questions and checks the answers.",
+    "done_when": "Every vendor has answered its form and the answers have been accepted.",
+    "why": "A vendor form takes about three weeks to come back, and roughly one in five needs a chase and a correction.",
+    "color": "#DB2777",
+    "sort_order": 2
+  },
+  {
+    "id": "system",
+    "label": "System data",
+    "months": 3,
+    "owner": "Specialists",
+    "client_action": "Confirm the new field in the source system when asked.",
+    "tool_action": "Maps the new field and runs one full sync before it is used.",
+    "done_when": "The new field shows in the source system and one full sync has run without errors.",
+    "why": "A new field in the source system needs a mapping change and one full sync cycle before it can be trusted.",
+    "color": "var(--navy-700)",
+    "sort_order": 3
+  },
+  {
+    "id": "checks",
+    "label": "Gap and validation checks",
+    "months": 2,
+    "owner": "Platform",
+    "client_action": "Fix the gaps and flags raised.",
+    "tool_action": "Runs the checks on the new fields and lists every gap and flag.",
+    "done_when": "No data gap or blocker is open on the new fields.",
+    "why": "Enough time to close the gaps the new fields open and clear the flags they raise.",
+    "color": "var(--amber)",
+    "sort_order": 4
+  },
+  {
+    "id": "dry",
+    "label": "Dry-run calculation and report preview",
+    "months": 1,
+    "owner": "Platform and specialists",
+    "client_action": "Review the dry-run fee and report preview.",
+    "tool_action": "Calculates the fee and the report under the new rule, beside the current one.",
+    "done_when": "The dry-run fee and report preview have been reviewed and signed off.",
+    "why": "The new rule run against real data, beside the old one, with a month to fix what it shows.",
+    "color": "var(--green)",
+    "sort_order": 5
+  }
+]

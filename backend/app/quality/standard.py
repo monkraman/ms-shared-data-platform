@@ -18,10 +18,13 @@ import re
 from collections.abc import Callable
 from functools import cache
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 from app.catalog.fields import number, value
+from app.catalog.service import set_values
 from app.client.areas import reference
+from app.quality.estimates import estimate_gap
 
 _PARAMS = Path(__file__).resolve().parent / "reference" / "standard_params.json"
 EU_SIX = {"DE", "DK", "ES", "FR", "IT", "NL"}
@@ -38,8 +41,13 @@ _SCOPE: dict[str, set[str] | None] = {
 
 
 @cache
+def _config() -> dict[str, Any]:
+    return json.loads(_PARAMS.read_text(encoding="utf-8"))
+
+
+@cache
 def params() -> dict[str, dict[str, Any]]:
-    return json.loads(_PARAMS.read_text(encoding="utf-8"))["rules"]
+    return _config()["rules"]
 
 
 @cache
@@ -101,11 +109,21 @@ def _range(text: str, _: Any, p: dict[str, Any]) -> str | None:
     if n is None:
         return f"{text} is not a number."
     lo, hi = p.get("min"), p.get("max")
-    if lo is not None and n < lo or hi is not None and n > hi:
+    lo_excl = p.get("min_exclusive", False)
+    # lo_excl: n must be strictly above lo (n > lo); otherwise n >= lo
+    lo_fail = lo is not None and (n < lo if not lo_excl else n <= lo)
+    hi_fail = hi is not None and n > hi
+    if lo_fail or hi_fail:
         bounds = (
             f"{_plain(lo)}–{_plain(hi)}"
             if lo is not None and hi is not None
-            else (f"at least {_plain(lo)}" if lo is not None else f"at most {_plain(hi)}")
+            else (
+                f"above {_plain(lo)}"
+                if lo_excl and lo is not None
+                else f"at least {_plain(lo)}"
+                if lo is not None
+                else f"at most {_plain(hi)}"
+            )
         )
         return f"{_plain(n)} is outside {bounds}."
     return None
@@ -149,6 +167,48 @@ def _contains_all(text: str, fields: Any, p: dict[str, Any]) -> str | None:
     return f"{', '.join(missing)} {'is' if len(missing) == 1 else 'are'} on no pack record." if missing else None
 
 
+def _is_number(text: str, _: Any, __: dict[str, Any]) -> str | None:
+    """R2 format check: the value must be a valid number (units such as 'g' are not stripped here;
+    the seed stores plain numbers, so a unit suffix is itself the error)."""
+    return None if _num(text) is not None else f'"{text}" is not a number.'
+
+
+def _required_if(text: str, fields: Any, p: dict[str, Any]) -> str | None:
+    """R6 conditional: required when another field equals a given value.
+
+    If the condition is met and *this* field is blank, return a message.  The standard engine
+    calls this checker only when ``text`` is non-blank (a blank is a gap, not a finding), so
+    this checker is used in the *inverse* direction: when the field IS filled and the condition
+    field is NOT set to the trigger value, the value should be blank.  The more common direction
+    (required when condition is met) is a gap, handled in B3b.  For now we use this only for
+    the ``required_blank_unless`` pattern: if the condition is NOT met, the field should be
+    blank (flag when filled and condition not met).
+
+    Parameters in ``p``: ``when_field``, ``when_value``, ``blank_unless`` (bool, default False).
+    When ``blank_unless`` is True: flag if the field has a value but the condition is NOT met.
+    """
+    when_val = value(fields, p["when_field"])
+    if not when_val:
+        return None
+    condition_met = when_val == p["when_value"]
+    if p.get("blank_unless") and not condition_met:
+        return f'"{text}" should be blank when {p["when_field"].replace("_", " ")} is not {p["when_value"]}.'
+    return None
+
+
+def _fraction(text: str, _: Any, __: dict[str, Any]) -> str | None:
+    """V123: a recycled-content value above 0 and below 1 is probably a fraction (e.g. 0.3 for
+    30%), not a percentage.  Values of exactly 0 or ≥ 1 are fine."""
+    n = _num(text)
+    if n is None:
+        return None
+    return (
+        f"{text} looks like a fraction rather than a percentage (multiply by 100 to get {_plain(n * 100)}%)."
+        if 0 < n < 1
+        else None
+    )
+
+
 CHECKS: dict[str, Checker] = {
     "digits": _digits,
     "gtin": _gtin,
@@ -160,6 +220,9 @@ CHECKS: dict[str, Checker] = {
     "not_above": _not_above,
     "near_evidence": _near_evidence,
     "contains_all": _contains_all,
+    "is_number": _is_number,
+    "required_if": _required_if,
+    "fraction": _fraction,
 }
 
 
@@ -191,19 +254,68 @@ def _sold_in(p: Any, market: str) -> bool:
     )
 
 
-def issues(products: list[Any], markets: list[str]) -> dict[str, dict[str, list[dict[str, Any]]]]:
+def _is_missing(fields: Any, field: str) -> bool:
+    text = value(fields, field)
+    return text == "" or text.upper() in {"N/A", "TBD", "-"}
+
+
+def issues(
+    products: list[Any], markets: list[str], *, states: dict[str, str] | None = None
+) -> dict[str, dict[str, list[dict[str, Any]]]]:
+    cfg = _config()
+    gap_rules = cfg.get("gaps", [])
+    source_map = cfg.get("source_map", {})
+    est_rules = cfg.get("estimates", {})
+    states = states or {}
     out: dict[str, dict[str, list[dict[str, Any]]]] = {}
     for mk in markets:
         findings: list[dict[str, Any]] = []
+        gaps: list[dict[str, Any]] = []
         suggestions: list[dict[str, Any]] = []
+        dp_info = {d["id"]: d for d in reference()["data_points"]["dpMap"].get(mk, [])}
         runnable = [r for r in rules() if r["run"] and r["run"]["check"] in CHECKS and applies(r, mk)]
+        mk_gaps = [g for g in gap_rules if g["dp"] in dp_info]
         for p in products:
             if not _sold_in(p, mk):
                 continue
             recs = _records(p, mk)
+            for g in mk_gaps:
+                dp = dp_info[g["dp"]]
+                src = source_map.get(dp.get("src", ""), {"owner": "Brand owner", "sys": "Company record"})
+                for rid, fields in recs[g["on"]]:
+                    if g.get("when_field") and value(fields, g["when_field"]) != g.get("when_value"):
+                        continue
+                    key = f"{rid}|{g['field']}"
+                    if states.get(key) == "dismissed":
+                        continue
+                    if _is_missing(fields, g["field"]):
+                        est_out = estimate_gap(
+                            est_rules.get(g["field"], []),
+                            g["field"],
+                            g["on"],
+                            SimpleNamespace(fields=fields),
+                            p,
+                            products,
+                        )
+                        gaps.append(
+                            {
+                                "key": key,
+                                "sku": p.sku,
+                                "rid": rid,
+                                "field": g["field"],
+                                "owner": src["owner"],
+                                "sys": src["sys"],
+                                "est": est_out["est"] if est_out else None,
+                                "basis": est_out["basis"] if est_out else f"{dp['label']} missing",
+                                "status": states.get(key, "open"),
+                            }
+                        )
             for r in runnable:
                 run = r["run"]
                 for rid, fields in recs[run["on"]]:
+                    key = f"{rid}|{run['field']}"
+                    if states.get(key) == "dismissed":
+                        continue
                     text = value(fields, run["field"])
                     if text is None or str(text).strip() == "":
                         continue  # a missing value is a gap, not a finding
@@ -212,6 +324,7 @@ def issues(products: list[Any], markets: list[str]) -> dict[str, dict[str, list[
                         continue
                     findings.append(
                         {
+                            "key": key,
                             "sev": r.get("sev", "error"),
                             "rule": r["id"],
                             "sku": p.sku,
@@ -227,7 +340,7 @@ def issues(products: list[Any], markets: list[str]) -> dict[str, dict[str, list[
                     if ev:
                         suggestions.append(
                             {
-                                "key": f"{rid}|{run['field']}",
+                                "key": key,
                                 "sku": p.sku,
                                 "rid": rid,
                                 "field": run["field"],
@@ -238,5 +351,71 @@ def issues(products: list[Any], markets: list[str]) -> dict[str, dict[str, list[
                                 "ref": ev.get("ref", ""),
                             }
                         )
-        out[mk] = {"findings": findings, "gaps": [], "suggestions": suggestions}
+        out[mk] = {"findings": findings, "gaps": gaps, "suggestions": suggestions}
     return out
+
+
+def validate_field(on: str, field: str, raw_value: str, fields: Any) -> str | None:
+    """Run every runnable rule in the standard for (on, field); return the first error message or None."""
+    text = str(raw_value).strip()
+    if not text or text.upper() in {"N/A", "TBD", "-"}:
+        return "Value cannot be blank or a placeholder."
+    for r in rules():
+        run = r["run"]
+        if not run or run["on"] != on or run["field"] != field or run["check"] not in CHECKS:
+            continue
+        if r.get("fail") == "Warn":
+            continue
+        msg = CHECKS[run["check"]](text, fields, run)
+        if msg is not None:
+            return msg
+    return None
+
+
+def find_record(products: list[Any], rid: str) -> tuple[str, Any, Any] | None:
+    """Locate a product, component, or sales line by its issue ``rid``."""
+    for p in products:
+        if p.sku == rid:
+            return "product", p, p
+        for c in p.components:
+            if c.code == rid:
+                return "component", p, c
+        for s in p.sales:
+            mk = (value(s.fields, "market") or "").upper()
+            yr = (value(s.fields, "period") or "")[:4]
+            if rid == f"{p.sku}-{mk}-{yr}":
+                return "sales", p, s
+    return None
+
+
+def apply_value(products: list[Any], rid: str, field: str, raw_value: Any, *, source: str) -> tuple[str, Any, str]:
+    """Write ``raw_value`` onto the matching record with ``source``; returns ``(on, product, old_value)``."""
+    found = find_record(products, rid)
+    if found is None:
+        raise KeyError(rid)
+    on, product, target = found
+    old_val = value(target.fields, field)
+    updates: dict[str, Any] = {field: raw_value}
+    target.fields = set_values(target.fields, updates, source=source)
+    if on == "component" and field == "weight_g" and source == "estimate":
+        target.fields = set_values(target.fields, {"weight_source": "Estimated"}, source="estimate")
+    return on, product, old_val
+
+
+def approve_suggestion(products: list[Any], markets: list[str], key: str) -> str:
+    """Apply a suggested correction from ``x_evidence`` by ``rid|field`` key; returns the applied value."""
+    all_issues = issues(products, markets)
+    for mk_data in all_issues.values():
+        for sug in mk_data["suggestions"]:
+            if sug["key"] == key:
+                apply_value(products, sug["rid"], sug["field"], sug["to"], source="correction")
+                return str(sug["to"])
+    if "|" in key:
+        rid, field = key.split("|", 1)
+        found = find_record(products, rid)
+        if found is not None:
+            ev = _evidence(found[2].fields).get(field)
+            if ev and "value" in ev:
+                apply_value(products, rid, field, ev["value"], source="correction")
+                return str(ev["value"])
+    raise KeyError(key)

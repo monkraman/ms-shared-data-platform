@@ -1,0 +1,46 @@
+{
+  "tenant": "khc-europe",
+  "requests": [
+    {
+      "target_type": "vendor",
+      "target": "V-FILM",
+      "kind": "missing_data",
+      "items": [
+        { "key": "A1|material_split", "rid": "A1", "sku": "KHC-SALAD-425", "comp": "Squeezy bottle", "field": "material_split", "kind": "gap", "done": false, "mks": ["DK", "UK"] },
+        { "key": "A1|pfas_declaration_ref", "rid": "A1", "sku": "KHC-SALAD-425", "comp": "Squeezy bottle", "field": "pfas_declaration_ref", "kind": "gap", "done": false, "mks": ["DK"] }
+      ]
+    },
+    {
+      "target_type": "vendor",
+      "target": "V-BOT",
+      "kind": "missing_data",
+      "items": [
+        { "key": "B1|recycled_content_cert", "rid": "B1", "sku": "KHC-KET-460", "comp": "PET bottle", "field": "recycled_content_cert", "kind": "gap", "done": false, "mks": ["DK"] }
+      ]
+    },
+    {
+      "target_type": "vendor",
+      "target": "V-GLASS",
+      "kind": "missing_data",
+      "items": [
+        { "key": "C1|heavy_metals_mgkg", "rid": "C1", "sku": "KHC-PASTA-490", "comp": "Glass jar", "field": "heavy_metals_mgkg", "kind": "gap", "done": false, "mks": ["DK"] }
+      ]
+    },
+    {
+      "target_type": "vendor",
+      "target": "V-CAN",
+      "kind": "missing_data",
+      "items": [
+        { "key": "H1|recycled_content_cert", "rid": "H1", "sku": "KHC-SOUP-400", "comp": "Steel can", "field": "recycled_content_cert", "kind": "gap", "done": false, "mks": ["DK"] }
+      ]
+    },
+    {
+      "target_type": "vendor",
+      "target": "V-WRAP",
+      "kind": "missing_data",
+      "items": [
+        { "key": "B4|facility_id", "rid": "B4", "sku": "KHC-KET-460", "comp": "Pallet stretch wrap", "field": "facility_id", "kind": "gap", "done": false, "mks": ["DK"] }
+      ]
+    }
+  ]
+}

@@ -140,8 +140,8 @@ erDiagram
 | Table | Scope | Holds |
 | --- | --- | --- |
 | `tenants` | Platform | Workspace: name, slug, status, branding (logo, colour), countries, modules, horizon lead time |
-| `users`, `memberships` | Platform | People, their role per workspace, status, last sign-in |
-| `legal_entities` | Tenant (RLS) | Companies inside a client |
+| `users`, `memberships` | Platform | People, their role per workspace, status, last sign-in, and team setup metadata (title, owns, data_owner, countries, focus, covers; migration 0018) |
+| `legal_entities` | Tenant (RLS) | Companies inside a client, with producer role, size, reporting year and turnover (migration 0018) |
 | `data_points` | Platform | The regulatory dictionary (DP01…), its source system, outputs and the date it applies from |
 | `products` | Tenant (RLS) | One row per SKU: `fields` and `passport` field maps |
 | `product_components` | Tenant (RLS) | Packaging components of a product: `fields` map, stable `code` |
@@ -149,13 +149,80 @@ erDiagram
 | `import_batches` | Tenant (RLS) | Every file or sync: columns, rows, mapping, status, result — the import history |
 | `data_sources` | Tenant (RLS) | Connected ERP/PLM, saved mapping, auto-approve, last sync |
 | `gap_rules` | Platform | The rule library (field, check, severity, modules, countries, estimate method) |
-| `gap_states` | Tenant (RLS) | What people decided about a gap (requested, resolved) |
+| `gap_states` | Tenant (RLS) | What people decided about a gap (requested, resolved, dismissed) |
+| `data_requests`, `data_request_answers` | Tenant (RLS) | Requests to a vendor or department for data, their status, and their answers (migration 0016) |
+| `notifications` | Tenant (RLS) | Workspace reminders, overdue request alerts and updates per user or role (migration 0017) |
+| `files` | Tenant (RLS) | Uploaded documents, evidence, reports and issued DoC metadata; bytes in S3/MinIO (migration 0020) |
+| `dataset_versions` | Tenant (RLS) | Frozen dataset snapshots (version, who, when, catalogue + fees) for filings and reports (migration 0021) |
+| `filings` | Tenant (RLS) | Submitted and draft compliance filings with receipts, invoices and file links (migration 0022) |
+| `docs` | Tenant (RLS) | EU Declarations of Conformity per SKU: draft/ready/issued, signatory, frozen file link (migration 0023) |
+| `doc_shares` | Tenant (RLS) | History of issued DoCs shared with customers or regulators (migration 0024; no email sent yet) |
+| `writeback_items` | Tenant (RLS) | Corrections queued for SAP or Trace One export and sync confirmation (migration 0025; Snowflake read-only) |
 | `action_items` | Tenant (RLS) | Recommendations turned into tasks |
 | `partners` | Tenant (RLS) | The client's suppliers (`supplier`, V-* codes) and own factories (`plant`), with free-form details |
 | `regimes`, `regime_rate_sets`, `fx_rates` | Platform | The regime registry: each regime's kind (how its fee is worked out), rating and charges; its rates per material and rating with the dates they apply and their status (published, illustrative, indicative); FX rates. Seeded by `python -m app.seed regimes` |
+| `obligations` | Platform | Regulatory obligation definitions per regime (what is filed, to whom, deadline rule; migration 0019) |
+| `workspace_obligations`, `calendar_reminders` | Tenant (RLS) | Scheduled compliance deadlines per client (with last year's filing) and personal calendar reminders (migration 0019) |
 | `client_records` | Tenant (RLS) | One JSON document per Traces area (gaps, flags, obligations, recommendations, setup, ...) or saved store (`state:<key>`), with a version that guards against overwriting a newer save |
 | `audit_events` | Tenant (RLS) | Who changed what, before and after |
 | `jobs` | Tenant (RLS) | Background job status and result |
+
+### 4.1a Modules and shared engines
+
+Modules stay separate: a workspace has EPR, PPWR, DPP and LCA switched on or off, and each becomes a
+`module.<id>` permission, so a module that is off has no screens or endpoints for that client. What is shared is
+the machinery under the modules, written once and used by every module that needs it:
+
+```text
+               A client's workspace (modules on or off)
+   ┌──────────┬──────────┬──────────┬──────────┐
+   │   EPR    │   PPWR   │   DPP    │   LCA    │   modules: separate
+   └────┬─────┴────┬─────┴────┬─────┴────┬─────┘
+   ┌────▼──────────▼──────────▼──────────▼─────┐
+   │ Shared engines: fees (regime registry),    │   written once; a new country or
+   │ ratings, validation standard, gaps,        │   rule is data, not code
+   │ estimates                                  │
+   └────────────────────┬───────────────────────┘
+   ┌────────────────────▼───────────────────────┐
+   │ One copy of the data: products, components, │   collected once, used by all
+   │ sales lines, partners                       │
+   └────────────────────────────────────────────┘
+```
+
+EPR uses the fee engine (every country's regime); PPWR uses the ratings, recycled content and the Declaration of
+Conformity; DPP and LCA (not built yet) will read the same product data. Two engines doing the same sum is a
+bug to remove, not a module boundary: the platform's older `epr.py` moves onto `fees.py` (task T13 in
+[TRACES_TASKS.md](TRACES_TASKS.md)).
+
+### 4.1b How data moves through the tables
+
+```text
+SAP / Snowflake / Trace One / CSV / vendor form
+        │  data_sources, import_batches, access_links (planned)
+        ▼
+products · product_components · product_sales · partners      one copy of the client's data
+        │
+        ├─► validation standard + gaps (gap_states) ─► data_requests, notifications (planned)
+        ├─► fee engine (regimes, regime_rate_sets, fx_rates) ─► EPR fees, hotspots, scenarios
+        ├─► ratings ─► PPWR, Declarations of Conformity (docs, files: planned)
+        └─► dataset lock (dataset_versions, planned) ─► filings, UK RPD file, Denmark report
+                                                              │
+        audit_events: every change, who and when  ◄───────────┘
+```
+
+`client_records` holds what the Traces frontend still keeps as whole JSON documents (setup, obligations,
+filings, recommendations, saved stores). It is a staging place: tasks T15–T32 move each part into its own table.
+
+### 4.1c Tables to come
+
+From [TRACES_TASKS.md](TRACES_TASKS.md); each gets tenant RLS unless it says platform.
+
+| Task | Table | Holds |
+| --- | --- | --- |
+| T17 | `access_links` | Links to a form without signing in (hashed token, purpose, expiry) |
+| T18–T19 | `memberships` (role `vendor`, `department`) | Vendor and department logins; RLS by vendor |
+| T29 | `action_items` (new columns) | Steps, nudges, shelving |
+| T30 | `scenarios` | Saved what-if scenarios |
 
 ### 4.2 Field maps and lineage
 
@@ -349,6 +416,26 @@ Platform-wide today: the gap rule library, EPR rates, the field catalogue and wo
 
 | Date | Change |
 | --- | --- |
+| 30 Nov 2026 | Horizon & compliance risk (T32, B9): added `horizon_lead_classes` (platform), `horizon_requirements` & `compliance_risks` (migration 0028, tenant RLS), `app/modules/horizon_risk.py` (readiness from `standard.issues()`, risk from obligations/filings/issues), `GET /client/horizon`, `GET /client/risk`, and seeds (`horizon_lead.json`, `horizon_risk.json`). |
+| 30 Nov 2026 | Change log (T31, B9): added `app/client/change_log.py` mapping `audit_events` to Traces `activity.js` `KINDS` + diffs, `GET /client/change-log`, and `GET /client/change-log/export` (`reports.download`). |
+| 30 Nov 2026 | Saved scenarios and hotspots (T30, B9): added `scenarios` (migration 0027, tenant RLS), `GET`/`POST`/`DELETE /client/scenarios`, `app/modules/hotspots.py` (port of `hotspotRule.js` + `feeDrill.js`), and `GET /client/hotspots` with Node parity test (`tests/test_hotspots.py`). |
+| 30 Nov 2026 | Action tracker in full (T29, B9): extended `action_items` (migration 0026: `assignee_id`, `assigned_by`, `assigned_on`, `updated_on`, `history`, `nudges`, `shelved_by`, `shelved_on`), added `app/modules/actions.py`, `/client/actions` (list, create, patch, step, nudge, shelve), and seeded `startActions` in `app/seed.py`. |
+| 30 Nov 2026 | Write-back queue and files (T28, B8): added `writeback_items` (migration 0025, tenant RLS), `GET /client/writeback`, `POST /client/writeback/{system}/export` (SAP & Trace One CSV, Snowflake read-only), and sync reconciliation helper. |
+| 30 Nov 2026 | DoC sharing (T27, B7): added `doc_shares` (migration 0024, tenant RLS), `POST /client/docs/{id}/share` and `GET /client/docs/shares` (records share without sending email). |
+| 30 Nov 2026 | Declarations of Conformity (T26, B7): added `docs` (migration 0023, tenant RLS) and `tenants.doc_signatory`, `GET /client/docs`, `POST /client/docs/{sku}/sign` (`docs.sign`, freezes DoC in `files`), `GET /client/docs/{id}/file` (`docs.download`). |
+| 30 Nov 2026 | Denmark report and filings (T24, B6): added `filings` (migration 0022, tenant RLS), `app/modules/reports/dk_report.py`, `GET /client/reports/dk-report`, `GET /client/filings`, `POST /client/filings/{id}/submit`, and KHC seed (`seeds/khc/filings.json`). |
+| 30 Nov 2026 | UK RPD export (T23, B6): ported `rpdRules.js` to `app/modules/reports/uk_rpd.py`, added `GET /client/reports/uk-rpd` and `GET /client/reports` (from locked dataset, stored in `files`), with Node parity test (`tests/test_uk_rpd.py`). |
+| 30 Nov 2026 | Dataset lock and versions (T22, B6): added `dataset_versions` (migration 0021, tenant RLS), `GET /client/dataset`, `POST /client/dataset/lock` and `/unlock` (`dataset.approve`). |
+| 30 Nov 2026 | File storage (T25, B7): added `files` (migration 0020, tenant RLS), S3/MinIO SigV4 presigned URLs and upload in `app/core/storage.py`, `POST`/`GET /client/files` and `GET /client/evidence`. |
+| 30 Nov 2026 | Obligations and calendar (T21, B6): added `obligations` (platform), `workspace_obligations` and `calendar_reminders` (migration 0019, tenant RLS), `GET /client/obligations`, `GET /client/calendar.ics`, `POST`/`DELETE /client/reminders`, and seeds (`seeds/{regimes,khc}/obligations.json`). |
+| 30 Nov 2026 | Workspace setup in real tables (T20, B6): added setup columns to `legal_entities` and `memberships` (migration 0018), `GET`/`PUT /client/setup` (`admins.manage` guard on admin roles, audited), and KHC seed (`seeds/khc/setup.json`). |
+| 30 Nov 2026 | Reminders and notifications (T16, B4): added `notifications` (migration 0017, tenant RLS), `GET /client/notifications`, `POST /client/notifications/{id}/read`, and the daily `requests.remind` job marking overdue requests and sending reminders every 3 days. |
+| 30 Nov 2026 | Data requests (T15, B4): added `data_requests` and `data_request_answers` (migration 0016, tenant RLS), `GET`/`POST /client/requests`, `POST /client/requests/{id}/withdraw`, `POST /client/issues/{key}/request` creating request rows, and KHC seed (`seeds/khc/requests.json`). |
+| 30 Nov 2026 | Platform EPR on the new fee engine (T13, B2 item 7): `app/modules/epr.py` and `GET /modules/epr/{regime}` now read the regime registry (`registry.py`) and `fees.calculate()`; added SB 54 to `seeds/regimes/regimes.json` and removed `app/modules/reference/regimes.json`. |
+| 30 Nov 2026 | Issue actions (T12, B3c): added `POST /client/issues/{key}/{accept,request,approve,dismiss,value}` in `app/api/v1/client.py`, backed by `gap_states`, record field updates with lineage, standard validation on `/value`, and `record_audit`. |
+| 30 Nov 2026 | Estimation rules (T11, B3b): added data-driven estimation methods E01–E15 in `app/quality/estimates.py` and `standard_params.json`, wired into `standard.issues()` so estimable gaps return `est` and `basis`. |
+| 30 Nov 2026 | Gaps in validation standard (T10, B3b): `standard.issues()` computes missing-value gaps per market from `dpMap` and `standard_params.json`; KHC seed clears gap fields (`A2.material`, `B2.weight_g`, `B4.weight_g`, `KHC-SALAD-425-UK.channel`); `fees.py` skips and counts components with missing weight/material. |
+| 30 Nov 2026 | Validation standard (T9, B3a): expanded `standard_params.json` to 25 runnable V codes (added V17, V18, V24, V25, V30, V32, V51–V53, V56, V57, V96, V123) and added `is_number`, `required_if`, `fraction`, and `min_exclusive` checkers in `app/quality/standard.py`. |
 | 30 Nov 2026 | SaaS hardening: the shared Traces reference names no client (client examples, horizon narrative and departments moved to the workspace's records; `{company}` filled per workspace); markets only from the workspace; `tests/test_saas.py` runs fees, issues and reference for a second client. |
 | 30 Nov 2026 | Validation standard (B3a): Traces' V codes as data with a checker per check type, `/client/issues`; the Kraft Heinz seed holds the source defects and their evidence; exports above units placed are not used in fees. |
 | 30 Nov 2026 | Regime registry and one fee engine (migration 0015): dated rate sets, a calculator per regime kind, UK RAM and Danish Bilag 14 ratings ported from Traces; `/client/fees`, `/client/ratings`, `/client/regimes` give the same numbers as the Traces frontend (`tests/test_fees.py`). |

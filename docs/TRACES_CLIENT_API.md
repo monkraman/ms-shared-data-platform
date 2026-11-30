@@ -19,7 +19,29 @@ whose token carries the workspace (`POST /api/v1/auth/sign-in`, then `switch-ten
 | `GET`/`POST /api/v1/client/fees` | Traces' `calc()` worked out by the backend for the workspace's markets; POST takes changes (overrides, growth, uplift) for a scenario, nothing saved |
 | `GET /api/v1/client/ratings` | UK RAM 2026 and 2027 and Danish ratings per component with their reasons (what `prepare()` adds) |
 | `GET /api/v1/client/regimes` | Regimes, their rates by period with status, FX |
-| `GET /api/v1/client/issues` | Findings and suggested corrections per market, worked out by the validation standard from the stored data (`dpSample.js` `dpData` shape; gaps from B3b) |
+| `GET /api/v1/client/issues` | Findings, gaps (with estimates) and suggested corrections per market, worked out by the validation standard from the stored data (`dpSample.js` `dpData` shape) |
+| `POST /api/v1/client/issues/{key}/accept` | Accept an estimated value for a gap (`estimates.accept`); writes with `source: estimate`, resolves `gap_states`, audited |
+| `POST /api/v1/client/issues/{key}/request` | Request primary data for an issue (`requests.send`); marks `requested` in `gap_states`, audited |
+| `POST /api/v1/client/issues/{key}/approve` | Approve an evidence-backed correction (`estimates.accept`); writes with `source: correction`, resolves `gap_states`, audited |
+| `POST /api/v1/client/issues/{key}/dismiss` | Dismiss an issue (`estimates.accept`); marks `dismissed` in `gap_states`, audited |
+| `POST /api/v1/client/issues/{key}/value` | Fix an issue with a typed value (`gaps.resolve`); validated by the standard first, writes with `source: manual`, audited |
+| `GET /api/v1/client/requests` | List vendor and department data requests (`gaps.read`) |
+| `POST /api/v1/client/requests` | Create a vendor or department data request (`requests.send`), audited |
+| `POST /api/v1/client/requests/{request_id}/withdraw` | Withdraw a data request (`requests.send`), audited |
+| `GET /api/v1/client/notifications` | List reminders and notifications for the signed-in user |
+| `POST /api/v1/client/notifications/{notification_id}/read` | Mark a notification as read |
+| `GET`/`PUT /api/v1/client/setup` | Workspace setup (company, markets, legal entities, team metadata) from real tables (`settings.manage` to save; admin roles require `admins.manage`) |
+| `GET /api/v1/client/obligations` | Workspace obligations (with last year's filing) and personal calendar reminders |
+| `GET /api/v1/client/calendar.ics` | iCalendar (`.ics`) feed of workspace obligations and personal reminders |
+| `POST /api/v1/client/reminders`, `DELETE /reminders/{id}` | Add or delete a personal calendar reminder |
+| `POST /api/v1/client/files` | Upload a file to S3/MinIO (`products.manage`), size/type checked, SHA-256 hashed, audited |
+| `GET /api/v1/client/files/{file_id}` | Get file metadata and signed S3/MinIO download URL |
+| `GET /api/v1/client/evidence` | List evidence and stored files in the workspace |
+| `GET /api/v1/client/dataset`, `POST /dataset/lock`, `/unlock` | Dataset lock status and frozen versions (`dataset.approve`) |
+| `GET /api/v1/client/reports`, `GET /reports/uk-rpd`, `GET /reports/dk-report` | List exported reports; generate & download UK RPD or Denmark CSV from locked dataset (`reports.download`) |
+| `GET /api/v1/client/filings`, `POST /filings/{id}/submit` | List filings; submit a filing with receipt/invoice (`filings.submit`) |
+| `GET /api/v1/client/docs`, `POST /docs/{sku}/sign`, `GET /docs/{id}/file`, `POST /docs/{id}/share`, `GET /docs/shares` | DoC status per SKU; sign & freeze DoC (`docs.sign`); get issued file URL (`docs.download`); record sharing (`docs.sign`) |
+| `GET /api/v1/client/writeback`, `POST /writeback/{system}/export` | Write-back queue; export SAP or Trace One mass-change CSV (`data.writeback`; Snowflake read-only) |
 | `GET /api/v1/client/standard` | The validation standard: every V code, and the parameters of those the backend runs |
 | `GET /api/v1/client/access` | The user's type (Super admin, Admin, Manager, Viewer) and each power by its `access.js` key |
 

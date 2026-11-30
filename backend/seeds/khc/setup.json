@@ -1,0 +1,19 @@
+{
+  "tenant": "khc-europe",
+  "company": "Kraft Heinz",
+  "markets": ["UK", "DK"],
+  "entities": {
+    "UK": { "name": "Kraft Heinz Foods UK Ltd", "role": "Brand owner", "reg": "100482", "size": "Large" },
+    "DK": { "name": "Kraft Heinz Denmark ApS", "role": "Importer", "reg": "", "size": "Large" }
+  },
+  "team": [
+    { "name": "Anna Morgan", "title": "Packaging compliance lead", "email": "anna.morgan@kraftheinz.example", "owns": "Workspace owner · reminders", "access": "Super admin", "data_owner": ["heinz"], "countries": ["UK", "DK"], "focus": "country", "covers": [] },
+    { "name": "James Patel", "title": "Finance controller", "email": "james.patel@kraftheinz.example", "owns": "Fee approval · dataset lock", "access": "Admin", "data_owner": [], "countries": ["UK", "DK"], "focus": "country", "covers": [] },
+    { "name": "Sarah Reid", "title": "UK supply chain director", "email": "sarah.reid@kraftheinz.example", "owns": "Filings · RPD, DPA, PRO", "access": "Manager", "data_owner": ["sales"], "countries": ["UK"], "focus": "country", "covers": [] },
+    { "name": "Maria Lindqvist", "title": "EU compliance manager", "email": "maria.lindqvist@kraftheinz.example", "owns": "Danish DoC signatory", "access": "Admin", "data_owner": [], "countries": ["DK"], "focus": "country", "covers": [] },
+    { "name": "Tom Hughes", "title": "Sustainability analyst", "email": "tom.hughes@kraftheinz.example", "owns": "Reports and dashboards", "access": "Viewer", "data_owner": [], "countries": ["UK", "DK"], "focus": "material", "covers": ["Plastic"] },
+    { "name": "Oliver Grant", "title": "Packaging technologist", "email": "oliver.grant@kraftheinz.example", "owns": "Component specs · vendor answers", "access": "Manager", "data_owner": ["pack", "vendor"], "countries": ["UK", "DK"], "focus": "material", "covers": ["Plastic", "Glass", "Steel", "Paper and card"] },
+    { "name": "Sofie Madsen", "title": "Denmark compliance specialist", "email": "sofie.madsen@kraftheinz.example", "owns": "Denmark data · PRO report", "access": "Manager", "data_owner": [], "countries": ["DK"], "focus": "country", "covers": [] },
+    { "name": "Rachel Ward", "title": "Head of sustainability", "email": "rachel.ward@kraftheinz.example", "owns": "Reports for leadership", "access": "Viewer", "data_owner": [], "countries": ["UK", "DK"], "focus": "country", "covers": [] }
+  ]
+}

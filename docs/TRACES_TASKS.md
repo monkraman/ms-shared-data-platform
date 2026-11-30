@@ -29,7 +29,7 @@ cd ../frontend && npm run api:generate         # after any route change; commit 
 Never run tests against the Neon database in `backend/.env`. The Traces frontend checkout must be at
 `EPR-PPWR-KHC-frontend-main/` (git-ignored) with `npm ci` run in it for the `scripts/make_*.mjs` generators.
 
-Next migration number: **0016**, `down_revision = "0015_regime_registry"`.
+Next migration number: **0029**, `down_revision = "0028_horizon_risk"`.
 
 Mark a task done here (✅ and the PR) in the same pull request.
 
@@ -53,22 +53,21 @@ Mark a task done here (✅ and the PR) in the same pull request.
 
 ## Group 2: issues and one engine (B3, B2 item 7)
 
-### T9. B3a: parameters for the remaining runnable rules
-- Where: `backend/app/quality/reference/standard_params.json` (12 rules have parameters today), checkers in
-  `backend/app/quality/standard.py` (`CHECKS`).
+### T9. B3a: parameters for the remaining runnable rules ✅ (`traces/t9-standard-params`)
+- Where: `backend/app/quality/reference/standard_params.json` (25 rules have parameters now: added V17, V18, V24, V25, V30, V32, V51, V52, V53, V56, V57, V96, V123), checkers in
+  `backend/app/quality/standard.py` (`CHECKS`: added `is_number`, `required_if`, `fraction`, and `min_exclusive` on `range`).
 - What: for each V code of rule type R2, R3, R4, R6, R7, R8, R12 in `app/client/reference/traces.json`
   (`rules.dpValidation`), add `{on, field, check, ...}`. Field names: `dpOfField` in the same file
   (`data_points`) and the field catalogue `backend/app/catalog/reference/`. Add a checker to `CHECKS` only if no
   existing one fits (e.g. `required_if` for R6, `unique` for R5 across records).
 - Skip a rule whose field the platform does not store yet; list it in the build plan under B3a.
 - Watch for names that differ between the standard and the data (as "Paper/board" vs "Paper and card" did):
-  packaging level "transit" vs "Tertiary". Do not change data to fit; ask Raman and note it.
-- Done when: `tests/test_standard.py` still passes (it fails on any new finding in the Kraft Heinz data; if a
-  new rule finds a real problem, add it to the test's documented differences with the reason) and
+  packaging level "transit" vs "Tertiary" (V12 skipped until confirmed with Raman). Do not change data to fit; ask Raman and note it.
+- Done when: `tests/test_standard.py` passes (V18 on B4 "PE", F3 "metallised PP", G3 "PE" documented in `ALSO_FLAGGED`) and
   `test_saas.py` passes.
 
-### T10. B3b: gaps (missing values)
-- Where: `backend/app/quality/standard.py` (`issues()` returns `gaps: []` today).
+### T10. B3b: gaps (missing values) ✅ (`traces/t10-gaps`)
+- Where: `backend/app/quality/standard.py` (`issues()` computes `gaps` per market from `dpMap` and `standard_params.json`).
 - What: for each market, each data point the market needs (`dpMap`) that maps to a field on a record kind,
   a record without a value is a gap: `{sku, rid, field, owner, sys, est, basis}` as in
   `EPR-PPWR-KHC-frontend-main/src/data/dpSample.js` (`req` and `est`). Owner and system from the data point's
@@ -81,7 +80,7 @@ Mark a task done here (✅ and the PR) in the same pull request.
   (record, field), with any difference documented as for findings. Keep `test_fees.py` passing (a missing
   weight must not silently become 0 in fees: skip the component and count it, as `epr.py` does).
 
-### T11. B3b: estimates
+### T11. B3b: estimates ✅ (`traces/t11-estimates`)
 - What: the estimation rules (`rules.dpEstimation` in `traces.json`, E01–E11) as methods next to the
   platform's `similar_average` and `fixed` (`backend/app/quality/estimates.py`): same component on a sibling SKU
   (same vendor and spec), average of similar parts, material from the part kind, channel → household,
@@ -89,7 +88,7 @@ Mark a task done here (✅ and the PR) in the same pull request.
 - Test: the estimates for the Kraft Heinz gaps equal `dpSample.js` (A2 Plastic E05, B2 3 g E01, B4 350 g E02,
   B3 Yellow E08, sales channel Household E11).
 
-### T12. B3c: actions on issues
+### T12. B3c: actions on issues ✅ (`traces/t12-issue-actions`)
 - Endpoints in `backend/app/api/v1/client.py`, each with `require_permission`:
   `POST /client/issues/{key}/accept` (`estimates.accept`), `/request` (`requests.send`), `/approve` and
   `/dismiss` (`estimates.accept`), `/value` (fix with a value; validate it with the standard first).
@@ -99,7 +98,7 @@ Mark a task done here (✅ and the PR) in the same pull request.
 - Done when: after approving H1's correction (48 → 50 g) the fees equal the frontend's (`test_fees.py` then
   needs no corrections applied by hand: remove `_skus()`'s correction step).
 
-### T13. B2 item 7: the platform's EPR screens on the new engine
+### T13. B2 item 7: the platform's EPR screens on the new engine ✅ (`traces/t13-epr-on-registry`)
 - `backend/app/modules/epr.py` and `GET /modules/epr/{regime}` read `app/modules/reference/regimes.json`. Move
   them onto the registry (`app/modules/registry.py`, `fees.py`) and add SB 54 to `seeds/regimes/regimes.json`.
 - Done when: the platform's Compliance screen shows the same fee as `GET /client/fees` for the same workspace,
@@ -121,7 +120,7 @@ Read in the frontend: `screens/DpVendorRequests.jsx`, `screens/DpSend.jsx`, `scr
 data"), `components/Notifications.jsx`, `data/dpRequests.js` (QUESTIONS, VENDOR_FORMS, CYCLE, REMIND_EVERY),
 `state/dpState.js` (`sent`, `responses`, `csent`, `cresp`, `asked`).
 
-### T15. Requests table and endpoints
+### T15. Requests table and endpoints ✅ (`traces/t15-requests`)
 - Table `data_requests` (tenant RLS): who it goes to (partner code or department), kind (collection, missing
   data, confirmation), the issues and data points asked, due date, status (sent, answered, withdrawn,
   overdue), sent by, timestamps. Answers in `data_request_answers` (field, value, file id later, answered by).
@@ -130,7 +129,7 @@ data"), `components/Notifications.jsx`, `data/dpRequests.js` (QUESTIONS, VENDOR_
 - Seed: Kraft Heinz's requests (`dpRequests.js` `vendorRequests`) into the table.
 - Done when: the vendor requests screen's list can be built from `GET /client/requests` alone.
 
-### T16. Reminders and notifications
+### T16. Reminders and notifications ✅ (`traces/t16-notifications`)
 - Table `notifications` (tenant RLS: user or role, kind, text, link, read at). `GET /client/notifications`,
   `POST /client/notifications/{id}/read`.
 - A daily job (`app/core/jobs.py`) marks overdue requests and adds a reminder every `REMIND_EVERY` days until
@@ -165,31 +164,31 @@ Read: `screens/DpVendorForm.jsx`, `screens/ClientSources.jsx`, `screens/VendorOn
 Read: `screens/Setup.jsx`, `data/setupDefaults.js`, `screens/ComplianceModule.jsx`, `screens/RiskModule.jsx`,
 `components/ObligationsCalendar.jsx`, `data/rpdRules.js`, `data/filingHistory.js`, `seed.js` (obligations).
 
-### T20. Setup into real tables
+### T20. Setup into real tables ✅ (`traces/t20-setup-tables`)
 - Company profile, legal entities per country (role, registration number, size, reporting year, turnover),
   markets and regimes, team data-owner groups and countries: into the platform's tables (`tenants`,
   `legal_entities`, `memberships`) or new tenant tables, not the `setup` JSON record.
 - `GET`/`PUT /client/setup` (`settings.manage`; admin roles only with `admins.manage`). Seed Kraft Heinz from
   `setupDefaults`.
 
-### T21. Obligations and calendar
+### T21. Obligations and calendar ✅ (`traces/t21-obligations`)
 - Table `obligations` per regime (platform: what is filed, to whom, deadline rule) and
   `workspace_obligations` (tenant: due dates for this client, owner, status). Personal reminders in
   `calendar_reminders`.
 - `GET /client/obligations`, `GET /client/calendar.ics`. Seed from `seed.js` obligations and `filingHistory.js`.
 
-### T22. Dataset lock and versions
+### T22. Dataset lock and versions ✅ (`traces/t22-dataset-lock`)
 - `POST /client/dataset/lock` and `/unlock` (`dataset.approve`): a frozen copy (version number, who, when) of
   the values a filing uses; fees and files are worked out from the locked version.
 
-### T23. UK RPD file
+### T23. UK RPD file ✅ (`traces/t23-uk-rpd`)
 - Port `data/rpdRules.js` (Defra's codes, columns, checks) to `app/modules/reports/uk_rpd.py`;
   `GET /client/reports/uk-rpd` (`reports.download`) builds the CSV from the locked dataset and refuses with the
   list of errors when a Defra check fails. Each export is stored (T25) and listed.
 - Test: the backend's file equals the frontend's `rpdFile()` for Kraft Heinz (write the expected file with a
   script, as `make_expected_fees.mjs` does). The frontend has `scripts/check-rpd.mjs`.
 
-### T24. Denmark report and filings
+### T24. Denmark report and filings ✅ (`traces/t24-dk-filings`)
 - `GET /client/reports/dk-report`; table `filings` (obligation, period, file, submitted by, receipt, invoice,
   status); `POST /client/filings/{id}/submit` (`filings.submit`). Seed last year's from `filingHistory.js`.
 
@@ -198,18 +197,18 @@ Read: `screens/Setup.jsx`, `data/setupDefaults.js`, `screens/ComplianceModule.js
 Read: `screens/DocTools.jsx`, `data/docData.js`, `data/docI18n.jsx`, `utils/docPdf.js`, `utils/docx.js`,
 `screens/VendorDocUpload.jsx`, `docs/danish-doc-notes.md`.
 
-### T25. File storage
+### T25. File storage ✅ (`traces/t25-file-storage`)
 - S3-compatible storage (MinIO locally, as in `docker-compose.yml`); table `files` (tenant RLS: name, type,
   size, hash, uploaded by, linked record). `POST /client/files`, `GET /client/files/{id}` (signed URL). Size
   and type limits. Evidence library: `GET /client/evidence`.
 
-### T26. DoC build, sign and issue
+### T26. DoC build, sign and issue ✅ (`traces/t26-doc-sign`)
 - Port `buildDoc` (`docData.js`) next to `app/modules/ppwr_doc.py` and keep one of the two; `GET /client/docs`
   (status per SKU: draft, ready, issued, and what holds each up), `POST /client/docs/{sku}/sign` (`docs.sign`,
   the named signer); the issued PDF is stored (T25) and frozen; `GET /client/docs/{id}/file` (`docs.download`).
 - Signature settings per workspace.
 
-### T27. DoC requests and sharing
+### T27. DoC requests and sharing ✅ (`traces/t27-doc-shares`)
 - Table `doc_shares` (who asked, sent to, language, file, when); `POST /client/docs/{id}/share`. Email waits for
   an email service decision: record the share, send nothing.
 
@@ -218,7 +217,7 @@ Read: `screens/DocTools.jsx`, `data/docData.js`, `data/docI18n.jsx`, `utils/docP
 Read: `screens/WriteBack.jsx`, `screens/DpValidation.jsx` (WriteBack), `screens/DpConnections.jsx`,
 `state/dpSync.js`, `data/writeBack.js`, `docs/feedback-plan-24nov.md` section 1.
 
-### T28. Send-back queue and files
+### T28. Send-back queue and files ✅ (`traces/t28-writeback`)
 - Table `writeback_items` (tenant: record, field, value in the system, value in the platform, why, system,
   status accepted, sent, still old or confirmed). Approved corrections and vendor answers whose home system
   is SAP or Trace One join it.
@@ -228,20 +227,20 @@ Read: `screens/WriteBack.jsx`, `screens/DpValidation.jsx` (WriteBack), `screens/
 
 ## Group 8: insights and the rest (B9)
 
-### T29. Action tracker in full
+### T29. Action tracker in full ✅ (`traces/t29-actions`)
 - `action_items` gains steps history, assignee, nudges and shelving (`state/DemoContext.jsx` `actionMeta`,
   `screens/ActionTracker.jsx`, `components/ActionFlow.jsx`). Seed `startActions`.
 
-### T30. Saved scenarios and hotspots
+### T30. Saved scenarios and hotspots ✅ (`traces/t30-scenarios-hotspots`)
 - Table `scenarios` (tenant: name, owner, changes, growth, uplift, pack cost); `GET`/`POST`/`DELETE
   /client/scenarios` (`scenarios.model`). Port `utils/hotspotRule.js` (75% of the fee, 1.5× intensity) and the
   `utils/feeDrill.js` records onto the `/client/fees` lines: `GET /client/hotspots`, with a parity test.
 
-### T31. Change log
+### T31. Change log ✅ (`traces/t31-change-log`)
 - `GET /client/change-log` from `audit_events` in the frontend's shape (`state/activity.js` KINDS), CSV export
   (`reports.download`).
 
-### T32. Horizon and compliance risk from data
+### T32. Horizon and compliance risk from data ✅ (`traces/t32-horizon-risk`)
 - The tracked requirements (`records.compliance.horizon`, `LEAD`) into tables with dates; readiness per
   requirement from the issues engine; compliance risk (`screens/RiskModule.jsx` keeps its risks inside the
   screen today) from obligations, filings and issues.

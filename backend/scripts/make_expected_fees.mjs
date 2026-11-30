@@ -44,6 +44,7 @@ for (const [name, opts] of Object.entries(cases)) {
 const { dpData } = await traces('dpSample');
 const issues = Object.fromEntries(Object.entries(dpData).map(([mk, d]) => [mk, {
   findings: d.findings.map(({ rule, rid, field, value, sev }) => ({ rule, rid, field, value: String(value), sev })),
+  gaps: d.gaps.map(({ sku, rid, field, owner, sys, est, basis }) => ({ sku, rid, field, owner, sys, est: est ?? null, basis })),
   suggestions: d.suggestions.map(({ rid, field, from, to, rule }) => ({ rid, field, from: String(from), to: String(to), rule })),
 }]));
 writeFileSync(resolve(here, '../seeds/khc/expected_issues.json'), JSON.stringify(issues, null, 1) + '\n');

@@ -70,6 +70,30 @@
           "modulation": { "Green": -0.2, "Yellow": 0, "Red": 0.35 }
         }
       ]
+    },
+    {
+      "id": "sb54-ca",
+      "name": "SB 54 California",
+      "country": "US-CA",
+      "module": "EPR",
+      "currency": "USD",
+      "kind": "weight_rate_by_rating",
+      "unit": "tonne",
+      "rating": "uk",
+      "charges": "all",
+      "source": "CalRecycle placeholder tariff",
+      "rate_sets": [
+        {
+          "valid_from": "2025-01-01",
+          "valid_to": null,
+          "status": "placeholder",
+          "note": "Placeholder rates per tonne. SB 54 fees are set by the producer responsibility organisation under CalRecycle's regulations, which are still being finalised.",
+          "rates": {
+            "Plastic": { "": 600 }, "Glass": { "": 150 }, "Steel": { "": 250 }, "Aluminium": { "": 300 },
+            "Paper and card": { "": 200 }, "Fibre-based composite": { "": 450 }, "Wood": { "": 200 }, "Other": { "": 300 }
+          }
+        }
+      ]
     }
   ]
 }

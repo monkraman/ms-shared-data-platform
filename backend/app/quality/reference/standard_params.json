@@ -1,5 +1,34 @@
 {
-  "_note": "Machine-readable parameters for the validation standard's V codes (their text is in app/client/reference/traces.json, rules.dpValidation, from the Traces frontend's dpRules.js). `on`: the record the rule checks (component, product, sales). Rules not listed here are shown but not run yet (see docs/TRACES_BUILD_PLAN.md, B3). Materials follow the fee tables' names (decided 30 Nov 2026).",
+  "_note": "Machine-readable parameters for the validation standard's V codes (their text is in app/client/reference/traces.json, rules.dpValidation, from the Traces frontend's dpRules.js). `on`: the record the rule checks (component, product, sales). Rules not listed here are shown but not run yet (see docs/TRACES_BUILD_PLAN.md, B3). Materials follow the fee tables' names (decided 30 Nov 2026). Updated 30 Nov 2026 (T9): added R2/R3/R4/R6 rules for stored fields.",
+  "_skipped": {
+    "V12": "packaging_level: seed stores 'Primary', 'Secondary', 'Tertiary'; V12 setting says 'Primary, secondary, transit'. Name mismatch on 'transit' vs 'Tertiary'. Skipped until confirmed with Raman.",
+    "V17_note": "V17 (R6, polymer required when material=Plastic): the conditional direction 'required' is a gap (B3b). No KHC component has a blank polymer when material is Plastic, so no findings. Added as required_if / blank_unless=false; will produce no findings now.",
+    "V19": "V19 (R4, each material-split share in 0–100): material_split is free text; each part's number would need parsing. Deferred.",
+    "V20": "V20 (R3, split-materials from allowed list): material names in the split string must be parsed from text; 'Adhesive' in F3 would fire a finding not in dpSample.js. Deferred.",
+    "V26": "V26 (R6, colour required when plastic): 'colour' field not stored.",
+    "V27": "V27 (R3, colour from list): 'colour' field not stored.",
+    "V29": "V29 (R3, additives from list): 'additives' field not stored.",
+    "V35": "V35 (R6, certificate required when recycled content > 0): 'recycled_content_cert' not stored.",
+    "V38": "V38 (R3, reusable or single-use): 'reusable_or_single_use' field not stored.",
+    "V39": "V39 (R3, food contact yes/no): 'food_contact' field not stored.",
+    "V45": "V45 (R3, substances from list): 'soc_declaration_ref' field not stored.",
+    "V47_49": "V47–V49 (empty space ratio): field not stored.",
+    "V54_55": "V54–V55 (UK nation): 'uk_nation' field not stored.",
+    "V59": "V59 (deposit scheme status): field not stored.",
+    "V60_61": "V60–V61 (country of origin): field not stored.",
+    "V63": "V63 (producer role): field not stored.",
+    "V65": "V65 (UK org ID format): field not stored.",
+    "V66": "V66 (compliance scheme): field not stored.",
+    "V74_86": "V74–V86 (national declarations, CONAI, Spain): fields not stored.",
+    "V91": "V91 (DoC covers identical packaging): cross-SKU comparison; deferred.",
+    "V94": "V94 (supplier from approved list): approved-supplier list not in platform yet.",
+    "V100": "V100 (sign-off owner): field not stored.",
+    "V103_119": "V103–V119 (DPP, DoC fields): fields not stored.",
+    "V122": "V122 (weight not copied across components): cross-component comparison within a vendor; deferred to B3b.",
+    "V124": "V124 (recyclability vs colour): 'colour' field not stored.",
+    "V125": "V125 (food contact vs packaging level): 'food_contact' field not stored.",
+    "V128": "V128 (certificate matches material): 'recycled_content_cert' field not stored."
+  },
   "rules": {
     "V05": { "on": "product", "field": "gtin", "check": "digits", "lengths": [8, 12, 13, 14] },
     "V06": { "on": "product", "field": "gtin", "check": "gtin" },
@@ -11,12 +40,163 @@
       "check": "list",
       "values": ["Plastic", "Glass", "Steel", "Aluminium", "Paper and card", "Fibre-based composite", "Wood", "Other"]
     },
+    "V17": {
+      "on": "component",
+      "field": "polymer",
+      "check": "required_if",
+      "when_field": "material",
+      "when_value": "Plastic",
+      "blank_unless": true,
+      "_note": "R6 blank-unless direction: polymer should be blank when material is not Plastic. The required direction (must have polymer when plastic) is a gap (B3b)."
+    },
+    "V18": {
+      "on": "component",
+      "field": "polymer",
+      "check": "list",
+      "values": ["PET", "HDPE", "PP", "LDPE", "PS", "PVC", "Other"],
+      "_note": "KHC seed has 'PE' (B4, G3) and 'metallised PP' (F3) which are not in the standard list. These are real findings: PE should be LDPE or HDPE, metallised PP is a composite. Documented in test_standard.py ALSO_FLAGGED."
+    },
     "V22": { "on": "component", "field": "material_split", "check": "adds_up", "total": 100, "tolerance": 0.01 },
+    "V24": {
+      "on": "component",
+      "field": "weight_g",
+      "check": "is_number",
+      "_note": "R2 format: weight must be a numeric value. The seed stores plain numbers, so this catches values like '12 g' that slipped through import."
+    },
+    "V25": {
+      "on": "component",
+      "field": "weight_g",
+      "check": "range",
+      "min": 0,
+      "min_exclusive": true,
+      "_note": "R4 range: weight must be above 0. min=0 with exclusive means > 0, not ≥ 0."
+    },
+    "V30": {
+      "on": "component",
+      "field": "recyclability_result",
+      "check": "list",
+      "values": ["Green", "Amber", "Red", "A", "B", "C", "D", "E"],
+      "_note": "R3 list: UK uses Green/Amber/Red; PPWR uses grades A–E."
+    },
     "V31": { "on": "component", "field": "recyclability_result", "check": "flag", "values": ["Red", "E"] },
+    "V32": {
+      "on": "component",
+      "field": "recycled_content_pct",
+      "check": "is_number",
+      "_note": "R2 format: recycled content must be a number. Catches '30 %' with trailing percent sign."
+    },
     "V33": { "on": "component", "field": "recycled_content_pct", "check": "range", "min": 0, "max": 100 },
+    "V51": {
+      "on": "sales",
+      "field": "units_placed",
+      "check": "is_number",
+      "_note": "R2 format: units placed must be a number. Catches '45,900' with separators that slipped through import."
+    },
+    "V52": {
+      "on": "sales",
+      "field": "units_placed",
+      "check": "range",
+      "min": 0,
+      "_note": "R4 range: units placed must be 0 or more."
+    },
+    "V53": {
+      "on": "sales",
+      "field": "channel",
+      "check": "list",
+      "values": ["Household", "Non-household"],
+      "_note": "R3 list: sales channel must be one of these two values."
+    },
+    "V56": {
+      "on": "sales",
+      "field": "units_exported",
+      "check": "is_number",
+      "_note": "R2 format: exports must be a number."
+    },
+    "V57": {
+      "on": "sales",
+      "field": "units_exported",
+      "check": "range",
+      "min": 0,
+      "_note": "R4 range: exports must be 0 or more."
+    },
     "V58": { "on": "sales", "field": "units_exported", "check": "not_above", "other": "units_placed" },
+    "V96": {
+      "on": "component",
+      "field": "weight_source",
+      "check": "list",
+      "values": ["Measured", "Supplier", "Estimated"],
+      "_note": "R3 list: weight source from the allowed values. Warn severity (see dpRules.js)."
+    },
     "V120": { "on": "component", "field": "weight_g", "check": "near_evidence", "pct": 20 },
     "V121": { "on": "product", "field": "pack_gtins", "check": "contains_all", "other": "sales_gtins" },
+    "V123": {
+      "on": "component",
+      "field": "recycled_content_pct",
+      "check": "fraction",
+      "_note": "R4 warn: a value above 0 and below 1 is probably a fraction (e.g. 0.3 for 30%) rather than a percentage."
+    },
     "V126": { "on": "component", "field": "heavy_metals_mgkg", "check": "range", "min": 0, "max": 100 }
+  },
+  "source_map": {
+    "sales": { "owner": "Brand owner", "sys": "Snowflake" },
+    "pack": { "owner": "Brand owner", "sys": "Trace One" },
+    "vendor": { "owner": "Vendor", "sys": "Vendor" },
+    "heinz": { "owner": "Brand owner", "sys": "Company record" }
+  },
+  "gaps": [
+    { "dp": "DP02", "on": "product", "field": "gtin" },
+    { "dp": "DP04", "on": "component", "field": "packaging_level" },
+    { "dp": "DP05", "on": "component", "field": "units_per_pack" },
+    { "dp": "DP06", "on": "component", "field": "material" },
+    { "dp": "DP07", "on": "component", "field": "polymer", "when_field": "material", "when_value": "Plastic" },
+    { "dp": "DP09", "on": "component", "field": "weight_g" },
+    { "dp": "DP13", "on": "component", "field": "recycled_content_pct" },
+    { "dp": "DP22", "on": "sales", "field": "units_placed" },
+    { "dp": "DP23", "on": "sales", "field": "channel" },
+    { "dp": "DP25", "on": "sales", "field": "units_exported" },
+    { "dp": "DP43", "on": "component", "field": "supplier_id" },
+    { "dp": "DP44", "on": "component", "field": "weight_source" }
+  ],
+  "estimates": {
+    "weight_g": [
+      { "id": "E01", "method": "sibling_component", "match": ["component_name", "supplier_id"], "same_material": true },
+      { "id": "E02", "method": "similar_average", "require_level": true }
+    ],
+    "units_per_pack": [
+      { "id": "E03", "method": "pack_count_from_name", "nouns": ["bottle", "can", "jar", "sachet", "carton", "pack", "tin", "unit", "pouch"] },
+      { "id": "E04", "method": "primary_equals_one" }
+    ],
+    "material": [
+      { "id": "E05", "method": "sibling_component", "match": ["component_name", "supplier_id"] },
+      {
+        "id": "E06",
+        "method": "material_from_kind",
+        "map": {
+          "Paper and card": ["carton", "case", "tray", "box", "shipper"],
+          "Plastic": ["film", "sachet", "pouch", "bag"]
+        }
+      }
+    ],
+    "polymer": [
+      { "id": "E07", "method": "sibling_component", "match": ["component_name", "supplier_id"], "when_field": "material", "when_value": "Plastic" }
+    ],
+    "recyclability_result": [
+      {
+        "id": "E08",
+        "method": "provisional_rating",
+        "green_materials": ["Glass", "Steel", "Aluminium", "Paper and card"],
+        "green_rigid_polymers": ["PET", "HDPE", "PP"],
+        "amber_film_polymers": ["LDPE", "PP", "PE"]
+      }
+    ],
+    "channel": [
+      { "id": "E11", "method": "fixed", "value": "Household", "basis": "Blank channel treated as household packaging" }
+    ],
+    "recycled_content_pct": [
+      { "id": "E14", "method": "fixed", "value": 0, "basis": "No proof provided; defaults to 0%" }
+    ],
+    "units_exported": [
+      { "id": "E15", "method": "fixed", "value": 0, "basis": "No exports recorded; defaults to 0" }
+    ]
   }
 }

@@ -30,6 +30,119 @@
     "sev": "warning"
    }
   ],
+  "gaps": [
+   {
+    "sku": "KHC-SALAD-425",
+    "rid": "A1",
+    "field": "material_split",
+    "owner": "Vendor",
+    "sys": "Trace One",
+    "est": null,
+    "basis": "Layer split held by the barrier bottle vendor. Charged as Red in Denmark until the EVOH share is known"
+   },
+   {
+    "sku": "KHC-SALAD-425",
+    "rid": "A2",
+    "field": "material",
+    "owner": "Vendor",
+    "sys": "Trace One",
+    "est": {
+     "value": "Plastic",
+     "rule": "E05"
+    },
+    "basis": "The valve cap on Tomato Ketchup Top Down 700 g, from the same closure vendor, is plastic"
+   },
+   {
+    "sku": "KHC-KET-460",
+    "rid": "B2",
+    "field": "weight_g",
+    "owner": "Vendor",
+    "sys": "Trace One",
+    "est": {
+     "value": 3,
+     "rule": "E01"
+    },
+    "basis": "The same PP flip-top cap from the closure vendor weighs 3.0 g"
+   },
+   {
+    "sku": "KHC-KET-460",
+    "rid": "B4",
+    "field": "weight_g",
+    "owner": "Vendor",
+    "sys": "Trace One",
+    "est": {
+     "value": 350,
+     "rule": "E02"
+    },
+    "basis": "Average stretch wrap on the other ketchup pallets: 350 g a pallet of 1,440 bottles (6 layers of 240). Shared by every bottle on the pallet"
+   },
+   {
+    "sku": "KHC-SALAD-425",
+    "rid": "A1",
+    "field": "pfas_declaration_ref",
+    "owner": "Vendor",
+    "sys": "Trace One",
+    "est": null,
+    "basis": "Declaration signed by the vendor. The Salad Cream DoC cannot be issued without it"
+   },
+   {
+    "sku": "KHC-KET-460",
+    "rid": "B1",
+    "field": "recycled_content_cert",
+    "owner": "Vendor",
+    "sys": "Trace One",
+    "est": null,
+    "basis": "Certificate held by the bottle vendor. Not due until 2030, tracked"
+   },
+   {
+    "sku": "KHC-PASTA-490",
+    "rid": "C1",
+    "field": "heavy_metals_mgkg",
+    "owner": "Vendor",
+    "sys": "Trace One",
+    "est": null,
+    "basis": "Test report held by the glass vendor. The jar DoC cannot be issued without it"
+   },
+   {
+    "sku": "KHC-KET-460",
+    "rid": "B3",
+    "field": "recyclability_result",
+    "owner": "Vendor",
+    "sys": "Trace One",
+    "est": {
+     "value": "Yellow",
+     "rule": "E08"
+    },
+    "basis": "Printed PP shrink sleeve on a PET bottle: provisional Yellow until the vendor confirms. Charged as Red until then"
+   },
+   {
+    "sku": "KHC-SOUP-400",
+    "rid": "H1",
+    "field": "recycled_content_cert",
+    "owner": "Vendor",
+    "sys": "Trace One",
+    "est": null,
+    "basis": "The Esbjerg site declares 30% recycled steel without a certificate. The soup is sold in Denmark only, so only the Danish DoC waits on it"
+   },
+   {
+    "sku": "KHC-KET-460",
+    "rid": "B4",
+    "field": "facility_id",
+    "owner": "Vendor",
+    "sys": "Trace One",
+    "est": null,
+    "basis": "Emscher Films has not given the GLN of its Gelsenkirchen site, which makes the pallet wrap. The PPWR passport names the facility of each component"
+   },
+   {
+    "sku": "(company)",
+    "rid": "DK registration",
+    "field": "epr_registration_number",
+    "owner": "Brand owner",
+    "sys": "Company record",
+    "est": null,
+    "basis": "Issued by the Danish producer register"
+   }
+  ],
   "suggestions": [
    {
     "rid": "D1",
@@ -97,6 +210,77 @@
     "field": "units_per_pack",
     "value": "0",
     "sev": "error"
+   }
+  ],
+  "gaps": [
+   {
+    "sku": "KHC-SALAD-425",
+    "rid": "A1",
+    "field": "material_split",
+    "owner": "Vendor",
+    "sys": "Trace One",
+    "est": null,
+    "basis": "Layer split held by the barrier bottle vendor. Charged as Red in Denmark until the EVOH share is known"
+   },
+   {
+    "sku": "KHC-SALAD-425",
+    "rid": "A2",
+    "field": "material",
+    "owner": "Vendor",
+    "sys": "Trace One",
+    "est": {
+     "value": "Plastic",
+     "rule": "E05"
+    },
+    "basis": "The valve cap on Tomato Ketchup Top Down 700 g, from the same closure vendor, is plastic"
+   },
+   {
+    "sku": "KHC-KET-460",
+    "rid": "B2",
+    "field": "weight_g",
+    "owner": "Vendor",
+    "sys": "Trace One",
+    "est": {
+     "value": 3,
+     "rule": "E01"
+    },
+    "basis": "The same PP flip-top cap from the closure vendor weighs 3.0 g"
+   },
+   {
+    "sku": "KHC-KET-460",
+    "rid": "B4",
+    "field": "weight_g",
+    "owner": "Vendor",
+    "sys": "Trace One",
+    "est": {
+     "value": 350,
+     "rule": "E02"
+    },
+    "basis": "Average stretch wrap on the other ketchup pallets: 350 g a pallet of 1,440 bottles (6 layers of 240). Shared by every bottle on the pallet"
+   },
+   {
+    "sku": "KHC-SALAD-425",
+    "rid": "KHC-SALAD-425-UK-2026",
+    "field": "sales_channel",
+    "owner": "Brand owner",
+    "sys": "Snowflake",
+    "est": {
+     "value": "Household",
+     "rule": "E11"
+    },
+    "basis": "Sold through grocery retail, so it is household packaging"
+   },
+   {
+    "sku": "KHC-BEAN-415",
+    "rid": "G3",
+    "field": "sales_channel",
+    "owner": "Brand owner",
+    "sys": "Trace One",
+    "est": {
+     "value": "Household",
+     "rule": "E11"
+    },
+    "basis": "The 4-pack film goes home with the shopper, so it is household packaging and charged. The shipper case and pallet wrap are not"
    }
   ],
   "suggestions": [

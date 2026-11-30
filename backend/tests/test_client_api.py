@@ -206,3 +206,316 @@ def test_issues_and_standard(db_client: TestClient, ws: dict[str, uuid.UUID]) ->
     assert set(got.json()) >= {"UK", "DK"} and got.json()["UK"]["findings"] == []
     rules = db_client.get("/api/v1/client/standard", headers=h).json()
     assert any(r["id"] == "V14" and r["run"] for r in rules)
+
+
+def test_issue_actions_permissions(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    viewer_h = _auth(ws["viewer"], ws["a"])
+    for path in ("accept", "request", "approve", "dismiss"):
+        r = db_client.post(f"/api/v1/client/issues/A1|weight_g/{path}", headers=viewer_h)
+        assert r.status_code == 403, (path, r.status_code)
+    r = db_client.post("/api/v1/client/issues/A1|weight_g/value", json={"value": "25"}, headers=viewer_h)
+    assert r.status_code == 403
+
+
+def test_requests_lifecycle_and_isolation(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    viewer_h = _auth(ws["viewer"], ws["a"])
+    analyst_h = _auth(ws["analyst"], ws["a"])
+    other_h = _auth(ws["other"], ws["b"])
+
+    payload = {
+        "target_type": "vendor",
+        "target": "V-FILM",
+        "kind": "missing_data",
+        "items": [{"key": "A1|material_split", "rid": "A1", "field": "material_split"}],
+    }
+    assert db_client.post("/api/v1/client/requests", json=payload, headers=viewer_h).status_code == 403
+    created = db_client.post("/api/v1/client/requests", json=payload, headers=analyst_h)
+    assert created.status_code == 201, created.text
+    rid = created.json()["id"]
+    assert created.json()["status"] == "sent"
+
+    assert any(r["id"] == rid for r in db_client.get("/api/v1/client/requests", headers=viewer_h).json())
+    assert db_client.get("/api/v1/client/requests", headers=other_h).json() == []
+    assert db_client.post(f"/api/v1/client/requests/{rid}/withdraw", headers=other_h).status_code == 404
+    assert db_client.post(f"/api/v1/client/requests/{rid}/withdraw", headers=viewer_h).status_code == 403
+
+    withdrawn = db_client.post(f"/api/v1/client/requests/{rid}/withdraw", headers=analyst_h)
+    assert withdrawn.status_code == 200 and withdrawn.json()["status"] == "withdrawn"
+
+
+def test_notifications_and_read_isolation(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    from app.quality.notifications import Notification
+
+    async def seed_note() -> uuid.UUID:
+        async with tenant_session(ws["a"]) as db:
+            n = Notification(tenant_id=ws["a"], user_id=ws["viewer"], kind="reminder", text="Check V-FILM")
+            db.add(n)
+            await db.flush()
+            return n.id
+
+    nid = db_client.portal.call(seed_note)
+    viewer_h = _auth(ws["viewer"], ws["a"])
+    other_h = _auth(ws["other"], ws["b"])
+
+    notes = db_client.get("/api/v1/client/notifications", headers=viewer_h).json()
+    assert any(n["id"] == str(nid) and n["read_at"] is None for n in notes)
+    assert db_client.get("/api/v1/client/notifications", headers=other_h).json() == []
+    assert db_client.post(f"/api/v1/client/notifications/{nid}/read", headers=other_h).status_code == 404
+    read = db_client.post(f"/api/v1/client/notifications/{nid}/read", headers=viewer_h)
+    assert read.status_code == 200 and read.json()["read_at"] is not None
+
+
+def test_setup_endpoints_and_admin_guard(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    viewer_h = _auth(ws["viewer"], ws["a"])
+    admin_h = _auth(ws["admin"], ws["a"])
+    org_h = _auth(ws["org_admin"], ws["a"])
+
+    got = db_client.get("/api/v1/client/setup", headers=viewer_h)
+    assert got.status_code == 200 and got.json()["company"]
+    assert db_client.put("/api/v1/client/setup", json={"company": "X"}, headers=viewer_h).status_code == 403
+
+    # Admin without admins.manage cannot promote a viewer to admin
+    r = db_client.put(
+        "/api/v1/client/setup",
+        json={"team": [{"id": str(ws["viewer"]), "access": "Admin"}]},
+        headers=admin_h,
+    )
+    assert r.status_code == 403
+
+    # Org admin can update legal entity & markets
+    ok = db_client.put(
+        "/api/v1/client/setup",
+        json={
+            "entities": {"UK": {"name": "Workspace A UK Ltd", "role": "Brand owner", "reg": "100482", "size": "Large"}}
+        },
+        headers=org_h,
+    )
+    assert ok.status_code == 200 and ok.json()["entities"]["UK"]["reg"] == "100482"
+
+
+def test_obligations_calendar_and_reminders_isolation(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    viewer_h = _auth(ws["viewer"], ws["a"])
+    other_h = _auth(ws["other"], ws["b"])
+
+    obs = db_client.get("/api/v1/client/obligations", headers=viewer_h)
+    assert obs.status_code == 200 and "obligations" in obs.json()
+
+    rem = db_client.post(
+        "/api/v1/client/reminders",
+        json={"date": "2026-12-01", "title": "Board sign-off", "note": "Bring UK fee"},
+        headers=viewer_h,
+    )
+    assert rem.status_code == 201
+    rid = rem.json()["id"]
+
+    ics = db_client.get("/api/v1/client/calendar.ics", headers=viewer_h)
+    assert ics.status_code == 200 and "Board sign-off" in ics.text
+    assert db_client.get("/api/v1/client/obligations", headers=other_h).json()["reminders"] == []
+    assert db_client.delete(f"/api/v1/client/reminders/{rid}", headers=other_h).status_code == 404
+    assert db_client.delete(f"/api/v1/client/reminders/{rid}", headers=viewer_h).status_code == 204
+
+
+def test_files_upload_evidence_and_isolation(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    import base64
+
+    viewer_h = _auth(ws["viewer"], ws["a"])
+    analyst_h = _auth(ws["analyst"], ws["a"])
+    other_h = _auth(ws["other"], ws["b"])
+    payload = {
+        "name": "spec-sheet.pdf",
+        "content_type": "application/pdf",
+        "content_base64": base64.b64encode(b"%PDF-1.4\ntest").decode(),
+        "category": "evidence",
+        "linked_type": "component",
+        "linked_id": "A1",
+    }
+    assert db_client.post("/api/v1/client/files", json=payload, headers=viewer_h).status_code == 403
+    up = db_client.post("/api/v1/client/files", json=payload, headers=analyst_h)
+    assert up.status_code == 201, up.text
+    fid = up.json()["id"]
+    assert db_client.get(f"/api/v1/client/files/{fid}", headers=viewer_h).status_code == 200
+    assert any(f["id"] == fid for f in db_client.get("/api/v1/client/evidence", headers=viewer_h).json())
+    assert db_client.get(f"/api/v1/client/files/{fid}", headers=other_h).status_code == 404
+    assert db_client.get("/api/v1/client/evidence", headers=other_h).json() == []
+
+
+def test_dataset_lock_unlock_and_permissions(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    viewer_h = _auth(ws["viewer"], ws["a"])
+    analyst_h = _auth(ws["analyst"], ws["a"])
+    admin_h = _auth(ws["admin"], ws["a"])
+    other_h = _auth(ws["other"], ws["b"])
+
+    assert db_client.get("/api/v1/client/dataset", headers=viewer_h).json()["locked"] is False
+    assert (
+        db_client.post("/api/v1/client/dataset/lock", json={"period": "2026-H2"}, headers=viewer_h).status_code == 403
+    )
+    assert (
+        db_client.post("/api/v1/client/dataset/lock", json={"period": "2026-H2"}, headers=analyst_h).status_code == 403
+    )
+
+    locked = db_client.post("/api/v1/client/dataset/lock", json={"period": "2026-H2"}, headers=admin_h)
+    assert locked.status_code == 201 and locked.json()["version"] == 1 and locked.json()["locked"] is True
+    assert db_client.post("/api/v1/client/dataset/lock", json={"period": "2026-H2"}, headers=admin_h).status_code == 409
+    assert db_client.get("/api/v1/client/dataset", headers=other_h).json()["locked"] is False
+
+    unlocked = db_client.post("/api/v1/client/dataset/unlock", headers=admin_h)
+    assert unlocked.status_code == 200 and unlocked.json()["locked"] is False
+
+
+def test_uk_rpd_requires_lock_and_stores_export(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    analyst_h = _auth(ws["analyst"], ws["a"])
+    admin_h = _auth(ws["admin"], ws["a"])
+
+    # Requires locked dataset first
+    assert db_client.get("/api/v1/client/reports/uk-rpd", headers=analyst_h).status_code == 409
+    assert db_client.post("/api/v1/client/dataset/lock", json={"period": "2026-H2"}, headers=admin_h).status_code == 201
+    # Empty workspace -> 0 rows -> ok CSV stored in /client/reports
+    r = db_client.get("/api/v1/client/reports/uk-rpd", headers=analyst_h)
+    assert r.status_code == 200 and r.text.startswith("organisation_id,")
+    assert len(db_client.get("/api/v1/client/reports", headers=analyst_h).json()) >= 1
+
+
+def test_dk_report_and_filings_submit_permissions(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    from app.modules.filings import Filing
+
+    async def seed_filing() -> uuid.UUID:
+        async with tenant_session(ws["a"]) as db:
+            f = Filing(tenant_id=ws["a"], period="2026-Q3", title="Q3 report", status="draft")
+            db.add(f)
+            await db.flush()
+            return f.id
+
+    fid = db_client.portal.call(seed_filing)
+    analyst_h = _auth(ws["analyst"], ws["a"])
+    admin_h = _auth(ws["admin"], ws["a"])
+    other_h = _auth(ws["other"], ws["b"])
+
+    assert db_client.get("/api/v1/client/reports/dk-report", headers=analyst_h).status_code == 409
+    assert db_client.post("/api/v1/client/dataset/lock", json={"period": "2026-Q3"}, headers=admin_h).status_code == 201
+    dk = db_client.get("/api/v1/client/reports/dk-report", headers=analyst_h)
+    assert dk.status_code == 200 and dk.text.startswith("sku,product_name,")
+
+    assert db_client.post(f"/api/v1/client/filings/{fid}/submit", headers=analyst_h).status_code == 403
+    assert db_client.post(f"/api/v1/client/filings/{fid}/submit", headers=other_h).status_code == 404
+    sub = db_client.post(
+        f"/api/v1/client/filings/{fid}/submit",
+        json={"receipt": "VANA-Q3-2026-1"},
+        headers=admin_h,
+    )
+    assert sub.status_code == 200 and sub.json()["status"] == "submitted" and sub.json()["receipt"] == "VANA-Q3-2026-1"
+
+
+def test_docs_list_and_sign_permissions(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    viewer_h = _auth(ws["viewer"], ws["a"])
+    analyst_h = _auth(ws["analyst"], ws["a"])
+    assert db_client.get("/api/v1/client/docs", headers=viewer_h).status_code == 200
+    assert db_client.post("/api/v1/client/docs/SKU-1/sign", headers=viewer_h).status_code == 403
+    assert db_client.post("/api/v1/client/docs/SKU-1/sign", headers=analyst_h).status_code == 403
+
+
+def test_doc_shares_permissions(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    viewer_h = _auth(ws["viewer"], ws["a"])
+    analyst_h = _auth(ws["analyst"], ws["a"])
+    assert db_client.get("/api/v1/client/docs/shares", headers=viewer_h).status_code == 200
+    assert (
+        db_client.post(
+            f"/api/v1/client/docs/{uuid.uuid4()}/share",
+            json={"sent_to": "buyer@example.com"},
+            headers=analyst_h,
+        ).status_code
+        == 403
+    )
+
+
+def test_writeback_list_export_and_snowflake_guard(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    viewer_h = _auth(ws["viewer"], ws["a"])
+    analyst_h = _auth(ws["analyst"], ws["a"])
+    assert db_client.get("/api/v1/client/writeback", headers=viewer_h).status_code == 200
+    assert db_client.post("/api/v1/client/writeback/sap/export", headers=viewer_h).status_code == 403
+    assert db_client.post("/api/v1/client/writeback/snowflake/export", headers=analyst_h).status_code == 422
+    r = db_client.post("/api/v1/client/writeback/sap/export", headers=analyst_h)
+    assert r.status_code == 200 and r.text.startswith("material_number,")
+
+
+def test_client_actions_flow_and_permissions(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    viewer_h = _auth(ws["viewer"], ws["a"])
+    analyst_h = _auth(ws["analyst"], ws["a"])
+    other_h = _auth(ws["other"], ws["b"])
+
+    assert db_client.get("/api/v1/client/actions", headers=viewer_h).status_code == 200
+    assert db_client.post("/api/v1/client/actions", json={"title": "Test action"}, headers=viewer_h).status_code == 403
+
+    created = db_client.post(
+        "/api/v1/client/actions",
+        json={"title": "Switch cap material", "assignee_id": "OG", "due": "2027-04-01"},
+        headers=analyst_h,
+    )
+    assert created.status_code == 201
+    aid = created.json()["id"]
+
+    stepped = db_client.post(f"/api/v1/client/actions/{aid}/step", json={"status": "Accepted"}, headers=analyst_h)
+    assert stepped.status_code == 200 and stepped.json()["status"] == "Accepted"
+
+    nudged = db_client.post(f"/api/v1/client/actions/{aid}/nudge", json={"to": "Oliver Grant"}, headers=analyst_h)
+    assert nudged.status_code == 200 and len(nudged.json()["nudges"]) == 1
+
+    shelved = db_client.post(f"/api/v1/client/actions/{aid}/shelve", json={"shelved": True}, headers=analyst_h)
+    assert shelved.status_code == 200 and shelved.json()["shelved"] is not None
+
+    # Tenant isolation: another workspace cannot see or touch this action.
+    assert all(a["id"] != aid for a in db_client.get("/api/v1/client/actions", headers=other_h).json())
+    assert (
+        db_client.post(f"/api/v1/client/actions/{aid}/step", json={"status": "Verified"}, headers=other_h).status_code
+        == 404
+    )
+
+
+def test_scenarios_and_hotspots(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    viewer_h = _auth(ws["viewer"], ws["a"])
+    analyst_h = _auth(ws["analyst"], ws["a"])
+    other_h = _auth(ws["other"], ws["b"])
+
+    assert db_client.get("/api/v1/client/scenarios", headers=viewer_h).status_code == 200
+    assert db_client.post("/api/v1/client/scenarios", json={"name": "Try PET"}, headers=viewer_h).status_code == 403
+
+    created = db_client.post(
+        "/api/v1/client/scenarios",
+        json={"name": "Mono-PP bottle", "changes": {"A1": {"weight": 22.0}}, "growth": {"A": 5}},
+        headers=analyst_h,
+    )
+    assert created.status_code == 201
+    sid = created.json()["id"]
+
+    # Tenant isolation: another workspace cannot see or delete this scenario.
+    assert all(s["id"] != sid for s in db_client.get("/api/v1/client/scenarios", headers=other_h).json())
+    assert db_client.delete(f"/api/v1/client/scenarios/{sid}", headers=other_h).status_code == 404
+    assert db_client.delete(f"/api/v1/client/scenarios/{sid}", headers=analyst_h).status_code == 204
+    assert db_client.get("/api/v1/client/hotspots", headers=viewer_h).status_code == 200
+
+
+def test_change_log_and_export(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    viewer_h = _auth(ws["viewer"], ws["a"])
+    analyst_h = _auth(ws["analyst"], ws["a"])
+    other_h = _auth(ws["other"], ws["b"])
+
+    # Trigger an audited change in workspace A
+    db_client.post("/api/v1/client/actions", json={"title": "Audited action"}, headers=analyst_h)
+    entries = db_client.get("/api/v1/client/change-log", headers=viewer_h).json()
+    assert any(e["action"] == "action.created" for e in entries)
+
+    # Viewer cannot export CSV (requires reports.download); analyst can
+    assert db_client.get("/api/v1/client/change-log/export", headers=viewer_h).status_code == 403
+    csv_resp = db_client.get("/api/v1/client/change-log/export", headers=analyst_h)
+    assert csv_resp.status_code == 200 and csv_resp.text.startswith("at,who,kind,action,page,detail")
+
+    # Tenant isolation: workspace B does not see workspace A's events
+    other_entries = db_client.get("/api/v1/client/change-log", headers=other_h).json()
+    assert all(e["action"] != "action.created" for e in other_entries)
+
+
+def test_horizon_and_risk(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    viewer_h = _auth(ws["viewer"], ws["a"])
+    h = db_client.get("/api/v1/client/horizon", headers=viewer_h)
+    assert h.status_code == 200 and "requirements" in h.json() and "lead_classes" in h.json()
+    r = db_client.get("/api/v1/client/risk", headers=viewer_h)
+    assert r.status_code == 200 and "groups" in r.json() and "rows" in r.json()

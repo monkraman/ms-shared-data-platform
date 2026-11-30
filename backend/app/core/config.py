@@ -46,6 +46,13 @@ class Settings(BaseSettings):
     # Background jobs: Celery on Redis when REDIS_URL is set, otherwise in-process.
     redis_url: str | None = Field(default=None, description="Redis URL for the Celery job queue")
 
+    # S3-compatible object storage (MinIO locally via docker-compose.yml).
+    s3_endpoint_url: str | None = Field(default=None, description="S3 / MinIO endpoint URL")
+    s3_bucket: str = Field(default="compliance-hub-local", description="S3 bucket name")
+    s3_region: str = Field(default="us-east-1", description="S3 region for SigV4 signing")
+    aws_access_key_id: str | None = Field(default=None, description="S3 access key")
+    aws_secret_access_key: str | None = Field(default=None, description="S3 secret key")
+
     @property
     def sqlalchemy_database_url(self) -> str:
         """Database URL normalised for SQLAlchemy's async psycopg 3 driver."""
