@@ -416,6 +416,7 @@ Platform-wide today: the gap rule library, EPR rates, the field catalogue and wo
 
 | Date | Change |
 | --- | --- |
+| 30 Nov 2026 | Action tracker in full (T29, B9): extended `action_items` (migration 0026: `assignee_id`, `assigned_by`, `assigned_on`, `updated_on`, `history`, `nudges`, `shelved_by`, `shelved_on`), added `app/modules/actions.py`, `/client/actions` (list, create, patch, step, nudge, shelve), and seeded `startActions` in `app/seed.py`. |
 | 30 Nov 2026 | Write-back queue and files (T28, B8): added `writeback_items` (migration 0025, tenant RLS), `GET /client/writeback`, `POST /client/writeback/{system}/export` (SAP & Trace One CSV, Snowflake read-only), and sync reconciliation helper. |
 | 30 Nov 2026 | DoC sharing (T27, B7): added `doc_shares` (migration 0024, tenant RLS), `POST /client/docs/{id}/share` and `GET /client/docs/shares` (records share without sending email). |
 | 30 Nov 2026 | Declarations of Conformity (T26, B7): added `docs` (migration 0023, tenant RLS) and `tenants.doc_signatory`, `GET /client/docs`, `POST /client/docs/{sku}/sign` (`docs.sign`, freezes DoC in `files`), `GET /client/docs/{id}/file` (`docs.download`). |

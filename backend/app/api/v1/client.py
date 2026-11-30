@@ -40,11 +40,13 @@ from app.core.errors import ProblemError, invalid_field
 from app.core.permissions import Perm
 from app.core.storage import StoredFile, list_evidence, save_file, serialize_file, validate_upload
 from app.ingestion import writeback as wb_mod
+from app.modules import actions as actions_mod
 from app.modules import datasets as ds_mod
 from app.modules import docs as docs_mod
 from app.modules import fees, registry
 from app.modules import filings as filings_mod
 from app.modules import obligations as ob_mod
+from app.modules.models import ActionItem
 from app.modules.ratings import SOURCES as RATING_SOURCES
 from app.modules.ratings import prepare
 from app.modules.reports import dk_report, uk_rpd
@@ -1339,6 +1341,198 @@ async def export_writeback_file(system: str, principal: WritebackActor, db: Tena
         media_type="text/csv; charset=utf-8",
         headers={"Content-Disposition": f'attachment; filename="{stored.name}"', "X-File-Id": str(stored.id)},
     )
+
+
+# ── Action tracker (B9 T29) ─────────────────────────────────────────────────
+InsightsReader = Annotated[Principal, Depends(require_permission(Perm.COMPLIANCE_READ))]
+ActionActor = Annotated[Principal, Depends(require_permission(Perm.ACTIONS_MANAGE))]
+
+
+class ClientActionCreate(BaseModel):
+    title: str = Field(..., min_length=1, max_length=255)
+    detail: str = ""
+    recommendation_id: str | None = Field(default=None, max_length=160)
+    kind: str = Field(default="recommendation", max_length=32)
+    regime: str | None = Field(default=None, max_length=16)
+    sku: str | None = Field(default=None, max_length=64)
+    owner: str = Field(default="", max_length=255)
+    assignee_id: str | None = Field(default=None, max_length=32)
+    due: date | None = None
+    status: str = Field(default="Proposed", max_length=24)
+    impact_value: float | None = None
+    impact_label: str | None = Field(default=None, max_length=64)
+    currency: str | None = Field(default=None, max_length=3)
+
+
+class ClientActionPatch(BaseModel):
+    owner: str | None = Field(default=None, max_length=255)
+    assignee_id: str | None = Field(default=None, max_length=32)
+    due: date | None = None
+
+
+class ClientActionStepIn(BaseModel):
+    status: str = Field(..., max_length=24)
+
+
+class ClientActionNudgeIn(BaseModel):
+    to: str = Field(..., min_length=1, max_length=255)
+
+
+class ClientActionShelveIn(BaseModel):
+    shelved: bool = True
+
+
+async def _get_action_or_404(db: AsyncSession, action_id: uuid.UUID) -> ActionItem:
+    item = await db.get(ActionItem, action_id)
+    if item is None:
+        raise ProblemError(404, "Action not found.")
+    return item
+
+
+@router.get("/actions", summary="List action tracker items")
+async def list_client_actions(_: InsightsReader, db: TenantDB) -> list[dict[str, Any]]:
+    rows = await db.scalars(select(ActionItem).order_by(ActionItem.created_at.desc()))
+    return [actions_mod.action_out(a) for a in rows]
+
+
+@router.post("/actions", status_code=201, summary="Create an action tracker item")
+async def create_client_action(payload: ClientActionCreate, principal: ActionActor, db: TenantDB) -> dict[str, Any]:
+    if payload.recommendation_id:
+        existing = await db.scalar(select(ActionItem).where(ActionItem.recommendation_id == payload.recommendation_id))
+        if existing is not None:
+            return actions_mod.action_out(existing)
+    assert principal.tenant_id is not None
+    today = datetime.now(UTC).date()
+    actor = principal.email
+    item = ActionItem(
+        tenant_id=principal.tenant_id,
+        created_by=principal.user_id,
+        title=payload.title,
+        detail=payload.detail,
+        recommendation_id=payload.recommendation_id,
+        kind=payload.kind,
+        regime=payload.regime,
+        sku=payload.sku,
+        owner=payload.owner,
+        assignee_id=payload.assignee_id,
+        due_date=payload.due,
+        status=payload.status,
+        assigned_by=actor,
+        assigned_on=today,
+        updated_on=today,
+        history=[{"st": payload.status, "who": actor, "on": today.isoformat()}],
+        nudges=[],
+        impact_value=payload.impact_value,
+        impact_label=payload.impact_label,
+        currency=payload.currency,
+    )
+    db.add(item)
+    await db.flush()
+    await db.refresh(item)
+    await record_audit(
+        db,
+        principal,
+        action="action.created",
+        entity_type="action_item",
+        entity_id=item.id,
+        after={"title": item.title, "recommendation_id": item.recommendation_id, "status": item.status},
+    )
+    return actions_mod.action_out(item)
+
+
+@router.patch("/actions/{action_id}", summary="Update action assignee, owner or due date")
+async def patch_client_action(
+    action_id: uuid.UUID, payload: ClientActionPatch, principal: ActionActor, db: TenantDB
+) -> dict[str, Any]:
+    item = await _get_action_or_404(db, action_id)
+    before = {
+        "owner": item.owner,
+        "assignee_id": item.assignee_id,
+        "due": item.due_date.isoformat() if item.due_date else None,
+    }
+    data = payload.model_dump(exclude_unset=True)
+    if "owner" in data and data["owner"] is not None:
+        item.owner = data["owner"]
+    if "assignee_id" in data:
+        item.assignee_id = data["assignee_id"]
+    if "due" in data:
+        item.due_date = data["due"]
+    item.updated_on = datetime.now(UTC).date()
+    await db.flush()
+    await db.refresh(item)
+    await record_audit(
+        db,
+        principal,
+        action="action.updated",
+        entity_type="action_item",
+        entity_id=item.id,
+        before=before,
+        after={
+            "owner": item.owner,
+            "assignee_id": item.assignee_id,
+            "due": item.due_date.isoformat() if item.due_date else None,
+        },
+    )
+    return actions_mod.action_out(item)
+
+
+@router.post("/actions/{action_id}/step", summary="Move an action to a new tracker step")
+async def step_client_action(
+    action_id: uuid.UUID, payload: ClientActionStepIn, principal: ActionActor, db: TenantDB
+) -> dict[str, Any]:
+    item = await _get_action_or_404(db, action_id)
+    diff = actions_mod.move_step(item, status=payload.status, actor=principal.email)
+    await db.flush()
+    await db.refresh(item)
+    await record_audit(
+        db,
+        principal,
+        action="action.step_moved",
+        entity_type="action_item",
+        entity_id=item.id,
+        before=diff["before"],
+        after=diff["after"],
+    )
+    return actions_mod.action_out(item)
+
+
+@router.post("/actions/{action_id}/nudge", summary="Send a nudge on an action item")
+async def nudge_client_action(
+    action_id: uuid.UUID, payload: ClientActionNudgeIn, principal: ActionActor, db: TenantDB
+) -> dict[str, Any]:
+    item = await _get_action_or_404(db, action_id)
+    entry = actions_mod.add_nudge(item, by=principal.email, to=payload.to)
+    await db.flush()
+    await db.refresh(item)
+    await record_audit(
+        db,
+        principal,
+        action="action.nudged",
+        entity_type="action_item",
+        entity_id=item.id,
+        after=entry,
+    )
+    return actions_mod.action_out(item)
+
+
+@router.post("/actions/{action_id}/shelve", summary="Shelve or unshelve an action item")
+async def shelve_client_action(
+    action_id: uuid.UUID, payload: ClientActionShelveIn, principal: ActionActor, db: TenantDB
+) -> dict[str, Any]:
+    item = await _get_action_or_404(db, action_id)
+    diff = actions_mod.set_shelved(item, shelved=payload.shelved, actor=principal.email)
+    await db.flush()
+    await db.refresh(item)
+    await record_audit(
+        db,
+        principal,
+        action="action.shelved" if payload.shelved else "action.unshelved",
+        entity_type="action_item",
+        entity_id=item.id,
+        before=diff["before"],
+        after=diff["after"],
+    )
+    return actions_mod.action_out(item)
 
 
 # ── One call per screen ─────────────────────────────────────────────────────

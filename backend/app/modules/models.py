@@ -4,8 +4,9 @@ from __future__ import annotations
 
 import uuid
 from datetime import date
+from typing import Any
 
-from sqlalchemy import Date, Float, ForeignKey, String, Text, Uuid
+from sqlalchemy import JSON, Date, Float, ForeignKey, String, Text, Uuid
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.db import Base, Timestamps, UUIDPrimaryKey
@@ -28,6 +29,14 @@ class ActionItem(UUIDPrimaryKey, Timestamps, Base):
     impact_label: Mapped[str | None] = mapped_column(String(64))
     currency: Mapped[str | None] = mapped_column(String(3))
     owner: Mapped[str] = mapped_column(String(255), default="", nullable=False)
+    assignee_id: Mapped[str | None] = mapped_column(String(32))
     due_date: Mapped[date | None] = mapped_column(Date)
-    status: Mapped[str] = mapped_column(String(16), default="open", nullable=False)  # open | in_progress | done
+    status: Mapped[str] = mapped_column(String(24), default="open", nullable=False)
+    assigned_by: Mapped[str | None] = mapped_column(String(255))
+    assigned_on: Mapped[date | None] = mapped_column(Date)
+    updated_on: Mapped[date | None] = mapped_column(Date)
+    history: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list, nullable=False)
+    nudges: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list, nullable=False)
+    shelved_by: Mapped[str | None] = mapped_column(String(255))
+    shelved_on: Mapped[date | None] = mapped_column(Date)
     created_by: Mapped[uuid.UUID | None] = mapped_column(Uuid, ForeignKey("users.id", ondelete="SET NULL"))

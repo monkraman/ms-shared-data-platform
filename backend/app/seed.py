@@ -32,9 +32,11 @@ from app.core.audit import record_audit
 from app.core.config import get_settings
 from app.core.db import dispose_engine
 from app.core.tenancy import tenant_session
+from app.modules import actions as actions_mod
 from app.modules import filings as filings_mod
 from app.modules import obligations as ob_mod
 from app.modules import registry
+from app.modules.models import ActionItem
 from app.platform import repository as repo
 from app.platform.models import LegalEntity, TenantRole, TenantStatus
 from app.platform.passwords import hash_password
@@ -162,6 +164,29 @@ async def load_setup(name: str) -> dict[str, int]:
             m.focus = person.get("focus", m.focus)
             m.covers = list(person.get("covers") or [])
     return {"setup_entities": len(fixture.get("entities") or {})}
+
+
+async def load_actions(name: str) -> dict[str, int]:
+    """Seed starting action tracker items from ``records.json`` (idempotent by recommendation_id)."""
+    raw = json.loads((SEEDS_DIR / name / "records.json").read_text(encoding="utf-8"))
+    insights_data = raw.get("insights") or {}
+    start_actions = insights_data.get("startActions") or []
+    if not start_actions:
+        return {}
+    recs_by_id = {r["id"]: r for r in insights_data.get("recs") or [] if r.get("id")}
+    async with tenant_session(None, platform_access=True) as session:
+        tenant = await repo.get_tenant_by_slug(session, raw["tenant"])
+        if tenant is None:
+            raise SystemExit(f"Workspace {raw['tenant']!r} does not exist; run `python -m app.seed demo` first.")
+        tenant_id = tenant.id
+    async with tenant_session(tenant_id) as session:
+        for rec in start_actions:
+            row = await session.scalar(select(ActionItem).where(ActionItem.recommendation_id == rec["id"]))
+            if row is None:
+                row = ActionItem(tenant_id=tenant_id, title="", detail="")
+                session.add(row)
+            actions_mod.apply_seed_record(row, rec, recs_by_id.get(rec["id"]))
+    return {"actions": len(start_actions)}
 
 
 async def load_filings(name: str) -> dict[str, int]:
@@ -312,6 +337,7 @@ def main() -> None:
                 counts |= await load_catalogue(args.name)
             if (folder / "records.json").exists():
                 counts |= await load_records(args.name)
+                counts |= await load_actions(args.name)
             if (folder / "requests.json").exists():
                 counts |= await load_requests(args.name)
             if (folder / "setup.json").exists():

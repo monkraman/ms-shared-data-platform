@@ -29,7 +29,7 @@ cd ../frontend && npm run api:generate         # after any route change; commit 
 Never run tests against the Neon database in `backend/.env`. The Traces frontend checkout must be at
 `EPR-PPWR-KHC-frontend-main/` (git-ignored) with `npm ci` run in it for the `scripts/make_*.mjs` generators.
 
-Next migration number: **0026**, `down_revision = "0025_writeback_items"`.
+Next migration number: **0027**, `down_revision = "0026_action_tracker_fields"`.
 
 Mark a task done here (✅ and the PR) in the same pull request.
 
@@ -227,7 +227,7 @@ Read: `screens/WriteBack.jsx`, `screens/DpValidation.jsx` (WriteBack), `screens/
 
 ## Group 8: insights and the rest (B9)
 
-### T29. Action tracker in full
+### T29. Action tracker in full ✅ (`traces/t29-actions`)
 - `action_items` gains steps history, assignee, nudges and shelving (`state/DemoContext.jsx` `actionMeta`,
   `screens/ActionTracker.jsx`, `components/ActionFlow.jsx`). Seed `startActions`.
 

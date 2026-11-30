@@ -435,3 +435,36 @@ def test_writeback_list_export_and_snowflake_guard(db_client: TestClient, ws: di
     assert db_client.post("/api/v1/client/writeback/snowflake/export", headers=analyst_h).status_code == 422
     r = db_client.post("/api/v1/client/writeback/sap/export", headers=analyst_h)
     assert r.status_code == 200 and r.text.startswith("material_number,")
+
+
+def test_client_actions_flow_and_permissions(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
+    viewer_h = _auth(ws["viewer"], ws["a"])
+    analyst_h = _auth(ws["analyst"], ws["a"])
+    other_h = _auth(ws["other"], ws["b"])
+
+    assert db_client.get("/api/v1/client/actions", headers=viewer_h).status_code == 200
+    assert db_client.post("/api/v1/client/actions", json={"title": "Test action"}, headers=viewer_h).status_code == 403
+
+    created = db_client.post(
+        "/api/v1/client/actions",
+        json={"title": "Switch cap material", "assignee_id": "OG", "due": "2027-04-01"},
+        headers=analyst_h,
+    )
+    assert created.status_code == 201
+    aid = created.json()["id"]
+
+    stepped = db_client.post(f"/api/v1/client/actions/{aid}/step", json={"status": "Accepted"}, headers=analyst_h)
+    assert stepped.status_code == 200 and stepped.json()["status"] == "Accepted"
+
+    nudged = db_client.post(f"/api/v1/client/actions/{aid}/nudge", json={"to": "Oliver Grant"}, headers=analyst_h)
+    assert nudged.status_code == 200 and len(nudged.json()["nudges"]) == 1
+
+    shelved = db_client.post(f"/api/v1/client/actions/{aid}/shelve", json={"shelved": True}, headers=analyst_h)
+    assert shelved.status_code == 200 and shelved.json()["shelved"] is not None
+
+    # Tenant isolation: another workspace cannot see or touch this action.
+    assert all(a["id"] != aid for a in db_client.get("/api/v1/client/actions", headers=other_h).json())
+    assert (
+        db_client.post(f"/api/v1/client/actions/{aid}/step", json={"status": "Verified"}, headers=other_h).status_code
+        == 404
+    )
