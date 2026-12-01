@@ -71,12 +71,14 @@ def problem_response(
 def register_error_handlers(app: FastAPI) -> None:
     @app.exception_handler(ProblemError)
     async def _problem(request: Request, exc: ProblemError) -> JSONResponse:
+        logger.warning("%s %s -> %d %s (%s)", request.method, request.url.path, exc.status, exc.title, exc.detail)
         return problem_response(
             request, exc.status, exc.detail, title=exc.title, type_=exc.type, extra=exc.extra, headers=exc.headers
         )
 
     @app.exception_handler(StarletteHTTPException)
     async def _http(request: Request, exc: StarletteHTTPException) -> JSONResponse:
+        logger.warning("%s %s -> %d (%s)", request.method, request.url.path, exc.status_code, exc.detail)
         return problem_response(request, exc.status_code, exc.detail, headers=getattr(exc, "headers", None))
 
     @app.exception_handler(RequestValidationError)
@@ -90,6 +92,7 @@ def register_error_handlers(app: FastAPI) -> None:
             }
             for e in exc.errors()
         ]
+        logger.warning("%s %s -> 422 Validation failed: %s", request.method, request.url.path, errors)
         return problem_response(
             request, 422, "The request has invalid fields.", title="Validation failed", extra={"errors": errors}
         )

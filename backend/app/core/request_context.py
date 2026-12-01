@@ -4,10 +4,13 @@ from __future__ import annotations
 
 import logging
 import re
+import time
 import uuid
 from contextvars import ContextVar
 
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
+
+_http_logger = logging.getLogger("app.http")
 
 request_id_var: ContextVar[str | None] = ContextVar("request_id", default=None)
 tenant_id_var: ContextVar[str | None] = ContextVar("tenant_id", default=None)
@@ -32,9 +35,18 @@ class RequestIdMiddleware:
         request_id = candidate if _SAFE_ID.match(candidate) else uuid.uuid4().hex
         rid_token = request_id_var.set(request_id)
         tid_token = tenant_id_var.set(None)
+        method = scope.get("method", "")
+        path = scope.get("path", "")
+        qs = scope.get("query_string", b"").decode("latin-1")
+        target = f"{path}?{qs}" if qs else path
+        started = time.perf_counter()
+        status_code = 500
+        _http_logger.info("--> %s %s", method, target)
 
         async def send_with_id(message: Message) -> None:
+            nonlocal status_code
             if message["type"] == "http.response.start":
+                status_code = int(message.get("status", 500))
                 headers = list(message.get("headers", []))
                 headers.append((REQUEST_ID_HEADER.encode(), request_id.encode()))
                 message["headers"] = headers
@@ -43,6 +55,8 @@ class RequestIdMiddleware:
         try:
             await self.app(scope, receive, send_with_id)
         finally:
+            elapsed_ms = (time.perf_counter() - started) * 1000.0
+            _http_logger.info("<-- %s %s status=%d duration_ms=%.1f", method, target, status_code, elapsed_ms)
             request_id_var.reset(rid_token)
             tenant_id_var.reset(tid_token)
 

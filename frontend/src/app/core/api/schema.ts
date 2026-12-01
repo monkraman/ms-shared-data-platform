@@ -5119,10 +5119,7 @@ export interface operations {
     list_actions_api_v1_actions_get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -5137,24 +5134,12 @@ export interface operations {
                     "application/json": components["schemas"]["ActionOut"][];
                 };
             };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
         };
     };
     create_action_api_v1_actions_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -5187,10 +5172,7 @@ export interface operations {
     update_action_api_v1_actions__action_id__patch: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 action_id: string;
             };
@@ -5225,10 +5207,7 @@ export interface operations {
     get_dictionary_api_v1_admin_data_points_get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -5243,24 +5222,12 @@ export interface operations {
                     "application/json": components["schemas"]["DataPointDictionary"];
                 };
             };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
         };
     };
     create_data_point_api_v1_admin_data_points_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -5298,10 +5265,7 @@ export interface operations {
     update_data_point_api_v1_admin_data_points__code__patch: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 code: string;
             };
@@ -5345,10 +5309,7 @@ export interface operations {
                 level?: string | null;
                 active?: boolean | null;
             };
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -5377,10 +5338,7 @@ export interface operations {
     create_field_api_v1_admin_fields_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -5418,10 +5376,7 @@ export interface operations {
     update_field_api_v1_admin_fields__key__patch: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 key: string;
             };
@@ -5461,10 +5416,7 @@ export interface operations {
     list_rules_api_v1_admin_gap_rules_get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -5479,24 +5431,12 @@ export interface operations {
                     "application/json": components["schemas"]["GapRuleOut"][];
                 };
             };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
         };
     };
     create_rule_api_v1_admin_gap_rules_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -5529,10 +5469,7 @@ export interface operations {
     update_rule_api_v1_admin_gap_rules__rule_id__patch: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 rule_id: string;
             };
@@ -5570,10 +5507,7 @@ export interface operations {
                 q?: string | null;
                 status?: ("draft" | "active" | "suspended") | null;
             };
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -5602,10 +5536,7 @@ export interface operations {
     create_workspace_api_v1_admin_tenants_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -5638,10 +5569,7 @@ export interface operations {
     get_workspace_api_v1_admin_tenants__tenant_id__get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 tenant_id: string;
             };
@@ -5672,10 +5600,7 @@ export interface operations {
     update_workspace_api_v1_admin_tenants__tenant_id__patch: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 tenant_id: string;
             };
@@ -5710,10 +5635,7 @@ export interface operations {
     list_users_api_v1_admin_users_get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -5728,24 +5650,12 @@ export interface operations {
                     "application/json": components["schemas"]["UserOut"][];
                 };
             };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
         };
     };
     create_user_api_v1_admin_users_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -5778,10 +5688,7 @@ export interface operations {
     update_user_api_v1_admin_users__user_id__patch: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 user_id: string;
             };
@@ -5816,10 +5723,7 @@ export interface operations {
     set_memberships_api_v1_admin_users__user_id__memberships_put: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 user_id: string;
             };
@@ -5854,10 +5758,7 @@ export interface operations {
     set_password_api_v1_admin_users__user_id__password_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 user_id: string;
             };
@@ -5890,10 +5791,7 @@ export interface operations {
     get_me_api_v1_auth_me_get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -5906,15 +5804,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MeResponse"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -6029,10 +5918,7 @@ export interface operations {
     switch_tenant_api_v1_auth_switch_tenant_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: {
                 ch_refresh?: string | null;
@@ -6067,10 +5953,7 @@ export interface operations {
     get_access_api_v1_client_access_get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -6085,24 +5968,12 @@ export interface operations {
                     "application/json": components["schemas"]["Access"];
                 };
             };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
         };
     };
     list_client_actions_api_v1_client_actions_get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -6119,24 +5990,12 @@ export interface operations {
                     }[];
                 };
             };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
         };
     };
     create_client_action_api_v1_client_actions_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -6171,10 +6030,7 @@ export interface operations {
     patch_client_action_api_v1_client_actions__action_id__patch: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 action_id: string;
             };
@@ -6211,10 +6067,7 @@ export interface operations {
     nudge_client_action_api_v1_client_actions__action_id__nudge_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 action_id: string;
             };
@@ -6251,10 +6104,7 @@ export interface operations {
     shelve_client_action_api_v1_client_actions__action_id__shelve_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 action_id: string;
             };
@@ -6291,10 +6141,7 @@ export interface operations {
     step_client_action_api_v1_client_actions__action_id__step_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 action_id: string;
             };
@@ -6331,10 +6178,7 @@ export interface operations {
     get_calendar_ics_api_v1_client_calendar_ics_get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -6347,24 +6191,12 @@ export interface operations {
                 };
                 content?: never;
             };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
         };
     };
     get_catalogue_api_v1_client_catalogue_get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -6379,15 +6211,6 @@ export interface operations {
                     "application/json": components["schemas"]["ClientCatalogue"];
                 };
             };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
         };
     };
     get_client_change_log_api_v1_client_change_log_get: {
@@ -6397,10 +6220,7 @@ export interface operations {
                 q?: string | null;
                 limit?: number;
             };
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -6434,10 +6254,7 @@ export interface operations {
                 kind?: string | null;
                 q?: string | null;
             };
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -6464,10 +6281,7 @@ export interface operations {
     get_dataset_status_api_v1_client_dataset_get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -6484,24 +6298,12 @@ export interface operations {
                     };
                 };
             };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
         };
     };
     lock_client_dataset_api_v1_client_dataset_lock_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -6536,10 +6338,7 @@ export interface operations {
     unlock_client_dataset_api_v1_client_dataset_unlock_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -6556,24 +6355,12 @@ export interface operations {
                     };
                 };
             };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
         };
     };
     list_client_docs_api_v1_client_docs_get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -6588,15 +6375,6 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     }[];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -6604,10 +6382,7 @@ export interface operations {
     list_client_doc_shares_api_v1_client_docs_shares_get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -6624,24 +6399,12 @@ export interface operations {
                     }[];
                 };
             };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
         };
     };
     get_client_doc_file_api_v1_client_docs__doc_id__file_get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 doc_id: string;
             };
@@ -6674,10 +6437,7 @@ export interface operations {
     share_client_doc_api_v1_client_docs__doc_id__share_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 doc_id: string;
             };
@@ -6714,10 +6474,7 @@ export interface operations {
     sign_client_doc_api_v1_client_docs__sku__sign_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 sku: string;
             };
@@ -6758,10 +6515,7 @@ export interface operations {
                 linked_type?: string | null;
                 linked_id?: string | null;
             };
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -6794,10 +6548,7 @@ export interface operations {
             query?: {
                 on?: string | null;
             };
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -6828,10 +6579,7 @@ export interface operations {
     post_fees_api_v1_client_fees_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -6866,10 +6614,7 @@ export interface operations {
     upload_client_file_api_v1_client_files_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -6904,10 +6649,7 @@ export interface operations {
     get_client_file_api_v1_client_files__file_id__get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 file_id: string;
             };
@@ -6940,10 +6682,7 @@ export interface operations {
     list_client_filings_api_v1_client_filings_get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -6960,24 +6699,12 @@ export interface operations {
                     }[];
                 };
             };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
         };
     };
     submit_client_filing_api_v1_client_filings__filing_id__submit_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 filing_id: string;
             };
@@ -7016,10 +6743,7 @@ export interface operations {
             query?: {
                 on?: string | null;
             };
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -7052,10 +6776,7 @@ export interface operations {
             query?: {
                 on?: string | null;
             };
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -7086,10 +6807,7 @@ export interface operations {
     get_issues_api_v1_client_issues_get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -7106,24 +6824,12 @@ export interface operations {
                     };
                 };
             };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
         };
     };
     accept_issue_estimate_api_v1_client_issues__key__accept_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 key: string;
             };
@@ -7158,10 +6864,7 @@ export interface operations {
     approve_issue_correction_api_v1_client_issues__key__approve_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 key: string;
             };
@@ -7196,10 +6899,7 @@ export interface operations {
     dismiss_issue_api_v1_client_issues__key__dismiss_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 key: string;
             };
@@ -7234,10 +6934,7 @@ export interface operations {
     request_issue_data_api_v1_client_issues__key__request_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 key: string;
             };
@@ -7272,10 +6969,7 @@ export interface operations {
     set_issue_value_api_v1_client_issues__key__value_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 key: string;
             };
@@ -7310,10 +7004,7 @@ export interface operations {
     list_user_notifications_api_v1_client_notifications_get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -7330,24 +7021,12 @@ export interface operations {
                     }[];
                 };
             };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
         };
     };
     mark_notification_read_api_v1_client_notifications__notification_id__read_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 notification_id: string;
             };
@@ -7380,10 +7059,7 @@ export interface operations {
     get_obligations_api_v1_client_obligations_get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -7398,15 +7074,6 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     };
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -7414,10 +7081,7 @@ export interface operations {
     get_ratings_api_v1_client_ratings_get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -7434,24 +7098,12 @@ export interface operations {
                     };
                 };
             };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
         };
     };
     get_records_api_v1_client_records_get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -7468,24 +7120,12 @@ export interface operations {
                     };
                 };
             };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
         };
     };
     get_record_api_v1_client_records__area__get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 area: components["schemas"]["RecordArea"];
             };
@@ -7516,10 +7156,7 @@ export interface operations {
     put_record_api_v1_client_records__area__put: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 area: components["schemas"]["RecordArea"];
             };
@@ -7554,10 +7191,7 @@ export interface operations {
     get_reference_api_v1_client_reference_get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -7574,24 +7208,12 @@ export interface operations {
                     };
                 };
             };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
         };
     };
     get_reference_section_api_v1_client_reference__section__get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 section: components["schemas"]["ReferenceSection"];
             };
@@ -7624,10 +7246,7 @@ export interface operations {
     get_regimes_api_v1_client_regimes_get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -7644,24 +7263,12 @@ export interface operations {
                     };
                 };
             };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
         };
     };
     create_reminder_api_v1_client_reminders_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -7696,10 +7303,7 @@ export interface operations {
     delete_reminder_api_v1_client_reminders__reminder_id__delete: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 reminder_id: string;
             };
@@ -7728,10 +7332,7 @@ export interface operations {
     list_client_reports_api_v1_client_reports_get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -7748,15 +7349,6 @@ export interface operations {
                     }[];
                 };
             };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
         };
     };
     download_dk_report_api_v1_client_reports_dk_report_get: {
@@ -7764,10 +7356,7 @@ export interface operations {
             query?: {
                 period?: string;
             };
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -7797,10 +7386,7 @@ export interface operations {
                 period?: string;
                 share?: number;
             };
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -7827,10 +7413,7 @@ export interface operations {
     list_data_requests_api_v1_client_requests_get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -7847,24 +7430,12 @@ export interface operations {
                     }[];
                 };
             };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
         };
     };
     create_data_request_api_v1_client_requests_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -7899,10 +7470,7 @@ export interface operations {
     withdraw_data_request_api_v1_client_requests__request_id__withdraw_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 request_id: string;
             };
@@ -7937,10 +7505,7 @@ export interface operations {
             query?: {
                 on?: string | null;
             };
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -7971,10 +7536,7 @@ export interface operations {
     list_client_scenarios_api_v1_client_scenarios_get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -7991,24 +7553,12 @@ export interface operations {
                     }[];
                 };
             };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
         };
     };
     create_client_scenario_api_v1_client_scenarios_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -8043,10 +7593,7 @@ export interface operations {
     delete_client_scenario_api_v1_client_scenarios__scenario_id__delete: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 scenario_id: string;
             };
@@ -8075,10 +7622,7 @@ export interface operations {
     client_screen_actions: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -8091,15 +7635,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ScreenData"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -8107,10 +7642,7 @@ export interface operations {
     client_screen_change_log: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -8123,15 +7655,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ScreenData"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -8139,10 +7662,7 @@ export interface operations {
     client_screen_client_sources_form: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -8155,15 +7675,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ScreenData"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -8171,10 +7682,7 @@ export interface operations {
     client_screen_compliance: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -8187,15 +7695,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ScreenData"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -8203,10 +7702,7 @@ export interface operations {
     client_screen_compliance_risk: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -8219,15 +7715,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ScreenData"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -8235,10 +7722,7 @@ export interface operations {
     client_screen_component_library: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -8251,15 +7735,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ScreenData"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -8267,10 +7742,7 @@ export interface operations {
     client_screen_data_collection: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -8283,15 +7755,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ScreenData"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -8299,10 +7762,7 @@ export interface operations {
     client_screen_data_gaps: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -8315,15 +7775,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ScreenData"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -8331,10 +7782,7 @@ export interface operations {
     client_screen_data_validation: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -8347,15 +7795,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ScreenData"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -8363,10 +7802,7 @@ export interface operations {
     client_screen_home: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -8379,15 +7815,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ScreenData"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -8395,10 +7822,7 @@ export interface operations {
     client_screen_horizon: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -8411,15 +7835,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ScreenData"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -8427,10 +7842,7 @@ export interface operations {
     client_screen_hotspots_scenarios: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -8443,15 +7855,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ScreenData"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -8459,10 +7862,7 @@ export interface operations {
     client_screen_product_passport: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -8475,15 +7875,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ScreenData"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -8491,10 +7882,7 @@ export interface operations {
     client_screen_setup: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -8507,15 +7895,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ScreenData"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -8523,10 +7902,7 @@ export interface operations {
     client_screen_shell: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -8539,15 +7915,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ScreenData"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -8555,10 +7922,7 @@ export interface operations {
     client_screen_sku_library: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -8571,15 +7935,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ScreenData"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -8587,10 +7942,7 @@ export interface operations {
     client_screen_vendor_correction: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -8603,15 +7955,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ScreenData"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -8619,10 +7962,7 @@ export interface operations {
     client_screen_vendor_document_upload: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -8635,15 +7975,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ScreenData"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -8651,10 +7982,7 @@ export interface operations {
     client_screen_vendor_form: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -8667,15 +7995,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ScreenData"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -8683,10 +8002,7 @@ export interface operations {
     client_screen_vendor_onboarding: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -8699,15 +8015,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ScreenData"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -8715,10 +8022,7 @@ export interface operations {
     client_screen_vendor_portal_app: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -8731,15 +8035,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ScreenData"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -8747,10 +8042,7 @@ export interface operations {
     client_screen_vendor_portal_demo: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -8765,24 +8057,12 @@ export interface operations {
                     "application/json": components["schemas"]["ScreenData"];
                 };
             };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
         };
     };
     get_workspace_setup_api_v1_client_setup_get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -8799,24 +8079,12 @@ export interface operations {
                     };
                 };
             };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
         };
     };
     put_workspace_setup_api_v1_client_setup_put: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -8853,10 +8121,7 @@ export interface operations {
     get_standard_api_v1_client_standard_get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -8873,24 +8138,12 @@ export interface operations {
                     }[];
                 };
             };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
         };
     };
     get_state_api_v1_client_state__store__get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 store: components["schemas"]["StateStore"];
             };
@@ -8921,10 +8174,7 @@ export interface operations {
     put_state_api_v1_client_state__store__put: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 store: components["schemas"]["StateStore"];
             };
@@ -8959,10 +8209,7 @@ export interface operations {
     list_writeback_items_api_v1_client_writeback_get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -8979,24 +8226,12 @@ export interface operations {
                     }[];
                 };
             };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
         };
     };
     export_writeback_file_api_v1_client_writeback__system__export_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 system: string;
             };
@@ -9025,10 +8260,7 @@ export interface operations {
     data_overview_api_v1_data_overview_get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -9043,24 +8275,12 @@ export interface operations {
                     "application/json": components["schemas"]["DataOverview"];
                 };
             };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
         };
     };
     list_sources_api_v1_data_sources_get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -9075,24 +8295,12 @@ export interface operations {
                     "application/json": components["schemas"]["DataSourceOut"][];
                 };
             };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
         };
     };
     connect_api_v1_data_sources_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -9125,10 +8333,7 @@ export interface operations {
     update_source_api_v1_data_sources__source_id__patch: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 source_id: string;
             };
@@ -9163,10 +8368,7 @@ export interface operations {
     sync_now_api_v1_data_sources__source_id__sync_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 source_id: string;
             };
@@ -9200,10 +8402,7 @@ export interface operations {
                 status?: ("open" | "requested" | "resolved") | null;
                 severity?: ("blocker" | "warning") | null;
             };
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -9232,10 +8431,7 @@ export interface operations {
     fill_estimates_api_v1_gaps_estimate_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -9268,10 +8464,7 @@ export interface operations {
     resolve_gap_api_v1_gaps__gap_id__resolve_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 gap_id: string;
             };
@@ -9346,10 +8539,7 @@ export interface operations {
     get_home_api_v1_home_get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -9364,24 +8554,12 @@ export interface operations {
                     "application/json": components["schemas"]["HomeOut"];
                 };
             };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
         };
     };
     history_api_v1_imports_get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -9396,24 +8574,12 @@ export interface operations {
                     "application/json": components["schemas"]["ImportHistoryRow"][];
                 };
             };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
         };
     };
     start_import_api_v1_imports_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -9446,10 +8612,7 @@ export interface operations {
     start_sync_api_v1_imports_sync_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -9482,10 +8645,7 @@ export interface operations {
     approve_api_v1_imports__batch_id__approve_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 batch_id: string;
             };
@@ -9516,10 +8676,7 @@ export interface operations {
     set_mapping_api_v1_imports__batch_id__mapping_put: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 batch_id: string;
             };
@@ -9554,10 +8711,7 @@ export interface operations {
     get_job_api_v1_jobs__job_id__get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 job_id: string;
             };
@@ -9597,10 +8751,7 @@ export interface operations {
             query?: {
                 year?: string | null;
             };
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 regime: "epr_uk" | "epr_dk" | "sb54_ca" | "epr-uk" | "epr-dk" | "sb54-ca";
             };
@@ -9633,10 +8784,7 @@ export interface operations {
             query?: {
                 year?: string | null;
             };
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 regime: "epr_uk" | "epr_dk" | "sb54_ca";
             };
@@ -9667,10 +8815,7 @@ export interface operations {
     run_scenario_api_v1_modules_epr__regime__scenario_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 regime: "epr_uk" | "epr_dk" | "sb54_ca";
             };
@@ -9705,10 +8850,7 @@ export interface operations {
     get_horizon_api_v1_modules_horizon_get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -9723,24 +8865,12 @@ export interface operations {
                     "application/json": components["schemas"]["Horizon"];
                 };
             };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
         };
     };
     set_lead_time_api_v1_modules_horizon_settings_put: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -9773,10 +8903,7 @@ export interface operations {
     list_declarations_api_v1_modules_ppwr_declarations_get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -9791,15 +8918,6 @@ export interface operations {
                     "application/json": components["schemas"]["DeclarationRow"][];
                 };
             };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
         };
     };
     get_declaration_api_v1_modules_ppwr_declarations__sku__get: {
@@ -9807,10 +8925,7 @@ export interface operations {
             query?: {
                 lang?: "en" | "da";
             };
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 sku: string;
             };
@@ -9841,10 +8956,7 @@ export interface operations {
     list_regimes_api_v1_modules_regimes_get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -9859,15 +8971,6 @@ export interface operations {
                     "application/json": components["schemas"]["Regime"][];
                 };
             };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
         };
     };
     list_products_api_v1_products_get: {
@@ -9875,10 +8978,7 @@ export interface operations {
             query?: {
                 q?: string | null;
             };
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -9907,10 +9007,7 @@ export interface operations {
     create_product_api_v1_products_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -9943,10 +9040,7 @@ export interface operations {
     get_product_api_v1_products__sku__get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 sku: string;
             };
@@ -9977,10 +9071,7 @@ export interface operations {
     edit_product_api_v1_products__sku__patch: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 sku: string;
             };
@@ -10015,10 +9106,7 @@ export interface operations {
     add_component_api_v1_products__sku__components_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 sku: string;
             };
@@ -10053,10 +9141,7 @@ export interface operations {
     remove_component_api_v1_products__sku__components__code__delete: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 sku: string;
                 code: string;
@@ -10088,10 +9173,7 @@ export interface operations {
     edit_component_api_v1_products__sku__components__code__patch: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 sku: string;
                 code: string;
@@ -10127,10 +9209,7 @@ export interface operations {
     product_history_api_v1_products__sku__history_get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 sku: string;
             };
@@ -10161,10 +9240,7 @@ export interface operations {
     list_countries_api_v1_reference_countries_get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -10179,24 +9255,12 @@ export interface operations {
                     "application/json": components["schemas"]["Country"][];
                 };
             };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
         };
     };
     get_fields_api_v1_reference_fields_get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -10213,24 +9277,12 @@ export interface operations {
                     };
                 };
             };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
         };
     };
     list_modules_api_v1_reference_modules_get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -10245,24 +9297,12 @@ export interface operations {
                     "application/json": components["schemas"]["ModuleInfo"][];
                 };
             };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
         };
     };
     list_team_api_v1_team_get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -10277,24 +9317,12 @@ export interface operations {
                     "application/json": components["schemas"]["MemberOut"][];
                 };
             };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
         };
     };
     add_member_api_v1_team_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -10327,10 +9355,7 @@ export interface operations {
     remove_member_api_v1_team__user_id__delete: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 user_id: string;
             };
@@ -10359,10 +9384,7 @@ export interface operations {
     change_role_api_v1_team__user_id__patch: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 user_id: string;
             };
@@ -10397,10 +9419,7 @@ export interface operations {
     reset_member_password_api_v1_team__user_id__password_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path: {
                 user_id: string;
             };
@@ -10433,10 +9452,7 @@ export interface operations {
     listissues_api_v1_validation_get: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };
@@ -10451,24 +9467,12 @@ export interface operations {
                     "application/json": components["schemas"]["Issue"][];
                 };
             };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
         };
     };
     apply_suggestions_api_v1_validation_apply_post: {
         parameters: {
             query?: never;
-            header?: {
-                /** @description Bearer <access token> */
-                authorization?: string | null;
-            };
+            header?: never;
             path?: never;
             cookie?: never;
         };

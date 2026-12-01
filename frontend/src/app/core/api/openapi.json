@@ -6957,6 +6957,13 @@
         "title": "Target",
         "type": "object"
       }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "description": "Paste your access token from /api/v1/auth/sign-in",
+        "scheme": "bearer",
+        "type": "http"
+      }
     }
   },
   "info": {
@@ -6969,26 +6976,6 @@
     "/api/v1/actions": {
       "get": {
         "operationId": "list_actions_api_v1_actions_get",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -7003,18 +6990,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Action items",
         "tags": [
           "Insights"
@@ -7022,26 +7004,6 @@
       },
       "post": {
         "operationId": "create_action_api_v1_actions_post",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -7074,6 +7036,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Add an action item",
         "tags": [
           "Insights"
@@ -7092,24 +7059,6 @@
               "format": "uuid",
               "title": "Action Id",
               "type": "string"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -7145,6 +7094,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Update owner, due date or status",
         "tags": [
           "Insights"
@@ -7154,26 +7108,6 @@
     "/api/v1/admin/data-points": {
       "get": {
         "operationId": "get_dictionary_api_v1_admin_data_points_get",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -7184,18 +7118,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Data point dictionary",
         "tags": [
           "Data points"
@@ -7203,26 +7132,6 @@
       },
       "post": {
         "operationId": "create_data_point_api_v1_admin_data_points_post",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -7251,6 +7160,11 @@
             "description": "Validation error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Create a data point",
         "tags": [
           "Data points"
@@ -7268,24 +7182,6 @@
             "schema": {
               "title": "Code",
               "type": "string"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -7317,6 +7213,11 @@
             "description": "Validation error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Update or retire a data point",
         "tags": [
           "Data points"
@@ -7374,24 +7275,6 @@
               ],
               "title": "Active"
             }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
           }
         ],
         "responses": {
@@ -7420,6 +7303,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Field catalogue (admin)",
         "tags": [
           "Data points"
@@ -7427,26 +7315,6 @@
       },
       "post": {
         "operationId": "create_field_api_v1_admin_fields_post",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -7475,6 +7343,11 @@
             "description": "Validation error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Create a field",
         "tags": [
           "Data points"
@@ -7492,24 +7365,6 @@
             "schema": {
               "title": "Key",
               "type": "string"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -7541,6 +7396,11 @@
             "description": "Validation error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Update or retire a field",
         "tags": [
           "Data points"
@@ -7550,26 +7410,6 @@
     "/api/v1/admin/gap-rules": {
       "get": {
         "operationId": "list_rules_api_v1_admin_gap_rules_get",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -7584,18 +7424,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Gap rule library",
         "tags": [
           "Gaps"
@@ -7603,26 +7438,6 @@
       },
       "post": {
         "operationId": "create_rule_api_v1_admin_gap_rules_post",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -7655,6 +7470,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Add a gap rule",
         "tags": [
           "Gaps"
@@ -7672,24 +7492,6 @@
             "schema": {
               "title": "Rule Id",
               "type": "string"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -7725,6 +7527,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Edit or switch a gap rule",
         "tags": [
           "Gaps"
@@ -7772,24 +7579,6 @@
               ],
               "title": "Status"
             }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
           }
         ],
         "responses": {
@@ -7818,6 +7607,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "List client workspaces",
         "tags": [
           "Client workspaces"
@@ -7825,26 +7619,6 @@
       },
       "post": {
         "operationId": "create_workspace_api_v1_admin_tenants_post",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -7877,6 +7651,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Create a workspace and add its first org admin",
         "tags": [
           "Client workspaces"
@@ -7895,24 +7674,6 @@
               "format": "uuid",
               "title": "Tenant Id",
               "type": "string"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -7938,6 +7699,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Workspace detail",
         "tags": [
           "Client workspaces"
@@ -7954,24 +7720,6 @@
               "format": "uuid",
               "title": "Tenant Id",
               "type": "string"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -8007,6 +7755,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Edit a workspace",
         "tags": [
           "Client workspaces"
@@ -8016,26 +7769,6 @@
     "/api/v1/admin/users": {
       "get": {
         "operationId": "list_users_api_v1_admin_users_get",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -8050,18 +7783,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "All users",
         "tags": [
           "Users and access"
@@ -8069,26 +7797,6 @@
       },
       "post": {
         "operationId": "create_user_api_v1_admin_users_post",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -8121,6 +7829,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Add a user",
         "tags": [
           "Users and access"
@@ -8139,24 +7852,6 @@
               "format": "uuid",
               "title": "User Id",
               "type": "string"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -8192,6 +7887,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Edit, disable or enable a user",
         "tags": [
           "Users and access"
@@ -8210,24 +7910,6 @@
               "format": "uuid",
               "title": "User Id",
               "type": "string"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -8267,6 +7949,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Set a user's workspaces",
         "tags": [
           "Users and access"
@@ -8285,24 +7972,6 @@
               "format": "uuid",
               "title": "User Id",
               "type": "string"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -8331,6 +8000,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Set a temporary password",
         "tags": [
           "Users and access"
@@ -8340,26 +8014,6 @@
     "/api/v1/auth/me": {
       "get": {
         "operationId": "get_me_api_v1_auth_me_get",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -8370,18 +8024,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Current session",
         "tags": [
           "Authentication & Identity"
@@ -8531,24 +8180,6 @@
         "operationId": "switch_tenant_api_v1_auth_switch_tenant_post",
         "parameters": [
           {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          },
-          {
             "in": "cookie",
             "name": "ch_refresh",
             "required": false,
@@ -8597,6 +8228,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Switch to another workspace",
         "tags": [
           "Authentication & Identity"
@@ -8607,26 +8243,6 @@
       "get": {
         "description": "Read this instead of working the user type out from the role: the backend enforces the same powers on every save.\n\n- **sign** (`docs.sign`): Sign and issue DoCs, send DoCs, publish passports\n- **approve** (`dataset.approve`): Lock the dataset and approve the fee\n- **submit** (`filings.submit`): Submit filings\n- **writeback** (`data.writeback`): Sync now and write corrections back to source systems\n- **accept** (`estimates.accept`): Accept estimates, approve or dismiss data pending approval\n- **send** (`requests.send`): Send vendor forms and data requests\n- **model** (`scenarios.model`): Build and save scenarios\n- **download** (`reports.download`): Download reports and exports (including the RPD file)\n- **doc-download** (`docs.download`): Download DoCs\n- **sources** (`sources.apply`): Send the data sources form and apply its answers\n- **connections** (`connections.manage`): Manage connections (Snowflake, Trace One)\n- **add-admins** (`admins.manage`): Add or remove Admins",
         "operationId": "get_access_api_v1_client_access_get",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -8637,18 +8253,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "The signed-in user's user type and powers",
         "tags": [
           "Traces client"
@@ -8658,26 +8269,6 @@
     "/api/v1/client/actions": {
       "get": {
         "operationId": "list_client_actions_api_v1_client_actions_get",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -8693,18 +8284,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "List action tracker items",
         "tags": [
           "Traces client"
@@ -8712,26 +8298,6 @@
       },
       "post": {
         "operationId": "create_client_action_api_v1_client_actions_post",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -8766,6 +8332,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Create an action tracker item",
         "tags": [
           "Traces client"
@@ -8784,24 +8355,6 @@
               "format": "uuid",
               "title": "Action Id",
               "type": "string"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -8839,6 +8392,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Update action assignee, owner or due date",
         "tags": [
           "Traces client"
@@ -8857,24 +8415,6 @@
               "format": "uuid",
               "title": "Action Id",
               "type": "string"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -8912,6 +8452,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Send a nudge on an action item",
         "tags": [
           "Traces client"
@@ -8930,24 +8475,6 @@
               "format": "uuid",
               "title": "Action Id",
               "type": "string"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -8985,6 +8512,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Shelve or unshelve an action item",
         "tags": [
           "Traces client"
@@ -9003,24 +8535,6 @@
               "format": "uuid",
               "title": "Action Id",
               "type": "string"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -9058,6 +8572,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Move an action to a new tracker step",
         "tags": [
           "Traces client"
@@ -9067,41 +8586,16 @@
     "/api/v1/client/calendar.ics": {
       "get": {
         "operationId": "get_calendar_ics_api_v1_client_calendar_ics_get",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Download obligations and reminders as an iCalendar (.ics) file",
         "tags": [
           "Traces client"
@@ -9111,26 +8605,6 @@
     "/api/v1/client/catalogue": {
       "get": {
         "operationId": "get_catalogue_api_v1_client_catalogue_get",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -9141,18 +8615,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "SKUs, components, vendors and factories",
         "tags": [
           "Traces client"
@@ -9204,24 +8673,6 @@
               "title": "Limit",
               "type": "integer"
             }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
           }
         ],
         "responses": {
@@ -9251,6 +8702,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Workspace change log from audit_events",
         "tags": [
           "Traces client"
@@ -9292,24 +8748,6 @@
               ],
               "title": "Q"
             }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
           }
         ],
         "responses": {
@@ -9327,6 +8765,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Export workspace change log as CSV",
         "tags": [
           "Traces client"
@@ -9336,26 +8779,6 @@
     "/api/v1/client/dataset": {
       "get": {
         "operationId": "get_dataset_status_api_v1_client_dataset_get",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -9368,18 +8791,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Get the latest dataset lock status and version",
         "tags": [
           "Traces client"
@@ -9390,26 +8808,6 @@
       "post": {
         "description": "Freezes the workspace's catalogue and fees into a numbered `dataset_versions` snapshot (`dataset.approve`).",
         "operationId": "lock_client_dataset_api_v1_client_dataset_lock_post",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -9451,6 +8849,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Lock the current dataset into a frozen version",
         "tags": [
           "Traces client"
@@ -9460,26 +8863,6 @@
     "/api/v1/client/dataset/unlock": {
       "post": {
         "operationId": "unlock_client_dataset_api_v1_client_dataset_unlock_post",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -9492,18 +8875,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Unlock the active dataset version",
         "tags": [
           "Traces client"
@@ -9513,26 +8891,6 @@
     "/api/v1/client/docs": {
       "get": {
         "operationId": "list_client_docs_api_v1_client_docs_get",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -9548,18 +8906,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "List Declarations of Conformity status per SKU",
         "tags": [
           "Traces client"
@@ -9569,26 +8922,6 @@
     "/api/v1/client/docs/shares": {
       "get": {
         "operationId": "list_client_doc_shares_api_v1_client_docs_shares_get",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -9604,18 +8937,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "List DoC sharing history",
         "tags": [
           "Traces client"
@@ -9634,24 +8962,6 @@
               "format": "uuid",
               "title": "Doc Id",
               "type": "string"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -9679,6 +8989,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Get the frozen issued DoC file and signed URL",
         "tags": [
           "Traces client"
@@ -9698,24 +9013,6 @@
               "format": "uuid",
               "title": "Doc Id",
               "type": "string"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -9753,6 +9050,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Record sharing an issued DoC (no email sent yet)",
         "tags": [
           "Traces client"
@@ -9771,24 +9073,6 @@
             "schema": {
               "title": "Sku",
               "type": "string"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -9833,6 +9117,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Sign and issue a Declaration of Conformity for a SKU",
         "tags": [
           "Traces client"
@@ -9890,24 +9179,6 @@
               ],
               "title": "Linked Id"
             }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
           }
         ],
         "responses": {
@@ -9937,6 +9208,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "List evidence and stored files in the workspace",
         "tags": [
           "Traces client"
@@ -9964,24 +9240,6 @@
               ],
               "title": "On"
             }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
           }
         ],
         "responses": {
@@ -10008,6 +9266,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Fees for the workspace (calc())",
         "tags": [
           "Traces client"
@@ -10016,26 +9279,6 @@
       "post": {
         "description": "What the frontend's `calc()` (utils/calc.js) returns, worked out by the backend for the workspace's markets: `lines` (one per component, with a part per market: `uk` {units, tonnes, rating, rate, fee}, `dk` {units, kg, rating, material, base, mod, rate, fee}, ...), the total per market in its currency (`uk` in GBP, `dk` in DKK), `bySku`, `totalGBP`, and `markets` (regime, currency, which rates and their status). Send the changes to try, as calc()'s options.",
         "operationId": "post_fees_api_v1_client_fees_post",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -10070,6 +9313,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Fees with changes (a scenario; nothing is saved)",
         "tags": [
           "Traces client"
@@ -10080,26 +9328,6 @@
       "post": {
         "description": "Validates size (\u2264 10 MB) and content type, stores bytes in S3/MinIO, saves metadata in `files`, and records an audit event.",
         "operationId": "upload_client_file_api_v1_client_files_post",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -10134,6 +9362,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Upload a file to S3/MinIO storage",
         "tags": [
           "Traces client"
@@ -10152,24 +9385,6 @@
               "format": "uuid",
               "title": "File Id",
               "type": "string"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -10197,6 +9412,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Get file metadata and a signed download URL",
         "tags": [
           "Traces client"
@@ -10206,26 +9426,6 @@
     "/api/v1/client/filings": {
       "get": {
         "operationId": "list_client_filings_api_v1_client_filings_get",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -10241,18 +9441,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "List compliance filings for the workspace",
         "tags": [
           "Traces client"
@@ -10272,24 +9467,6 @@
               "format": "uuid",
               "title": "Filing Id",
               "type": "string"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -10334,6 +9511,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Submit a compliance filing",
         "tags": [
           "Traces client"
@@ -10359,24 +9541,6 @@
                 }
               ],
               "title": "On"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -10404,6 +9568,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Horizon requirements with lead-time steps and readiness from open issues",
         "tags": [
           "Traces client"
@@ -10429,24 +9598,6 @@
                 }
               ],
               "title": "On"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -10474,6 +9625,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Hotspots and fee-drill records computed from /client/fees",
         "tags": [
           "Traces client"
@@ -10484,26 +9640,6 @@
       "get": {
         "description": "The validation standard (V codes) run on the workspace's stored values, in the shape of the frontend's `dpSample.js` `dpData`: per market `findings` (rule, record, field, value, message, severity), `suggestions` (the correction the stored evidence supports) and `gaps` (with estimates). A rule runs for a market when the market needs its data point and its scope covers the market.",
         "operationId": "get_issues_api_v1_client_issues_get",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -10516,18 +9652,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Findings and suggested corrections per market (dpData)",
         "tags": [
           "Traces client"
@@ -10547,24 +9678,6 @@
               "title": "Key",
               "type": "string"
             }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
           }
         ],
         "requestBody": {
@@ -10606,6 +9719,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Accept an estimated value for a gap",
         "tags": [
           "Traces client"
@@ -10625,24 +9743,6 @@
               "title": "Key",
               "type": "string"
             }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
           }
         ],
         "requestBody": {
@@ -10684,6 +9784,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Approve a suggested correction",
         "tags": [
           "Traces client"
@@ -10703,24 +9808,6 @@
               "title": "Key",
               "type": "string"
             }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
           }
         ],
         "requestBody": {
@@ -10762,6 +9849,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Dismiss an issue",
         "tags": [
           "Traces client"
@@ -10781,24 +9873,6 @@
               "title": "Key",
               "type": "string"
             }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
           }
         ],
         "requestBody": {
@@ -10840,6 +9914,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Request primary data for an issue",
         "tags": [
           "Traces client"
@@ -10858,24 +9937,6 @@
             "schema": {
               "title": "Key",
               "type": "string"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -10911,6 +9972,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Fix an issue with a typed value",
         "tags": [
           "Traces client"
@@ -10921,26 +9987,6 @@
       "get": {
         "description": "Reminders, overdue request alerts and updates for the signed-in user in this workspace.",
         "operationId": "list_user_notifications_api_v1_client_notifications_get",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -10956,18 +10002,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "List notifications for the current user",
         "tags": [
           "Traces client"
@@ -10987,24 +10028,6 @@
               "format": "uuid",
               "title": "Notification Id",
               "type": "string"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -11032,6 +10055,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Mark a notification as read",
         "tags": [
           "Traces client"
@@ -11042,26 +10070,6 @@
       "get": {
         "description": "Returns scheduled compliance obligations (with last year's filing) and personal calendar reminders.",
         "operationId": "get_obligations_api_v1_client_obligations_get",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -11074,18 +10082,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "List workspace obligations and personal reminders",
         "tags": [
           "Traces client"
@@ -11096,26 +10099,6 @@
       "get": {
         "description": "UK RAM v1.1 (2026 data) and 2027, and the Danish Bilag 14 rating, with the rules that set each, as the frontend's `prepare()` adds them to seed.js components.",
         "operationId": "get_ratings_api_v1_client_ratings_get",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -11128,18 +10111,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Recyclability ratings per component (prepare())",
         "tags": [
           "Traces client"
@@ -11150,26 +10128,6 @@
       "get": {
         "description": "- **workspace**: Reporting period, dataset version, legal entities, brand and labels, and the people named on screen (seed.js PERIOD, DATASET_VERSION, entities; tenant.js). Saved with `settings.manage`.\n- **setup**: Company, markets, regimes and team as Setup starts them (setupDefaults.js), and the client's departments with their contacts (dpOwners.js DEPTS); edits made in Setup are saved in the khc-demo-state-v3 store. Saved with `settings.manage`.\n- **issues**: Data gaps and validation flags of the main screens (seed.js gaps, flags). Saved with `gaps.resolve`.\n- **compliance**: Obligations, evidence, change history, the PPWR readiness matrix, last year's filings, and the upcoming requirements tracked for this client with the steps it needs (seed.js obligations, evidence, history, ppwrMatrix, horizon, horizonRules, LEAD; filingHistory.js). Saved with `actions.manage`.\n- **insights**: Recommendations with their evidence, the starting action items and the packaging changes already made (seed.js recs, recEvidence, startActions; feeHistory.js). Saved with `actions.manage`.\n- **supply_chain**: How each SKU is made (components \u2192 vendors \u2192 markets) and where each value came from (seed.js skuFlow, provenance). Saved with `products.manage`.\n- **data_collection**: Findings, gaps and suggested corrections of the data points pages, the source system connections and example values from this client's data (dpSample.js dpData; dpConnections.js; dataPoints.js dpExamples). Saved with `products.manage`.",
         "operationId": "get_records_api_v1_client_records_get",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -11184,18 +10142,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "All of the workspace's records",
         "tags": [
           "Traces client"
@@ -11212,24 +10165,6 @@
             "required": true,
             "schema": {
               "$ref": "#/components/schemas/RecordArea"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -11255,6 +10190,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "One of the workspace's records",
         "tags": [
           "Traces client"
@@ -11269,24 +10209,6 @@
             "required": true,
             "schema": {
               "$ref": "#/components/schemas/RecordArea"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -11322,6 +10244,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Save one of the workspace's records",
         "tags": [
           "Traces client"
@@ -11332,26 +10259,6 @@
       "get": {
         "description": "Platform-wide reference, the same for every workspace:\n\n- **fees**: UK and Denmark fee tables, the rate table names and the fee years for the outlook (fees.js, feeOutlook.js, seed.js RATE_TABLE).\n- **rpd**: Defra's codes and columns for the UK RPD packaging data file (rpdRules.js).\n- **rules**: Validation standard (V codes on DP01\u2013DP56 with their rule types), estimation, correction and fill steps (dpRules.js), and the main demo's estimation, validation and correction rules (seed.js).\n- **data_points**: Data points per market with their sources and outputs, the questions vendors are asked, the data point explorer map and field labels (dpCollect.js, dataPoints.js, dpSample.js dpLabels).\n- **horizon**: The stages a requirement goes through, the PPWR requirements and regime labels (seed.js STAGES, ppwrReqs, REGIME_LABEL). The requirements tracked for a client, with what they mean for its SKUs, are the workspace's (records: compliance).\n- **materials**: Materials a packaging part can switch to, by part kind and current material, with the typical weight ratio (materialSwitch.js).\n- **vendor_forms**: The vendor questions, form kinds, request cycle and reminders (dpRequests.js).\n- **organisation**: Data source groups and systems, where vendor answers are written back, and the setup lists: markets, regimes, producer roles, company sizes, access levels, data owners (dpOwners.js, dpSources.js, writeBack.js, setupDefaults.js).\n- **access**: Which screens each user type sees, view or edit, and what each power allows (access.js).\n- **flows**: The 'How it works' flowcharts shown from Setup (flows.js); {company} is filled in with the workspace's name.\n- **documents**: Pack types and the technical file reference used in the Declaration of Conformity (docData.js).",
         "operationId": "get_reference_api_v1_client_reference_get",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -11364,18 +10271,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "All reference sections",
         "tags": [
           "Traces client"
@@ -11392,24 +10294,6 @@
             "required": true,
             "schema": {
               "$ref": "#/components/schemas/ReferenceSection"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -11437,6 +10321,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "One reference section",
         "tags": [
           "Traces client"
@@ -11447,26 +10336,6 @@
       "get": {
         "description": "The regime registry: each regime's kind, rating and dated rate sets (with their status: published, illustrative, indicative), and the FX rates used for totals.",
         "operationId": "get_regimes_api_v1_client_regimes_get",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -11479,18 +10348,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Regimes, their rates by period and FX",
         "tags": [
           "Traces client"
@@ -11500,26 +10364,6 @@
     "/api/v1/client/reminders": {
       "post": {
         "operationId": "create_reminder_api_v1_client_reminders_post",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -11554,6 +10398,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Add a personal calendar reminder",
         "tags": [
           "Traces client"
@@ -11573,24 +10422,6 @@
               "title": "Reminder Id",
               "type": "string"
             }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
           }
         ],
         "responses": {
@@ -11608,6 +10439,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Delete a personal calendar reminder",
         "tags": [
           "Traces client"
@@ -11617,26 +10453,6 @@
     "/api/v1/client/reports": {
       "get": {
         "operationId": "list_client_reports_api_v1_client_reports_get",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -11652,18 +10468,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "List exported reports",
         "tags": [
           "Traces client"
@@ -11684,24 +10495,6 @@
               "title": "Period",
               "type": "string"
             }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
           }
         ],
         "responses": {
@@ -11719,6 +10512,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Generate and download the Denmark EPR report CSV from the locked dataset",
         "tags": [
           "Traces client"
@@ -11749,24 +10547,6 @@
               "title": "Share",
               "type": "number"
             }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
           }
         ],
         "responses": {
@@ -11784,6 +10564,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Generate and download the UK EPR RPD CSV from the locked dataset",
         "tags": [
           "Traces client"
@@ -11794,26 +10579,6 @@
       "get": {
         "description": "Every vendor or department data request with its items, status and answers.",
         "operationId": "list_data_requests_api_v1_client_requests_get",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -11829,18 +10594,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "List data requests for the workspace",
         "tags": [
           "Traces client"
@@ -11849,26 +10609,6 @@
       "post": {
         "description": "Creates a vendor or department data request (`requests.send`), audited.",
         "operationId": "create_data_request_api_v1_client_requests_post",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -11903,6 +10643,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Create a data request",
         "tags": [
           "Traces client"
@@ -11922,24 +10667,6 @@
               "format": "uuid",
               "title": "Request Id",
               "type": "string"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -11967,6 +10694,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Withdraw a data request",
         "tags": [
           "Traces client"
@@ -11992,24 +10724,6 @@
                 }
               ],
               "title": "On"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -12037,6 +10751,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Compliance risk computed from obligations, filings, open issues, and risks",
         "tags": [
           "Traces client"
@@ -12046,26 +10765,6 @@
     "/api/v1/client/scenarios": {
       "get": {
         "operationId": "list_client_scenarios_api_v1_client_scenarios_get",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -12081,18 +10780,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "List saved scenarios",
         "tags": [
           "Traces client"
@@ -12100,26 +10794,6 @@
       },
       "post": {
         "operationId": "create_client_scenario_api_v1_client_scenarios_post",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -12154,6 +10828,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Save a scenario",
         "tags": [
           "Traces client"
@@ -12173,24 +10852,6 @@
               "title": "Scenario Id",
               "type": "string"
             }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
           }
         ],
         "responses": {
@@ -12208,6 +10869,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Delete a saved scenario",
         "tags": [
           "Traces client"
@@ -12218,26 +10884,6 @@
       "get": {
         "description": "Everything `src/screens/ActionTracker.jsx` reads, in one call.\n\n- catalogue\n- reference: fees, materials, organisation\n- records: compliance, insights, issues, setup, supply_chain, workspace\n- stores: khc-demo-state-v3",
         "operationId": "client_screen_actions",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -12248,18 +10894,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Screen: Actions (/actions)",
         "tags": [
           "Traces client"
@@ -12270,26 +10911,6 @@
       "get": {
         "description": "Everything `src/screens/ChangeLog.jsx` reads, in one call.\n\n- catalogue\n- reference: none\n- records: issues\n- stores: none",
         "operationId": "client_screen_change_log",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -12300,18 +10921,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Screen: Change log (/change-log)",
         "tags": [
           "Traces client"
@@ -12322,26 +10938,6 @@
       "get": {
         "description": "Everything `src/screens/ClientSources.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, fees, organisation, vendor_forms\n- records: data_collection, insights, issues, setup, workspace\n- stores: dp-pages-v2, khc-demo-state-v3\n\nOpened from a link without signing in in the frontend; until token links are served, this needs a signed-in user of the workspace.",
         "operationId": "client_screen_client_sources_form",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -12352,18 +10948,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Screen: Client data sources form (link) (/client/sources/:token)",
         "tags": [
           "Traces client"
@@ -12374,26 +10965,6 @@
       "get": {
         "description": "Everything `src/screens/ComplianceModule.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, documents, fees, horizon, organisation, rules, vendor_forms\n- records: compliance, data_collection, insights, issues, setup, workspace\n- stores: dp-pages-v2, khc-demo-state-v3",
         "operationId": "client_screen_compliance",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -12404,18 +10975,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Screen: Compliance (/compliance)",
         "tags": [
           "Traces client"
@@ -12426,26 +10992,6 @@
       "get": {
         "description": "Everything `src/screens/RiskModule.jsx` reads, in one call.\n\n- catalogue\n- reference: fees, horizon, organisation\n- records: compliance, insights, issues, setup, workspace\n- stores: khc-demo-state-v3",
         "operationId": "client_screen_compliance_risk",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -12456,18 +11002,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Screen: Compliance risk (/risk)",
         "tags": [
           "Traces client"
@@ -12478,26 +11019,6 @@
       "get": {
         "description": "Everything `src/screens/ComponentLibrary.jsx` reads, in one call.\n\n- catalogue\n- reference: fees, organisation\n- records: insights, issues, setup, workspace\n- stores: khc-demo-state-v3",
         "operationId": "client_screen_component_library",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -12508,18 +11029,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Screen: Component library (/data/components)",
         "tags": [
           "Traces client"
@@ -12530,26 +11046,6 @@
       "get": {
         "description": "Everything `src/screens/DpCollection.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, fees, organisation, vendor_forms\n- records: data_collection, insights, issues, setup, workspace\n- stores: dp-pages-v2, khc-demo-state-v3",
         "operationId": "client_screen_data_collection",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -12560,18 +11056,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Screen: Data collection (/data)",
         "tags": [
           "Traces client"
@@ -12582,26 +11073,6 @@
       "get": {
         "description": "Everything `src/screens/DpGaps.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, fees, organisation, rules, vendor_forms\n- records: data_collection, insights, issues, setup, workspace\n- stores: dp-pages-v2, khc-demo-state-v3",
         "operationId": "client_screen_data_gaps",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -12612,18 +11083,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Screen: Data gaps (/gaps)",
         "tags": [
           "Traces client"
@@ -12634,26 +11100,6 @@
       "get": {
         "description": "Everything `src/screens/DpValidation.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, fees, organisation, rules, vendor_forms\n- records: data_collection, insights, issues, setup, workspace\n- stores: dp-pages-v2, khc-demo-state-v3",
         "operationId": "client_screen_data_validation",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -12664,18 +11110,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Screen: Data validation (/validation)",
         "tags": [
           "Traces client"
@@ -12686,26 +11127,6 @@
       "get": {
         "description": "Everything `src/screens/Home.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, fees, horizon, materials, organisation, vendor_forms\n- records: compliance, data_collection, insights, issues, setup, supply_chain, workspace\n- stores: dp-pages-v2, khc-demo-state-v3",
         "operationId": "client_screen_home",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -12716,18 +11137,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Screen: Home (/home)",
         "tags": [
           "Traces client"
@@ -12738,26 +11154,6 @@
       "get": {
         "description": "Everything `src/screens/HorizonModule.jsx` reads, in one call.\n\n- catalogue\n- reference: fees, horizon, organisation\n- records: compliance, insights, issues, setup, workspace\n- stores: khc-demo-state-v3",
         "operationId": "client_screen_horizon",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -12768,18 +11164,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Screen: Horizon scanning (/horizon)",
         "tags": [
           "Traces client"
@@ -12790,26 +11181,6 @@
       "get": {
         "description": "Everything `src/screens/HotspotsScenarios.jsx` reads, in one call.\n\n- catalogue\n- reference: fees, materials, organisation\n- records: compliance, insights, issues, setup, supply_chain, workspace\n- stores: khc-demo-state-v3",
         "operationId": "client_screen_hotspots_scenarios",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -12820,18 +11191,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Screen: Hotspots & scenarios (/hotspots-scenarios)",
         "tags": [
           "Traces client"
@@ -12842,26 +11208,6 @@
       "get": {
         "description": "Everything `src/screens/ProductPassport.jsx` reads, in one call.\n\n- catalogue\n- reference: fees, organisation\n- records: compliance, insights, issues, setup, workspace\n- stores: khc-demo-state-v3",
         "operationId": "client_screen_product_passport",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -12872,18 +11218,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Screen: Product passport (/passport)",
         "tags": [
           "Traces client"
@@ -12894,26 +11235,6 @@
       "get": {
         "description": "Everything `src/screens/Setup.jsx` reads, in one call.\n\n- catalogue\n- reference: access, data_points, fees, horizon, organisation, rules, vendor_forms\n- records: compliance, data_collection, insights, issues, setup, workspace\n- stores: dp-pages-v2, khc-demo-state-v3",
         "operationId": "client_screen_setup",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -12924,18 +11245,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Screen: Setup (/setup)",
         "tags": [
           "Traces client"
@@ -12946,26 +11262,6 @@
       "get": {
         "description": "Everything `src/components/AppShell.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, fees, horizon, materials, organisation, vendor_forms\n- records: compliance, data_collection, insights, issues, setup, supply_chain, workspace\n- stores: dp-pages-v2, khc-demo-state-v3, khc-vendor-portal-v1",
         "operationId": "client_screen_shell",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -12976,18 +11272,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Screen: App shell (menu, top bar, notifications) ((every signed-in page))",
         "tags": [
           "Traces client"
@@ -12998,26 +11289,6 @@
       "get": {
         "description": "Everything `src/screens/SkuLibrary.jsx` reads, in one call.\n\n- catalogue\n- reference: documents, fees, materials, organisation\n- records: compliance, data_collection, insights, issues, setup, supply_chain, workspace\n- stores: khc-demo-state-v3",
         "operationId": "client_screen_sku_library",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -13028,18 +11299,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Screen: SKU library (/sku)",
         "tags": [
           "Traces client"
@@ -13050,26 +11316,6 @@
       "get": {
         "description": "Everything `src/screens/VendorCorrection.jsx` reads, in one call.\n\n- catalogue\n- reference: fees\n- records: insights, issues, setup, workspace\n- stores: khc-demo-state-v3\n\nOpened from a link without signing in in the frontend; until token links are served, this needs a signed-in user of the workspace.",
         "operationId": "client_screen_vendor_correction",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -13080,18 +11326,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Screen: Vendor correction (demo) (/vendor/correction)",
         "tags": [
           "Traces client"
@@ -13102,26 +11343,6 @@
       "get": {
         "description": "Everything `src/screens/VendorDocUpload.jsx` reads, in one call.\n\n- catalogue\n- reference: fees\n- records: insights, issues, setup, workspace\n- stores: khc-demo-state-v3\n\nOpened from a link without signing in in the frontend; until token links are served, this needs a signed-in user of the workspace.",
         "operationId": "client_screen_vendor_document_upload",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -13132,18 +11353,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Screen: Vendor document upload (demo) (/vendor/upload)",
         "tags": [
           "Traces client"
@@ -13154,26 +11370,6 @@
       "get": {
         "description": "Everything `src/screens/DpVendorForm.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, vendor_forms\n- records: data_collection, workspace\n- stores: dp-pages-v2\n\nOpened from a link without signing in in the frontend; until token links are served, this needs a signed-in user of the workspace.",
         "operationId": "client_screen_vendor_form",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -13184,18 +11380,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Screen: Vendor form (link) (/vendor/form/:token)",
         "tags": [
           "Traces client"
@@ -13206,26 +11397,6 @@
       "get": {
         "description": "Everything `src/screens/VendorOnboarding.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, fees, vendor_forms\n- records: data_collection, insights, issues, setup, workspace\n- stores: dp-pages-v2, khc-demo-state-v3\n\nOpened from a link without signing in in the frontend; until token links are served, this needs a signed-in user of the workspace.",
         "operationId": "client_screen_vendor_onboarding",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -13236,18 +11407,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Screen: Vendor onboarding (link) (/vendor/onboard/:token)",
         "tags": [
           "Traces client"
@@ -13258,26 +11424,6 @@
       "get": {
         "description": "Everything `src/screens/vendor/VendorPortalApp.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, fees, organisation, vendor_forms\n- records: compliance, data_collection, insights, issues, setup, workspace\n- stores: dp-pages-v2, khc-demo-state-v3, khc-vendor-portal-v1",
         "operationId": "client_screen_vendor_portal_app",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -13288,18 +11434,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Screen: Supplier portal (/portal)",
         "tags": [
           "Traces client"
@@ -13310,26 +11451,6 @@
       "get": {
         "description": "Everything `src/screens/VendorPortal.jsx` reads, in one call.\n\n- catalogue\n- reference: fees\n- records: insights, issues, setup, workspace\n- stores: khc-demo-state-v3\n\nOpened from a link without signing in in the frontend; until token links are served, this needs a signed-in user of the workspace.",
         "operationId": "client_screen_vendor_portal_demo",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -13340,18 +11461,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Screen: Vendor portal (demo) (/vendor/portal)",
         "tags": [
           "Traces client"
@@ -13362,26 +11478,6 @@
       "get": {
         "description": "Company profile, markets, legal entities and team metadata from `tenants`, `legal_entities` and `memberships`.",
         "operationId": "get_workspace_setup_api_v1_client_setup_get",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -13394,18 +11490,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Get workspace setup from real tables",
         "tags": [
           "Traces client"
@@ -13414,26 +11505,6 @@
       "put": {
         "description": "Updates company profile, markets, legal entities and team metadata (`settings.manage`). Granting or removing admin roles requires `admins.manage`.",
         "operationId": "put_workspace_setup_api_v1_client_setup_put",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -13470,6 +11541,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Update workspace setup",
         "tags": [
           "Traces client"
@@ -13480,26 +11556,6 @@
       "get": {
         "description": "Every V code with its text and, for the ones the backend runs, its parameters (`run`).",
         "operationId": "get_standard_api_v1_client_standard_get",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -13515,18 +11571,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "The validation standard",
         "tags": [
           "Traces client"
@@ -13544,24 +11595,6 @@
             "required": true,
             "schema": {
               "$ref": "#/components/schemas/StateStore"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -13587,6 +11620,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "One saved store",
         "tags": [
           "Traces client"
@@ -13601,24 +11639,6 @@
             "required": true,
             "schema": {
               "$ref": "#/components/schemas/StateStore"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -13654,6 +11674,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Save one store",
         "tags": [
           "Traces client"
@@ -13663,26 +11688,6 @@
     "/api/v1/client/writeback": {
       "get": {
         "operationId": "list_writeback_items_api_v1_client_writeback_get",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -13698,18 +11703,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "List write-back queue items",
         "tags": [
           "Traces client"
@@ -13729,24 +11729,6 @@
               "title": "System",
               "type": "string"
             }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
           }
         ],
         "responses": {
@@ -13764,6 +11746,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Export write-back file for SAP or Trace One",
         "tags": [
           "Traces client"
@@ -13773,26 +11760,6 @@
     "/api/v1/data-overview": {
       "get": {
         "operationId": "data_overview_api_v1_data_overview_get",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -13803,18 +11770,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "How complete the workspace's data is",
         "tags": [
           "Gaps"
@@ -13824,26 +11786,6 @@
     "/api/v1/data-sources": {
       "get": {
         "operationId": "list_sources_api_v1_data_sources_get",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -13858,18 +11800,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Connected systems",
         "tags": [
           "Data sources"
@@ -13877,26 +11814,6 @@
       },
       "post": {
         "operationId": "connect_api_v1_data_sources_post",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -13929,6 +11846,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Connect a system",
         "tags": [
           "Data sources"
@@ -13947,24 +11869,6 @@
               "format": "uuid",
               "title": "Source Id",
               "type": "string"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -14000,6 +11904,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Turn auto-approve on or off",
         "tags": [
           "Data sources"
@@ -14018,24 +11927,6 @@
               "format": "uuid",
               "title": "Source Id",
               "type": "string"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -14061,6 +11952,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Sync now",
         "tags": [
           "Data sources"
@@ -14111,24 +12007,6 @@
               ],
               "title": "Severity"
             }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
           }
         ],
         "responses": {
@@ -14157,6 +12035,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Gaps in this workspace",
         "tags": [
           "Gaps"
@@ -14166,26 +12049,6 @@
     "/api/v1/gaps/estimate": {
       "post": {
         "operationId": "fill_estimates_api_v1_gaps_estimate_post",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -14218,6 +12081,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Fill estimable gaps with their proposed values",
         "tags": [
           "Gaps"
@@ -14235,24 +12103,6 @@
             "schema": {
               "title": "Gap Id",
               "type": "string"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -14288,6 +12138,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Fix a gap, ask a supplier or accept it",
         "tags": [
           "Gaps"
@@ -14341,26 +12196,6 @@
     "/api/v1/home": {
       "get": {
         "operationId": "get_home_api_v1_home_get",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -14371,18 +12206,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "The workspace on one page",
         "tags": [
           "Home"
@@ -14392,26 +12222,6 @@
     "/api/v1/imports": {
       "get": {
         "operationId": "history_api_v1_imports_get",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -14426,18 +12236,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Import and sync history",
         "tags": [
           "Import"
@@ -14445,26 +12250,6 @@
       },
       "post": {
         "operationId": "start_import_api_v1_imports_post",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -14497,6 +12282,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Start a CSV import",
         "tags": [
           "Import"
@@ -14506,26 +12296,6 @@
     "/api/v1/imports/sync": {
       "post": {
         "operationId": "start_sync_api_v1_imports_sync_post",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -14558,6 +12328,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Sync from ERP or PLM (simulated)",
         "tags": [
           "Import"
@@ -14576,24 +12351,6 @@
               "format": "uuid",
               "title": "Batch Id",
               "type": "string"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -14619,6 +12376,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Approve: import the valid rows in the background",
         "tags": [
           "Import"
@@ -14637,24 +12399,6 @@
               "format": "uuid",
               "title": "Batch Id",
               "type": "string"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -14690,6 +12434,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Set the column mapping and preview",
         "tags": [
           "Import"
@@ -14708,24 +12457,6 @@
               "format": "uuid",
               "title": "Job Id",
               "type": "string"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -14754,6 +12485,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Get job status",
         "tags": [
           "Jobs"
@@ -14797,24 +12533,6 @@
               ],
               "title": "Year"
             }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
           }
         ],
         "responses": {
@@ -14839,6 +12557,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "EPR fees by material and product",
         "tags": [
           "Compliance"
@@ -14879,24 +12602,6 @@
               ],
               "title": "Year"
             }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
           }
         ],
         "responses": {
@@ -14921,6 +12626,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Hotspots and recommendations",
         "tags": [
           "Insights"
@@ -14943,24 +12653,6 @@
               ],
               "title": "Regime",
               "type": "string"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -14996,6 +12688,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "What-if fee (not saved)",
         "tags": [
           "Insights"
@@ -15005,26 +12702,6 @@
     "/api/v1/modules/horizon": {
       "get": {
         "operationId": "get_horizon_api_v1_modules_horizon_get",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -15035,18 +12712,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Upcoming requirements and data readiness",
         "tags": [
           "Horizon scanning"
@@ -15056,26 +12728,6 @@
     "/api/v1/modules/horizon/settings": {
       "put": {
         "operationId": "set_lead_time_api_v1_modules_horizon_settings_put",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -15108,6 +12760,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Set the lead time for data collection",
         "tags": [
           "Horizon scanning"
@@ -15117,26 +12774,6 @@
     "/api/v1/modules/ppwr/declarations": {
       "get": {
         "operationId": "list_declarations_api_v1_modules_ppwr_declarations_get",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -15151,18 +12788,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Declaration readiness per product",
         "tags": [
           "Compliance"
@@ -15195,24 +12827,6 @@
               "title": "Lang",
               "type": "string"
             }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
           }
         ],
         "responses": {
@@ -15237,6 +12851,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "EU Declaration of Conformity for one product",
         "tags": [
           "Compliance"
@@ -15246,26 +12865,6 @@
     "/api/v1/modules/regimes": {
       "get": {
         "operationId": "list_regimes_api_v1_modules_regimes_get",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -15280,18 +12879,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Regimes this workspace covers",
         "tags": [
           "Compliance"
@@ -15317,24 +12911,6 @@
                 }
               ],
               "title": "Q"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -15364,6 +12940,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "List products",
         "tags": [
           "Products"
@@ -15371,26 +12952,6 @@
       },
       "post": {
         "operationId": "create_product_api_v1_products_post",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -15423,6 +12984,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Add a product by hand",
         "tags": [
           "Products"
@@ -15440,24 +13006,6 @@
             "schema": {
               "title": "Sku",
               "type": "string"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -15483,6 +13031,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Product with packaging and sales",
         "tags": [
           "Products"
@@ -15498,24 +13051,6 @@
             "schema": {
               "title": "Sku",
               "type": "string"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -15551,6 +13086,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Edit product and passport values",
         "tags": [
           "Products"
@@ -15568,24 +13108,6 @@
             "schema": {
               "title": "Sku",
               "type": "string"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -15621,6 +13143,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Add a component",
         "tags": [
           "Products"
@@ -15648,24 +13175,6 @@
               "title": "Code",
               "type": "string"
             }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
           }
         ],
         "responses": {
@@ -15690,6 +13199,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Remove a component",
         "tags": [
           "Products"
@@ -15714,24 +13228,6 @@
             "schema": {
               "title": "Code",
               "type": "string"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -15767,6 +13263,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Edit a packaging component",
         "tags": [
           "Products"
@@ -15784,24 +13285,6 @@
             "schema": {
               "title": "Sku",
               "type": "string"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -15831,6 +13314,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Who changed what, newest first",
         "tags": [
           "Products"
@@ -15840,26 +13328,6 @@
     "/api/v1/reference/countries": {
       "get": {
         "operationId": "list_countries_api_v1_reference_countries_get",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -15874,18 +13342,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Supported countries",
         "tags": [
           "Client workspaces"
@@ -15895,26 +13358,6 @@
     "/api/v1/reference/fields": {
       "get": {
         "operationId": "get_fields_api_v1_reference_fields_get",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -15929,18 +13372,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Field catalogue",
         "tags": [
           "Data points"
@@ -15950,26 +13388,6 @@
     "/api/v1/reference/modules": {
       "get": {
         "operationId": "list_modules_api_v1_reference_modules_get",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -15984,18 +13402,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Compliance modules",
         "tags": [
           "Client workspaces"
@@ -16005,26 +13418,6 @@
     "/api/v1/team": {
       "get": {
         "operationId": "list_team_api_v1_team_get",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -16039,18 +13432,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Members of this workspace",
         "tags": [
           "Users and access"
@@ -16058,26 +13446,6 @@
       },
       "post": {
         "operationId": "add_member_api_v1_team_post",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -16110,6 +13478,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Add a member",
         "tags": [
           "Users and access"
@@ -16129,24 +13502,6 @@
               "title": "User Id",
               "type": "string"
             }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
           }
         ],
         "responses": {
@@ -16164,6 +13519,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Remove a member from this workspace",
         "tags": [
           "Users and access"
@@ -16180,24 +13540,6 @@
               "format": "uuid",
               "title": "User Id",
               "type": "string"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -16233,6 +13575,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Change a member's role",
         "tags": [
           "Users and access"
@@ -16251,24 +13598,6 @@
               "format": "uuid",
               "title": "User Id",
               "type": "string"
-            }
-          },
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
             }
           }
         ],
@@ -16297,6 +13626,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Set a member's temporary password",
         "tags": [
           "Users and access"
@@ -16306,26 +13640,6 @@
     "/api/v1/validation": {
       "get": {
         "operationId": "listissues_api_v1_validation_get",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "content": {
@@ -16340,18 +13654,13 @@
               }
             },
             "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Invalid values with suggested corrections",
         "tags": [
           "Validation"
@@ -16361,26 +13670,6 @@
     "/api/v1/validation/apply": {
       "post": {
         "operationId": "apply_suggestions_api_v1_validation_apply_post",
-        "parameters": [
-          {
-            "description": "Bearer <access token>",
-            "in": "header",
-            "name": "authorization",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Bearer <access token>",
-              "title": "Authorization"
-            }
-          }
-        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -16413,6 +13702,11 @@
             "description": "Validation Error"
           }
         },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
         "summary": "Apply suggested corrections",
         "tags": [
           "Validation"

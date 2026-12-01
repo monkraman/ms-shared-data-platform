@@ -19,7 +19,8 @@ from datetime import UTC, datetime, timedelta
 from typing import Annotated
 
 import jwt
-from fastapi import Depends, Header
+from fastapi import Depends
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -127,12 +128,15 @@ async def load_principal(user_id: uuid.UUID, tenant_id: uuid.UUID | None) -> Pri
         )
 
 
+_bearer = HTTPBearer(auto_error=False, description="Paste your access token from /api/v1/auth/sign-in")
+
+
 async def get_principal(
-    authorization: Annotated[str | None, Header(description="Bearer <access token>")] = None,
+    credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(_bearer)],
 ) -> Principal:
-    if not authorization or not authorization.lower().startswith("bearer "):
+    if credentials is None or credentials.scheme.lower() != "bearer" or not credentials.credentials.strip():
         raise _unauthorised("Sign in to continue.")
-    user_id, tenant_id = _decode(authorization.split(" ", 1)[1].strip())
+    user_id, tenant_id = _decode(credentials.credentials.strip())
     principal = await load_principal(user_id, tenant_id)
     tenant_id_var.set(str(tenant_id) if tenant_id else None)
     return principal
