@@ -1,6 +1,6 @@
 """API router: one module per screen or domain under app/api/v1."""
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 
 from app.api.v1 import (
     auth,
@@ -20,8 +20,9 @@ from app.api.v1 import (
     validation,
     workspaces,
 )
+from app.catalog import catalogue
 
-api_router = APIRouter()
+api_router = APIRouter(dependencies=[Depends(catalogue.ensure_fresh)])
 
 api_router.include_router(health.router, prefix="", tags=["System Health"])
 api_router.include_router(auth.router)  # screen 1

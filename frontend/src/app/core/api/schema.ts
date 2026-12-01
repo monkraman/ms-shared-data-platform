@@ -49,11 +49,64 @@ export interface paths {
         /** Data point dictionary */
         get: operations["get_dictionary_api_v1_admin_data_points_get"];
         put?: never;
-        post?: never;
+        /** Create a data point */
+        post: operations["create_data_point_api_v1_admin_data_points_post"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/data-points/{code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update or retire a data point */
+        patch: operations["update_data_point_api_v1_admin_data_points__code__patch"];
+        trace?: never;
+    };
+    "/api/v1/admin/fields": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Field catalogue (admin) */
+        get: operations["list_fields_admin_api_v1_admin_fields_get"];
+        put?: never;
+        /** Create a field */
+        post: operations["create_field_api_v1_admin_fields_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/fields/{key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update or retire a field */
+        patch: operations["update_field_api_v1_admin_fields__key__patch"];
         trace?: never;
     };
     "/api/v1/admin/gap-rules": {
@@ -3091,6 +3144,31 @@ export interface components {
             /** Total */
             total: number;
         };
+        /** DataPointCreate */
+        DataPointCreate: {
+            /** Applies From */
+            applies_from?: string | null;
+            /** Code */
+            code: string;
+            /** Countries */
+            countries?: string[];
+            /**
+             * Description
+             * @default
+             */
+            description: string;
+            /** Name */
+            name: string;
+            /** Outputs */
+            outputs?: ("rep" | "fee" | "doc" | "lab" | "evid" | "dpp")[];
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "erp" | "supplier" | "plm" | "man";
+            /** System Field */
+            system_field?: string | null;
+        };
         /** DataPointDictionary */
         DataPointDictionary: {
             /** Countries */
@@ -3108,6 +3186,11 @@ export interface components {
         };
         /** DataPointOut */
         DataPointOut: {
+            /**
+             * Active
+             * @default true
+             */
+            active: boolean;
             /** Applies From */
             applies_from: string | null;
             /** Code */
@@ -3127,6 +3210,25 @@ export interface components {
             source: "erp" | "supplier" | "plm" | "man";
             /** System Field */
             system_field: string | null;
+        };
+        /** DataPointPatch */
+        DataPointPatch: {
+            /** Active */
+            active?: boolean | null;
+            /** Applies From */
+            applies_from?: string | null;
+            /** Countries */
+            countries?: string[] | null;
+            /** Description */
+            description?: string | null;
+            /** Name */
+            name?: string | null;
+            /** Outputs */
+            outputs?: ("rep" | "fee" | "doc" | "lab" | "evid" | "dpp")[] | null;
+            /** Source */
+            source?: ("erp" | "supplier" | "plm" | "man") | null;
+            /** System Field */
+            system_field?: string | null;
         };
         /** DataQuality */
         DataQuality: {
@@ -3415,6 +3517,41 @@ export interface components {
                 [key: string]: number;
             };
         };
+        /** FieldAdminOut */
+        FieldAdminOut: {
+            /** Active */
+            active: boolean;
+            /** Allowed */
+            allowed: string | null;
+            /** Dp */
+            dp: string | null;
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Level */
+            level: string;
+            /** Type */
+            type: string;
+        };
+        /** FieldCreate */
+        FieldCreate: {
+            /** Allowed */
+            allowed?: string | null;
+            /** Dp */
+            dp?: string | null;
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Level */
+            level: string;
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "Number" | "Code" | "Yes/No" | "Date" | "URL" | "List" | "Text" | "Email";
+        };
         /** FieldInfo */
         FieldInfo: {
             /** Allowed */
@@ -3427,6 +3564,21 @@ export interface components {
             level: string;
             /** Type */
             type: string;
+        };
+        /** FieldPatch */
+        FieldPatch: {
+            /** Active */
+            active?: boolean | null;
+            /** Allowed */
+            allowed?: string | null;
+            /** Dp */
+            dp?: string | null;
+            /** Label */
+            label?: string | null;
+            /** Level */
+            level?: string | null;
+            /** Type */
+            type?: ("Number" | "Code" | "Yes/No" | "Date" | "URL" | "List" | "Text" | "Email") | null;
         };
         /** FieldValue */
         FieldValue: {
@@ -5099,6 +5251,210 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
                 };
+            };
+        };
+    };
+    create_data_point_api_v1_admin_data_points_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DataPointCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DataPointOut"];
+                };
+            };
+            /** @description Data point code already exists */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    update_data_point_api_v1_admin_data_points__code__patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DataPointPatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DataPointOut"];
+                };
+            };
+            /** @description Data point not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    list_fields_admin_api_v1_admin_fields_get: {
+        parameters: {
+            query?: {
+                dp?: string | null;
+                level?: string | null;
+                active?: boolean | null;
+            };
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FieldAdminOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_field_api_v1_admin_fields_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FieldCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FieldAdminOut"];
+                };
+            };
+            /** @description Field key already exists */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    update_field_api_v1_admin_fields__key__patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Bearer <access token> */
+                authorization?: string | null;
+            };
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FieldPatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FieldAdminOut"];
+                };
+            };
+            /** @description Field not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

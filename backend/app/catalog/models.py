@@ -11,7 +11,7 @@ from __future__ import annotations
 import uuid
 from typing import Any
 
-from sqlalchemy import ARRAY, ForeignKey, Integer, String, Text, UniqueConstraint, Uuid
+from sqlalchemy import ARRAY, Boolean, ForeignKey, Integer, String, Text, UniqueConstraint, Uuid
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.audit import JSONType
@@ -31,6 +31,21 @@ class DataPoint(Timestamps, Base):
     outputs: Mapped[list[str]] = mapped_column(ARRAY(String(8)), default=list, nullable=False)
     countries: Mapped[list[str]] = mapped_column(ARRAY(String(2)), default=list, nullable=False)
     applies_from: Mapped[str | None] = mapped_column(String(32))
+    active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+
+
+class Field(Timestamps, Base):
+    """Platform field catalogue (database master)."""
+
+    __tablename__ = "fields"
+
+    key: Mapped[str] = mapped_column(String(64), primary_key=True)
+    label: Mapped[str] = mapped_column(String(255), nullable=False)
+    dp: Mapped[str | None] = mapped_column(String(8), ForeignKey("data_points.code", ondelete="SET NULL"))
+    level: Mapped[str] = mapped_column(String(32), nullable=False)
+    type: Mapped[str] = mapped_column(String(16), nullable=False)
+    allowed: Mapped[str | None] = mapped_column(Text)
+    active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
 
 
 class Product(UUIDPrimaryKey, Timestamps, Base):

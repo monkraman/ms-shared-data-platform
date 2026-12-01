@@ -33,7 +33,7 @@ KEYS = ("sku", "component_id", "product_name", "brand", "component_name", "packa
 
 def _source_of(key: str) -> str | None:
     dp = reference.field_dp(key)
-    point = next((d for d in reference.dictionary()["data_points"] if d["code"] == dp), None) if dp else None
+    point = reference.data_point(dp) if dp else None
     return point["source"] if point else None
 
 

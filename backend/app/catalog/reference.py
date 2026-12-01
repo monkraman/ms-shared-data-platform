@@ -16,6 +16,8 @@ from functools import cache
 from pathlib import Path
 from typing import Any
 
+from app.catalog import catalogue
+
 _DIR = Path(__file__).resolve().parent / "reference"
 
 
@@ -28,10 +30,18 @@ def dictionary() -> dict[str, Any]:
     return _load("data-points.json")
 
 
-@cache
 def fields() -> dict[str, dict[str, Any]]:
     """Field key → {label, dp, level, type, allowed}."""
-    return _load("fields.json")
+    cached = catalogue.cached_fields()
+    return cached if cached is not None else _load("fields.json")
+
+
+def data_point(code: str) -> dict[str, Any] | None:
+    """Return one data point dict by code, preferring the DB cache when loaded."""
+    cached = catalogue.cached_points()
+    if cached is not None:
+        return cached.get(code)
+    return next((d for d in dictionary()["data_points"] if d["code"] == code), None)
 
 
 @cache

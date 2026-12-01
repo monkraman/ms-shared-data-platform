@@ -45,9 +45,9 @@ def upgrade() -> None:
         sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
     )
     op.execute(f"GRANT SELECT, INSERT, UPDATE, DELETE ON scenarios TO {RLS_ROLE}")
-    enable_tenant_rls("scenarios")
+    enable_tenant_rls(op, "scenarios")
 
 
 def downgrade() -> None:
-    disable_tenant_rls("scenarios")
+    disable_tenant_rls(op, "scenarios")
     op.drop_table("scenarios")

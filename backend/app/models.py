@@ -3,7 +3,7 @@
 Add each new domain's models module here when a screen introduces tables.
 """
 
-from app.catalog.models import Component, DataPoint, Product, SalesLine
+from app.catalog.models import Component, DataPoint, Field, Product, SalesLine
 from app.catalog.partners import Partner
 from app.client.models import ClientRecord
 from app.core.audit import AuditEvent
@@ -47,6 +47,7 @@ __all__ = [
     "Base",
     "Component",
     "DataPoint",
+    "Field",
     "DataSource",
     "GapRule",
     "GapState",
