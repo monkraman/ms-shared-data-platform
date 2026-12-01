@@ -61,7 +61,7 @@ def upgrade() -> None:
         sa.UniqueConstraint("tenant_id", "code", name="uq_horizon_requirements_tenant_code"),
     )
     op.execute(f"GRANT SELECT, INSERT, UPDATE, DELETE ON horizon_requirements TO {RLS_ROLE}")
-    enable_tenant_rls("horizon_requirements")
+    enable_tenant_rls(op, "horizon_requirements")
 
     op.create_table(
         "compliance_risks",
@@ -89,12 +89,12 @@ def upgrade() -> None:
         sa.UniqueConstraint("tenant_id", "code", name="uq_compliance_risks_tenant_code"),
     )
     op.execute(f"GRANT SELECT, INSERT, UPDATE, DELETE ON compliance_risks TO {RLS_ROLE}")
-    enable_tenant_rls("compliance_risks")
+    enable_tenant_rls(op, "compliance_risks")
 
 
 def downgrade() -> None:
-    disable_tenant_rls("compliance_risks")
+    disable_tenant_rls(op, "compliance_risks")
     op.drop_table("compliance_risks")
-    disable_tenant_rls("horizon_requirements")
+    disable_tenant_rls(op, "horizon_requirements")
     op.drop_table("horizon_requirements")
     op.drop_table("horizon_lead_classes")
