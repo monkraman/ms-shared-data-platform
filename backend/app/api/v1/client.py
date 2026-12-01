@@ -43,9 +43,8 @@ from app.ingestion import writeback as wb_mod
 from app.modules import actions as actions_mod
 from app.modules import datasets as ds_mod
 from app.modules import docs as docs_mod
-from app.modules import fees, registry
+from app.modules import fees, horizon_risk, registry
 from app.modules import filings as filings_mod
-from app.modules import horizon_risk
 from app.modules import hotspots as hotspots_mod
 from app.modules import obligations as ob_mod
 from app.modules.models import ActionItem, ComplianceRisk, HorizonLeadClass, HorizonRequirement, Scenario

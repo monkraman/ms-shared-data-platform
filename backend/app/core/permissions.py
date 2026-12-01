@@ -17,6 +17,7 @@ class Perm:
     PLATFORM_AUDIT_READ = "platform.audit.read"
     PLATFORM_USERS_MANAGE = "platform.users.manage"
     PLATFORM_DATAPOINTS_READ = "platform.datapoints.read"  # screen 3
+    PLATFORM_DATAPOINTS_MANAGE = "platform.datapoints.manage"  # screen 3 admin CRUD
     PLATFORM_RULES_MANAGE = "platform.rules.manage"  # screen 6
 
     # Tenant permissions
@@ -69,6 +70,7 @@ PLATFORM_ADMIN_PERMISSIONS: frozenset[str] = frozenset(
         Perm.PLATFORM_AUDIT_READ,
         Perm.PLATFORM_USERS_MANAGE,
         Perm.PLATFORM_DATAPOINTS_READ,
+        Perm.PLATFORM_DATAPOINTS_MANAGE,
         Perm.PLATFORM_RULES_MANAGE,
     }
 )

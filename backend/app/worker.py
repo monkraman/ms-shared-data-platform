@@ -11,6 +11,7 @@ import uuid
 from celery import Celery
 
 import app.models  # noqa: F401 - register every table and job handler
+from app.catalog import catalogue
 from app.core.config import get_settings
 from app.core.db import dispose_engine
 from app.core.jobs import run_job
@@ -29,6 +30,7 @@ celery_app.conf.update(task_acks_late=True, worker_prefetch_multiplier=1, task_t
 def run_job_task(job_id: str, tenant_id: str | None) -> None:
     async def _run() -> None:
         try:
+            await catalogue.ensure_fresh()
             await run_job(uuid.UUID(job_id), uuid.UUID(tenant_id) if tenant_id else None)
         finally:
             await dispose_engine()
