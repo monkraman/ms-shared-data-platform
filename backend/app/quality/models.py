@@ -46,3 +46,23 @@ class GapState(UUIDPrimaryKey, Timestamps, Base):
     status: Mapped[str] = mapped_column(String(16), nullable=False)  # requested | resolved
     note: Mapped[str | None] = mapped_column(Text)
     updated_by: Mapped[uuid.UUID | None] = mapped_column(Uuid, ForeignKey("users.id", ondelete="SET NULL"))
+
+
+class ValidationRule(Timestamps, Base):
+    """Platform validation standard rules (V codes, database master)."""
+
+    __tablename__ = "validation_rules"
+
+    code: Mapped[str] = mapped_column(String(16), primary_key=True)
+    dp: Mapped[str] = mapped_column(String(16), default="", nullable=False)
+    name: Mapped[str] = mapped_column(String(255), default="", nullable=False)
+    description: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    kind: Mapped[str] = mapped_column(String(32), default="", nullable=False)
+    on: Mapped[str] = mapped_column(String(32), default="component", nullable=False)
+    field: Mapped[str] = mapped_column(String(64), default="", nullable=False)
+    params: Mapped[dict[str, Any]] = mapped_column(JSONType, default=dict, nullable=False)
+    scope: Mapped[str] = mapped_column(String(64), default="All 7 markets", nullable=False)
+    severity: Mapped[str] = mapped_column(String(16), default="error", nullable=False)
+    fail: Mapped[str | None] = mapped_column(String(16))
+    tags: Mapped[list[str]] = mapped_column(JSONType, default=list, nullable=False)
+    active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)

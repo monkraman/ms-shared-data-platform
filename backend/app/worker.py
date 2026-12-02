@@ -16,6 +16,7 @@ from app.core.config import get_settings
 from app.core.db import dispose_engine
 from app.core.jobs import run_job
 from app.core.request_context import configure_logging
+from app.quality import standard
 
 settings = get_settings()
 if not settings.redis_url:
@@ -31,6 +32,7 @@ def run_job_task(job_id: str, tenant_id: str | None) -> None:
     async def _run() -> None:
         try:
             await catalogue.ensure_fresh()
+            await standard.ensure_fresh_rules()
             await run_job(uuid.UUID(job_id), uuid.UUID(tenant_id) if tenant_id else None)
         finally:
             await dispose_engine()

@@ -133,8 +133,8 @@ Share this with the **frontend team** for wiring screens and with the **backend 
 | Item | Details |
 | --- | --- |
 | **Routes** | `/app/admin/*` |
-| **Status** | ✅ **Built** for Workspaces, Users, Data Points, Fields, Gap Rules · ⏳ **Remaining** for P0-3..P0-7 masters |
-| **APIs** | • **Workspaces:** `GET`/`POST`/`PATCH /api/v1/admin/tenants` (`platform.tenants.*`)<br>• **Users:** `GET`/`POST`/`PATCH /api/v1/admin/users` (`platform.users.manage`)<br>• **Data points:** `GET /api/v1/admin/data-points` (`platform.datapoints.read`), `POST`/`PATCH /api/v1/admin/data-points` (`platform.datapoints.manage`)<br>• **Field catalogue:** `GET /api/v1/admin/fields` (`platform.datapoints.read`, `?dp=&level=&active=`), `POST`/`PATCH /api/v1/admin/fields` (`platform.datapoints.manage`)<br>• **Gap rules:** `GET`/`POST`/`PATCH /api/v1/admin/gap-rules` (`platform.rules.manage`) |
+| **Status** | ✅ **Built** for Workspaces, Users, Data Points, Fields, Gap Rules, Validation Rules · ⏳ **Remaining** for P0-4..P0-7 masters |
+| **APIs** | • **Workspaces:** `GET`/`POST`/`PATCH /api/v1/admin/tenants` (`platform.tenants.*`)<br>• **Users:** `GET`/`POST`/`PATCH /api/v1/admin/users` (`platform.users.manage`)<br>• **Data points:** `GET /api/v1/admin/data-points` (`platform.datapoints.read`), `POST`/`PATCH /api/v1/admin/data-points` (`platform.datapoints.manage`)<br>• **Field catalogue:** `GET /api/v1/admin/fields` (`platform.datapoints.read`, `?dp=&level=&active=`), `POST`/`PATCH /api/v1/admin/fields` (`platform.datapoints.manage`)<br>• **Gap rules:** `GET`/`POST`/`PATCH /api/v1/admin/gap-rules` (`platform.rules.manage`)<br>• **Validation rules:** `GET`/`POST`/`PATCH /api/v1/admin/validation-rules` (`platform.rules.manage`), `POST /api/v1/admin/validation-rules/{code}/test` (dry-run) |
 
 ---
 
@@ -146,8 +146,7 @@ These items are **not built yet** and should be planned next:
    - `/vendor/form/:token`, `/client/sources/:token`, `/vendor/onboard/:token` (`GET`/`POST /public/forms/{token}` with hashed, expiring tokens)
    - `/portal` (`GET /vendor/home` — vendor user role scoped by `partners.code` via RLS)
    - Department user routing (`department` on `memberships`) & audited read-only `"View as"`
-2. **Remaining Platform Admin Masters ([BACKEND_MASTERS_AND_API_PLAN.md](BACKEND_MASTERS_AND_API_PLAN.md) P0-3 to P0-7):**
-   - `P0-3`: Validation rules in DB (`/admin/validation-rules` + dry-run test)
+2. **Remaining Platform Admin Masters ([BACKEND_MASTERS_AND_API_PLAN.md](BACKEND_MASTERS_AND_API_PLAN.md) P0-4 to P0-7):**
    - `P0-4`: Regimes, rate sets & FX admin (`/admin/regimes`, `/admin/fx-rates`)
    - `P0-5`: Obligations & horizon milestones admin (`/admin/obligations`, `/admin/horizon-milestones`)
    - `P0-6`: Assessment thresholds admin (`/admin/assessment-rules`)

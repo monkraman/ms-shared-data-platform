@@ -416,6 +416,7 @@ Platform-wide today: the gap rule library, EPR rates, the field catalogue and wo
 
 | Date | Change |
 | --- | --- |
+| 02 Dec 2026 | Validation rules as database master (P0-3): added `validation_rules` table (migration `0031_validation_rules`, seeded from `standard_params.json` + `traces.json`), `GET`/`POST`/`PATCH /admin/validation-rules`, `POST /admin/validation-rules/{code}/test` (dry-run on workspace), and 60 s in-process rule cache in `app/quality/standard.py`. |
 | 01 Dec 2026 | Data points and field catalogue as database masters (P0-1): added `fields` table and `data_points.active` (migration `0030_field_catalogue`), `Perm.PLATFORM_DATAPOINTS_MANAGE`, admin CRUD (`POST`/`PATCH /admin/data-points`, `GET`/`POST`/`PATCH /admin/fields`), and `app/catalog/catalogue.py` in-process cache (refreshed immediately on admin writes; other workers/API processes reload within 60 s via `ensure_fresh()`). |
 | 30 Nov 2026 | Horizon & compliance risk (T32, B9): added `horizon_lead_classes` (platform), `horizon_requirements` & `compliance_risks` (migration 0028, tenant RLS), `app/modules/horizon_risk.py` (readiness from `standard.issues()`, risk from obligations/filings/issues), `GET /client/horizon`, `GET /client/risk`, and seeds (`horizon_lead.json`, `horizon_risk.json`). |
 | 30 Nov 2026 | Change log (T31, B9): added `app/client/change_log.py` mapping `audit_events` to Traces `activity.js` `KINDS` + diffs, `GET /client/change-log`, and `GET /client/change-log/export` (`reports.download`). |

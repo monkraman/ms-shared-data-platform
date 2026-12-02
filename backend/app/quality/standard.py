@@ -14,17 +14,30 @@ estimates come in B3b.
 from __future__ import annotations
 
 import json
+import logging
 import re
+import time
 from collections.abc import Callable
 from functools import cache
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
 
+from sqlalchemy import select
+from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.ext.asyncio import AsyncSession
+
 from app.catalog.fields import number, value
 from app.catalog.service import set_values
 from app.client.areas import reference
+from app.core.tenancy import tenant_session
 from app.quality.estimates import estimate_gap
+from app.quality.models import ValidationRule
+
+_logger = logging.getLogger(__name__)
+_TTL_SECONDS = 60.0
+_rules_cache: list[dict[str, Any]] | None = None
+_rules_loaded_at: float = 0.0
 
 _PARAMS = Path(__file__).resolve().parent / "reference" / "standard_params.json"
 EU_SIX = {"DE", "DK", "ES", "FR", "IT", "NL"}
@@ -50,9 +63,54 @@ def params() -> dict[str, dict[str, Any]]:
     return _config()["rules"]
 
 
-@cache
+def rule_to_dict(r: ValidationRule) -> dict[str, Any]:
+    """Convert a ``ValidationRule`` ORM row into the shape ``rules()`` returns."""
+    run = {"on": r.on, "field": r.field, "check": r.kind, **(r.params or {})} if r.kind else None
+    return {
+        "id": r.code,
+        "dp": r.dp,
+        "title": r.name,
+        "rule": r.description,
+        "scope": r.scope,
+        "sev": r.severity,
+        "fail": r.fail,
+        "tags": list(r.tags or []),
+        "run": run,
+    }
+
+
+def reset_rules_cache() -> None:
+    """Clear the in-process validation rules cache (for unit tests)."""
+    global _rules_cache, _rules_loaded_at
+    _rules_cache = None
+    _rules_loaded_at = 0.0
+
+
+async def refresh_rules(db: AsyncSession) -> None:
+    """Reload active validation rules from the database into the module cache."""
+    global _rules_cache, _rules_loaded_at
+    rows = (
+        await db.scalars(select(ValidationRule).where(ValidationRule.active.is_(True)).order_by(ValidationRule.code))
+    ).all()
+    _rules_cache = [rule_to_dict(r) for r in rows]
+    _rules_loaded_at = time.monotonic()
+
+
+async def ensure_fresh_rules() -> None:
+    """Refresh validation rules if not loaded yet or older than 60 seconds."""
+    if _rules_cache is not None and (time.monotonic() - _rules_loaded_at) < _TTL_SECONDS:
+        return
+    try:
+        async with tenant_session(None, platform_access=True) as db:
+            await refresh_rules(db)
+    except (SQLAlchemyError, OSError, RuntimeError) as exc:
+        _logger.debug("Validation rules cache refresh skipped (falling back to JSON): %s", exc)
+
+
 def rules() -> list[dict[str, Any]]:
     """Every V code with its text, and its parameters when it can run."""
+    if _rules_cache is not None:
+        return _rules_cache
     p = params()
     return [{**r, "run": p.get(r["id"])} for r in reference()["rules"]["dpValidation"]]
 
@@ -353,6 +411,42 @@ def issues(
                         )
         out[mk] = {"findings": findings, "gaps": gaps, "suggestions": suggestions}
     return out
+
+
+def test_single_rule(rule: dict[str, Any], products: list[Any], markets: list[str]) -> list[dict[str, Any]]:
+    """Dry-run a single validation rule on ``products`` across ``markets`` without saving."""
+    run = rule.get("run")
+    if not run or run.get("check") not in CHECKS:
+        return []
+    findings: list[dict[str, Any]] = []
+    for mk in markets:
+        if rule.get("dp") and not applies(rule, mk):
+            continue
+        for p in products:
+            if not _sold_in(p, mk):
+                continue
+            recs = _records(p, mk)
+            for rid, fields in recs.get(run["on"], []):
+                text = value(fields, run["field"])
+                if text is None or str(text).strip() == "":
+                    continue
+                msg = CHECKS[run["check"]](str(text), fields, run)
+                if msg is None:
+                    continue
+                findings.append(
+                    {
+                        "market": mk,
+                        "key": f"{rid}|{run['field']}",
+                        "sev": rule.get("sev", "error"),
+                        "rule": rule["id"],
+                        "sku": p.sku,
+                        "rid": rid,
+                        "field": run["field"],
+                        "value": str(text),
+                        "msg": msg,
+                    }
+                )
+    return findings
 
 
 def validate_field(on: str, field: str, raw_value: str, fields: Any) -> str | None:

@@ -58,7 +58,7 @@ All under `/admin/...`, `require_permission(Perm.PLATFORM_…_MANAGE)`, audited,
 
 1. **Data points:** ✅ `POST`, `PATCH /admin/data-points/{code}`, retire instead of delete (`active` flag, migration `0030_field_catalogue`).
 2. **Field catalogue in the database:** ✅ `fields` table (`key`, `label`, `dp`, `level`, `type`, `allowed`, `active`, migration `0030_field_catalogue`), `GET/POST/PATCH /admin/fields`. `app/catalog/catalogue.py` caches active fields & data points (refreshed on write, 60 s TTL across workers); `fields.json` is the seed/fallback.
-3. **Validation rules in the database:** `validation_rules` table from `standard_params.json` + `traces.json` text (code, kind, on, field, params, scope, severity, active). `GET/POST/PATCH /admin/validation-rules`; `POST /admin/validation-rules/{code}/test` runs one rule on a workspace and returns findings without saving. Kinds stay in code.
+3. **Validation rules in the database:** ✅ `validation_rules` table (`0031_validation_rules`, seeded from `standard_params.json` + `traces.json`), `GET/POST/PATCH /admin/validation-rules`, and `POST /admin/validation-rules/{code}/test` (dry-run on a workspace without saving). `app/quality/standard.py` caches active rules (refreshed on write, 60 s TTL across workers). Kinds stay in code (`CHECKS`).
 4. **Regimes, rate sets, FX:** `GET/POST/PATCH /admin/regimes`, `/admin/regimes/{id}/rate-sets`, `/admin/fx-rates`. A rate set is new rows for a period, never an edit of a used one.
 5. **Obligations and horizon milestones:** `/admin/obligations`, `/admin/horizon-milestones` (move `horizon.json` into a table).
 6. **Assessment thresholds (RAM, PPWR grades, 2030 targets):** `/admin/assessment-rules` from `assessment.json`.

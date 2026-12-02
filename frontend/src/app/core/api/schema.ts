@@ -249,6 +249,58 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/validation-rules": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Validation rules library */
+        get: operations["list_validation_rules_api_v1_admin_validation_rules_get"];
+        put?: never;
+        /** Create a validation rule */
+        post: operations["create_validation_rule_api_v1_admin_validation_rules_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/validation-rules/{code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update or retire a validation rule */
+        patch: operations["update_validation_rule_api_v1_admin_validation_rules__code__patch"];
+        trace?: never;
+    };
+    "/api/v1/admin/validation-rules/{code}/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Dry-run a validation rule on a workspace without saving */
+        post: operations["test_validation_rule_api_v1_admin_validation_rules__code__test_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/me": {
         parameters: {
             query?: never;
@@ -4665,6 +4717,30 @@ export interface components {
             /** Values */
             values?: string[] | null;
         };
+        /** RuleDryRunIn */
+        RuleDryRunIn: {
+            /**
+             * Tenant Id
+             * Format: uuid
+             */
+            tenant_id: string;
+        };
+        /** RuleDryRunOut */
+        RuleDryRunOut: {
+            /** Code */
+            code: string;
+            /** Findings */
+            findings: {
+                [key: string]: unknown;
+            }[];
+            /** Findings Count */
+            findings_count: number;
+            /**
+             * Tenant Id
+             * Format: uuid
+             */
+            tenant_id: string;
+        };
         /** SalesLineOut */
         SalesLineOut: {
             /** Channel */
@@ -4986,6 +5062,111 @@ export interface components {
             msg: string;
             /** Error Type */
             type: string;
+        };
+        /** ValidationRuleCreate */
+        ValidationRuleCreate: {
+            /** Code */
+            code: string;
+            /**
+             * Description
+             * @default
+             */
+            description: string;
+            /**
+             * Dp
+             * @default
+             */
+            dp: string;
+            /** Fail */
+            fail?: string | null;
+            /** Field */
+            field: string;
+            /** Kind */
+            kind: string;
+            /** Name */
+            name: string;
+            /**
+             * On
+             * @default component
+             * @enum {string}
+             */
+            on: "product" | "component" | "sales";
+            /** Params */
+            params?: {
+                [key: string]: unknown;
+            };
+            /**
+             * Scope
+             * @default All 7 markets
+             */
+            scope: string;
+            /**
+             * Severity
+             * @default error
+             */
+            severity: string;
+            /** Tags */
+            tags?: string[];
+        };
+        /** ValidationRuleOut */
+        ValidationRuleOut: {
+            /** Active */
+            active: boolean;
+            /** Code */
+            code: string;
+            /** Description */
+            description: string;
+            /** Dp */
+            dp: string;
+            /** Fail */
+            fail: string | null;
+            /** Field */
+            field: string;
+            /** Kind */
+            kind: string;
+            /** Name */
+            name: string;
+            /** On */
+            on: string;
+            /** Params */
+            params: {
+                [key: string]: unknown;
+            };
+            /** Scope */
+            scope: string;
+            /** Severity */
+            severity: string;
+            /** Tags */
+            tags: string[];
+        };
+        /** ValidationRulePatch */
+        ValidationRulePatch: {
+            /** Active */
+            active?: boolean | null;
+            /** Description */
+            description?: string | null;
+            /** Dp */
+            dp?: string | null;
+            /** Fail */
+            fail?: string | null;
+            /** Field */
+            field?: string | null;
+            /** Kind */
+            kind?: string | null;
+            /** Name */
+            name?: string | null;
+            /** On */
+            on?: ("product" | "component" | "sales") | null;
+            /** Params */
+            params?: {
+                [key: string]: unknown;
+            } | null;
+            /** Scope */
+            scope?: string | null;
+            /** Severity */
+            severity?: string | null;
+            /** Tags */
+            tags?: string[] | null;
         };
         /**
          * ValuesIn
@@ -5772,6 +5953,159 @@ export interface operations {
         responses: {
             /** @description Successful Response */
             204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_validation_rules_api_v1_admin_validation_rules_get: {
+        parameters: {
+            query?: {
+                dp?: string | null;
+                kind?: string | null;
+                active?: boolean | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationRuleOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_validation_rule_api_v1_admin_validation_rules_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ValidationRuleCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationRuleOut"];
+                };
+            };
+            /** @description Rule code already exists */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Invalid rule kind or fields */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    update_validation_rule_api_v1_admin_validation_rules__code__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ValidationRulePatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationRuleOut"];
+                };
+            };
+            /** @description Validation rule not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Invalid rule kind */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    test_validation_rule_api_v1_admin_validation_rules__code__test_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RuleDryRunIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RuleDryRunOut"];
+                };
+            };
+            /** @description Rule or workspace not found */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
