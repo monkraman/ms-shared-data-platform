@@ -6,6 +6,7 @@ Only used when REDIS_URL is set; otherwise jobs run inside the API process.
 from __future__ import annotations
 
 import asyncio
+import sys
 import uuid
 
 from celery import Celery
@@ -37,4 +38,5 @@ def run_job_task(job_id: str, tenant_id: str | None) -> None:
         finally:
             await dispose_engine()
 
-    asyncio.run(_run())
+    # psycopg's async mode cannot use Windows' default (Proactor) event loop.
+    asyncio.run(_run(), loop_factory=asyncio.SelectorEventLoop if sys.platform == "win32" else None)

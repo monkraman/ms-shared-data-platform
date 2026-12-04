@@ -123,7 +123,7 @@ Screens 3–8 run on the backend (there is no mock API any more):
 # backend (from backend/)
 pip install -r requirements.txt
 alembic upgrade head                 # needs DATABASE_URL
-uvicorn app.main:app --reload
+uvicorn app.main:app --reload            # Windows: python -m app.serve --reload
 python -m pytest                     # DB tests need TEST_DATABASE_URL
 
 # frontend (from frontend/)

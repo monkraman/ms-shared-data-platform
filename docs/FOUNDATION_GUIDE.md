@@ -9,7 +9,7 @@ cd backend
 pip install -r requirements.txt
 alembic upgrade head            # needs DATABASE_URL
 python -m app.seed demo         # demo tenants and users; prints a password once (or set SEED_PASSWORD)
-uvicorn app.main:app --reload
+uvicorn app.main:app --reload            # Windows: python -m app.serve --reload
 ```
 
 Tests: `python -m pytest`. Database tests need `TEST_DATABASE_URL` (a Postgres URL whose user may create roles and databases); without it they are skipped locally. CI always runs them.
