@@ -52,6 +52,7 @@ export const routes: Routes = [
       screen('data-points', 'platform.datapoints.read', 'Data points', () => import('./screens/data-points/data-points.component').then((m) => m.DataPointsComponent)),
       screen('data-explorer', 'platform.datapoints.read', 'Data explorer', () => import('./screens/data-explorer/data-explorer.component').then((m) => m.DataExplorerComponent)),
       screen('gap-rules', 'platform.rules.manage', 'Gap rules', () => import('./screens/gap-rules/gap-rules.component').then((m) => m.GapRulesComponent)),
+      screen('regimes', 'platform.regimes.manage', 'Regimes and rates', () => import('./screens/regimes/regimes.component').then((m) => m.RegimesComponent)),
       // Overview
       screen('home', 'products.read', 'Home', () => import('./screens/home/home.component').then((m) => m.HomeDashboardComponent)),
       tabbedPage('setup', [

@@ -2,6 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiClient } from './api-client';
 import {
+  AdminRegime,
   ActionCreate,
   ActionItem,
   ActionPatch,
@@ -13,6 +14,8 @@ import {
   DeclarationRow,
   EprResult,
   FieldInfo,
+  FxDay,
+  FxIn,
   Gap,
   GapResolve,
   GapRule,
@@ -34,7 +37,10 @@ import {
   ProductCreate,
   ProductHistory,
   ProductSummary,
+  RateSetCreate,
   Regime,
+  RegimeCreate,
+  RegimePatch,
   ScenarioChange,
   ScenarioResult,
   Severity,
@@ -128,6 +134,16 @@ export class PlatformApi {
   createGapRule = (body: GapRuleCreate): Observable<GapRule> => this.api.post('/api/v1/admin/gap-rules', { body });
   updateGapRule = (id: string, body: { active?: boolean }): Observable<GapRule> =>
     this.api.patch('/api/v1/admin/gap-rules/{rule_id}', { path: { rule_id: id }, body });
+
+  // Regimes, rate sets and FX (P0-4)
+  adminRegimes = (): Observable<AdminRegime[]> => this.api.get('/api/v1/admin/regimes');
+  createRegime = (body: RegimeCreate): Observable<AdminRegime> => this.api.post('/api/v1/admin/regimes', { body });
+  updateRegime = (id: string, body: RegimePatch): Observable<AdminRegime> =>
+    this.api.patch('/api/v1/admin/regimes/{regime_id}', { path: { regime_id: id }, body });
+  addRateSet = (id: string, body: RateSetCreate): Observable<AdminRegime> =>
+    this.api.post('/api/v1/admin/regimes/{regime_id}/rate-sets', { path: { regime_id: id }, body });
+  fxRates = (): Observable<FxDay[]> => this.api.get('/api/v1/admin/fx-rates');
+  setFx = (body: FxIn): Observable<FxDay> => this.api.post('/api/v1/admin/fx-rates', { body });
 
   // Screen 7
   gaps = (query: { status?: GapStatus; severity?: Severity } = {}): Observable<Gap[]> =>

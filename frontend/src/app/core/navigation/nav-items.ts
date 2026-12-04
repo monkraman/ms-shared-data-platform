@@ -52,6 +52,12 @@ export const NAV: NavGroup[] = [
         permission: 'platform.rules.manage',
         icon: 'M8 1.5 13.5 3.5v4c0 3.3-2.3 5.8-5.5 7-3.2-1.2-5.5-3.7-5.5-7v-4zM5.8 8l1.6 1.6 3.1-3.1',
       },
+      {
+        label: 'Regimes and rates',
+        path: '/app/regimes',
+        permission: 'platform.regimes.manage',
+        icon: 'M2.5 13.5h11M4 11V7M8 11V4.5M12 11V8M3 5.5 8 2.5l5 3',
+      },
     ],
   },
   {

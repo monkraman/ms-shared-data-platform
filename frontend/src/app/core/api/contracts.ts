@@ -79,6 +79,15 @@ export type RuleCheck = Schemas['RuleCheck'];
 export type GapRule = Schemas['GapRuleOut'];
 export type GapRuleCreate = Schemas['GapRuleCreate'];
 
+// --- Regimes, rate sets and FX (P0-4): /admin/regimes, /admin/regimes/{id}/rate-sets, /admin/fx-rates ---
+export type AdminRegime = Schemas['RegimeOut'];
+export type RegimeCreate = Schemas['RegimeCreate'];
+export type RegimePatch = Schemas['RegimePatch'];
+export type RateSet = Schemas['RateSetOut'];
+export type RateSetCreate = Schemas['RateSetCreate'];
+export type FxDay = Schemas['FxOut'];
+export type FxIn = Schemas['FxIn'];
+
 // --- Screen 7: gaps — built, GET /gaps, POST /gaps/{id}/resolve ---------------------------
 
 export type GapStatus = Schemas['GapOut']['status'];
