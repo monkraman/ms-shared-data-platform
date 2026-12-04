@@ -11,7 +11,7 @@ from sqlalchemy import select
 from app.catalog import service as catalog
 from app.core.auth import Principal, TenantDB, require_permission
 from app.core.permissions import Perm
-from app.modules import epr, home, ppwr_doc, skus
+from app.modules import epr, home, ppwr_doc, registry, skus
 from app.modules.models import ActionItem
 from app.platform.repository import current_tenant
 from app.quality import service as quality
@@ -103,9 +103,10 @@ async def get_home(principal: Reader, db: TenantDB) -> dict[str, object]:
     tenant = await current_tenant(db)
     modules = set(tenant.modules) if tenant and tenant.modules else {"EPR", "PPWR", "DPP", "LCA"}
 
+    reg = await registry.load_or_default(db)
     results = {
-        rid: epr.calculate(rid, products, None)
-        for rid, r in epr.regimes().items()
+        rid: epr.calculate(rid, products, None, reg=reg)
+        for rid, r in epr.regimes(reg).items()
         if r["kind"] == "epr" and "EPR" in modules and epr.in_scope(r, tenant)
     }
     gaps = await quality.gaps(db, products)
@@ -116,7 +117,7 @@ async def get_home(principal: Reader, db: TenantDB) -> dict[str, object]:
     if "PPWR" in modules:
         rows = [ppwr_doc.readiness(p) for p in products]
         declarations_ready = sum(1 for r in rows if r["status"] == "ready")
-        assessed = skus.assess(products, tenant, quality.open_by_sku(gaps)).values()
+        assessed = skus.assess(products, tenant, quality.open_by_sku(gaps), reg=reg).values()
         in_eu = [a for a in assessed if a["ppwr_in_scope"]]
         ppwr = {
             "declarations_ready": declarations_ready,

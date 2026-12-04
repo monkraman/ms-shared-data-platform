@@ -11,21 +11,27 @@ from typing import Any
 
 from app.catalog.models import Product
 from app.modules import assessment, epr
+from app.modules.fees import Registry
 from app.platform.models import Tenant
 
 
 def assess(
-    products: list[Product], tenant: Tenant | None, open_gaps: Counter[str], year: str | None = None
+    products: list[Product],
+    tenant: Tenant | None,
+    open_gaps: Counter[str],
+    year: str | None = None,
+    *,
+    reg: Registry | None = None,
 ) -> dict[str, dict[str, Any]]:
     """SKU → its assessment (see ``assessment.product``)."""
     modules = set(tenant.modules) if tenant else set()
     ppwr = not modules or "PPWR" in modules
     countries = list(tenant.countries) if tenant else []
     fees: dict[str, list[dict[str, Any]]] = {p.sku: [] for p in products}
-    for rid, regime in epr.regimes().items():
+    for rid, regime in epr.regimes(reg).items():
         if regime["kind"] != "epr" or not epr.in_scope(regime, tenant):
             continue
-        result = epr.calculate(rid, products, year)
+        result = epr.calculate(rid, products, year, reg=reg)
         for row in result["by_product"]:
             fees[row["sku"]].append(
                 {

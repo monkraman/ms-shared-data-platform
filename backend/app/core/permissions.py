@@ -19,6 +19,7 @@ class Perm:
     PLATFORM_DATAPOINTS_READ = "platform.datapoints.read"  # screen 3
     PLATFORM_DATAPOINTS_MANAGE = "platform.datapoints.manage"  # screen 3 admin CRUD
     PLATFORM_RULES_MANAGE = "platform.rules.manage"  # screen 6
+    PLATFORM_REGIMES_MANAGE = "platform.regimes.manage"  # regimes, rate sets and FX (P0-4)
 
     # Tenant permissions
     WORKSPACE_READ = "workspace.read"
@@ -72,6 +73,7 @@ PLATFORM_ADMIN_PERMISSIONS: frozenset[str] = frozenset(
         Perm.PLATFORM_DATAPOINTS_READ,
         Perm.PLATFORM_DATAPOINTS_MANAGE,
         Perm.PLATFORM_RULES_MANAGE,
+        Perm.PLATFORM_REGIMES_MANAGE,
     }
 )
 

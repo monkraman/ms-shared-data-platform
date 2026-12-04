@@ -109,6 +109,27 @@ export interface paths {
         patch: operations["update_field_api_v1_admin_fields__key__patch"];
         trace?: never;
     };
+    "/api/v1/admin/fx-rates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** FX rates by date, newest first */
+        get: operations["list_fx_api_v1_admin_fx_rates_get"];
+        put?: never;
+        /**
+         * Set the FX rates of a date
+         * @description Units of each currency per 1 EUR. The newest date is what fee totals use. Posting a date again replaces that date's rates.
+         */
+        post: operations["set_fx_api_v1_admin_fx_rates_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/gap-rules": {
         parameters: {
             query?: never;
@@ -142,6 +163,61 @@ export interface paths {
         head?: never;
         /** Edit or switch a gap rule */
         patch: operations["update_rule_api_v1_admin_gap_rules__rule_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/admin/regimes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Regimes with their rate sets */
+        get: operations["list_regimes_api_v1_admin_regimes_get"];
+        put?: never;
+        /** Add a regime */
+        post: operations["create_regime_api_v1_admin_regimes_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/regimes/{regime_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Rename a regime or change its source, currency or order */
+        patch: operations["update_regime_api_v1_admin_regimes__regime_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/admin/regimes/{regime_id}/rate-sets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Add rates for a new period
+         * @description Adds a rate set from `valid_from`. The open rate set before it is closed on that date; rate sets already added are never changed otherwise. A start on or before the latest set's start is refused.
+         */
+        post: operations["add_rate_set_api_v1_admin_regimes__regime_id__rate_sets_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/admin/tenants": {
@@ -3695,6 +3771,41 @@ export interface components {
             /** Skipped */
             skipped: number;
         };
+        /** FxIn */
+        FxIn: {
+            /**
+             * On
+             * Format: date
+             */
+            on: string;
+            /**
+             * Per Eur
+             * @example {
+             *       "DKK": 7.46,
+             *       "EUR": 1,
+             *       "GBP": 0.86
+             *     }
+             */
+            per_eur: {
+                [key: string]: number;
+            };
+            /**
+             * Source
+             * @default
+             */
+            source: string;
+        };
+        /** FxOut */
+        FxOut: {
+            /** On */
+            on: string | null;
+            /** Per Eur */
+            per_eur: {
+                [key: string]: number;
+            };
+            /** Source */
+            source: string;
+        };
         /** GapOut */
         GapOut: {
             /** Applies From */
@@ -4601,6 +4712,86 @@ export interface components {
             /** Red */
             Red: number;
         };
+        /** RateSetCreate */
+        RateSetCreate: {
+            /**
+             * Modulation
+             * @description Rating → share added to the base rate (modulated regimes).
+             */
+            modulation?: {
+                [key: string]: number;
+            } | null;
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+            /**
+             * Rates
+             * @description Material → rating ("Green", "Amber", "Red", or "" when not rated) → rate per unit.
+             * @example {
+             *       "Other": {
+             *         "": 300
+             *       },
+             *       "Plastic": {
+             *         "Amber": 455,
+             *         "Green": 415,
+             *         "Red": 545
+             *       }
+             *     }
+             */
+            rates: {
+                [key: string]: {
+                    [key: string]: number;
+                };
+            };
+            /**
+             * Rating
+             * @description Overrides the regime's rating for this period.
+             */
+            rating?: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "published" | "illustrative" | "indicative" | "placeholder";
+            /**
+             * Valid From
+             * Format: date
+             */
+            valid_from: string;
+        };
+        /** RateSetOut */
+        RateSetOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Modulation */
+            modulation: {
+                [key: string]: number;
+            } | null;
+            /** Note */
+            note: string;
+            /** Rates */
+            rates: {
+                [key: string]: {
+                    [key: string]: number;
+                };
+            };
+            /** Rating */
+            rating: string | null;
+            /** Status */
+            status: string;
+            /**
+             * Valid From
+             * Format: date
+             */
+            valid_from: string;
+            /** Valid To */
+            valid_to: string | null;
+        };
         /** Recommendation */
         Recommendation: {
             /** Action Id */
@@ -4677,6 +4868,94 @@ export interface components {
             name: string;
             /** Rates Status */
             rates_status?: ("published" | "illustrative" | "indicative" | "placeholder") | null;
+        };
+        /** RegimeCreate */
+        RegimeCreate: {
+            /**
+             * Charges
+             * @enum {string}
+             */
+            charges: "household" | "all";
+            /** Country */
+            country: string;
+            /** Currency */
+            currency: string;
+            /**
+             * Id
+             * @example epr-fr
+             */
+            id: string;
+            /**
+             * Kind
+             * @description A fee calculator: weight_rate_by_rating, weight_rate_modulated
+             */
+            kind: string;
+            /**
+             * Module
+             * @default EPR
+             * @constant
+             */
+            module: "EPR";
+            /** Name */
+            name: string;
+            /**
+             * Rating
+             * @description Rating used: uk, uk27, dk
+             */
+            rating: string;
+            /**
+             * Sort
+             * @default 0
+             */
+            sort: number;
+            /**
+             * Source
+             * @default
+             */
+            source: string;
+            /**
+             * Unit
+             * @enum {string}
+             */
+            unit: "tonne" | "kg";
+        };
+        /** RegimeOut */
+        RegimeOut: {
+            /** Charges */
+            charges: string;
+            /** Country */
+            country: string;
+            /** Currency */
+            currency: string;
+            /** Id */
+            id: string;
+            /** Kind */
+            kind: string;
+            /** Module */
+            module: string;
+            /** Name */
+            name: string;
+            /** Rate Sets */
+            rate_sets: components["schemas"]["RateSetOut"][];
+            /** Rating */
+            rating: string;
+            /** Sort */
+            sort: number;
+            /** Source */
+            source: string;
+            /** Unit */
+            unit: string;
+        };
+        /** RegimePatch */
+        RegimePatch: {
+            /** Currency */
+            currency?: string | null;
+            /** Name */
+            name?: string | null;
+            /** Sort */
+            sort?: number | null;
+            /** Source */
+            source?: string | null;
         };
         /** ReminderBody */
         ReminderBody: {
@@ -5594,6 +5873,59 @@ export interface operations {
             };
         };
     };
+    list_fx_api_v1_admin_fx_rates_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FxOut"][];
+                };
+            };
+        };
+    };
+    set_fx_api_v1_admin_fx_rates_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FxIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FxOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_rules_api_v1_admin_gap_rules_get: {
         parameters: {
             query?: never;
@@ -5670,6 +6002,155 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["GapRuleOut"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_regimes_api_v1_admin_regimes_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RegimeOut"][];
+                };
+            };
+        };
+    };
+    create_regime_api_v1_admin_regimes_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RegimeCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RegimeOut"];
+                };
+            };
+            /** @description Regime already exists */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    update_regime_api_v1_admin_regimes__regime_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                regime_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RegimePatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RegimeOut"];
+                };
+            };
+            /** @description Regime not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_rate_set_api_v1_admin_regimes__regime_id__rate_sets_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                regime_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RateSetCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RegimeOut"];
+                };
+            };
+            /** @description Regime not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Overlaps an existing period */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {

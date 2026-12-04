@@ -17,7 +17,7 @@ from app.core.audit import AuditEvent, record_audit
 from app.core.auth import Principal, TenantDB, require_permission
 from app.core.errors import ProblemError, invalid_field, invalid_fields
 from app.core.permissions import Perm
-from app.modules import skus
+from app.modules import registry, skus
 from app.platform.repository import current_tenant
 from app.quality import service as quality
 from app.quality.validation import check_all
@@ -159,7 +159,7 @@ async def list_products(
 ) -> list[dict[str, object]]:
     products = await catalog.all_products(db)
     open_gaps = quality.open_by_sku(await quality.gaps(db, products))
-    assessed = skus.assess(products, await current_tenant(db), open_gaps)
+    assessed = skus.assess(products, await current_tenant(db), open_gaps, reg=await registry.load_or_default(db))
     rows = [_with_assessment(catalog.summary(p, open_gaps[p.sku]), assessed[p.sku]) for p in products]
     if q:
         needle = q.lower()
@@ -229,7 +229,7 @@ def _with_assessment(row: dict[str, Any], assessed: dict[str, Any]) -> dict[str,
 
 async def _detail(db: TenantDB, product: Any) -> dict[str, Any]:
     open_gaps = quality.open_by_sku(await quality.gaps(db, [product]))
-    assessed = skus.assess([product], await current_tenant(db), open_gaps)
+    assessed = skus.assess([product], await current_tenant(db), open_gaps, reg=await registry.load_or_default(db))
     return _with_assessment(catalog.detail(product, open_gaps[product.sku]), assessed[product.sku])
 
 

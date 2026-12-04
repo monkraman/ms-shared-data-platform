@@ -16,6 +16,7 @@ from app.api.v1 import (
     insights,
     jobs,
     products,
+    regimes_admin,
     users,
     validation,
     validation_rules,
@@ -37,6 +38,7 @@ api_router.include_router(imports.router)  # screen 5
 api_router.include_router(gaps.router)  # screens 6-8
 api_router.include_router(validation.router)  # data validation
 api_router.include_router(validation_rules.router)  # validation rules admin (P0-3)
+api_router.include_router(regimes_admin.router)  # regimes, rate sets and FX admin (P0-4)
 api_router.include_router(data_sources.router)  # screen 18
 api_router.include_router(compliance.router)  # screens 12-13
 api_router.include_router(insights.router)  # screen 14

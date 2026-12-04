@@ -2810,6 +2810,74 @@
         "title": "FillResult",
         "type": "object"
       },
+      "FxIn": {
+        "properties": {
+          "on": {
+            "format": "date",
+            "title": "On",
+            "type": "string"
+          },
+          "per_eur": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "examples": [
+              {
+                "DKK": 7.46,
+                "EUR": 1,
+                "GBP": 0.86
+              }
+            ],
+            "title": "Per Eur",
+            "type": "object"
+          },
+          "source": {
+            "default": "",
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "on",
+          "per_eur"
+        ],
+        "title": "FxIn",
+        "type": "object"
+      },
+      "FxOut": {
+        "properties": {
+          "on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "On"
+          },
+          "per_eur": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Per Eur",
+            "type": "object"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "on",
+          "per_eur",
+          "source"
+        ],
+        "title": "FxOut",
+        "type": "object"
+      },
       "GapOut": {
         "properties": {
           "applies_from": {
@@ -5405,6 +5473,168 @@
         "title": "RamShare",
         "type": "object"
       },
+      "RateSetCreate": {
+        "properties": {
+          "modulation": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "number"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Rating \u2192 share added to the base rate (modulated regimes).",
+            "title": "Modulation"
+          },
+          "note": {
+            "default": "",
+            "title": "Note",
+            "type": "string"
+          },
+          "rates": {
+            "additionalProperties": {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            "description": "Material \u2192 rating (\"Green\", \"Amber\", \"Red\", or \"\" when not rated) \u2192 rate per unit.",
+            "examples": [
+              {
+                "Other": {
+                  "": 300
+                },
+                "Plastic": {
+                  "Amber": 455,
+                  "Green": 415,
+                  "Red": 545
+                }
+              }
+            ],
+            "title": "Rates",
+            "type": "object"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Overrides the regime's rating for this period.",
+            "title": "Rating"
+          },
+          "status": {
+            "enum": [
+              "published",
+              "illustrative",
+              "indicative",
+              "placeholder"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "valid_from": {
+            "format": "date",
+            "title": "Valid From",
+            "type": "string"
+          }
+        },
+        "required": [
+          "valid_from",
+          "status",
+          "rates"
+        ],
+        "title": "RateSetCreate",
+        "type": "object"
+      },
+      "RateSetOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "modulation": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "number"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Modulation"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "rates": {
+            "additionalProperties": {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            "title": "Rates",
+            "type": "object"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "valid_from": {
+            "format": "date",
+            "title": "Valid From",
+            "type": "string"
+          },
+          "valid_to": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid To"
+          }
+        },
+        "required": [
+          "id",
+          "valid_from",
+          "valid_to",
+          "status",
+          "note",
+          "rates",
+          "modulation",
+          "rating"
+        ],
+        "title": "RateSetOut",
+        "type": "object"
+      },
       "Recommendation": {
         "properties": {
           "action_id": {
@@ -5651,6 +5881,214 @@
           "in_scope"
         ],
         "title": "Regime",
+        "type": "object"
+      },
+      "RegimeCreate": {
+        "properties": {
+          "charges": {
+            "enum": [
+              "household",
+              "all"
+            ],
+            "title": "Charges",
+            "type": "string"
+          },
+          "country": {
+            "pattern": "^[A-Z]{2}$",
+            "title": "Country",
+            "type": "string"
+          },
+          "currency": {
+            "pattern": "^[A-Z]{3}$",
+            "title": "Currency",
+            "type": "string"
+          },
+          "id": {
+            "examples": [
+              "epr-fr"
+            ],
+            "maxLength": 32,
+            "minLength": 2,
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "description": "A fee calculator: weight_rate_by_rating, weight_rate_modulated",
+            "title": "Kind",
+            "type": "string"
+          },
+          "module": {
+            "const": "EPR",
+            "default": "EPR",
+            "title": "Module",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "rating": {
+            "description": "Rating used: uk, uk27, dk",
+            "title": "Rating",
+            "type": "string"
+          },
+          "sort": {
+            "default": 0,
+            "title": "Sort",
+            "type": "integer"
+          },
+          "source": {
+            "default": "",
+            "title": "Source",
+            "type": "string"
+          },
+          "unit": {
+            "enum": [
+              "tonne",
+              "kg"
+            ],
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "country",
+          "currency",
+          "kind",
+          "unit",
+          "rating",
+          "charges"
+        ],
+        "title": "RegimeCreate",
+        "type": "object"
+      },
+      "RegimeOut": {
+        "properties": {
+          "charges": {
+            "title": "Charges",
+            "type": "string"
+          },
+          "country": {
+            "title": "Country",
+            "type": "string"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "module": {
+            "title": "Module",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "rate_sets": {
+            "items": {
+              "$ref": "#/components/schemas/RateSetOut"
+            },
+            "title": "Rate Sets",
+            "type": "array"
+          },
+          "rating": {
+            "title": "Rating",
+            "type": "string"
+          },
+          "sort": {
+            "title": "Sort",
+            "type": "integer"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "unit": {
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "country",
+          "module",
+          "currency",
+          "kind",
+          "unit",
+          "rating",
+          "charges",
+          "source",
+          "sort",
+          "rate_sets"
+        ],
+        "title": "RegimeOut",
+        "type": "object"
+      },
+      "RegimePatch": {
+        "properties": {
+          "currency": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Z]{3}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Currency"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "sort": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sort"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source"
+          }
+        },
+        "title": "RegimePatch",
         "type": "object"
       },
       "ReminderBody": {
@@ -7790,6 +8228,81 @@
         ]
       }
     },
+    "/api/v1/admin/fx-rates": {
+      "get": {
+        "operationId": "list_fx_api_v1_admin_fx_rates_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/FxOut"
+                  },
+                  "title": "Response List Fx Api V1 Admin Fx Rates Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "FX rates by date, newest first",
+        "tags": [
+          "Regimes admin"
+        ]
+      },
+      "post": {
+        "description": "Units of each currency per 1 EUR. The newest date is what fee totals use. Posting a date again replaces that date's rates.",
+        "operationId": "set_fx_api_v1_admin_fx_rates_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FxIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FxOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Set the FX rates of a date",
+        "tags": [
+          "Regimes admin"
+        ]
+      }
+    },
     "/api/v1/admin/gap-rules": {
       "get": {
         "operationId": "list_rules_api_v1_admin_gap_rules_get",
@@ -7918,6 +8431,200 @@
         "summary": "Edit or switch a gap rule",
         "tags": [
           "Gaps"
+        ]
+      }
+    },
+    "/api/v1/admin/regimes": {
+      "get": {
+        "operationId": "list_regimes_api_v1_admin_regimes_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RegimeOut"
+                  },
+                  "title": "Response List Regimes Api V1 Admin Regimes Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Regimes with their rate sets",
+        "tags": [
+          "Regimes admin"
+        ]
+      },
+      "post": {
+        "operationId": "create_regime_api_v1_admin_regimes_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegimeCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegimeOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "409": {
+            "description": "Regime already exists"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Add a regime",
+        "tags": [
+          "Regimes admin"
+        ]
+      }
+    },
+    "/api/v1/admin/regimes/{regime_id}": {
+      "patch": {
+        "operationId": "update_regime_api_v1_admin_regimes__regime_id__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "regime_id",
+            "required": true,
+            "schema": {
+              "title": "Regime Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegimePatch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegimeOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "Regime not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Rename a regime or change its source, currency or order",
+        "tags": [
+          "Regimes admin"
+        ]
+      }
+    },
+    "/api/v1/admin/regimes/{regime_id}/rate-sets": {
+      "post": {
+        "description": "Adds a rate set from `valid_from`. The open rate set before it is closed on that date; rate sets already added are never changed otherwise. A start on or before the latest set's start is refused.",
+        "operationId": "add_rate_set_api_v1_admin_regimes__regime_id__rate_sets_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "regime_id",
+            "required": true,
+            "schema": {
+              "title": "Regime Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RateSetCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegimeOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "Regime not found"
+          },
+          "409": {
+            "description": "Overlaps an existing period"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Add rates for a new period",
+        "tags": [
+          "Regimes admin"
         ]
       }
     },

@@ -97,6 +97,16 @@ async def load(db: AsyncSession) -> fees.Registry:
     )
 
 
+async def load_or_default(db: AsyncSession) -> fees.Registry:
+    """The stored registry, or the seed file's when the tables are still empty (a fresh database)."""
+    loaded = await load(db)
+    if loaded.regimes:
+        return loaded
+    from app.modules import epr  # epr imports this module's neighbours; import late to avoid a cycle
+
+    return epr.default_registry()
+
+
 async def store(db: AsyncSession, data: dict[str, Any]) -> dict[str, int]:
     """Load the seed file's regimes, rate sets and FX rates. Safe to run again: each regime's rate sets and
     the FX rates of that date are replaced."""

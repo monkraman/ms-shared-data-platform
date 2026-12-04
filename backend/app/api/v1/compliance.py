@@ -139,8 +139,7 @@ class Declaration(BaseModel):
 
 
 async def _reg(db: TenantDB) -> Any:
-    loaded = await registry.load(db)
-    return loaded if loaded.regimes else epr.default_registry()
+    return await registry.load_or_default(db)
 
 
 @router.get("/regimes", response_model=list[Regime], summary="Regimes this workspace covers")

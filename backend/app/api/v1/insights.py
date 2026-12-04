@@ -22,7 +22,7 @@ from app.core.audit import record_audit
 from app.core.auth import Principal, TenantDB, require_permission
 from app.core.errors import ProblemError
 from app.core.permissions import Perm
-from app.modules import epr, insights
+from app.modules import epr, insights, registry
 from app.modules.models import ActionItem
 
 router = APIRouter(tags=["Insights"])
@@ -172,7 +172,7 @@ async def get_insights(
     regime: EprRegime, _: EprModule, db: TenantDB, year: Annotated[str | None, Query(max_length=8)] = None
 ) -> dict[str, Any]:
     products = await catalog.all_products(db)
-    result = epr.calculate(regime, products, year)
+    result = epr.calculate(regime, products, year, reg=await registry.load_or_default(db))
     actions = {
         a.recommendation_id: a.id
         for a in (await db.scalars(select(ActionItem).where(ActionItem.recommendation_id.is_not(None)))).all()
@@ -196,8 +196,9 @@ async def run_scenario(regime: EprRegime, payload: ScenarioRequest, _: EprModule
         c.component_id: {k: v for k, v in (("weight_g", c.weight_g), ("material", c.material)) if v}
         for c in payload.changes
     }
-    base = epr.calculate(regime, products, payload.year)
-    new = epr.calculate(regime, products, payload.year, overrides)
+    reg = await registry.load_or_default(db)
+    base = epr.calculate(regime, products, payload.year, reg=reg)
+    new = epr.calculate(regime, products, payload.year, overrides, reg=reg)
     before = {c["component_id"]: c for c in base["by_component"]}
     after = {c["component_id"]: c for c in new["by_component"]}
     lines = []
