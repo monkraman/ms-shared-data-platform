@@ -2,10 +2,10 @@ import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiClient } from './api-client';
 import {
-  AdminRegime,
   ActionCreate,
   ActionItem,
   ActionPatch,
+  AdminRegime,
   Country,
   DataOverview,
   DataPointDictionary,
@@ -13,7 +13,10 @@ import {
   Declaration,
   DeclarationRow,
   EprResult,
+  FieldAdmin,
+  FieldCreate,
   FieldInfo,
+  FieldPatch,
   FxDay,
   FxIn,
   Gap,
@@ -41,6 +44,7 @@ import {
   Regime,
   RegimeCreate,
   RegimePatch,
+  RuleDryRun,
   ScenarioChange,
   ScenarioResult,
   Severity,
@@ -50,6 +54,9 @@ import {
   UserPatch,
   UserRow,
   ValidationIssue,
+  ValidationRule,
+  ValidationRuleCreate,
+  ValidationRulePatch,
   Workspace,
   WorkspaceCreate,
   WorkspacePatch,
@@ -134,6 +141,21 @@ export class PlatformApi {
   createGapRule = (body: GapRuleCreate): Observable<GapRule> => this.api.post('/api/v1/admin/gap-rules', { body });
   updateGapRule = (id: string, body: { active?: boolean }): Observable<GapRule> =>
     this.api.patch('/api/v1/admin/gap-rules/{rule_id}', { path: { rule_id: id }, body });
+
+  // Field catalogue (P0-1)
+  adminFields = (): Observable<FieldAdmin[]> => this.api.get('/api/v1/admin/fields');
+  createField = (body: FieldCreate): Observable<FieldAdmin> => this.api.post('/api/v1/admin/fields', { body });
+  updateField = (key: string, body: FieldPatch): Observable<FieldAdmin> =>
+    this.api.patch('/api/v1/admin/fields/{key}', { path: { key }, body });
+
+  // Validation rules (P0-3)
+  validationRules = (): Observable<ValidationRule[]> => this.api.get('/api/v1/admin/validation-rules');
+  createValidationRule = (body: ValidationRuleCreate): Observable<ValidationRule> =>
+    this.api.post('/api/v1/admin/validation-rules', { body });
+  updateValidationRule = (code: string, body: ValidationRulePatch): Observable<ValidationRule> =>
+    this.api.patch('/api/v1/admin/validation-rules/{code}', { path: { code }, body });
+  testValidationRule = (code: string, tenantId: string): Observable<RuleDryRun> =>
+    this.api.post('/api/v1/admin/validation-rules/{code}/test', { path: { code }, body: { tenant_id: tenantId } });
 
   // Regimes, rate sets and FX (P0-4)
   adminRegimes = (): Observable<AdminRegime[]> => this.api.get('/api/v1/admin/regimes');

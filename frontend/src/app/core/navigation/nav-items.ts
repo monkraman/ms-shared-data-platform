@@ -53,6 +53,18 @@ export const NAV: NavGroup[] = [
         icon: 'M8 1.5 13.5 3.5v4c0 3.3-2.3 5.8-5.5 7-3.2-1.2-5.5-3.7-5.5-7v-4zM5.8 8l1.6 1.6 3.1-3.1',
       },
       {
+        label: 'Fields',
+        path: '/app/fields',
+        permission: 'platform.datapoints.manage',
+        icon: 'M2.5 3.5h11M2.5 8h11M2.5 12.5h7',
+      },
+      {
+        label: 'Validation rules',
+        path: '/app/validation-rules',
+        permission: 'platform.rules.manage',
+        icon: 'M3 8.5l3 3 7-7',
+      },
+      {
         label: 'Regimes and rates',
         path: '/app/regimes',
         permission: 'platform.regimes.manage',

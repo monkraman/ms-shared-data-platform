@@ -88,6 +88,17 @@ export type RateSetCreate = Schemas['RateSetCreate'];
 export type FxDay = Schemas['FxOut'];
 export type FxIn = Schemas['FxIn'];
 
+// --- Field catalogue admin (P0-1): /admin/fields ---------------------------------------------
+export type FieldAdmin = Schemas['FieldAdminOut'];
+export type FieldCreate = Schemas['FieldCreate'];
+export type FieldPatch = Schemas['FieldPatch'];
+
+// --- Validation rules admin (P0-3): /admin/validation-rules, /{code}/test ---------------------
+export type ValidationRule = Schemas['ValidationRuleOut'];
+export type ValidationRuleCreate = Schemas['ValidationRuleCreate'];
+export type ValidationRulePatch = Schemas['ValidationRulePatch'];
+export type RuleDryRun = Schemas['RuleDryRunOut'];
+
 // --- Screen 7: gaps — built, GET /gaps, POST /gaps/{id}/resolve ---------------------------
 
 export type GapStatus = Schemas['GapOut']['status'];
