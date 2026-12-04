@@ -38,9 +38,9 @@ Local run on 30 Nov: 74 tests passed, 73 DB tests skipped (no local PostgreSQL; 
 1. **Commit and open a PR** from `traces/client-api` to `main`. Wait for CI (it runs the DB tests).
 2. **Merge.** Render runs `alembic upgrade head` (migrations 0012 to 0015) before the API starts.
 3. **Load Kraft Heinz** once on the deployed database, from `backend/` with `DATABASE_URL` pointing at it:
-   `python -m app.seed khc`. It needs the `khc-europe` workspace (from `python -m app.seed demo`). Safe to run
-   again; it replaces the records. Then `python -m app.seed regimes` once (fee rates and FX; also safe to run
-   again).
+   `python -m app.seed regimes` (fee rates, FX and platform obligations), then `python -m app.seed khc`. KHC
+   needs the `khc-europe` workspace (from `python -m app.seed demo`) and the regimes seed's obligations, so on a
+   fresh database run `regimes` first. Both are safe to run again.
 4. **Tell the Traces team** the routes are live: Swagger `/docs`, group "Traces client", and send them
    [TRACES_CLIENT_API.md](TRACES_CLIENT_API.md) ("Wiring a screen").
 5. Remove the temporary Cloudflare tunnel origin from `backend/app/main.py` when their testing ends.

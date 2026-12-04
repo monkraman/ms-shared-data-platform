@@ -119,7 +119,7 @@ scripts read a checkout of the Traces frontend at `EPR-PPWR-KHC-frontend-main/` 
 ```bash
 node backend/scripts/make_khc_seed.mjs       # catalogue: seeds/khc/catalogue.json
 node backend/scripts/make_traces_data.mjs    # reference, screens, seeds/khc/records.json
-python -m app.seed khc                       # from backend/, after `python -m app.seed demo`
+python -m app.seed khc                       # from backend/, after `python -m app.seed demo` and `python -m app.seed regimes`
 ```
 
 Run them again when the frontend's data files change. A new data export must go into a section or area in

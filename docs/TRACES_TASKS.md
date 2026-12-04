@@ -45,7 +45,7 @@ Mark a task done here (✅ and the PR) in the same pull request.
 
 ### T2. Seed the deployed database
 - After the merge deploys (Render runs migrations 0012–0015), from `backend/` with `DATABASE_URL` pointing at the
-  deployed database: `python -m app.seed khc`, then `python -m app.seed regimes`.
+  deployed database: `python -m app.seed regimes`, then `python -m app.seed khc` (KHC's obligations point at the regimes seed's obligations, so on a fresh database `khc` fails if run first).
 - Done when: `GET /api/v1/client/fees` and `GET /api/v1/client/issues` (signed in as the Kraft Heinz org
   admin) return data in Swagger.
 
