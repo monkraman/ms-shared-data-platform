@@ -65,6 +65,12 @@ export const NAV: NavGroup[] = [
         icon: 'M3 8.5l3 3 7-7',
       },
       {
+        label: 'Obligations and horizon',
+        path: '/app/obligations',
+        permission: 'platform.regimes.manage',
+        icon: 'M3 2.5h10v11H3zM3 5.5h10M6 1.5v2M10 1.5v2',
+      },
+      {
         label: 'Regimes and rates',
         path: '/app/regimes',
         permission: 'platform.regimes.manage',

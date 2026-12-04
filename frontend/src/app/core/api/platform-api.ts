@@ -5,6 +5,8 @@ import {
   ActionCreate,
   ActionItem,
   ActionPatch,
+  AdminMilestone,
+  AdminObligation,
   AdminRegime,
   Country,
   DataOverview,
@@ -35,7 +37,11 @@ import {
   Member,
   MemberCreate,
   MembershipIn,
+  MilestoneCreate,
+  MilestonePatch,
   ModuleInfo,
+  ObligationCreate,
+  ObligationPatch,
   Product,
   ProductCreate,
   ProductHistory,
@@ -156,6 +162,18 @@ export class PlatformApi {
     this.api.patch('/api/v1/admin/validation-rules/{code}', { path: { code }, body });
   testValidationRule = (code: string, tenantId: string): Observable<RuleDryRun> =>
     this.api.post('/api/v1/admin/validation-rules/{code}/test', { path: { code }, body: { tenant_id: tenantId } });
+
+  // Obligations and horizon milestones (P0-5)
+  adminObligations = (): Observable<AdminObligation[]> => this.api.get('/api/v1/admin/obligations');
+  createObligation = (body: ObligationCreate): Observable<AdminObligation> =>
+    this.api.post('/api/v1/admin/obligations', { body });
+  updateObligation = (id: string, body: ObligationPatch): Observable<AdminObligation> =>
+    this.api.patch('/api/v1/admin/obligations/{obligation_id}', { path: { obligation_id: id }, body });
+  adminMilestones = (): Observable<AdminMilestone[]> => this.api.get('/api/v1/admin/horizon-milestones');
+  createMilestone = (body: MilestoneCreate): Observable<AdminMilestone> =>
+    this.api.post('/api/v1/admin/horizon-milestones', { body });
+  updateMilestone = (id: string, body: MilestonePatch): Observable<AdminMilestone> =>
+    this.api.patch('/api/v1/admin/horizon-milestones/{milestone_id}', { path: { milestone_id: id }, body });
 
   // Regimes, rate sets and FX (P0-4)
   adminRegimes = (): Observable<AdminRegime[]> => this.api.get('/api/v1/admin/regimes');

@@ -99,6 +99,14 @@ export type ValidationRuleCreate = Schemas['ValidationRuleCreate'];
 export type ValidationRulePatch = Schemas['ValidationRulePatch'];
 export type RuleDryRun = Schemas['RuleDryRunOut'];
 
+// --- Obligations and horizon milestones admin (P0-5) -------------------------------------------
+export type AdminObligation = Schemas['ObligationOut'];
+export type ObligationCreate = Schemas['ObligationCreate'];
+export type ObligationPatch = Schemas['ObligationPatch'];
+export type AdminMilestone = Schemas['MilestoneOut'];
+export type MilestoneCreate = Schemas['MilestoneCreate'];
+export type MilestonePatch = Schemas['MilestonePatch'];
+
 // --- Screen 7: gaps — built, GET /gaps, POST /gaps/{id}/resolve ---------------------------
 
 export type GapStatus = Schemas['GapOut']['status'];

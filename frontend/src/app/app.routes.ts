@@ -54,6 +54,7 @@ export const routes: Routes = [
       screen('gap-rules', 'platform.rules.manage', 'Gap rules', () => import('./screens/gap-rules/gap-rules.component').then((m) => m.GapRulesComponent)),
       screen('fields', 'platform.datapoints.manage', 'Fields', () => import('./screens/fields/fields.component').then((m) => m.FieldsComponent)),
       screen('validation-rules', 'platform.rules.manage', 'Validation rules', () => import('./screens/validation-rules/validation-rules.component').then((m) => m.ValidationRulesComponent)),
+      screen('obligations', 'platform.regimes.manage', 'Obligations and horizon', () => import('./screens/obligations/obligations.component').then((m) => m.ObligationsComponent)),
       screen('regimes', 'platform.regimes.manage', 'Regimes and rates', () => import('./screens/regimes/regimes.component').then((m) => m.RegimesComponent)),
       // Overview
       screen('home', 'products.read', 'Home', () => import('./screens/home/home.component').then((m) => m.HomeDashboardComponent)),

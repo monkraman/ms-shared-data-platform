@@ -76,7 +76,7 @@ reference-docs-teams/        reference material and data sets (input, not app co
 
 The sidebar (`core/navigation/nav-items.ts`) shows only what the user's permissions and the workspace's modules allow:
 
-- **Platform** (Monk Spaces): Client workspaces, Users, Data points, Data explorer, Gap rules, Fields, Validation rules, Regimes and rates.
+- **Platform** (Monk Spaces): Client workspaces, Users, Data points, Data explorer, Gap rules, Fields, Validation rules, Obligations and horizon, Regimes and rates.
 - **Overview:** Home (`/app/home`, where org users land), Setup (`/app/setup`: tabs Data connections and People).
 - **Data:** Data collection (`/app/data`: tabs Overview, Import and Data point map, the team's explorer), Data gaps, Data validation, SKU library (`/app/products`).
 - **Comply:** Compliance.
