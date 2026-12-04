@@ -105,3 +105,12 @@ def test_shared_horizon_lead_classes_have_no_client_names() -> None:
     text = (ROOT / "seeds" / "regimes" / "horizon_lead.json").read_text(encoding="utf-8").lower()
     for bad in ("heinz", "kraft", "traces"):
         assert bad not in text
+
+
+def test_store_names_name_no_client() -> None:
+    from app.client.areas import STATE, screens
+
+    for name in STATE:
+        assert not re.search(r"khc|kh-|kraft|heinz", name, re.I), name
+    for screen in screens().values():
+        assert set(screen["state"]) <= set(STATE), screen["state"]

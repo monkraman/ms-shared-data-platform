@@ -57,7 +57,7 @@ AREAS: dict[str, Area] = {
     "setup": Area(
         "Company, markets, regimes and team as Setup starts them (setupDefaults.js), and the client's "
         "departments with their contacts (dpOwners.js DEPTS); edits made in Setup are saved in the "
-        "khc-demo-state-v3 store.",
+        "main store.",
         Perm.SETTINGS_MANAGE,
     ),
     "issues": Area("Data gaps and validation flags of the main screens (seed.js gaps, flags).", Perm.GAPS_RESOLVE),
@@ -87,15 +87,30 @@ AREAS: dict[str, Area] = {
 
 # What the frontend saved in the browser until now; each is one store, saved whole.
 STATE: dict[str, str] = {
-    "khc-demo-state-v3": "Main screens: markets, currency, setup, gaps, flags, lock, DoCs, actions "
-    "(state/DemoContext.jsx).",
-    "dp-pages-v2": "Data points pages: estimates used, vendor requests and answers, confirmations, sync log, "
+    "main": "Main screens: markets, currency, setup, gaps, flags, lock, DoCs, actions (state/DemoContext.jsx).",
+    "data-points": "Data points pages: estimates used, vendor requests and answers, confirmations, sync log, "
     "data source answers (state/dpState.js).",
-    "khc-vendor-portal-v1": "Supplier portal: which vendor it is shown as, which vendors registered "
-    "(state/vendorPortal.js).",
-    "kh-scenario-modelling-v7": "Saved scenarios (scenarios/scenarioApp.js).",
-    "kh-scenario-assumptions-v1": "Scenario assumptions (scenarios/scenarioApp.js).",
+    "vendor-portal": "Supplier portal: which vendor it is shown as, which vendors registered (state/vendorPortal.js).",
+    "scenarios": "Saved scenarios (scenarios/scenarioApp.js).",
+    "scenario-assumptions": "Scenario assumptions (scenarios/scenarioApp.js).",
 }
+# The browser storage keys the stores had first. The API still accepts them, and each store's data stays
+# under its first name in ``client_records`` (``state:<first name>``), so no data moves.
+FIRST_NAMES: dict[str, str] = {
+    "main": "khc-demo-state-v3",
+    "data-points": "dp-pages-v2",
+    "vendor-portal": "khc-vendor-portal-v1",
+    "scenarios": "kh-scenario-modelling-v7",
+    "scenario-assumptions": "kh-scenario-assumptions-v1",
+}
+LEGACY_STORES: dict[str, str] = {v: k for k, v in FIRST_NAMES.items()}
+
+
+def store_name(store: str) -> str:
+    """The store's name, for its name or its first (browser) name."""
+    return LEGACY_STORES.get(store, store)
+
+
 STATE_WRITE = Perm.PRODUCTS_MANAGE
 
 SCREEN_TITLES: dict[str, str] = {

@@ -7150,6 +7150,11 @@
       },
       "StateStore": {
         "enum": [
+          "main",
+          "data-points",
+          "vendor-portal",
+          "scenarios",
+          "scenario-assumptions",
           "khc-demo-state-v3",
           "dp-pages-v2",
           "khc-vendor-portal-v1",
@@ -12340,7 +12345,7 @@
     },
     "/api/v1/client/records": {
       "get": {
-        "description": "- **workspace**: Reporting period, dataset version, legal entities, brand and labels, and the people named on screen (seed.js PERIOD, DATASET_VERSION, entities; tenant.js). Saved with `settings.manage`.\n- **setup**: Company, markets, regimes and team as Setup starts them (setupDefaults.js), and the client's departments with their contacts (dpOwners.js DEPTS); edits made in Setup are saved in the khc-demo-state-v3 store. Saved with `settings.manage`.\n- **issues**: Data gaps and validation flags of the main screens (seed.js gaps, flags). Saved with `gaps.resolve`.\n- **compliance**: Obligations, evidence, change history, the PPWR readiness matrix, last year's filings, and the upcoming requirements tracked for this client with the steps it needs (seed.js obligations, evidence, history, ppwrMatrix, horizon, horizonRules, LEAD; filingHistory.js). Saved with `actions.manage`.\n- **insights**: Recommendations with their evidence, the starting action items and the packaging changes already made (seed.js recs, recEvidence, startActions; feeHistory.js). Saved with `actions.manage`.\n- **supply_chain**: How each SKU is made (components \u2192 vendors \u2192 markets) and where each value came from (seed.js skuFlow, provenance). Saved with `products.manage`.\n- **data_collection**: Findings, gaps and suggested corrections of the data points pages, the source system connections and example values from this client's data (dpSample.js dpData; dpConnections.js; dataPoints.js dpExamples). Saved with `products.manage`.",
+        "description": "- **workspace**: Reporting period, dataset version, legal entities, brand and labels, and the people named on screen (seed.js PERIOD, DATASET_VERSION, entities; tenant.js). Saved with `settings.manage`.\n- **setup**: Company, markets, regimes and team as Setup starts them (setupDefaults.js), and the client's departments with their contacts (dpOwners.js DEPTS); edits made in Setup are saved in the main store. Saved with `settings.manage`.\n- **issues**: Data gaps and validation flags of the main screens (seed.js gaps, flags). Saved with `gaps.resolve`.\n- **compliance**: Obligations, evidence, change history, the PPWR readiness matrix, last year's filings, and the upcoming requirements tracked for this client with the steps it needs (seed.js obligations, evidence, history, ppwrMatrix, horizon, horizonRules, LEAD; filingHistory.js). Saved with `actions.manage`.\n- **insights**: Recommendations with their evidence, the starting action items and the packaging changes already made (seed.js recs, recEvidence, startActions; feeHistory.js). Saved with `actions.manage`.\n- **supply_chain**: How each SKU is made (components \u2192 vendors \u2192 markets) and where each value came from (seed.js skuFlow, provenance). Saved with `products.manage`.\n- **data_collection**: Findings, gaps and suggested corrections of the data points pages, the source system connections and example values from this client's data (dpSample.js dpData; dpConnections.js; dataPoints.js dpExamples). Saved with `products.manage`.",
         "operationId": "get_records_api_v1_client_records_get",
         "responses": {
           "200": {
@@ -13096,7 +13101,7 @@
     },
     "/api/v1/client/screens/actions": {
       "get": {
-        "description": "Everything `src/screens/ActionTracker.jsx` reads, in one call.\n\n- catalogue\n- reference: fees, materials, organisation\n- records: compliance, insights, issues, setup, supply_chain, workspace\n- stores: khc-demo-state-v3",
+        "description": "Everything `src/screens/ActionTracker.jsx` reads, in one call.\n\n- catalogue\n- reference: fees, materials, organisation\n- records: compliance, insights, issues, setup, supply_chain, workspace\n- stores: main",
         "operationId": "client_screen_actions",
         "responses": {
           "200": {
@@ -13150,7 +13155,7 @@
     },
     "/api/v1/client/screens/client-sources-form": {
       "get": {
-        "description": "Everything `src/screens/ClientSources.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, fees, organisation, vendor_forms\n- records: data_collection, insights, issues, setup, workspace\n- stores: dp-pages-v2, khc-demo-state-v3\n\nOpened from a link without signing in in the frontend; until token links are served, this needs a signed-in user of the workspace.",
+        "description": "Everything `src/screens/ClientSources.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, fees, organisation, vendor_forms\n- records: data_collection, insights, issues, setup, workspace\n- stores: data-points, main\n\nOpened from a link without signing in in the frontend; until token links are served, this needs a signed-in user of the workspace.",
         "operationId": "client_screen_client_sources_form",
         "responses": {
           "200": {
@@ -13177,7 +13182,7 @@
     },
     "/api/v1/client/screens/compliance": {
       "get": {
-        "description": "Everything `src/screens/ComplianceModule.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, documents, fees, horizon, organisation, rules, vendor_forms\n- records: compliance, data_collection, insights, issues, setup, workspace\n- stores: dp-pages-v2, khc-demo-state-v3",
+        "description": "Everything `src/screens/ComplianceModule.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, documents, fees, horizon, organisation, rules, vendor_forms\n- records: compliance, data_collection, insights, issues, setup, workspace\n- stores: data-points, main",
         "operationId": "client_screen_compliance",
         "responses": {
           "200": {
@@ -13204,7 +13209,7 @@
     },
     "/api/v1/client/screens/compliance-risk": {
       "get": {
-        "description": "Everything `src/screens/RiskModule.jsx` reads, in one call.\n\n- catalogue\n- reference: fees, horizon, organisation\n- records: compliance, insights, issues, setup, workspace\n- stores: khc-demo-state-v3",
+        "description": "Everything `src/screens/RiskModule.jsx` reads, in one call.\n\n- catalogue\n- reference: fees, horizon, organisation\n- records: compliance, insights, issues, setup, workspace\n- stores: main",
         "operationId": "client_screen_compliance_risk",
         "responses": {
           "200": {
@@ -13231,7 +13236,7 @@
     },
     "/api/v1/client/screens/component-library": {
       "get": {
-        "description": "Everything `src/screens/ComponentLibrary.jsx` reads, in one call.\n\n- catalogue\n- reference: fees, organisation\n- records: insights, issues, setup, workspace\n- stores: khc-demo-state-v3",
+        "description": "Everything `src/screens/ComponentLibrary.jsx` reads, in one call.\n\n- catalogue\n- reference: fees, organisation\n- records: insights, issues, setup, workspace\n- stores: main",
         "operationId": "client_screen_component_library",
         "responses": {
           "200": {
@@ -13258,7 +13263,7 @@
     },
     "/api/v1/client/screens/data-collection": {
       "get": {
-        "description": "Everything `src/screens/DpCollection.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, fees, organisation, vendor_forms\n- records: data_collection, insights, issues, setup, workspace\n- stores: dp-pages-v2, khc-demo-state-v3",
+        "description": "Everything `src/screens/DpCollection.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, fees, organisation, vendor_forms\n- records: data_collection, insights, issues, setup, workspace\n- stores: data-points, main",
         "operationId": "client_screen_data_collection",
         "responses": {
           "200": {
@@ -13285,7 +13290,7 @@
     },
     "/api/v1/client/screens/data-gaps": {
       "get": {
-        "description": "Everything `src/screens/DpGaps.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, fees, organisation, rules, vendor_forms\n- records: data_collection, insights, issues, setup, workspace\n- stores: dp-pages-v2, khc-demo-state-v3",
+        "description": "Everything `src/screens/DpGaps.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, fees, organisation, rules, vendor_forms\n- records: data_collection, insights, issues, setup, workspace\n- stores: data-points, main",
         "operationId": "client_screen_data_gaps",
         "responses": {
           "200": {
@@ -13312,7 +13317,7 @@
     },
     "/api/v1/client/screens/data-validation": {
       "get": {
-        "description": "Everything `src/screens/DpValidation.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, fees, organisation, rules, vendor_forms\n- records: data_collection, insights, issues, setup, workspace\n- stores: dp-pages-v2, khc-demo-state-v3",
+        "description": "Everything `src/screens/DpValidation.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, fees, organisation, rules, vendor_forms\n- records: data_collection, insights, issues, setup, workspace\n- stores: data-points, main",
         "operationId": "client_screen_data_validation",
         "responses": {
           "200": {
@@ -13339,7 +13344,7 @@
     },
     "/api/v1/client/screens/home": {
       "get": {
-        "description": "Everything `src/screens/Home.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, fees, horizon, materials, organisation, vendor_forms\n- records: compliance, data_collection, insights, issues, setup, supply_chain, workspace\n- stores: dp-pages-v2, khc-demo-state-v3",
+        "description": "Everything `src/screens/Home.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, fees, horizon, materials, organisation, vendor_forms\n- records: compliance, data_collection, insights, issues, setup, supply_chain, workspace\n- stores: data-points, main",
         "operationId": "client_screen_home",
         "responses": {
           "200": {
@@ -13366,7 +13371,7 @@
     },
     "/api/v1/client/screens/horizon": {
       "get": {
-        "description": "Everything `src/screens/HorizonModule.jsx` reads, in one call.\n\n- catalogue\n- reference: fees, horizon, organisation\n- records: compliance, insights, issues, setup, workspace\n- stores: khc-demo-state-v3",
+        "description": "Everything `src/screens/HorizonModule.jsx` reads, in one call.\n\n- catalogue\n- reference: fees, horizon, organisation\n- records: compliance, insights, issues, setup, workspace\n- stores: main",
         "operationId": "client_screen_horizon",
         "responses": {
           "200": {
@@ -13393,7 +13398,7 @@
     },
     "/api/v1/client/screens/hotspots-scenarios": {
       "get": {
-        "description": "Everything `src/screens/HotspotsScenarios.jsx` reads, in one call.\n\n- catalogue\n- reference: fees, materials, organisation\n- records: compliance, insights, issues, setup, supply_chain, workspace\n- stores: khc-demo-state-v3",
+        "description": "Everything `src/screens/HotspotsScenarios.jsx` reads, in one call.\n\n- catalogue\n- reference: fees, materials, organisation\n- records: compliance, insights, issues, setup, supply_chain, workspace\n- stores: main",
         "operationId": "client_screen_hotspots_scenarios",
         "responses": {
           "200": {
@@ -13420,7 +13425,7 @@
     },
     "/api/v1/client/screens/product-passport": {
       "get": {
-        "description": "Everything `src/screens/ProductPassport.jsx` reads, in one call.\n\n- catalogue\n- reference: fees, organisation\n- records: compliance, insights, issues, setup, workspace\n- stores: khc-demo-state-v3",
+        "description": "Everything `src/screens/ProductPassport.jsx` reads, in one call.\n\n- catalogue\n- reference: fees, organisation\n- records: compliance, insights, issues, setup, workspace\n- stores: main",
         "operationId": "client_screen_product_passport",
         "responses": {
           "200": {
@@ -13447,7 +13452,7 @@
     },
     "/api/v1/client/screens/setup": {
       "get": {
-        "description": "Everything `src/screens/Setup.jsx` reads, in one call.\n\n- catalogue\n- reference: access, data_points, fees, horizon, organisation, rules, vendor_forms\n- records: compliance, data_collection, insights, issues, setup, workspace\n- stores: dp-pages-v2, khc-demo-state-v3",
+        "description": "Everything `src/screens/Setup.jsx` reads, in one call.\n\n- catalogue\n- reference: access, data_points, fees, horizon, organisation, rules, vendor_forms\n- records: compliance, data_collection, insights, issues, setup, workspace\n- stores: data-points, main",
         "operationId": "client_screen_setup",
         "responses": {
           "200": {
@@ -13474,7 +13479,7 @@
     },
     "/api/v1/client/screens/shell": {
       "get": {
-        "description": "Everything `src/components/AppShell.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, fees, horizon, materials, organisation, vendor_forms\n- records: compliance, data_collection, insights, issues, setup, supply_chain, workspace\n- stores: dp-pages-v2, khc-demo-state-v3, khc-vendor-portal-v1",
+        "description": "Everything `src/components/AppShell.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, fees, horizon, materials, organisation, vendor_forms\n- records: compliance, data_collection, insights, issues, setup, supply_chain, workspace\n- stores: data-points, main, vendor-portal",
         "operationId": "client_screen_shell",
         "responses": {
           "200": {
@@ -13501,7 +13506,7 @@
     },
     "/api/v1/client/screens/sku-library": {
       "get": {
-        "description": "Everything `src/screens/SkuLibrary.jsx` reads, in one call.\n\n- catalogue\n- reference: documents, fees, materials, organisation\n- records: compliance, data_collection, insights, issues, setup, supply_chain, workspace\n- stores: khc-demo-state-v3",
+        "description": "Everything `src/screens/SkuLibrary.jsx` reads, in one call.\n\n- catalogue\n- reference: documents, fees, materials, organisation\n- records: compliance, data_collection, insights, issues, setup, supply_chain, workspace\n- stores: main",
         "operationId": "client_screen_sku_library",
         "responses": {
           "200": {
@@ -13528,7 +13533,7 @@
     },
     "/api/v1/client/screens/vendor-correction": {
       "get": {
-        "description": "Everything `src/screens/VendorCorrection.jsx` reads, in one call.\n\n- catalogue\n- reference: fees\n- records: insights, issues, setup, workspace\n- stores: khc-demo-state-v3\n\nOpened from a link without signing in in the frontend; until token links are served, this needs a signed-in user of the workspace.",
+        "description": "Everything `src/screens/VendorCorrection.jsx` reads, in one call.\n\n- catalogue\n- reference: fees\n- records: insights, issues, setup, workspace\n- stores: main\n\nOpened from a link without signing in in the frontend; until token links are served, this needs a signed-in user of the workspace.",
         "operationId": "client_screen_vendor_correction",
         "responses": {
           "200": {
@@ -13555,7 +13560,7 @@
     },
     "/api/v1/client/screens/vendor-document-upload": {
       "get": {
-        "description": "Everything `src/screens/VendorDocUpload.jsx` reads, in one call.\n\n- catalogue\n- reference: fees\n- records: insights, issues, setup, workspace\n- stores: khc-demo-state-v3\n\nOpened from a link without signing in in the frontend; until token links are served, this needs a signed-in user of the workspace.",
+        "description": "Everything `src/screens/VendorDocUpload.jsx` reads, in one call.\n\n- catalogue\n- reference: fees\n- records: insights, issues, setup, workspace\n- stores: main\n\nOpened from a link without signing in in the frontend; until token links are served, this needs a signed-in user of the workspace.",
         "operationId": "client_screen_vendor_document_upload",
         "responses": {
           "200": {
@@ -13582,7 +13587,7 @@
     },
     "/api/v1/client/screens/vendor-form": {
       "get": {
-        "description": "Everything `src/screens/DpVendorForm.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, vendor_forms\n- records: data_collection, workspace\n- stores: dp-pages-v2\n\nOpened from a link without signing in in the frontend; until token links are served, this needs a signed-in user of the workspace.",
+        "description": "Everything `src/screens/DpVendorForm.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, vendor_forms\n- records: data_collection, workspace\n- stores: data-points\n\nOpened from a link without signing in in the frontend; until token links are served, this needs a signed-in user of the workspace.",
         "operationId": "client_screen_vendor_form",
         "responses": {
           "200": {
@@ -13609,7 +13614,7 @@
     },
     "/api/v1/client/screens/vendor-onboarding": {
       "get": {
-        "description": "Everything `src/screens/VendorOnboarding.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, fees, vendor_forms\n- records: data_collection, insights, issues, setup, workspace\n- stores: dp-pages-v2, khc-demo-state-v3\n\nOpened from a link without signing in in the frontend; until token links are served, this needs a signed-in user of the workspace.",
+        "description": "Everything `src/screens/VendorOnboarding.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, fees, vendor_forms\n- records: data_collection, insights, issues, setup, workspace\n- stores: data-points, main\n\nOpened from a link without signing in in the frontend; until token links are served, this needs a signed-in user of the workspace.",
         "operationId": "client_screen_vendor_onboarding",
         "responses": {
           "200": {
@@ -13636,7 +13641,7 @@
     },
     "/api/v1/client/screens/vendor-portal-app": {
       "get": {
-        "description": "Everything `src/screens/vendor/VendorPortalApp.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, fees, organisation, vendor_forms\n- records: compliance, data_collection, insights, issues, setup, workspace\n- stores: dp-pages-v2, khc-demo-state-v3, khc-vendor-portal-v1",
+        "description": "Everything `src/screens/vendor/VendorPortalApp.jsx` reads, in one call.\n\n- catalogue\n- reference: data_points, fees, organisation, vendor_forms\n- records: compliance, data_collection, insights, issues, setup, workspace\n- stores: data-points, main, vendor-portal",
         "operationId": "client_screen_vendor_portal_app",
         "responses": {
           "200": {
@@ -13663,7 +13668,7 @@
     },
     "/api/v1/client/screens/vendor-portal-demo": {
       "get": {
-        "description": "Everything `src/screens/VendorPortal.jsx` reads, in one call.\n\n- catalogue\n- reference: fees\n- records: insights, issues, setup, workspace\n- stores: khc-demo-state-v3\n\nOpened from a link without signing in in the frontend; until token links are served, this needs a signed-in user of the workspace.",
+        "description": "Everything `src/screens/VendorPortal.jsx` reads, in one call.\n\n- catalogue\n- reference: fees\n- records: insights, issues, setup, workspace\n- stores: main\n\nOpened from a link without signing in in the frontend; until token links are served, this needs a signed-in user of the workspace.",
         "operationId": "client_screen_vendor_portal_demo",
         "responses": {
           "200": {
@@ -13800,7 +13805,7 @@
     },
     "/api/v1/client/state/{store}": {
       "get": {
-        "description": "- **khc-demo-state-v3**: Main screens: markets, currency, setup, gaps, flags, lock, DoCs, actions (state/DemoContext.jsx).\n- **dp-pages-v2**: Data points pages: estimates used, vendor requests and answers, confirmations, sync log, data source answers (state/dpState.js).\n- **khc-vendor-portal-v1**: Supplier portal: which vendor it is shown as, which vendors registered (state/vendorPortal.js).\n- **kh-scenario-modelling-v7**: Saved scenarios (scenarios/scenarioApp.js).\n- **kh-scenario-assumptions-v1**: Scenario assumptions (scenarios/scenarioApp.js).",
+        "description": "- **main**: Main screens: markets, currency, setup, gaps, flags, lock, DoCs, actions (state/DemoContext.jsx).\n- **data-points**: Data points pages: estimates used, vendor requests and answers, confirmations, sync log, data source answers (state/dpState.js).\n- **vendor-portal**: Supplier portal: which vendor it is shown as, which vendors registered (state/vendorPortal.js).\n- **scenarios**: Saved scenarios (scenarios/scenarioApp.js).\n- **scenario-assumptions**: Scenario assumptions (scenarios/scenarioApp.js).\n\nThe first names (khc-demo-state-v3, dp-pages-v2, khc-vendor-portal-v1, kh-scenario-modelling-v7, kh-scenario-assumptions-v1) still work; use the names above.",
         "operationId": "get_state_api_v1_client_state__store__get",
         "parameters": [
           {

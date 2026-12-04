@@ -31,7 +31,17 @@ from app.catalog import service as catalog
 from app.catalog.partners import Partner
 from app.client import change_log, service
 from app.client import setup as client_setup
-from app.client.areas import AREAS, REFERENCE, SCREEN_TITLES, STATE, STATE_WRITE, reference, screens
+from app.client.areas import (
+    AREAS,
+    LEGACY_STORES,
+    REFERENCE,
+    SCREEN_TITLES,
+    STATE,
+    STATE_WRITE,
+    reference,
+    screens,
+    store_name,
+)
 from app.client.models import ClientRecord
 from app.client.powers import POWERS, access_level, check_save
 from app.core.audit import AuditEvent, record_audit
@@ -65,7 +75,7 @@ MAX_SAVE_BYTES = 2_000_000
 
 ReferenceSection = Enum("ReferenceSection", {k: k for k in REFERENCE}, type=str)  # type: ignore[misc]
 RecordArea = Enum("RecordArea", {k: k for k in AREAS}, type=str)  # type: ignore[misc]
-StateStore = Enum("StateStore", {k.replace("-", "_"): k for k in STATE}, type=str)  # type: ignore[misc]
+StateStore = Enum("StateStore", {k.replace("-", "_"): k for k in [*STATE, *LEGACY_STORES]}, type=str)  # type: ignore[misc]
 
 
 class ClientCatalogue(BaseModel):
@@ -143,7 +153,7 @@ async def _catalogue(db: AsyncSession) -> dict[str, Any]:
 
 async def _store_default(db: AsyncSession, store: str) -> Any:
     """The store as the frontend starts it, where the workspace has a record for it (its seeded setup)."""
-    if store != "khc-demo-state-v3":
+    if store_name(store) != "main":
         return None
     setup = (await service.load(db, ["setup"])).get("setup")
     if setup is None or not isinstance(setup.data, dict) or "setupDefaults" not in setup.data:
@@ -252,7 +262,10 @@ async def put_record(
     "/state/{store}",
     response_model=StoredRecord,
     summary="One saved store",
-    description="\n".join(f"- **{k}**: {v}" for k, v in STATE.items()),
+    description="\n".join(f"- **{k}**: {v}" for k, v in STATE.items())
+    + "\n\nThe first names ("
+    + ", ".join(LEGACY_STORES)
+    + ") still work; use the names above.",
 )
 async def get_state(store: StateStore, principal: Reader, db: TenantDB) -> dict[str, Any]:  # type: ignore[valid-type]
     rows = await service.load(db, [service.state_key(store.value)])
@@ -1700,7 +1713,7 @@ async def screen_data(screen_id: str, principal: Principal, db: AsyncSession) ->
         "catalogue": await _catalogue(db) if need["catalogue"] and principal.has(Perm.PRODUCTS_READ) else None,
         "reference": {k: ref[k] for k in need["reference"]},
         "records": {k: _out(rows.get(k)) for k in need["records"]},
-        "state": {s: _out(rows.get(service.state_key(s))) for s in need["state"]},
+        "state": {store_name(s): _out(rows.get(service.state_key(s))) for s in need["state"]},
     }
 
 

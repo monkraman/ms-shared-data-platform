@@ -52,7 +52,7 @@ def test_each_role_is_its_traces_user_type() -> None:
     assert access_level(consultant) == "Admin" and consultant.has(POWERS["connections"][0])
 
 
-DEMO = "khc-demo-state-v3"
+DEMO = "main"
 
 
 def test_a_manager_saves_work_but_cannot_lock_or_issue() -> None:
@@ -92,10 +92,10 @@ def test_only_a_super_admin_changes_admins_on_the_team() -> None:
 def test_write_back_and_scenarios() -> None:
     manager = _who(TenantRole.ANALYST)
     queue = [{"id": 1, "status": "accepted", "sys": "Trace One"}]
-    check_save(manager, "dp-pages-v2", {"queue": []}, {"queue": queue})
-    check_save(manager, "dp-pages-v2", {"queue": queue}, {"queue": [{**queue[0], "status": "sent"}]})
+    check_save(manager, "data-points", {"queue": []}, {"queue": queue})
+    check_save(manager, "data-points", {"queue": queue}, {"queue": [{**queue[0], "status": "sent"}]})
     with pytest.raises(ProblemError):
-        check_save(manager, "dp-pages-v2", {}, {"sources": {"DP01": {"by": "vendor"}}})
+        check_save(manager, "data-points", {}, {"sources": {"DP01": {"by": "vendor"}}})
     with pytest.raises(ProblemError):
-        check_save(manager, "kh-scenario-modelling-v7", None, [{"name": "Lighter bottle"}])
-    check_save(_who(TenantRole.ADMIN), "kh-scenario-modelling-v7", None, [{"name": "Lighter bottle"}])
+        check_save(manager, "scenarios", None, [{"name": "Lighter bottle"}])
+    check_save(_who(TenantRole.ADMIN), "scenarios", None, [{"name": "Lighter bottle"}])

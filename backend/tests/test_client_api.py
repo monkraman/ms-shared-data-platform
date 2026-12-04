@@ -125,6 +125,8 @@ def test_writes_need_the_area_permission(db_client: TestClient, ws: dict[str, uu
     viewer = _auth(ws["viewer"], ws["a"])
     assert db_client.put("/api/v1/client/state/khc-demo-state-v3", json=store, headers=viewer).status_code == 403
     assert db_client.get("/api/v1/client/state/khc-demo-state-v3", headers=viewer).json()["data"] == store["data"]
+    # the store's name and its first (browser) name are the same store
+    assert db_client.get("/api/v1/client/state/main", headers=viewer).json()["data"] == store["data"]
 
 
 def test_records_stay_in_their_workspace(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
@@ -144,6 +146,7 @@ def test_screen_returns_everything_it_reads(db_client: TestClient, ws: dict[str,
     assert set(body["records"]) == set(need["records"])
     assert body["records"]["issues"]["stored"] is True
     assert body["catalogue"]["skus"] == []
+    assert set(body["state"]) == set(need["state"]) and "main" in body["state"]
     assert db_client.get("/api/v1/client/screens/data-gaps").status_code == 401
 
 
@@ -159,7 +162,7 @@ def test_access_names_the_user_type_and_powers(db_client: TestClient, ws: dict[s
 
 
 def test_store_save_needs_the_power(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
-    store = "/api/v1/client/state/khc-demo-state-v3"
+    store = "/api/v1/client/state/main"
     manager, admin = _auth(ws["an"], ws["a"]), _auth(ws["ad"], ws["a"])
     current = db_client.get(store, headers=manager).json()
     base = {**(current["data"] or {}), "locked": False}

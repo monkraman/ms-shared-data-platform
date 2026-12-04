@@ -1260,7 +1260,7 @@ export interface paths {
         /**
          * All of the workspace's records
          * @description - **workspace**: Reporting period, dataset version, legal entities, brand and labels, and the people named on screen (seed.js PERIOD, DATASET_VERSION, entities; tenant.js). Saved with `settings.manage`.
-         *     - **setup**: Company, markets, regimes and team as Setup starts them (setupDefaults.js), and the client's departments with their contacts (dpOwners.js DEPTS); edits made in Setup are saved in the khc-demo-state-v3 store. Saved with `settings.manage`.
+         *     - **setup**: Company, markets, regimes and team as Setup starts them (setupDefaults.js), and the client's departments with their contacts (dpOwners.js DEPTS); edits made in Setup are saved in the main store. Saved with `settings.manage`.
          *     - **issues**: Data gaps and validation flags of the main screens (seed.js gaps, flags). Saved with `gaps.resolve`.
          *     - **compliance**: Obligations, evidence, change history, the PPWR readiness matrix, last year's filings, and the upcoming requirements tracked for this client with the steps it needs (seed.js obligations, evidence, history, ppwrMatrix, horizon, horizonRules, LEAD; filingHistory.js). Saved with `actions.manage`.
          *     - **insights**: Recommendations with their evidence, the starting action items and the packaging changes already made (seed.js recs, recEvidence, startActions; feeHistory.js). Saved with `actions.manage`.
@@ -1564,7 +1564,7 @@ export interface paths {
          *     - catalogue
          *     - reference: fees, materials, organisation
          *     - records: compliance, insights, issues, setup, supply_chain, workspace
-         *     - stores: khc-demo-state-v3
+         *     - stores: main
          */
         get: operations["client_screen_actions"];
         put?: never;
@@ -1614,7 +1614,7 @@ export interface paths {
          *     - catalogue
          *     - reference: data_points, fees, organisation, vendor_forms
          *     - records: data_collection, insights, issues, setup, workspace
-         *     - stores: dp-pages-v2, khc-demo-state-v3
+         *     - stores: data-points, main
          *
          *     Opened from a link without signing in in the frontend; until token links are served, this needs a signed-in user of the workspace.
          */
@@ -1641,7 +1641,7 @@ export interface paths {
          *     - catalogue
          *     - reference: data_points, documents, fees, horizon, organisation, rules, vendor_forms
          *     - records: compliance, data_collection, insights, issues, setup, workspace
-         *     - stores: dp-pages-v2, khc-demo-state-v3
+         *     - stores: data-points, main
          */
         get: operations["client_screen_compliance"];
         put?: never;
@@ -1666,7 +1666,7 @@ export interface paths {
          *     - catalogue
          *     - reference: fees, horizon, organisation
          *     - records: compliance, insights, issues, setup, workspace
-         *     - stores: khc-demo-state-v3
+         *     - stores: main
          */
         get: operations["client_screen_compliance_risk"];
         put?: never;
@@ -1691,7 +1691,7 @@ export interface paths {
          *     - catalogue
          *     - reference: fees, organisation
          *     - records: insights, issues, setup, workspace
-         *     - stores: khc-demo-state-v3
+         *     - stores: main
          */
         get: operations["client_screen_component_library"];
         put?: never;
@@ -1716,7 +1716,7 @@ export interface paths {
          *     - catalogue
          *     - reference: data_points, fees, organisation, vendor_forms
          *     - records: data_collection, insights, issues, setup, workspace
-         *     - stores: dp-pages-v2, khc-demo-state-v3
+         *     - stores: data-points, main
          */
         get: operations["client_screen_data_collection"];
         put?: never;
@@ -1741,7 +1741,7 @@ export interface paths {
          *     - catalogue
          *     - reference: data_points, fees, organisation, rules, vendor_forms
          *     - records: data_collection, insights, issues, setup, workspace
-         *     - stores: dp-pages-v2, khc-demo-state-v3
+         *     - stores: data-points, main
          */
         get: operations["client_screen_data_gaps"];
         put?: never;
@@ -1766,7 +1766,7 @@ export interface paths {
          *     - catalogue
          *     - reference: data_points, fees, organisation, rules, vendor_forms
          *     - records: data_collection, insights, issues, setup, workspace
-         *     - stores: dp-pages-v2, khc-demo-state-v3
+         *     - stores: data-points, main
          */
         get: operations["client_screen_data_validation"];
         put?: never;
@@ -1791,7 +1791,7 @@ export interface paths {
          *     - catalogue
          *     - reference: data_points, fees, horizon, materials, organisation, vendor_forms
          *     - records: compliance, data_collection, insights, issues, setup, supply_chain, workspace
-         *     - stores: dp-pages-v2, khc-demo-state-v3
+         *     - stores: data-points, main
          */
         get: operations["client_screen_home"];
         put?: never;
@@ -1816,7 +1816,7 @@ export interface paths {
          *     - catalogue
          *     - reference: fees, horizon, organisation
          *     - records: compliance, insights, issues, setup, workspace
-         *     - stores: khc-demo-state-v3
+         *     - stores: main
          */
         get: operations["client_screen_horizon"];
         put?: never;
@@ -1841,7 +1841,7 @@ export interface paths {
          *     - catalogue
          *     - reference: fees, materials, organisation
          *     - records: compliance, insights, issues, setup, supply_chain, workspace
-         *     - stores: khc-demo-state-v3
+         *     - stores: main
          */
         get: operations["client_screen_hotspots_scenarios"];
         put?: never;
@@ -1866,7 +1866,7 @@ export interface paths {
          *     - catalogue
          *     - reference: fees, organisation
          *     - records: compliance, insights, issues, setup, workspace
-         *     - stores: khc-demo-state-v3
+         *     - stores: main
          */
         get: operations["client_screen_product_passport"];
         put?: never;
@@ -1891,7 +1891,7 @@ export interface paths {
          *     - catalogue
          *     - reference: access, data_points, fees, horizon, organisation, rules, vendor_forms
          *     - records: compliance, data_collection, insights, issues, setup, workspace
-         *     - stores: dp-pages-v2, khc-demo-state-v3
+         *     - stores: data-points, main
          */
         get: operations["client_screen_setup"];
         put?: never;
@@ -1916,7 +1916,7 @@ export interface paths {
          *     - catalogue
          *     - reference: data_points, fees, horizon, materials, organisation, vendor_forms
          *     - records: compliance, data_collection, insights, issues, setup, supply_chain, workspace
-         *     - stores: dp-pages-v2, khc-demo-state-v3, khc-vendor-portal-v1
+         *     - stores: data-points, main, vendor-portal
          */
         get: operations["client_screen_shell"];
         put?: never;
@@ -1941,7 +1941,7 @@ export interface paths {
          *     - catalogue
          *     - reference: documents, fees, materials, organisation
          *     - records: compliance, data_collection, insights, issues, setup, supply_chain, workspace
-         *     - stores: khc-demo-state-v3
+         *     - stores: main
          */
         get: operations["client_screen_sku_library"];
         put?: never;
@@ -1966,7 +1966,7 @@ export interface paths {
          *     - catalogue
          *     - reference: fees
          *     - records: insights, issues, setup, workspace
-         *     - stores: khc-demo-state-v3
+         *     - stores: main
          *
          *     Opened from a link without signing in in the frontend; until token links are served, this needs a signed-in user of the workspace.
          */
@@ -1993,7 +1993,7 @@ export interface paths {
          *     - catalogue
          *     - reference: fees
          *     - records: insights, issues, setup, workspace
-         *     - stores: khc-demo-state-v3
+         *     - stores: main
          *
          *     Opened from a link without signing in in the frontend; until token links are served, this needs a signed-in user of the workspace.
          */
@@ -2020,7 +2020,7 @@ export interface paths {
          *     - catalogue
          *     - reference: data_points, vendor_forms
          *     - records: data_collection, workspace
-         *     - stores: dp-pages-v2
+         *     - stores: data-points
          *
          *     Opened from a link without signing in in the frontend; until token links are served, this needs a signed-in user of the workspace.
          */
@@ -2047,7 +2047,7 @@ export interface paths {
          *     - catalogue
          *     - reference: data_points, fees, vendor_forms
          *     - records: data_collection, insights, issues, setup, workspace
-         *     - stores: dp-pages-v2, khc-demo-state-v3
+         *     - stores: data-points, main
          *
          *     Opened from a link without signing in in the frontend; until token links are served, this needs a signed-in user of the workspace.
          */
@@ -2074,7 +2074,7 @@ export interface paths {
          *     - catalogue
          *     - reference: data_points, fees, organisation, vendor_forms
          *     - records: compliance, data_collection, insights, issues, setup, workspace
-         *     - stores: dp-pages-v2, khc-demo-state-v3, khc-vendor-portal-v1
+         *     - stores: data-points, main, vendor-portal
          */
         get: operations["client_screen_vendor_portal_app"];
         put?: never;
@@ -2099,7 +2099,7 @@ export interface paths {
          *     - catalogue
          *     - reference: fees
          *     - records: insights, issues, setup, workspace
-         *     - stores: khc-demo-state-v3
+         *     - stores: main
          *
          *     Opened from a link without signing in in the frontend; until token links are served, this needs a signed-in user of the workspace.
          */
@@ -2165,11 +2165,13 @@ export interface paths {
         };
         /**
          * One saved store
-         * @description - **khc-demo-state-v3**: Main screens: markets, currency, setup, gaps, flags, lock, DoCs, actions (state/DemoContext.jsx).
-         *     - **dp-pages-v2**: Data points pages: estimates used, vendor requests and answers, confirmations, sync log, data source answers (state/dpState.js).
-         *     - **khc-vendor-portal-v1**: Supplier portal: which vendor it is shown as, which vendors registered (state/vendorPortal.js).
-         *     - **kh-scenario-modelling-v7**: Saved scenarios (scenarios/scenarioApp.js).
-         *     - **kh-scenario-assumptions-v1**: Scenario assumptions (scenarios/scenarioApp.js).
+         * @description - **main**: Main screens: markets, currency, setup, gaps, flags, lock, DoCs, actions (state/DemoContext.jsx).
+         *     - **data-points**: Data points pages: estimates used, vendor requests and answers, confirmations, sync log, data source answers (state/dpState.js).
+         *     - **vendor-portal**: Supplier portal: which vendor it is shown as, which vendors registered (state/vendorPortal.js).
+         *     - **scenarios**: Saved scenarios (scenarios/scenarioApp.js).
+         *     - **scenario-assumptions**: Scenario assumptions (scenarios/scenarioApp.js).
+         *
+         *     The first names (khc-demo-state-v3, dp-pages-v2, khc-vendor-portal-v1, kh-scenario-modelling-v7, kh-scenario-assumptions-v1) still work; use the names above.
          */
         get: operations["get_state_api_v1_client_state__store__get"];
         /** Save one store */
@@ -5462,7 +5464,7 @@ export interface components {
          * StateStore
          * @enum {string}
          */
-        StateStore: "khc-demo-state-v3" | "dp-pages-v2" | "khc-vendor-portal-v1" | "kh-scenario-modelling-v7" | "kh-scenario-assumptions-v1";
+        StateStore: "main" | "data-points" | "vendor-portal" | "scenarios" | "scenario-assumptions" | "khc-demo-state-v3" | "dp-pages-v2" | "khc-vendor-portal-v1" | "kh-scenario-modelling-v7" | "kh-scenario-assumptions-v1";
         /** StoredRecord */
         StoredRecord: {
             /**

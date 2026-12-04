@@ -55,8 +55,11 @@ with the current `version`; load again and retry. Leave `version` out to save re
 **Workspace areas** (permission to save): `workspace` and `setup` (`settings.manage`), `issues`
 (`gaps.resolve`), `compliance` and `insights` (`actions.manage`), `supply_chain` and `data_collection`
 (`products.manage`).
-**Stores** (`products.manage` to save): `khc-demo-state-v3`, `dp-pages-v2`, `khc-vendor-portal-v1`,
-`kh-scenario-modelling-v7`, `kh-scenario-assumptions-v1`.
+**Stores** (`products.manage` to save; a viewer reads them and gets 403 on a save): `main`, `data-points`,
+`vendor-portal`, `scenarios`, `scenario-assumptions`. Their first names, the browser storage keys
+(`khc-demo-state-v3`, `dp-pages-v2`, `khc-vendor-portal-v1`, `kh-scenario-modelling-v7`,
+`kh-scenario-assumptions-v1`), still work and reach the same store; the data stays under the first name, so the
+rename moved nothing. `/client/screens/<screen>` returns `state` under the new names.
 
 **Powers on saves:** a store save that changes a part belonging to a power the user lacks (the dataset lock,
 an issued DoC, a correction written back, saved scenarios, admins on the team, ...) is refused with 403 and
@@ -78,28 +81,28 @@ Worked out from the screen's imports, followed through its components, utils and
 
 | Screen | Route in Traces | Catalogue | Reference | Records | Stores |
 | --- | --- | --- | --- | --- | --- |
-| `shell` | `(every signed-in page)` | yes | data_points, fees, horizon, materials, organisation, vendor_forms | compliance, data_collection, insights, issues, setup, supply_chain, workspace | dp-pages-v2, khc-demo-state-v3, khc-vendor-portal-v1 |
-| `home` | `/home` | yes | data_points, fees, horizon, materials, organisation, vendor_forms | compliance, data_collection, insights, issues, setup, supply_chain, workspace | dp-pages-v2, khc-demo-state-v3 |
-| `setup` | `/setup` | yes | access, data_points, fees, flows, horizon, organisation, rules, vendor_forms | compliance, data_collection, insights, issues, setup, workspace | dp-pages-v2, khc-demo-state-v3 |
+| `shell` | `(every signed-in page)` | yes | data_points, fees, horizon, materials, organisation, vendor_forms | compliance, data_collection, insights, issues, setup, supply_chain, workspace | data-points, main, vendor-portal |
+| `home` | `/home` | yes | data_points, fees, horizon, materials, organisation, vendor_forms | compliance, data_collection, insights, issues, setup, supply_chain, workspace | data-points, main |
+| `setup` | `/setup` | yes | access, data_points, fees, flows, horizon, organisation, rules, vendor_forms | compliance, data_collection, insights, issues, setup, workspace | data-points, main |
 | `change-log` | `/change-log` | yes |  | issues |  |
-| `component-library` | `/data/components` | yes | fees, organisation | insights, issues, setup, workspace | khc-demo-state-v3 |
-| `data-collection` | `/data` | yes | data_points, fees, organisation, vendor_forms | data_collection, insights, issues, setup, workspace | dp-pages-v2, khc-demo-state-v3 |
-| `data-gaps` | `/gaps` | yes | data_points, fees, flows, organisation, rules, vendor_forms | data_collection, insights, issues, setup, workspace | dp-pages-v2, khc-demo-state-v3 |
-| `data-validation` | `/validation` | yes | data_points, fees, organisation, rules, vendor_forms | data_collection, insights, issues, setup, workspace | dp-pages-v2, khc-demo-state-v3 |
-| `sku-library` | `/sku` | yes | documents, fees, materials, organisation | compliance, data_collection, insights, issues, setup, supply_chain, workspace | khc-demo-state-v3 |
-| `product-passport` | `/passport` | yes | fees, organisation | compliance, insights, issues, setup, workspace | khc-demo-state-v3 |
-| `compliance` | `/compliance` | yes | data_points, documents, fees, horizon, organisation, rules, vendor_forms | compliance, data_collection, insights, issues, setup, workspace | dp-pages-v2, khc-demo-state-v3 |
-| `hotspots-scenarios` | `/hotspots-scenarios` | yes | fees, materials, organisation | compliance, insights, issues, setup, supply_chain, workspace | khc-demo-state-v3 |
-| `horizon` | `/horizon` | yes | fees, horizon, organisation | compliance, insights, issues, setup, workspace | khc-demo-state-v3 |
-| `compliance-risk` | `/risk` | yes | fees, horizon, organisation | compliance, insights, issues, setup, workspace | khc-demo-state-v3 |
-| `actions` | `/actions` | yes | fees, materials, organisation | compliance, insights, issues, setup, supply_chain, workspace | khc-demo-state-v3 |
-| `vendor-portal-app` | `/portal` | yes | data_points, fees, organisation, vendor_forms | compliance, data_collection, insights, issues, setup, workspace | dp-pages-v2, khc-demo-state-v3, khc-vendor-portal-v1 |
-| `vendor-form` | `/vendor/form/:token` | yes | data_points, vendor_forms | data_collection, workspace | dp-pages-v2 |
-| `client-sources-form` | `/client/sources/:token` | yes | data_points, fees, organisation, vendor_forms | data_collection, insights, issues, setup, workspace | dp-pages-v2, khc-demo-state-v3 |
-| `vendor-onboarding` | `/vendor/onboard/:token` | yes | data_points, fees, vendor_forms | data_collection, insights, issues, setup, workspace | dp-pages-v2, khc-demo-state-v3 |
-| `vendor-portal-demo` | `/vendor/portal` | yes | fees | insights, issues, setup, workspace | khc-demo-state-v3 |
-| `vendor-document-upload` | `/vendor/upload` | yes | fees | insights, issues, setup, workspace | khc-demo-state-v3 |
-| `vendor-correction` | `/vendor/correction` | yes | fees | insights, issues, setup, workspace | khc-demo-state-v3 |
+| `component-library` | `/data/components` | yes | fees, organisation | insights, issues, setup, workspace | main |
+| `data-collection` | `/data` | yes | data_points, fees, organisation, vendor_forms | data_collection, insights, issues, setup, workspace | data-points, main |
+| `data-gaps` | `/gaps` | yes | data_points, fees, flows, organisation, rules, vendor_forms | data_collection, insights, issues, setup, workspace | data-points, main |
+| `data-validation` | `/validation` | yes | data_points, fees, organisation, rules, vendor_forms | data_collection, insights, issues, setup, workspace | data-points, main |
+| `sku-library` | `/sku` | yes | documents, fees, materials, organisation | compliance, data_collection, insights, issues, setup, supply_chain, workspace | main |
+| `product-passport` | `/passport` | yes | fees, organisation | compliance, insights, issues, setup, workspace | main |
+| `compliance` | `/compliance` | yes | data_points, documents, fees, horizon, organisation, rules, vendor_forms | compliance, data_collection, insights, issues, setup, workspace | data-points, main |
+| `hotspots-scenarios` | `/hotspots-scenarios` | yes | fees, materials, organisation | compliance, insights, issues, setup, supply_chain, workspace | main |
+| `horizon` | `/horizon` | yes | fees, horizon, organisation | compliance, insights, issues, setup, workspace | main |
+| `compliance-risk` | `/risk` | yes | fees, horizon, organisation | compliance, insights, issues, setup, workspace | main |
+| `actions` | `/actions` | yes | fees, materials, organisation | compliance, insights, issues, setup, supply_chain, workspace | main |
+| `vendor-portal-app` | `/portal` | yes | data_points, fees, organisation, vendor_forms | compliance, data_collection, insights, issues, setup, workspace | data-points, main, vendor-portal |
+| `vendor-form` | `/vendor/form/:token` | yes | data_points, vendor_forms | data_collection, workspace | data-points |
+| `client-sources-form` | `/client/sources/:token` | yes | data_points, fees, organisation, vendor_forms | data_collection, insights, issues, setup, workspace | data-points, main |
+| `vendor-onboarding` | `/vendor/onboard/:token` | yes | data_points, fees, vendor_forms | data_collection, insights, issues, setup, workspace | data-points, main |
+| `vendor-portal-demo` | `/vendor/portal` | yes | fees | insights, issues, setup, workspace | main |
+| `vendor-document-upload` | `/vendor/upload` | yes | fees | insights, issues, setup, workspace | main |
+| `vendor-correction` | `/vendor/correction` | yes | fees | insights, issues, setup, workspace | main |
 
 ## Wiring a screen (frontend, later)
 

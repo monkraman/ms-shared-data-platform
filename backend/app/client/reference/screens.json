@@ -22,9 +22,9 @@
    "workspace"
   ],
   "state": [
-   "dp-pages-v2",
-   "khc-demo-state-v3",
-   "khc-vendor-portal-v1"
+   "data-points",
+   "main",
+   "vendor-portal"
   ]
  },
  "home": {
@@ -50,8 +50,8 @@
    "workspace"
   ],
   "state": [
-   "dp-pages-v2",
-   "khc-demo-state-v3"
+   "data-points",
+   "main"
   ]
  },
  "setup": {
@@ -77,8 +77,8 @@
    "workspace"
   ],
   "state": [
-   "dp-pages-v2",
-   "khc-demo-state-v3"
+   "data-points",
+   "main"
   ]
  },
  "change-log": {
@@ -108,7 +108,7 @@
    "workspace"
   ],
   "state": [
-   "khc-demo-state-v3"
+   "main"
   ]
  },
  "data-collection": {
@@ -130,8 +130,8 @@
    "workspace"
   ],
   "state": [
-   "dp-pages-v2",
-   "khc-demo-state-v3"
+   "data-points",
+   "main"
   ]
  },
  "data-gaps": {
@@ -154,8 +154,8 @@
    "workspace"
   ],
   "state": [
-   "dp-pages-v2",
-   "khc-demo-state-v3"
+   "data-points",
+   "main"
   ]
  },
  "data-validation": {
@@ -178,8 +178,8 @@
    "workspace"
   ],
   "state": [
-   "dp-pages-v2",
-   "khc-demo-state-v3"
+   "data-points",
+   "main"
   ]
  },
  "sku-library": {
@@ -203,7 +203,7 @@
    "workspace"
   ],
   "state": [
-   "khc-demo-state-v3"
+   "main"
   ]
  },
  "product-passport": {
@@ -223,7 +223,7 @@
    "workspace"
   ],
   "state": [
-   "khc-demo-state-v3"
+   "main"
   ]
  },
  "compliance": {
@@ -249,8 +249,8 @@
    "workspace"
   ],
   "state": [
-   "dp-pages-v2",
-   "khc-demo-state-v3"
+   "data-points",
+   "main"
   ]
  },
  "hotspots-scenarios": {
@@ -272,7 +272,7 @@
    "workspace"
   ],
   "state": [
-   "khc-demo-state-v3"
+   "main"
   ]
  },
  "horizon": {
@@ -293,7 +293,7 @@
    "workspace"
   ],
   "state": [
-   "khc-demo-state-v3"
+   "main"
   ]
  },
  "compliance-risk": {
@@ -314,7 +314,7 @@
    "workspace"
   ],
   "state": [
-   "khc-demo-state-v3"
+   "main"
   ]
  },
  "actions": {
@@ -336,7 +336,7 @@
    "workspace"
   ],
   "state": [
-   "khc-demo-state-v3"
+   "main"
   ]
  },
  "vendor-portal-app": {
@@ -359,9 +359,9 @@
    "workspace"
   ],
   "state": [
-   "dp-pages-v2",
-   "khc-demo-state-v3",
-   "khc-vendor-portal-v1"
+   "data-points",
+   "main",
+   "vendor-portal"
   ]
  },
  "vendor-form": {
@@ -378,7 +378,7 @@
    "workspace"
   ],
   "state": [
-   "dp-pages-v2"
+   "data-points"
   ]
  },
  "client-sources-form": {
@@ -400,8 +400,8 @@
    "workspace"
   ],
   "state": [
-   "dp-pages-v2",
-   "khc-demo-state-v3"
+   "data-points",
+   "main"
   ]
  },
  "vendor-onboarding": {
@@ -422,8 +422,8 @@
    "workspace"
   ],
   "state": [
-   "dp-pages-v2",
-   "khc-demo-state-v3"
+   "data-points",
+   "main"
   ]
  },
  "vendor-portal-demo": {
@@ -441,7 +441,7 @@
    "workspace"
   ],
   "state": [
-   "khc-demo-state-v3"
+   "main"
   ]
  },
  "vendor-document-upload": {
@@ -459,7 +459,7 @@
    "workspace"
   ],
   "state": [
-   "khc-demo-state-v3"
+   "main"
   ]
  },
  "vendor-correction": {
@@ -477,7 +477,7 @@
    "workspace"
   ],
   "state": [
-   "khc-demo-state-v3"
+   "main"
   ]
  }
 }

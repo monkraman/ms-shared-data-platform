@@ -12,6 +12,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
 
+from app.client.areas import store_name
 from app.core.auth import Principal
 from app.core.errors import ProblemError
 from app.core.permissions import Perm
@@ -128,8 +129,8 @@ class Guard:
     check: Callable[[Any, Any], bool] = changed
 
 
-_DEMO = "khc-demo-state-v3"
-_DP = "dp-pages-v2"
+_DEMO = "main"
+_DP = "data-points"
 
 GUARDS: dict[str, list[Guard]] = {
     _DEMO: [
@@ -163,8 +164,8 @@ GUARDS: dict[str, list[Guard]] = {
         Guard("clientForm.sent", "sources", "the data sources form sent"),
         Guard("clientForm.applied", "sources", "the data sources answers applied"),
     ],
-    "kh-scenario-modelling-v7": [Guard("", "model", "saved scenarios")],
-    "kh-scenario-assumptions-v1": [Guard("", "model", "scenario assumptions")],
+    "scenarios": [Guard("", "model", "saved scenarios")],
+    "scenario-assumptions": [Guard("", "model", "scenario assumptions")],
 }
 
 
@@ -182,7 +183,7 @@ def check_save(principal: Principal, store: str, old: Any, new: Any, default: An
     first save that only carries the defaults passes.
     """
     missing: dict[str, list[str]] = {}
-    for g in GUARDS.get(store, []):
+    for g in GUARDS.get(store_name(store), []):
         permission, label = _permission(g.power)
         if principal.has(permission):
             continue

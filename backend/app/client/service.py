@@ -8,6 +8,7 @@ from typing import Any
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.client.areas import FIRST_NAMES, store_name
 from app.client.models import ClientRecord
 from app.core.audit import record_audit
 from app.core.auth import Principal
@@ -15,7 +16,9 @@ from app.core.errors import ProblemError
 
 
 def state_key(store: str) -> str:
-    return f"state:{store}"
+    """Where a store is kept: under its first name, so renaming a store moves no data."""
+    name = store_name(store)
+    return f"state:{FIRST_NAMES.get(name, name)}"
 
 
 async def load(db: AsyncSession, keys: list[str]) -> dict[str, ClientRecord]:

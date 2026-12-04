@@ -19,7 +19,7 @@ class ClientRecord(UUIDPrimaryKey, Timestamps, Base):
     tenant_id: Mapped[uuid.UUID] = mapped_column(
         Uuid, ForeignKey("tenants.id", ondelete="CASCADE"), index=True, nullable=False
     )
-    # An area ("issues", "compliance", ...) or a saved store ("state:khc-demo-state-v3").
+    # An area ("issues", "compliance", ...) or a saved store ("state:<its first name>", e.g. "state:dp-pages-v2").
     area: Mapped[str] = mapped_column(String(64), nullable=False)
     data: Mapped[Any] = mapped_column(JSONType, nullable=False)
     # Goes up by one on every save; a save that names an older version is refused (409).
