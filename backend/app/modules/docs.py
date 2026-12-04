@@ -80,8 +80,8 @@ async def sign_doc(
     if ready["status"] != "ready":
         raise ProblemError(
             422,
-            "DoC is not ready to sign",
             f"Missing: {', '.join(ready['missing_fields'])}.",
+            title="DoC is not ready to sign",
         )
     decl = ppwr_doc.declaration(product, lang, manufacturer_fallback)
     rec = await db.scalar(select(DocRecord).where(DocRecord.sku == product.sku))
@@ -157,7 +157,7 @@ async def share_doc(
     note: str = "",
 ) -> DocShare:
     if doc.status != "issued":
-        raise ProblemError(409, "DoC not issued", "Sign and issue the DoC before sharing it.")
+        raise ProblemError(409, "Sign and issue the DoC before sharing it.", title="DoC not issued")
     row = DocShare(
         tenant_id=tenant_id,
         doc_id=doc.id,

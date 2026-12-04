@@ -161,17 +161,23 @@ def test_field_admin_crud_validation_and_retire(db_client: TestClient, ws: dict[
     assert "custom_score" in db_client.get("/api/v1/reference/fields", headers=oa_h).json()
 
     # Create a product and PATCH with invalid custom_score -> refused (422)
-    sku = f"ADM-{uuid.uuid4().hex[:5]}"
+    sku = f"ADM-{uuid.uuid4().hex[:5].upper()}"
     p_res = db_client.post(
         "/api/v1/products",
-        json={"sku": sku, "fields": {"product_name": "Admin test pack"}},
+        json={
+            "sku": sku,
+            "name": "Admin test pack",
+            "components": [
+                {"name": "Bottle", "level": "Primary", "units_per_pack": 1, "material": "Plastic", "weight_g": 20}
+            ],
+        },
         headers=oa_h,
     )
     assert p_res.status_code == 201, p_res.text
 
     bad_patch = db_client.patch(
         f"/api/v1/products/{sku}",
-        json={"fields": {"custom_score": "not-a-number"}},
+        json={"values": {"custom_score": "not-a-number"}},
         headers=oa_h,
     )
     assert bad_patch.status_code == 422
@@ -179,7 +185,7 @@ def test_field_admin_crud_validation_and_retire(db_client: TestClient, ws: dict[
     # Save valid value, then tighten allowed range and check /validation flags it
     ok_patch = db_client.patch(
         f"/api/v1/products/{sku}",
-        json={"fields": {"custom_score": "80"}},
+        json={"values": {"custom_score": "80"}},
         headers=oa_h,
     )
     assert ok_patch.status_code == 200
@@ -192,7 +198,7 @@ def test_field_admin_crud_validation_and_retire(db_client: TestClient, ws: dict[
     assert tighten.status_code == 200
     val_res = db_client.get("/api/v1/validation", headers=oa_h)
     assert val_res.status_code == 200
-    assert any(i["field"] == "custom_score" and i["sku"] == sku for i in val_res.json()["items"])
+    assert any(i["field"] == "custom_score" and i["sku"] == sku for i in val_res.json())
 
     # Retire field -> gone from /reference/fields, still listed in /admin/fields?active=false
     retire = db_client.patch("/api/v1/admin/fields/custom_score", json={"active": False}, headers=pa_h)

@@ -441,7 +441,7 @@ async def _upsert_gap_state(
 
 def _split_key(key: str) -> tuple[str, str]:
     if "|" not in key:
-        raise ProblemError(422, "Invalid issue key", "Issue key must have the form `<rid>|<field>`.")
+        raise ProblemError(422, "Issue key must have the form `<rid>|<field>`.", title="Invalid issue key")
     rid, field = key.split("|", 1)
     return rid, field
 
@@ -488,15 +488,15 @@ async def accept_issue_estimate(
     all_issues = standard.issues(products, _markets(tenant))
     gap = next((g for mk in all_issues.values() for g in mk["gaps"] if g["key"] == key), None)
     if gap is None:
-        raise ProblemError(404, "Gap not found", f"No open gap with key {key}.")
+        raise ProblemError(404, f"No open gap with key {key}.", title="Gap not found")
     if not gap.get("est"):
-        raise ProblemError(422, "Gap is not estimable", f"Gap {key} has no estimated value.")
+        raise ProblemError(422, f"Gap {key} has no estimated value.", title="Gap is not estimable")
     val = gap["est"]["value"]
     _, product, old_val = standard.apply_value(products, gap["rid"], gap["field"], val, source="estimate")
     await _upsert_gap_state(db, principal, key, "resolved", body.note if body else None)
     await record_audit(
         db,
-        principal,
+        principal=principal,
         action="issue.estimate_accepted",
         entity_type="product",
         entity_id=product.id,
@@ -522,7 +522,7 @@ async def request_issue_data(
     products = await catalog.all_products(db)
     found = standard.find_record(products, rid)
     if found is None:
-        raise ProblemError(404, "Record not found", f"No record {rid} in this workspace.")
+        raise ProblemError(404, f"No record {rid} in this workspace.", title="Record not found")
     on, product, target = found
     supplier = catalog.value(target.fields, "supplier_id") if on == "component" else ""
     target_type = "vendor" if supplier else "department"
@@ -540,7 +540,7 @@ async def request_issue_data(
     await _upsert_gap_state(db, principal, key, "requested", body.note if body else None)
     await record_audit(
         db,
-        principal,
+        principal=principal,
         action="issue.requested",
         entity_type="product",
         entity_id=product.id,
@@ -567,7 +567,7 @@ async def approve_issue_correction(
     all_issues = standard.issues(products, _markets(tenant))
     sug = next((s for mk in all_issues.values() for s in mk["suggestions"] if s["key"] == key), None)
     if sug is None:
-        raise ProblemError(404, "Suggestion not found", f"No suggested correction for {key}.")
+        raise ProblemError(404, f"No suggested correction for {key}.", title="Suggestion not found")
     _, product, old_val = standard.apply_value(products, sug["rid"], sug["field"], sug["to"], source="correction")
     await wb_mod.enqueue_writeback(
         db,
@@ -584,7 +584,7 @@ async def approve_issue_correction(
     await _upsert_gap_state(db, principal, key, "resolved", body.note if body else None)
     await record_audit(
         db,
-        principal,
+        principal=principal,
         action="issue.correction_approved",
         entity_type="product",
         entity_id=product.id,
@@ -611,12 +611,12 @@ async def dismiss_issue(
     products = await catalog.all_products(db)
     found = standard.find_record(products, rid)
     if found is None:
-        raise ProblemError(404, "Record not found", f"No record {rid} in this workspace.")
+        raise ProblemError(404, f"No record {rid} in this workspace.", title="Record not found")
     _, product, _ = found
     await _upsert_gap_state(db, principal, key, "dismissed", body.note if body else None)
     await record_audit(
         db,
-        principal,
+        principal=principal,
         action="issue.dismissed",
         entity_type="product",
         entity_id=product.id,
@@ -642,7 +642,7 @@ async def set_issue_value(
     products = await catalog.all_products(db)
     found = standard.find_record(products, rid)
     if found is None:
-        raise ProblemError(404, "Record not found", f"No record {rid} in this workspace.")
+        raise ProblemError(404, f"No record {rid} in this workspace.", title="Record not found")
     on, product, target = found
     err = standard.validate_field(on, field, str(body.value), target.fields)
     if err is not None:
@@ -651,7 +651,7 @@ async def set_issue_value(
     await _upsert_gap_state(db, principal, key, "resolved", body.note)
     await record_audit(
         db,
-        principal,
+        principal=principal,
         action="issue.value_set",
         entity_type="product",
         entity_id=product.id,
@@ -698,7 +698,7 @@ async def create_data_request(body: CreateRequestBody, principal: RequestSender,
     )
     await record_audit(
         db,
-        principal,
+        principal=principal,
         action="request.sent",
         entity_type="data_request",
         entity_id=row.id,
@@ -715,14 +715,14 @@ async def create_data_request(body: CreateRequestBody, principal: RequestSender,
 async def withdraw_data_request(request_id: uuid.UUID, principal: RequestSender, db: TenantDB) -> dict[str, Any]:
     row = await db.scalar(select(reqs.DataRequest).where(reqs.DataRequest.id == request_id))
     if row is None:
-        raise ProblemError(404, "Request not found", f"No request {request_id} in this workspace.")
+        raise ProblemError(404, f"No request {request_id} in this workspace.", title="Request not found")
     before_status = row.status
     row.status = "withdrawn"
     await db.flush()
     await db.refresh(row, ["answers"])
     await record_audit(
         db,
-        principal,
+        principal=principal,
         action="request.withdrawn",
         entity_type="data_request",
         entity_id=row.id,
@@ -750,7 +750,7 @@ async def list_user_notifications(principal: Reader, db: TenantDB) -> list[dict[
 async def mark_notification_read(notification_id: uuid.UUID, principal: Reader, db: TenantDB) -> dict[str, Any]:
     row = await db.scalar(select(notifs.Notification).where(notifs.Notification.id == notification_id))
     if row is None:
-        raise ProblemError(404, "Notification not found", f"No notification {notification_id}.")
+        raise ProblemError(404, f"No notification {notification_id}.", title="Notification not found")
     if row.read_at is None:
         row.read_at = datetime.now(UTC)
         await db.flush()
@@ -844,7 +844,7 @@ async def create_reminder(body: ReminderBody, principal: Reader, db: TenantDB) -
     await db.flush()
     await record_audit(
         db,
-        principal,
+        principal=principal,
         action="reminder.created",
         entity_type="calendar_reminder",
         entity_id=row.id,
@@ -865,7 +865,7 @@ async def delete_reminder(reminder_id: uuid.UUID, principal: Reader, db: TenantD
     await db.delete(row)
     await record_audit(
         db,
-        principal,
+        principal=principal,
         action="reminder.deleted",
         entity_type="calendar_reminder",
         entity_id=reminder_id,
@@ -908,7 +908,7 @@ async def upload_client_file(body: FileUploadBody, principal: ProductManager, db
     )
     await record_audit(
         db,
-        principal,
+        principal=principal,
         action="file.uploaded",
         entity_type="file",
         entity_id=row.id,
@@ -989,7 +989,7 @@ async def lock_client_dataset(
     )
     await record_audit(
         db,
-        principal,
+        principal=principal,
         action="dataset.locked",
         entity_type="dataset_version",
         entity_id=row.id,
@@ -1006,7 +1006,7 @@ async def unlock_client_dataset(principal: DatasetApprover, db: TenantDB) -> dic
     row = await ds_mod.unlock_dataset(db, principal.user_id)
     await record_audit(
         db,
-        principal,
+        principal=principal,
         action="dataset.unlocked",
         entity_type="dataset_version",
         entity_id=row.id,
@@ -1042,7 +1042,7 @@ async def download_uk_rpd(
 ) -> Response:
     locked = await ds_mod.active_locked_dataset(db)
     if locked is None:
-        raise ProblemError(409, "Dataset not locked", "Lock the dataset before exporting the UK RPD file.")
+        raise ProblemError(409, "Lock the dataset before exporting the UK RPD file.", title="Dataset not locked")
     tenant = await current_tenant(db)
     uk_ent = next((e for e in (tenant.legal_entities if tenant else []) if e.country == "UK"), None)
     org_id = uk_ent.registration_number if uk_ent else ""
@@ -1057,9 +1057,9 @@ async def download_uk_rpd(
     if not rpd_out["ok"]:
         raise ProblemError(
             422,
-            "RPD validation failed",
             f"{len(rpd_out['errors'])} Defra check(s) failed: {rpd_out['errors'][0]['column']}: "
             f"{rpd_out['errors'][0]['message']}",
+            title="RPD validation failed",
         )
     csv_text = uk_rpd.to_csv(rpd_out)
     stored = await save_file(
@@ -1075,7 +1075,7 @@ async def download_uk_rpd(
     )
     await record_audit(
         db,
-        principal,
+        principal=principal,
         action="report.uk_rpd_exported",
         entity_type="file",
         entity_id=stored.id,
@@ -1101,7 +1101,7 @@ async def download_uk_rpd(
 async def download_dk_report(principal: ReportDownloader, db: TenantDB, period: str = "2026-Q3") -> Response:
     locked = await ds_mod.active_locked_dataset(db)
     if locked is None:
-        raise ProblemError(409, "Dataset not locked", "Lock the dataset before exporting the Denmark report.")
+        raise ProblemError(409, "Lock the dataset before exporting the Denmark report.", title="Dataset not locked")
     csv_text, row_count = dk_report.to_csv(locked.snapshot)
     stored = await save_file(
         db,
@@ -1116,7 +1116,7 @@ async def download_dk_report(principal: ReportDownloader, db: TenantDB, period: 
     )
     await record_audit(
         db,
-        principal,
+        principal=principal,
         action="report.dk_exported",
         entity_type="file",
         entity_id=stored.id,
@@ -1176,7 +1176,7 @@ async def submit_client_filing(
     after = filings_mod.serialize_filing(row)
     await record_audit(
         db,
-        principal,
+        principal=principal,
         action="filing.submitted",
         entity_type="filing",
         entity_id=row.id,
@@ -1238,7 +1238,7 @@ async def sign_client_doc(
     )
     await record_audit(
         db,
-        principal,
+        principal=principal,
         action="doc.signed",
         entity_type="doc",
         entity_id=rec.id,
@@ -1289,7 +1289,7 @@ async def share_client_doc(
     )
     await record_audit(
         db,
-        principal,
+        principal=principal,
         action="doc.shared",
         entity_type="doc_share",
         entity_id=row.id,
@@ -1331,7 +1331,7 @@ async def export_writeback_file(system: str, principal: WritebackActor, db: Tena
     )
     await record_audit(
         db,
-        principal,
+        principal=principal,
         action="writeback.exported",
         entity_type="file",
         entity_id=stored.id,
@@ -1432,7 +1432,7 @@ async def create_client_action(payload: ClientActionCreate, principal: ActionAct
     await db.refresh(item)
     await record_audit(
         db,
-        principal,
+        principal=principal,
         action="action.created",
         entity_type="action_item",
         entity_id=item.id,
@@ -1463,7 +1463,7 @@ async def patch_client_action(
     await db.refresh(item)
     await record_audit(
         db,
-        principal,
+        principal=principal,
         action="action.updated",
         entity_type="action_item",
         entity_id=item.id,
@@ -1487,7 +1487,7 @@ async def step_client_action(
     await db.refresh(item)
     await record_audit(
         db,
-        principal,
+        principal=principal,
         action="action.step_moved",
         entity_type="action_item",
         entity_id=item.id,
@@ -1507,7 +1507,7 @@ async def nudge_client_action(
     await db.refresh(item)
     await record_audit(
         db,
-        principal,
+        principal=principal,
         action="action.nudged",
         entity_type="action_item",
         entity_id=item.id,
@@ -1526,7 +1526,7 @@ async def shelve_client_action(
     await db.refresh(item)
     await record_audit(
         db,
-        principal,
+        principal=principal,
         action="action.shelved" if payload.shelved else "action.unshelved",
         entity_type="action_item",
         entity_id=item.id,
@@ -1586,7 +1586,7 @@ async def create_client_scenario(payload: ClientScenarioIn, principal: ScenarioA
     await db.refresh(row)
     await record_audit(
         db,
-        principal,
+        principal=principal,
         action="scenario.created",
         entity_type="scenario",
         entity_id=row.id,
@@ -1604,7 +1604,7 @@ async def delete_client_scenario(scenario_id: uuid.UUID, principal: ScenarioActo
     await db.delete(row)
     await record_audit(
         db,
-        principal,
+        principal=principal,
         action="scenario.deleted",
         entity_type="scenario",
         entity_id=scenario_id,
@@ -1680,8 +1680,8 @@ async def get_client_risk(_: InsightsReader, db: TenantDB, on: date | None = Non
     markets = _markets(tenant)
     states = {s.gap_id: s.status for s in (await db.scalars(select(GapState))).all()}
     issues_by_market = standard.issues(await catalog.all_products(db), markets, states=states)
-    obs = await ob_mod.for_workspace(db, tenant)
-    filings = [filings_mod.serialize(f) for f in await filings_mod.list_filings(db)]
+    obs = (await ob_mod.list_obligations(db))["obligations"]
+    filings = [filings_mod.serialize_filing(f) for f in await filings_mod.list_filings(db)]
     risks = (await db.scalars(select(ComplianceRisk).order_by(ComplianceRisk.code))).all()
     return horizon_risk.compute_risk(obs, filings, _flat_issues(issues_by_market), list(risks), on=on)
 

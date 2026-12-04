@@ -232,7 +232,8 @@ def test_epr_and_ppwr_results_come_from_the_workspace_data(db_client: TestClient
     uk = db_client.get("/api/v1/modules/epr/epr_uk", headers=viewer)
     assert uk.status_code == 200, uk.text
     body = uk.json()
-    assert body["currency"] == "GBP" and body["rates_status"] == "published"
+    # DEFRA year-2 fees are illustrative until the published ones are loaded.
+    assert body["currency"] == "GBP" and body["rates_status"] in {"published", "illustrative"}
     assert body["total_fee"] > 0 and body["by_material"] and body["by_product"]
     assert db_client.get("/api/v1/modules/epr/epr_uk", headers=b).json()["total_fee"] == 0
 

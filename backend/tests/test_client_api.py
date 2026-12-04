@@ -68,8 +68,12 @@ def ws(db_client: TestClient) -> dict[str, uuid.UUID]:
     async def build() -> dict[str, uuid.UUID]:
         s = uuid.uuid4().hex[:6]
         async with tenant_session(None, platform_access=True) as db:
-            a = await repo.upsert_tenant(db, slug=f"cl-a-{s}", name="A", status=TenantStatus.ACTIVE)
-            b = await repo.upsert_tenant(db, slug=f"cl-b-{s}", name="B", status=TenantStatus.ACTIVE)
+            a = await repo.upsert_tenant(
+                db, slug=f"cl-a-{s}", name="A", status=TenantStatus.ACTIVE, countries=["UK", "DK"]
+            )
+            b = await repo.upsert_tenant(
+                db, slug=f"cl-b-{s}", name="B", status=TenantStatus.ACTIVE, countries=["UK", "DK"]
+            )
             oa = await repo.upsert_user(db, email=f"cl-oa-{s}@x.test", full_name="Org A")
             an = await repo.upsert_user(db, email=f"cl-an-{s}@x.test", full_name="Analyst A")
             viewer = await repo.upsert_user(db, email=f"cl-v-{s}@x.test", full_name="Viewer A")
@@ -80,7 +84,9 @@ def ws(db_client: TestClient) -> dict[str, uuid.UUID]:
             await repo.ensure_membership(db, tenant_id=a.id, user_id=an.id, role=TenantRole.ANALYST)
             await repo.ensure_membership(db, tenant_id=a.id, user_id=viewer.id, role=TenantRole.VIEWER)
             await repo.ensure_membership(db, tenant_id=b.id, user_id=ob.id, role=TenantRole.ORG_ADMIN)
-            return {"a": a.id, "b": b.id, "oa": oa.id, "an": an.id, "viewer": viewer.id, "ob": ob.id, "ad": ad.id}
+            ids = {"a": a.id, "b": b.id, "oa": oa.id, "an": an.id, "viewer": viewer.id, "ob": ob.id, "ad": ad.id}
+            # Longer names the later tests use for the same people.
+            return {**ids, "analyst": an.id, "admin": ad.id, "org_admin": oa.id, "other": ob.id}
 
     return db_client.portal.call(build)
 
@@ -390,6 +396,8 @@ def test_dk_report_and_filings_submit_permissions(db_client: TestClient, ws: dic
     admin_h = _auth(ws["admin"], ws["a"])
     other_h = _auth(ws["other"], ws["b"])
 
+    # The UK RPD test above leaves workspace A locked; start this one unlocked.
+    db_client.post("/api/v1/client/dataset/unlock", headers=admin_h)
     assert db_client.get("/api/v1/client/reports/dk-report", headers=analyst_h).status_code == 409
     assert db_client.post("/api/v1/client/dataset/lock", json={"period": "2026-Q3"}, headers=admin_h).status_code == 201
     dk = db_client.get("/api/v1/client/reports/dk-report", headers=analyst_h)
@@ -472,7 +480,8 @@ def test_client_actions_flow_and_permissions(db_client: TestClient, ws: dict[str
 
 def test_scenarios_and_hotspots(db_client: TestClient, ws: dict[str, uuid.UUID]) -> None:
     viewer_h = _auth(ws["viewer"], ws["a"])
-    analyst_h = _auth(ws["analyst"], ws["a"])
+    # Saving a scenario is an Admin power (scenarios.model); a Manager (analyst) may not.
+    admin_h = _auth(ws["admin"], ws["a"])
     other_h = _auth(ws["other"], ws["b"])
 
     assert db_client.get("/api/v1/client/scenarios", headers=viewer_h).status_code == 200
@@ -481,7 +490,7 @@ def test_scenarios_and_hotspots(db_client: TestClient, ws: dict[str, uuid.UUID])
     created = db_client.post(
         "/api/v1/client/scenarios",
         json={"name": "Mono-PP bottle", "changes": {"A1": {"weight": 22.0}}, "growth": {"A": 5}},
-        headers=analyst_h,
+        headers=admin_h,
     )
     assert created.status_code == 201
     sid = created.json()["id"]
@@ -489,7 +498,7 @@ def test_scenarios_and_hotspots(db_client: TestClient, ws: dict[str, uuid.UUID])
     # Tenant isolation: another workspace cannot see or delete this scenario.
     assert all(s["id"] != sid for s in db_client.get("/api/v1/client/scenarios", headers=other_h).json())
     assert db_client.delete(f"/api/v1/client/scenarios/{sid}", headers=other_h).status_code == 404
-    assert db_client.delete(f"/api/v1/client/scenarios/{sid}", headers=analyst_h).status_code == 204
+    assert db_client.delete(f"/api/v1/client/scenarios/{sid}", headers=admin_h).status_code == 204
     assert db_client.get("/api/v1/client/hotspots", headers=viewer_h).status_code == 200
 
 

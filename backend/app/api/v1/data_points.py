@@ -96,6 +96,18 @@ class FieldAdminOut(FieldInfo):
     active: bool
 
 
+# Where a field lives; product and component screens edit only their own levels.
+FIELD_LEVELS = ("Product", "Passport", "Component", "Sales", "Market", "Company")
+
+
+def _level(raw: str) -> str:
+    """The canonical level name, whatever its case; refuse levels no screen knows."""
+    found = next((lv for lv in FIELD_LEVELS if lv.lower() == raw.strip().lower()), None)
+    if found is None:
+        raise invalid_field("level", f"Choose one of {', '.join(FIELD_LEVELS)}.")
+    return found
+
+
 class FieldCreate(BaseModel):
     key: str = PydanticField(..., min_length=2, max_length=64)
     label: str = PydanticField(..., min_length=1, max_length=255)
@@ -277,7 +289,7 @@ async def create_field(payload: FieldCreate, principal: DataPointManager, db: Pl
         key=payload.key,
         label=payload.label.strip(),
         dp=payload.dp,
-        level=payload.level.strip(),
+        level=_level(payload.level),
         type=payload.type,
         allowed=payload.allowed,
         active=True,
@@ -312,6 +324,8 @@ async def update_field(key: str, payload: FieldPatch, principal: DataPointManage
         raise invalid_field("dp", "Choose an existing data point.")
     if "allowed" in data:
         _validate_allowed(data["allowed"])
+    if data.get("level") is not None:
+        data["level"] = _level(data["level"])
     before = _field_out(field).model_dump()
     for attr, value in data.items():
         if attr in ("label", "level") and value is not None:

@@ -63,8 +63,11 @@ def component(c: Any) -> dict[str, Any]:
 def sku(p: Product, markets: list[str]) -> dict[str, Any]:
     f = p.fields
     units = dict.fromkeys(markets, 0)
+    # A sales line without a market counts for the one market asked about (as the platform's EPR
+    # always treated it); with several markets it cannot be placed and is left out.
+    only = markets[0] if len(markets) == 1 else None
     for s in p.sales:
-        mk = value(s.fields, "market")
+        mk = (value(s.fields, "market") or "").upper() or only
         if mk:
             placed = number(value(s.fields, "units_placed")) or 0
             exported = number(value(s.fields, "units_exported")) or 0

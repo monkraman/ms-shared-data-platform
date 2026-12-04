@@ -3530,7 +3530,7 @@ export interface components {
              * Rates Status
              * @enum {string}
              */
-            rates_status: "published" | "placeholder";
+            rates_status: "published" | "illustrative" | "indicative" | "placeholder";
             /** Regime */
             regime: string;
             /** Total Fee */

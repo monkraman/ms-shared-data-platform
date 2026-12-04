@@ -154,8 +154,8 @@ async def update_setup(
                 if (m.role in _ADMIN_ROLES or new_role in _ADMIN_ROLES) and not principal.has(Perm.ADMINS_MANAGE):
                     raise ProblemError(
                         403,
-                        "Permission denied",
                         "Only an org admin (admins.manage) may grant or remove admin roles.",
+                        title="Permission denied",
                     )
                 m.role = new_role
             if "title" in entry and entry["title"] is not None:
@@ -175,7 +175,7 @@ async def update_setup(
     after = serialize_setup(tenant, await load_members(db, tenant.id))
     await record_audit(
         db,
-        principal,
+        principal=principal,
         action="setup.updated",
         entity_type="tenant",
         entity_id=tenant.id,

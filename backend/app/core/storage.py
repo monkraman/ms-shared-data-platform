@@ -144,7 +144,7 @@ async def put_object(storage_key: str, data: bytes, content_type: str, *, settin
             },
         )
         if resp.status_code >= 400:
-            raise ProblemError(502, "Storage upload failed", f"S3 returned {resp.status_code}.")
+            raise ProblemError(502, f"S3 returned {resp.status_code}.", title="Storage upload failed")
 
 
 def serialize_file(f: StoredFile, *, include_url: bool = False) -> dict[str, Any]:

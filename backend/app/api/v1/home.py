@@ -34,7 +34,7 @@ class FeeCard(BaseModel):
     year: str | None
     total_fee: float
     fee_tonnes: float
-    rates_status: Literal["published", "placeholder"]
+    rates_status: Literal["published", "illustrative", "indicative", "placeholder"]
     modulated: bool
     ram_share_pct: RamShare
     fee_on_estimates: float

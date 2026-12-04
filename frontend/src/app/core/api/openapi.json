@@ -2292,6 +2292,8 @@
           "rates_status": {
             "enum": [
               "published",
+              "illustrative",
+              "indicative",
               "placeholder"
             ],
             "title": "Rates Status",

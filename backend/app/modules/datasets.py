@@ -103,7 +103,7 @@ async def lock_dataset(
 ) -> DatasetVersion:
     current = await latest_dataset(db)
     if current is not None and current.locked:
-        raise ProblemError(409, "Dataset already locked", f"Version {current.version} is already locked.")
+        raise ProblemError(409, f"Version {current.version} is already locked.", title="Dataset already locked")
     next_v = (current.version + 1) if current is not None else 1
     row = DatasetVersion(
         tenant_id=tenant_id,
@@ -124,7 +124,7 @@ async def lock_dataset(
 async def unlock_dataset(db: AsyncSession, user_id: uuid.UUID) -> DatasetVersion:
     current = await active_locked_dataset(db)
     if current is None:
-        raise ProblemError(409, "Dataset not locked", "No locked dataset version to unlock.")
+        raise ProblemError(409, "No locked dataset version to unlock.", title="Dataset not locked")
     current.locked = False
     current.unlocked_by = user_id
     current.unlocked_at = datetime.now(UTC)

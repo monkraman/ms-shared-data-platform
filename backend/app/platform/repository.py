@@ -19,13 +19,23 @@ async def get_user_by_email(session: AsyncSession, email: str) -> User | None:
     return await session.scalar(select(User).where(User.email == email.strip().lower()))
 
 
-async def upsert_tenant(session: AsyncSession, *, slug: str, name: str, status: TenantStatus) -> Tenant:
+async def upsert_tenant(
+    session: AsyncSession,
+    *,
+    slug: str,
+    name: str,
+    status: TenantStatus,
+    countries: list[str] | None = None,
+) -> Tenant:
+    """Create or update a workspace; ``countries`` (its markets) changes only when given."""
     tenant = await get_tenant_by_slug(session, slug)
     if tenant is None:
-        tenant = Tenant(slug=slug, name=name, status=status)
+        tenant = Tenant(slug=slug, name=name, status=status, countries=list(countries or []))
         session.add(tenant)
     else:
         tenant.name, tenant.status = name, status
+        if countries is not None:
+            tenant.countries = list(countries)
     await session.flush()
     return tenant
 
