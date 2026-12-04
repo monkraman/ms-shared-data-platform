@@ -403,6 +403,25 @@
         "title": "ApplyResult",
         "type": "object"
       },
+      "AssessmentSection": {
+        "properties": {
+          "data": {
+            "additionalProperties": true,
+            "title": "Data",
+            "type": "object"
+          },
+          "section": {
+            "title": "Section",
+            "type": "string"
+          }
+        },
+        "required": [
+          "section",
+          "data"
+        ],
+        "title": "AssessmentSection",
+        "type": "object"
+      },
       "AuthTokenResponse": {
         "properties": {
           "access_token": {
@@ -8430,6 +8449,94 @@
         "summary": "Update owner, due date or status",
         "tags": [
           "Insights"
+        ]
+      }
+    },
+    "/api/v1/admin/assessment-rules": {
+      "get": {
+        "operationId": "list_assessment_rules_api_v1_admin_assessment_rules_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AssessmentSection"
+                  },
+                  "title": "Response List Assessment Rules Api V1 Admin Assessment Rules Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Assessment rules",
+        "tags": [
+          "Assessment rules admin"
+        ]
+      }
+    },
+    "/api/v1/admin/assessment-rules/{section}": {
+      "put": {
+        "description": "Send the whole section with the same keys as `GET` returns. Thresholds are percentages.",
+        "operationId": "put_assessment_rules_api_v1_admin_assessment_rules__section__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "section",
+            "required": true,
+            "schema": {
+              "enum": [
+                "ram",
+                "ppwr_grade",
+                "recycled_content"
+              ],
+              "title": "Section",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Payload",
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssessmentSection"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation error, per key"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Save one section of the assessment rules",
+        "tags": [
+          "Assessment rules admin"
         ]
       }
     },

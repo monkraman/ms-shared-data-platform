@@ -35,8 +35,23 @@ GRADES = ("A", "B", "C", "D", "E")
 
 
 @cache
-def rules() -> dict[str, Any]:
+def shipped_rules() -> dict[str, Any]:
+    """The rules shipped with the app (seed and fallback)."""
     return json.loads(_REFERENCE.read_text(encoding="utf-8"))
+
+
+# Set by ``assessment_rules.refresh`` from the ``assessment_rules`` table (platform admins keep it).
+_stored: dict[str, Any] | None = None
+
+
+def use_stored(rules_by_section: dict[str, Any] | None) -> None:
+    global _stored
+    _stored = rules_by_section
+
+
+def rules() -> dict[str, Any]:
+    """Current rules: the stored ones (cached, at most 60 s old) over the shipped ones."""
+    return {**shipped_rules(), **(_stored or {})}
 
 
 @cache

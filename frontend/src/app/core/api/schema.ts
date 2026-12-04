@@ -39,6 +39,43 @@ export interface paths {
         patch: operations["update_action_api_v1_actions__action_id__patch"];
         trace?: never;
     };
+    "/api/v1/admin/assessment-rules": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Assessment rules */
+        get: operations["list_assessment_rules_api_v1_admin_assessment_rules_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/assessment-rules/{section}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Save one section of the assessment rules
+         * @description Send the whole section with the same keys as `GET` returns. Thresholds are percentages.
+         */
+        put: operations["put_assessment_rules_api_v1_admin_assessment_rules__section__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/data-points": {
         parameters: {
             query?: never;
@@ -2977,6 +3014,15 @@ export interface components {
             /** Skipped */
             skipped: number;
         };
+        /** AssessmentSection */
+        AssessmentSection: {
+            /** Data */
+            data: {
+                [key: string]: unknown;
+            };
+            /** Section */
+            section: string;
+        };
         /** AuthTokenResponse */
         AuthTokenResponse: {
             /** Access Token */
@@ -5899,6 +5945,61 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
                 };
+            };
+        };
+    };
+    list_assessment_rules_api_v1_admin_assessment_rules_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssessmentSection"][];
+                };
+            };
+        };
+    };
+    put_assessment_rules_api_v1_admin_assessment_rules__section__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                section: "ram" | "ppwr_grade" | "recycled_content";
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    [key: string]: unknown;
+                };
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssessmentSection"];
+                };
+            };
+            /** @description Validation error, per key */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

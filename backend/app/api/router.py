@@ -3,6 +3,7 @@
 from fastapi import APIRouter, Depends
 
 from app.api.v1 import (
+    assessment_admin,
     auth,
     client,
     compliance,
@@ -24,9 +25,16 @@ from app.api.v1 import (
     workspaces,
 )
 from app.catalog import catalogue
+from app.modules import assessment_rules
 from app.quality import standard
 
-api_router = APIRouter(dependencies=[Depends(catalogue.ensure_fresh), Depends(standard.ensure_fresh_rules)])
+api_router = APIRouter(
+    dependencies=[
+        Depends(catalogue.ensure_fresh),
+        Depends(standard.ensure_fresh_rules),
+        Depends(assessment_rules.ensure_fresh),
+    ]
+)
 
 api_router.include_router(health.router, prefix="", tags=["System Health"])
 api_router.include_router(auth.router)  # screen 1
@@ -41,6 +49,7 @@ api_router.include_router(validation.router)  # data validation
 api_router.include_router(validation_rules.router)  # validation rules admin (P0-3)
 api_router.include_router(regimes_admin.router)  # regimes, rate sets and FX admin (P0-4)
 api_router.include_router(horizon_admin.router)  # obligations and horizon milestones admin (P0-5)
+api_router.include_router(assessment_admin.router)  # assessment rules admin (P0-6)
 api_router.include_router(data_sources.router)  # screen 18
 api_router.include_router(compliance.router)  # screens 12-13
 api_router.include_router(insights.router)  # screen 14

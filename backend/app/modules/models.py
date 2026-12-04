@@ -141,3 +141,13 @@ class HorizonMilestone(Timestamps, Base):
     note: Mapped[str] = mapped_column(Text, default="", nullable=False)
     sort: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+
+
+class AssessmentRule(Timestamps, Base):
+    """One section of the per-SKU assessment rules (``ram``, ``ppwr_grade``, ``recycled_content``);
+    platform master, no tenant RLS (migration 0033)."""
+
+    __tablename__ = "assessment_rules"
+
+    section: Mapped[str] = mapped_column(String(32), primary_key=True)
+    data: Mapped[dict[str, Any]] = mapped_column(JSONType, nullable=False)

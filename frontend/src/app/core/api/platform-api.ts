@@ -8,6 +8,7 @@ import {
   AdminMilestone,
   AdminObligation,
   AdminRegime,
+  AssessmentSection,
   Country,
   DataOverview,
   DataPointDictionary,
@@ -174,6 +175,11 @@ export class PlatformApi {
     this.api.post('/api/v1/admin/horizon-milestones', { body });
   updateMilestone = (id: string, body: MilestonePatch): Observable<AdminMilestone> =>
     this.api.patch('/api/v1/admin/horizon-milestones/{milestone_id}', { path: { milestone_id: id }, body });
+
+  // Assessment rules (P0-6)
+  assessmentRules = (): Observable<AssessmentSection[]> => this.api.get('/api/v1/admin/assessment-rules');
+  saveAssessmentRules = (section: 'ram' | 'ppwr_grade' | 'recycled_content', data: Record<string, unknown>): Observable<AssessmentSection> =>
+    this.api.put('/api/v1/admin/assessment-rules/{section}', { path: { section }, body: data });
 
   // Regimes, rate sets and FX (P0-4)
   adminRegimes = (): Observable<AdminRegime[]> => this.api.get('/api/v1/admin/regimes');

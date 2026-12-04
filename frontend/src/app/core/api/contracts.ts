@@ -107,6 +107,9 @@ export type AdminMilestone = Schemas['MilestoneOut'];
 export type MilestoneCreate = Schemas['MilestoneCreate'];
 export type MilestonePatch = Schemas['MilestonePatch'];
 
+// --- Assessment rules admin (P0-6): /admin/assessment-rules, PUT /{section} ---------------------
+export type AssessmentSection = Schemas['AssessmentSection'];
+
 // --- Screen 7: gaps — built, GET /gaps, POST /gaps/{id}/resolve ---------------------------
 
 export type GapStatus = Schemas['GapOut']['status'];
