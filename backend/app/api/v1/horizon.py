@@ -88,7 +88,7 @@ async def _build(db: TenantDB) -> Horizon:
     modules, countries = set(tenant.modules), set(tenant.countries)
 
     out = []
-    for m in horizon.reference()["milestones"]:
+    for m in await horizon.milestones(db):
         if not horizon.in_scope(m, modules, countries):
             continue
         applies = horizon.parse_date(m["date"])

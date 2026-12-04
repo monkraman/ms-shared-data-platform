@@ -77,3 +77,33 @@ def milestone_points(milestone: dict[str, Any], points: list[dict[str, Any]]) ->
     if "data_points" in milestone:
         return [p for p in points if p["code"] in milestone["data_points"]]
     return [p for p in points if (p.get("applies_from") or "") == milestone["dp_applies_from"]]
+
+
+def milestone_dict(m: Any) -> dict[str, Any]:
+    """A stored milestone in the shape ``reference()["milestones"]`` uses."""
+    out: dict[str, Any] = {
+        "id": m.id,
+        "date": m.date.isoformat(),
+        "title": m.title,
+        "regulation": m.regulation,
+        "module": m.module,
+        "countries": list(m.countries or []),
+        "note": m.note,
+    }
+    if m.data_points is not None:
+        out["data_points"] = list(m.data_points)
+    else:
+        out["dp_applies_from"] = m.dp_applies_from or ""
+    return out
+
+
+async def milestones(db: Any) -> list[dict[str, Any]]:
+    """Active milestones from the database (platform admins keep them), else the shipped reference."""
+    from sqlalchemy import select
+
+    from app.modules.models import HorizonMilestone
+
+    rows = (await db.scalars(select(HorizonMilestone).order_by(HorizonMilestone.date, HorizonMilestone.sort))).all()
+    if not rows:
+        return list(reference()["milestones"])
+    return [milestone_dict(m) for m in rows if m.active]

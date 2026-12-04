@@ -6,9 +6,10 @@ import uuid
 from datetime import date
 from typing import Any
 
-from sqlalchemy import JSON, Date, Float, ForeignKey, Integer, String, Text, UniqueConstraint, Uuid
+from sqlalchemy import JSON, Boolean, Date, Float, ForeignKey, Integer, String, Text, UniqueConstraint, Uuid
 from sqlalchemy.orm import Mapped, mapped_column
 
+from app.core.audit import JSONType
 from app.core.db import Base, Timestamps, UUIDPrimaryKey
 
 
@@ -118,3 +119,25 @@ class ComplianceRisk(UUIDPrimaryKey, Timestamps, Base):
     owner: Mapped[str] = mapped_column(String(160), default="", nullable=False)
     due_date: Mapped[date | None] = mapped_column(Date)
     link_to: Mapped[str] = mapped_column(String(160), default="", nullable=False)
+
+
+class HorizonMilestone(Timestamps, Base):
+    """A regulation milestone on the horizon (platform master, no tenant RLS; migration 0032).
+
+    Its data points are either listed (``data_points``) or every data point whose dictionary date is
+    ``dp_applies_from``.
+    """
+
+    __tablename__ = "horizon_milestones"
+
+    id: Mapped[str] = mapped_column(String(48), primary_key=True)
+    date: Mapped[date] = mapped_column(Date, nullable=False)
+    title: Mapped[str] = mapped_column(String(255), nullable=False)
+    regulation: Mapped[str] = mapped_column(String(32), default="", nullable=False)
+    module: Mapped[str] = mapped_column(String(8), nullable=False)
+    countries: Mapped[list[str]] = mapped_column(JSONType, default=list, nullable=False)
+    data_points: Mapped[list[str] | None] = mapped_column(JSONType)
+    dp_applies_from: Mapped[str | None] = mapped_column(String(32))
+    note: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    sort: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)

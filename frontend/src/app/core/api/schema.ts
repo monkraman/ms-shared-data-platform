@@ -165,6 +165,76 @@ export interface paths {
         patch: operations["update_rule_api_v1_admin_gap_rules__rule_id__patch"];
         trace?: never;
     };
+    "/api/v1/admin/horizon-milestones": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Horizon milestones */
+        get: operations["list_milestones_api_v1_admin_horizon_milestones_get"];
+        put?: never;
+        /** Add a horizon milestone */
+        post: operations["create_milestone_api_v1_admin_horizon_milestones_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/horizon-milestones/{milestone_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Change or turn off a horizon milestone */
+        patch: operations["update_milestone_api_v1_admin_horizon_milestones__milestone_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/admin/obligations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Obligation library */
+        get: operations["list_obligations_api_v1_admin_obligations_get"];
+        put?: never;
+        /** Add an obligation */
+        post: operations["create_obligation_api_v1_admin_obligations_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/obligations/{obligation_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Change an obligation */
+        patch: operations["update_obligation_api_v1_admin_obligations__obligation_id__patch"];
+        trace?: never;
+    };
     "/api/v1/admin/regimes": {
         parameters: {
             query?: never;
@@ -4489,6 +4559,97 @@ export interface components {
             /** Title */
             title: string;
         };
+        /** MilestoneCreate */
+        MilestoneCreate: {
+            /**
+             * Countries
+             * @example [
+             *       "EU"
+             *     ]
+             */
+            countries: string[];
+            /**
+             * Data Points
+             * @description Data point codes; or give dp_applies_from
+             */
+            data_points?: string[] | null;
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /**
+             * Dp Applies From
+             * @description Dictionary date, e.g. 12 Aug 2026
+             */
+            dp_applies_from?: string | null;
+            /**
+             * Id
+             * @example ppwr-2030
+             */
+            id: string;
+            /** Module */
+            module: string;
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+            /**
+             * Regulation
+             * @default
+             */
+            regulation: string;
+            /** Title */
+            title: string;
+        };
+        /** MilestoneOut */
+        MilestoneOut: {
+            /** Active */
+            active: boolean;
+            /** Countries */
+            countries: string[];
+            /** Data Points */
+            data_points: string[] | null;
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /** Dp Applies From */
+            dp_applies_from: string | null;
+            /** Id */
+            id: string;
+            /** Module */
+            module: string;
+            /** Note */
+            note: string;
+            /** Regulation */
+            regulation: string;
+            /** Title */
+            title: string;
+        };
+        /** MilestonePatch */
+        MilestonePatch: {
+            /** Active */
+            active?: boolean | null;
+            /** Countries */
+            countries?: string[] | null;
+            /** Data Points */
+            data_points?: string[] | null;
+            /** Date */
+            date?: string | null;
+            /** Dp Applies From */
+            dp_applies_from?: string | null;
+            /** Module */
+            module?: string | null;
+            /** Note */
+            note?: string | null;
+            /** Regulation */
+            regulation?: string | null;
+            /** Title */
+            title?: string | null;
+        };
         /** ModuleInfo */
         ModuleInfo: {
             /**
@@ -4498,6 +4659,83 @@ export interface components {
             id: "EPR" | "PPWR" | "DPP" | "LCA";
             /** Name */
             name: string;
+        };
+        /** ObligationCreate */
+        ObligationCreate: {
+            /**
+             * Deadline Rule
+             * @default
+             */
+            deadline_rule: string;
+            /**
+             * Id
+             * @example O19
+             */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "filing" | "data" | "rule" | "review";
+            /**
+             * Needs
+             * @description Issue or data point ids that must be clear first
+             */
+            needs?: string[];
+            /**
+             * Regime
+             * @example EPR UK
+             */
+            regime: string;
+            /**
+             * Route
+             * @description Screen the obligation opens, e.g. /compliance/uk
+             * @default
+             */
+            route: string;
+            /** Title */
+            title: string;
+            /**
+             * To Whom
+             * @default
+             */
+            to_whom: string;
+        };
+        /** ObligationOut */
+        ObligationOut: {
+            /** Deadline Rule */
+            deadline_rule: string;
+            /** Id */
+            id: string;
+            /** Kind */
+            kind: string;
+            /** Needs */
+            needs: string[];
+            /** Regime */
+            regime: string;
+            /** Route */
+            route: string;
+            /** Title */
+            title: string;
+            /** To Whom */
+            to_whom: string;
+        };
+        /** ObligationPatch */
+        ObligationPatch: {
+            /** Deadline Rule */
+            deadline_rule?: string | null;
+            /** Kind */
+            kind?: ("filing" | "data" | "rule" | "review") | null;
+            /** Needs */
+            needs?: string[] | null;
+            /** Regime */
+            regime?: string | null;
+            /** Route */
+            route?: string | null;
+            /** Title */
+            title?: string | null;
+            /** To Whom */
+            to_whom?: string | null;
         };
         /** OutputInfo */
         OutputInfo: {
@@ -6002,6 +6240,208 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["GapRuleOut"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_milestones_api_v1_admin_horizon_milestones_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MilestoneOut"][];
+                };
+            };
+        };
+    };
+    create_milestone_api_v1_admin_horizon_milestones_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MilestoneCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MilestoneOut"];
+                };
+            };
+            /** @description Milestone already exists */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    update_milestone_api_v1_admin_horizon_milestones__milestone_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                milestone_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MilestonePatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MilestoneOut"];
+                };
+            };
+            /** @description Milestone not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_obligations_api_v1_admin_obligations_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ObligationOut"][];
+                };
+            };
+        };
+    };
+    create_obligation_api_v1_admin_obligations_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ObligationCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ObligationOut"];
+                };
+            };
+            /** @description Obligation already exists */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_obligation_api_v1_admin_obligations__obligation_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                obligation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ObligationPatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ObligationOut"];
+                };
+            };
+            /** @description Obligation not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {
